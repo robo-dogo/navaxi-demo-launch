@@ -109,7 +109,7 @@ export default function PlatformPage() {
     <main className="min-h-screen px-4 pb-20 pt-6 sm:px-6">
       <section className="mx-auto max-w-5xl rounded-[2rem] bg-white/70 p-5 shadow-sm ring-1 ring-slate-200/70 backdrop-blur md:p-8">
         <p className="text-xs font-black uppercase tracking-[0.22em] text-emerald-700">Navaxi Platform</p>
-        <h1 className="mt-2 text-3xl font-black tracking-tight text-slate-950 md:text-5xl">Choose your service</h1>
+        <h1 className="mt-2 text-3xl font-black tracking-tight text-blue-600 md:text-5xl">Choose your service</h1>
         <p className="mt-3 text-sm font-semibold text-slate-600">Tap one option to continue.</p>
 
         <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
