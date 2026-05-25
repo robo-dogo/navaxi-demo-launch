@@ -1,0 +1,148 @@
+﻿"use client";
+
+import { useEffect } from "react";
+import { usePathname, useRouter } from "next/navigation";
+
+const RETURN_KEY = "navaxi.demoView.returnState.simple.v1";
+
+function isDemoView(pathname: string) {
+  return pathname === "/demo-view" || pathname.startsWith("/demo-view/");
+}
+
+function textOf(element: Element | null) {
+  return element?.textContent?.trim().toLowerCase() || "";
+}
+
+function markBasicCards() {
+  const articles = Array.from(document.querySelectorAll<HTMLElement>("main article"));
+
+  articles.forEach((article) => {
+    const text = textOf(article);
+    const looksBasic =
+      text.includes("like") &&
+      text.includes("share") &&
+      text.includes("save") &&
+      (text.includes("detail") || text.includes("details"));
+
+    if (looksBasic) {
+      article.classList.add("navaxi-demo-basic-card");
+
+      const img = article.querySelector("img");
+      img?.classList.add("navaxi-demo-basic-image");
+      img?.parentElement?.classList.add("navaxi-demo-basic-media");
+    }
+  });
+}
+
+function getCardIndex(card: HTMLElement | null) {
+  if (!card) return 0;
+
+  const cards = Array.from(document.querySelectorAll<HTMLElement>("main article"));
+  const index = cards.indexOf(card);
+
+  return index >= 0 ? index : 0;
+}
+
+function findPropertyHref(target: HTMLElement | null) {
+  if (!target) return "/property/1";
+
+  const link = target.closest('a[href*="/property/"]') as HTMLAnchorElement | null;
+  const href = link?.getAttribute("href");
+  if (href) return href;
+
+  const card = target.closest("article") as HTMLElement | null;
+  const idCarrier = target.closest("[data-property-id], [data-id], [id]") as HTMLElement | null;
+
+  const dataId =
+    idCarrier?.getAttribute("data-property-id") ||
+    idCarrier?.getAttribute("data-id") ||
+    card?.getAttribute("data-property-id") ||
+    card?.getAttribute("data-id");
+
+  if (dataId) return `/property/${encodeURIComponent(dataId)}`;
+
+  const index = getCardIndex(card);
+
+  return `/property/${index + 1}`;
+}
+
+function saveReturnState(target: HTMLElement | null) {
+  try {
+    const card = target?.closest("article") as HTMLElement | null;
+    const mode = card?.classList.contains("navaxi-demo-basic-card") ? "basic" : "grid";
+
+    window.sessionStorage.setItem(
+      RETURN_KEY,
+      JSON.stringify({
+        route: "/demo-view",
+        mode,
+        scrollY: window.scrollY || document.documentElement.scrollTop || 0,
+        savedAt: Date.now(),
+      })
+    );
+  } catch {
+    // Demo only.
+  }
+}
+
+export default function DemoViewBasicDetailFix() {
+  const pathname = usePathname() || "/";
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!isDemoView(pathname)) return;
+
+    markBasicCards();
+
+    const timers = [
+      window.setTimeout(markBasicCards, 200),
+      window.setTimeout(markBasicCards, 700),
+      window.setTimeout(markBasicCards, 1300),
+    ];
+
+    function handleClick(event: MouseEvent) {
+      const target = event.target as HTMLElement | null;
+      if (!target) return;
+
+      const button = target.closest("button,a") as HTMLElement | null;
+      const label = textOf(button);
+      const card = target.closest("article") as HTMLElement | null;
+
+      const isAction =
+        label.includes("like") ||
+        label.includes("save") ||
+        label.includes("share");
+
+      if (isAction) return;
+
+      const isDetails =
+        label.includes("detail") ||
+        label.includes("details") ||
+        label.includes("open") ||
+        label.includes("view property");
+
+      const isBasicCardClick =
+        Boolean(card?.classList.contains("navaxi-demo-basic-card")) &&
+        !label.includes("workspace") &&
+        !label.includes("build") &&
+        !label.includes("vault");
+
+      if (!isDetails && !isBasicCardClick) return;
+
+      event.preventDefault();
+      event.stopPropagation();
+
+      saveReturnState(target);
+      router.push(findPropertyHref(target));
+    }
+
+    document.addEventListener("click", handleClick, true);
+
+    return () => {
+      timers.forEach((timer) => window.clearTimeout(timer));
+      document.removeEventListener("click", handleClick, true);
+    };
+  }, [pathname, router]);
+
+  return null;
+}

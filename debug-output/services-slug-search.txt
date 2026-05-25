@@ -1,0 +1,178 @@
+﻿
+> app\admin\services\[slug]\page.tsx:1:import Link from "next/link";
+> app\admin\services\[slug]\page.tsx:2:import { notFound } from 
+"next/navigation";
+> app\admin\services\[slug]\page.tsx:3:import { businessServices } 
+from "@/data/adminExpansion";
+  app\admin\services\[slug]\page.tsx:4:
+> app\admin\services\[slug]\page.tsx:5:type ServiceManagePageProps = {
+> app\admin\services\[slug]\page.tsx:6:  params: Promise<{
+> app\admin\services\[slug]\page.tsx:7:    slug: string;
+  app\admin\services\[slug]\page.tsx:8:  }>;
+  app\admin\services\[slug]\page.tsx:9:};
+  app\admin\services\[slug]\page.tsx:15:};
+  app\admin\services\[slug]\page.tsx:16:
+> app\admin\services\[slug]\page.tsx:17:export default async function 
+ServiceManagePage({
+> app\admin\services\[slug]\page.tsx:18:  params,
+> app\admin\services\[slug]\page.tsx:19:}: ServiceManagePageProps) {
+> app\admin\services\[slug]\page.tsx:20:  const { slug } = await 
+params;
+> app\admin\services\[slug]\page.tsx:21:  const service = 
+businessServices.find((item) => item.slug === slug);
+  app\admin\services\[slug]\page.tsx:22:
+> app\admin\services\[slug]\page.tsx:23:  if (!service) {
+  app\admin\services\[slug]\page.tsx:24:    notFound();
+  app\admin\services\[slug]\page.tsx:25:  }
+  app\admin\services\[slug]\page.tsx:26:
+> app\admin\services\[slug]\page.tsx:27:  return (
+  app\admin\services\[slug]\page.tsx:28:    <main 
+className="min-h-screen bg-gray-50 px-4 py-8 text-gray-900">
+  app\admin\services\[slug]\page.tsx:29:      <div className="mx-auto 
+max-w-6xl">
+  app\admin\services\[slug]\page.tsx:31:          <div>
+  app\admin\services\[slug]\page.tsx:32:            <p 
+className="text-sm font-semibold text-blue-600">
+> app\admin\services\[slug]\page.tsx:33:              Service 
+Management
+  app\admin\services\[slug]\page.tsx:34:            </p>
+> app\admin\services\[slug]\page.tsx:35:            <h1 
+className="text-3xl font-bold">{service.name}</h1>
+  app\admin\services\[slug]\page.tsx:36:            <p className="mt-2 
+max-w-3xl text-sm text-gray-600">
+> app\admin\services\[slug]\page.tsx:37:              
+{service.description}
+  app\admin\services\[slug]\page.tsx:38:            </p>
+  app\admin\services\[slug]\page.tsx:39:          </div>
+  app\admin\services\[slug]\page.tsx:40:
+  app\admin\services\[slug]\page.tsx:41:          <div className="flex 
+flex-wrap gap-2">
+> app\admin\services\[slug]\page.tsx:42:            <Link
+> app\admin\services\[slug]\page.tsx:43:              
+href="/admin/services"
+  app\admin\services\[slug]\page.tsx:44:              
+className="rounded-xl border bg-white px-4 py-2 text-sm font-semibold 
+shadow-sm hover:bg-gray-100"
+  app\admin\services\[slug]\page.tsx:45:            >
+> app\admin\services\[slug]\page.tsx:46:              Back to Services
+> app\admin\services\[slug]\page.tsx:47:            </Link>
+  app\admin\services\[slug]\page.tsx:48:
+> app\admin\services\[slug]\page.tsx:49:            <Link
+  app\admin\services\[slug]\page.tsx:50:              
+href="/admin/modules"
+  app\admin\services\[slug]\page.tsx:51:              
+className="rounded-xl border bg-white px-4 py-2 text-sm font-semibold 
+shadow-sm hover:bg-gray-100"
+  app\admin\services\[slug]\page.tsx:52:            >
+  app\admin\services\[slug]\page.tsx:53:              Modules
+> app\admin\services\[slug]\page.tsx:54:            </Link>
+  app\admin\services\[slug]\page.tsx:55:          </div>
+  app\admin\services\[slug]\page.tsx:56:        </div>
+  app\admin\services\[slug]\page.tsx:61:            <span
+  app\admin\services\[slug]\page.tsx:62:              className={`mt-3 
+inline-flex rounded-full border px-3 py-1 text-xs font-bold ${
+> app\admin\services\[slug]\page.tsx:63:                
+statusClasses[service.status]
+  app\admin\services\[slug]\page.tsx:64:              }`}
+  app\admin\services\[slug]\page.tsx:65:            >
+> app\admin\services\[slug]\page.tsx:66:              {service.status}
+  app\admin\services\[slug]\page.tsx:67:            </span>
+  app\admin\services\[slug]\page.tsx:68:          </div>
+  app\admin\services\[slug]\page.tsx:70:          <div 
+className="rounded-2xl border bg-white p-5 shadow-sm">
+  app\admin\services\[slug]\page.tsx:71:            <p 
+className="text-sm text-gray-500">Category</p>
+> app\admin\services\[slug]\page.tsx:72:            <p className="mt-2 
+text-xl font-bold">{service.category}</p>
+  app\admin\services\[slug]\page.tsx:73:          </div>
+  app\admin\services\[slug]\page.tsx:74:
+  app\admin\services\[slug]\page.tsx:75:          <div 
+className="rounded-2xl border bg-white p-5 shadow-sm">
+  app\admin\services\[slug]\page.tsx:76:            <p 
+className="text-sm text-gray-500">Leads</p>
+> app\admin\services\[slug]\page.tsx:77:            <p className="mt-2 
+text-3xl font-bold">{service.leads}</p>
+  app\admin\services\[slug]\page.tsx:78:          </div>
+  app\admin\services\[slug]\page.tsx:79:
+  app\admin\services\[slug]\page.tsx:80:          <div 
+className="rounded-2xl border bg-white p-5 shadow-sm">
+  app\admin\services\[slug]\page.tsx:81:            <p 
+className="text-sm text-gray-500">Homepage Section</p>
+> app\admin\services\[slug]\page.tsx:82:            <p className="mt-2 
+text-lg font-bold">{service.homepageSection}</p>
+  app\admin\services\[slug]\page.tsx:83:          </div>
+  app\admin\services\[slug]\page.tsx:84:        </section>
+  app\admin\services\[slug]\page.tsx:92:                <p 
+className="text-sm font-semibold">Pricing Mode</p>
+  app\admin\services\[slug]\page.tsx:93:                <p 
+className="mt-1 text-sm text-gray-600">
+> app\admin\services\[slug]\page.tsx:94:                  
+{service.pricingMode}
+  app\admin\services\[slug]\page.tsx:95:                </p>
+  app\admin\services\[slug]\page.tsx:96:              </div>
+  app\admin\services\[slug]\page.tsx:99:                <p 
+className="text-sm font-semibold">Lead Routing</p>
+  app\admin\services\[slug]\page.tsx:100:                <p 
+className="mt-1 text-sm text-gray-600">
+> app\admin\services\[slug]\page.tsx:101:                  
+{service.leadRouting}
+  app\admin\services\[slug]\page.tsx:102:                </p>
+  app\admin\services\[slug]\page.tsx:103:              </div>
+  app\admin\services\[slug]\page.tsx:106:                <p 
+className="text-sm font-semibold">Public Route</p>
+  app\admin\services\[slug]\page.tsx:107:                <p 
+className="mt-1 text-sm text-gray-600">
+> app\admin\services\[slug]\page.tsx:108:                  
+{service.publicRoute}
+  app\admin\services\[slug]\page.tsx:109:                </p>
+  app\admin\services\[slug]\page.tsx:110:              </div>
+  app\admin\services\[slug]\page.tsx:116:
+  app\admin\services\[slug]\page.tsx:117:            <div 
+className="mt-5 flex flex-wrap gap-2">
+> app\admin\services\[slug]\page.tsx:118:              
+{service.assignedAgents.length > 0 ? (
+> app\admin\services\[slug]\page.tsx:119:                
+service.assignedAgents.map((agent) => (
+  app\admin\services\[slug]\page.tsx:120:                  <span
+  app\admin\services\[slug]\page.tsx:121:                    
+key={agent}
+  app\admin\services\[slug]\page.tsx:143:
+  app\admin\services\[slug]\page.tsx:144:            <ul 
+className="mt-4 space-y-2">
+> app\admin\services\[slug]\page.tsx:145:              
+{service.formFields.map((field) => (
+  app\admin\services\[slug]\page.tsx:146:                <li
+  app\admin\services\[slug]\page.tsx:147:                  key={field}
+  app\admin\services\[slug]\page.tsx:162:
+  app\admin\services\[slug]\page.tsx:163:            <ul 
+className="mt-4 space-y-2">
+> app\admin\services\[slug]\page.tsx:164:              
+{service.allowedControls.map((control) => (
+  app\admin\services\[slug]\page.tsx:165:                <li
+  app\admin\services\[slug]\page.tsx:166:                  
+key={control}
+  app\admin\services\[slug]\page.tsx:177:
+  app\admin\services\[slug]\page.tsx:178:            <ul 
+className="mt-4 space-y-2">
+> app\admin\services\[slug]\page.tsx:179:              
+{service.blockedControls.map((control) => (
+  app\admin\services\[slug]\page.tsx:180:                <li
+  app\admin\services\[slug]\page.tsx:181:                  
+key={control}
+  app\admin\services\[slug]\page.tsx:190:
+  app\admin\services\[slug]\page.tsx:191:        <section 
+className="rounded-2xl border bg-white p-5 shadow-sm">
+> app\admin\services\[slug]\page.tsx:192:          <h2 
+className="text-xl font-bold">Service Actions</h2>
+  app\admin\services\[slug]\page.tsx:193:
+  app\admin\services\[slug]\page.tsx:194:          <div 
+className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+  app\admin\services\[slug]\page.tsx:195:            <button 
+className="rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold 
+text-white hover:bg-blue-700">
+> app\admin\services\[slug]\page.tsx:196:              Save Service 
+Draft
+  app\admin\services\[slug]\page.tsx:197:            </button>
+  app\admin\services\[slug]\page.tsx:198:
+
+

@@ -1,0 +1,106 @@
+MISSION:
+Prompt 08 — Restore approved prompt bar on /demo-view and make construction notice sticky.
+
+PROJECT:
+G:\AI-WORKBENCH\03_REPOS\navaxi-demo-launch
+
+TARGET PAGE:
+/demo-view
+
+CONTEXT:
+Prompt 07 UNDER_CONSTRUCTION_GAP_FIX improved the spacing.
+Do not undo that spacing fix.
+
+However, the approved prompt bar that previously existed on /demo-view is now missing.
+The prompt bar had already been styled and approved.
+Do not create a new prompt bar design from scratch if the old approved code/component exists.
+
+PRIMARY TASK 1 — RESTORE PROMPT BAR:
+Restore the previously approved prompt bar on /demo-view.
+
+Important:
+- Search the project for existing prompt bar components/code.
+- Likely relevant component:
+  components/ExistingPromptbarDemoMount.tsx
+- Also inspect any backup/debug-output files if needed to find the previously working prompt bar implementation.
+- Reuse the existing approved prompt bar styling/behavior as much as possible.
+- Do not invent a new prompt bar UI unless the existing one cannot be found.
+
+Prompt bar behavior for demo:
+- It should appear between the navbar and the “This website is under construction” notice.
+- It should behave as a search/prompt input for now.
+- It should not open the full chatbot in this demo mode.
+- It should not cover property cards.
+- It should not break mobile browsing.
+
+PRIMARY TASK 2 — STICKY CONSTRUCTION NOTICE:
+The “This website is under construction” notice is important and must remain visible while browsing.
+
+Make the construction notice sticky/frozen, like frozen Excel rows.
+
+Desired top order on /demo-view:
+
+1. Navbar
+2. Prompt bar
+3. Sticky “This website is under construction” notice
+4. Browse Grid / property content
+
+The construction notice should remain visible while scrolling.
+It should be compact, not huge.
+It should not create a large dead gap.
+It should not hide the Browse Grid banner/property grid.
+
+PRIMARY TASK 3 — SPACING:
+Adjust spacing only enough so these fixed/sticky elements do not overlap the Browse Grid content.
+
+Content should begin cleanly below:
+- navbar
+- prompt bar
+- construction notice
+
+Do not reintroduce the old large gap from Prompt 07.
+
+DO NOT TOUCH:
+- approved navbar behavior
+- city selector
+- view switch
+- business dimension icons
+- property card layout
+- property image sizing
+- backend
+- admin pages
+- lead inbox
+- global navbar rollout
+
+DO NOT:
+- redesign the whole page
+- move cards/images
+- create a new chatbot
+- open chatbot from prompt bar
+- apply globally yet
+
+LABEL THIS FIX:
+PROMPTBAR_RESTORE_STICKY_CONSTRUCTION_FIX
+
+Reason:
+If successful, this pattern can later be replicated page-by-page.
+
+BUILD:
+After patching, run:
+
+npm run build
+
+Fix only build errors caused by this patch.
+
+SUCCESS CHECKLIST:
+- /demo-view prompt bar is visible again
+- prompt bar appears between navbar and construction notice
+- construction notice is sticky/frozen while browsing
+- construction notice is compact
+- no large dead gap returns
+- Browse Grid content starts cleanly below sticky area
+- navbar remains approved
+- city selector remains fixed
+- view switch remains fixed
+- property cards/images unchanged
+- npm run build passes

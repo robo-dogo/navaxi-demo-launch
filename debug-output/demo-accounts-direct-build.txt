@@ -1,0 +1,50 @@
+
+> real-estate-app@0.1.0 build
+> next build
+
+▲ Next.js 16.2.4 (Turbopack)
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 7.2s
+  Running TypeScript ...
+  Finished TypeScript in 15.4s ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/23) ...
+  Generating static pages using 7 workers (5/23) 
+  Generating static pages using 7 workers (11/23) 
+  Generating static pages using 7 workers (17/23) 
+✓ Generating static pages using 7 workers (23/23) in 1291ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /admin
+├ ○ /admin/fields
+├ ○ /admin/homepage-sections
+├ ƒ /admin/homepage-sections/[slug]
+├ ○ /admin/human-agents
+├ ƒ /admin/human-agents/[slug]
+├ ○ /admin/master-control
+├ ○ /admin/master-control/audit-log
+├ ○ /admin/master-control/lead-inbox
+├ ○ /admin/master-control/lead-routing
+├ ○ /admin/master-control/listing-intelligence
+├ ○ /admin/modules
+├ ○ /admin/services
+├ ƒ /admin/services/[slug]
+├ ○ /admin/stress-test
+├ ƒ /api/properties
+├ ƒ /api/properties/[id]
+├ ○ /contact
+├ ○ /demo-accounts
+├ ○ /demo-vault
+├ ○ /list-property
+├ ƒ /property/[id]
+├ ○ /saved
+└ ○ /shellpage
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

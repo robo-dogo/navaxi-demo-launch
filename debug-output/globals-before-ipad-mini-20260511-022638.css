@@ -1,0 +1,17 @@
+﻿@import "tailwindcss";
+
+/* Reset basics */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+/* Optional smooth font */
+html {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}

@@ -1,0 +1,3822 @@
+﻿=== Admin Home UI Target Inspection ===
+Root: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app
+Generated: 05/14/2026 23:20:01
+
+============================================================
+app\demo-admin\page.tsx top 180 lines
+============================================================
+    1: e
+
+============================================================
+app\demo-admin\page.tsx :: pattern [Control Room]
+============================================================
+No matches for pattern: Control Room
+
+============================================================
+app\demo-admin\page.tsx :: pattern [hubCards]
+============================================================
+No matches for pattern: hubCards
+
+============================================================
+app\demo-admin\page.tsx :: pattern [Listing Desk]
+============================================================
+No matches for pattern: Listing Desk
+
+============================================================
+app\demo-admin\page.tsx :: pattern [Lead Desk]
+============================================================
+No matches for pattern: Lead Desk
+
+============================================================
+app\demo-admin\page.tsx :: pattern [Analytics Board]
+============================================================
+No matches for pattern: Analytics Board
+
+============================================================
+app\demo-admin\page.tsx :: pattern [Business Briefing]
+============================================================
+No matches for pattern: Business Briefing
+
+============================================================
+app\demo-admin\page.tsx :: pattern [icon]
+============================================================
+No matches for pattern: icon
+
+============================================================
+app\demo-admin\page.tsx :: pattern [href:]
+============================================================
+No matches for pattern: href:
+
+============================================================
+app\demo-admin\page.tsx :: pattern [DemoWorkspaceNav]
+============================================================
+No matches for pattern: DemoWorkspaceNav
+
+============================================================
+app\demo-admin\page.tsx :: pattern [Enter Section]
+============================================================
+No matches for pattern: Enter Section
+
+============================================================
+app\demo-admin\page.tsx :: pattern [Admin Home]
+============================================================
+No matches for pattern: Admin Home
+
+============================================================
+app\demo-admin\page.tsx :: pattern [Data Vault]
+============================================================
+No matches for pattern: Data Vault
+
+============================================================
+app\demo-admin\page.tsx :: pattern [Create Listing]
+============================================================
+No matches for pattern: Create Listing
+
+============================================================
+app\demo-admin\page.tsx :: pattern [Readiness Gate]
+============================================================
+No matches for pattern: Readiness Gate
+
+============================================================
+app\demo-admin-hub\page.tsx top 180 lines
+============================================================
+    1: "use client";
+    2: 
+    3: import { useEffect, useMemo, useState } from "react";
+    4: import DemoWorkspaceNav from "@/components/DemoWorkspaceNav";
+    5: import { fetchCentralDemoListings, type CentralDemoListing } from "@/lib/demoCentralStore";
+    6: import { fetchCentralDemoLeads, type CentralDemoLead } from "@/lib/demoLeadStore";
+    7: import { fetchDemoEvents, summarizeDemoEvents, type DemoEventRow } from "@/lib/demoEventStore";
+    8: 
+    9: type HubCard = {
+   10:   title: string;
+   11:   label: string;
+   12:   href: string;
+   13:   icon: string;
+   14:   description: string;
+   15:   tone: "emerald" | "amber" | "sky" | "orange" | "slate";
+   16: };
+   17: 
+   18: const hubCards: HubCard[] = [
+   19:   {
+   20:     title: "Listing Desk",
+   21:     label: "Inventory",
+   22:     href: "/demo-admin-listings",
+   23:     icon: "ðŸ—ï¸",
+   24:     description: "Review shared property inventory, recent listing activity, and top listing signals.",
+   25:     tone: "emerald",
+   26:   },
+   27:   {
+   28:     title: "Lead Desk",
+   29:     label: "Demand",
+   30:     href: "/demo-admin-data-tools",
+   31:     icon: "ðŸ“‹",
+   32:     description: "Add, bulk import, assign, and export customer or business leads.",
+   33:     tone: "amber",
+   34:   },
+   35:   {
+   36:     title: "Analytics Board",
+   37:     label: "Intent",
+   38:     href: "/demo-analytics",
+   39:     icon: "ðŸ“¡",
+   40:     description: "See behavior events, page attention, intent signals, and journey movement.",
+   41:     tone: "sky",
+   42:   },
+   43:   {
+   44:     title: "Business Briefing",
+   45:     label: "Meeting View",
+   46:     href: "/demo-business-briefing",
+   47:     icon: "ðŸ™ï¸",
+   48:     description: "Quick boardroom-style visual reference for inventory, leads, demand, and scope.",
+   49:     tone: "orange",
+   50:   },
+   51:   {
+   52:     title: "Data Vault",
+   53:     label: "Backup",
+   54:     href: "/demo-vault",
+   55:     icon: "ðŸ§°",
+   56:     description: "View shared demo listings, local fallback listings, and saved demo inventory.",
+   57:     tone: "slate",
+   58:   },
+   59:   {
+   60:     title: "Create Listing",
+   61:     label: "Intake",
+   62:     href: "/demo-listing",
+   63:     icon: "ðŸš§",
+   64:     description: "Open the listing journey to add new property supply into the shared workspace.",
+   65:     tone: "emerald",
+   66:   },
+   67:   {
+   68:     title: "Fullscreen Workspace",
+   69:     label: "Presentation",
+   70:     href: "/demo-fullscreen",
+   71:     icon: "ðŸ–¥ï¸",
+   72:     description: "Open the immersive command-center view for demos and shared browsing.",
+   73:     tone: "sky",
+   74:   },
+   75:   {
+   76:     title: "Readiness Gate",
+   77:     label: "Pre-flight",
+   78:     href: "/demo-readiness",
+   79:     icon: "âœ…",
+   80:     description: "Check central storage, key links, demo status, and deployment readiness.",
+   81:     tone: "amber",
+   82:   },
+   83: ];
+   84: 
+   85: function toneClasses(tone: HubCard["tone"]) {
+   86:   if (tone === "emerald") return "border-emerald-300/25 bg-emerald-300/10 text-emerald-100";
+   87:   if (tone === "amber") return "border-amber-300/25 bg-amber-300/10 text-amber-100";
+   88:   if (tone === "sky") return "border-sky-300/25 bg-sky-300/10 text-sky-100";
+   89:   if (tone === "orange") return "border-orange-300/25 bg-orange-300/10 text-orange-100";
+   90:   return "border-white/10 bg-white/5 text-white";
+   91: }
+   92: 
+   93: function countLuxuryListings(listings: CentralDemoListing[]) {
+   94:   return listings.filter((listing) => {
+   95:     const text = `${listing.title || ""} ${listing.city || ""} ${JSON.stringify(
+   96:       listing.payload || {}
+   97:     )}`.toLowerCase();
+   98: 
+   99:     return (
+  100:       text.includes("luxury") ||
+  101:       text.includes("premium") ||
+  102:       text.includes("villa") ||
+  103:       text.includes("bungalow")
+  104:     );
+  105:   }).length;
+  106: }
+  107: 
+  108: function countAssignedLeads(leads: CentralDemoLead[]) {
+  109:   return leads.filter((lead) => Boolean(lead.assigned_to)).length;
+  110: }
+  111: 
+  112: export default function DemoAdminHubPage() {
+  113:   const [listings, setListings] = useState<CentralDemoListing[]>([]);
+  114:   const [leads, setLeads] = useState<CentralDemoLead[]>([]);
+  115:   const [events, setEvents] = useState<DemoEventRow[]>([]);
+  116:   const [status, setStatus] = useState("Admin Domain Hub ready.");
+  117: 
+  118:   async function loadHubData() {
+  119:     try {
+  120:       setStatus("Loading control-room summary...");
+  121: 
+  122:       const [listingRows, leadRows, eventRows] = await Promise.all([
+  123:         fetchCentralDemoListings(),
+  124:         fetchCentralDemoLeads(),
+  125:         fetchDemoEvents(),
+  126:       ]);
+  127: 
+  128:       setListings(listingRows);
+  129:       setLeads(leadRows);
+  130:       setEvents(eventRows);
+  131:       setStatus(
+  132:         `Loaded ${listingRows.length} listings, ${leadRows.length} leads, and ${eventRows.length} events.`
+  133:       );
+  134:     } catch (error) {
+  135:       setStatus(error instanceof Error ? error.message : "Could not load admin hub data.");
+  136:     }
+  137:   }
+  138: 
+  139:   useEffect(() => {
+  140:     loadHubData();
+  141:   }, []);
+  142: 
+  143:   const summary = useMemo(() => {
+  144:     const eventSummary = summarizeDemoEvents(events);
+  145: 
+  146:     return {
+  147:       listings: listings.length,
+  148:       leads: leads.length,
+  149:       luxury: countLuxuryListings(listings),
+  150:       assignedLeads: countAssignedLeads(leads),
+  151:       events: eventSummary.totalEvents,
+  152:       sessions: eventSummary.uniqueSessions,
+  153:       topIntent: eventSummary.byIntent[0]?.name || "unknown",
+  154:     };
+  155:   }, [listings, leads, events]);
+  156: 
+  157:   return (
+  158:     <main className="min-h-screen bg-slate-950 px-4 py-6 text-white">
+  159:       <DemoWorkspaceNav />
+  160: 
+  161:       <section className="mx-auto max-w-7xl space-y-6">
+  162:         <div className="overflow-hidden rounded-[2rem] border border-amber-300/20 bg-slate-900 shadow-2xl">
+  163:           <div className="border-b border-white/10 bg-[linear-gradient(135deg,rgba(251,191,36,0.18),rgba(16,185,129,0.12),rgba(15,23,42,0.6))] p-5">
+  164:             <div className="flex flex-wrap items-start justify-between gap-4">
+  165:               <div>
+  166:                 <p className="text-xs font-black uppercase tracking-[0.32em] text-amber-300">
+  167:                   Navaxi Admin Domain
+  168:                 </p>
+  169: 
+  170:                 <h1 className="mt-2 text-3xl font-black tracking-tight md:text-5xl">
+  171:                   Control Room Hub
+  172:                 </h1>
+  173: 
+  174:                 <p className="mt-3 max-w-4xl text-sm font-semibold leading-6 text-slate-200/80">
+  175:                   A clear admin front-door for business operation, data control, intent analytics,
+  176:                   and meeting-ready business visibility.
+  177:                 </p>
+  178:               </div>
+  179: 
+  180:               <button
+
+============================================================
+app\demo-admin-hub\page.tsx :: pattern [Control Room]
+============================================================
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-hub\page.tsx
+LINE: 171
+MATCH: Control Room Hub
+--- before ---
+      <DemoWorkspaceNav />
+
+      <section className="mx-auto max-w-7xl space-y-6">
+        <div className="overflow-hidden rounded-[2rem] border border-amber-300/20 bg-slate-900 shadow-2xl">
+          <div className="border-b border-white/10 bg-[linear-gradient(135deg,rgba(251,191,36,0.18),rgba(16,185,129,0.12),rgba(15,23,42,0.6))] p-5">
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <p className="text-xs font-black uppercase tracking-[0.32em] text-amber-300">
+                  Navaxi Admin Domain
+                </p>
+
+                <h1 className="mt-2 text-3xl font-black tracking-tight md:text-5xl">
+--- match ---
+                  Control Room Hub
+--- after ---
+                </h1>
+
+                <p className="mt-3 max-w-4xl text-sm font-semibold leading-6 text-slate-200/80">
+                  A clear admin front-door for business operation, data control, intent analytics,
+                  and meeting-ready business visibility.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={loadHubData}
+                className="rounded-full bg-amber-300 px-4 py-2 text-xs font-black text-slate-950 shadow-lg"
+              >
+                Refresh Control Room
+              </button>
+            </div>
+
+            <p className="mt-4 rounded-2xl bg-slate-950/40 px-4 py-3 text-sm font-semibold text-white/75 ring-1 ring-white/10">
+              {status}
+            </p>
+          </div>
+
+          <div className="grid gap-3 p-5 md:grid-cols-3 lg:grid-cols-6">
+            <div className="rounded-2xl border border-white/10 bg-slate-950/70 p-4">
+              <p className="text-xs font-black uppercase tracking-[0.18em] text-slate-400">
+                Listings
+              </p>
+              <p className="mt-1 text-3xl font-black">{summary.listings}</p>
+            </div>
+
+            <div className="rounded-2xl border border-white/10 bg-slate-950/70 p-4">
+              <p className="text-xs font-black uppercase tracking-[0.18em] text-slate-400">
+                Leads
+              </p>
+              <p className="mt-1 text-3xl font-black">{summary.leads}</p>
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-hub\page.tsx
+LINE: 185
+MATCH: Refresh Control Room
+--- before ---
+
+                <p className="mt-3 max-w-4xl text-sm font-semibold leading-6 text-slate-200/80">
+                  A clear admin front-door for business operation, data control, intent analytics,
+                  and meeting-ready business visibility.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={loadHubData}
+                className="rounded-full bg-amber-300 px-4 py-2 text-xs font-black text-slate-950 shadow-lg"
+              >
+--- match ---
+                Refresh Control Room
+--- after ---
+              </button>
+            </div>
+
+            <p className="mt-4 rounded-2xl bg-slate-950/40 px-4 py-3 text-sm font-semibold text-white/75 ring-1 ring-white/10">
+              {status}
+            </p>
+          </div>
+
+          <div className="grid gap-3 p-5 md:grid-cols-3 lg:grid-cols-6">
+            <div className="rounded-2xl border border-white/10 bg-slate-950/70 p-4">
+              <p className="text-xs font-black uppercase tracking-[0.18em] text-slate-400">
+                Listings
+              </p>
+              <p className="mt-1 text-3xl font-black">{summary.listings}</p>
+            </div>
+
+            <div className="rounded-2xl border border-white/10 bg-slate-950/70 p-4">
+              <p className="text-xs font-black uppercase tracking-[0.18em] text-slate-400">
+                Leads
+              </p>
+              <p className="mt-1 text-3xl font-black">{summary.leads}</p>
+            </div>
+
+            <div className="rounded-2xl border border-white/10 bg-slate-950/70 p-4">
+              <p className="text-xs font-black uppercase tracking-[0.18em] text-slate-400">
+                Premium
+              </p>
+              <p className="mt-1 text-3xl font-black">{summary.luxury}</p>
+            </div>
+
+            <div className="rounded-2xl border border-white/10 bg-slate-950/70 p-4">
+              <p className="text-xs font-black uppercase tracking-[0.18em] text-slate-400">
+                Assigned
+              </p>
+              <p className="mt-1 text-3xl font-black">{summary.assignedLeads}</p>
+
+============================================================
+app\demo-admin-hub\page.tsx :: pattern [hubCards]
+============================================================
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-hub\page.tsx
+LINE: 18
+MATCH: const hubCards: HubCard[] = [
+--- before ---
+import { fetchCentralDemoLeads, type CentralDemoLead } from "@/lib/demoLeadStore";
+import { fetchDemoEvents, summarizeDemoEvents, type DemoEventRow } from "@/lib/demoEventStore";
+
+type HubCard = {
+  title: string;
+  label: string;
+  href: string;
+  icon: string;
+  description: string;
+  tone: "emerald" | "amber" | "sky" | "orange" | "slate";
+};
+
+--- match ---
+const hubCards: HubCard[] = [
+--- after ---
+  {
+    title: "Listing Desk",
+    label: "Inventory",
+    href: "/demo-admin-listings",
+    icon: "ðŸ—ï¸",
+    description: "Review shared property inventory, recent listing activity, and top listing signals.",
+    tone: "emerald",
+  },
+  {
+    title: "Lead Desk",
+    label: "Demand",
+    href: "/demo-admin-data-tools",
+    icon: "ðŸ“‹",
+    description: "Add, bulk import, assign, and export customer or business leads.",
+    tone: "amber",
+  },
+  {
+    title: "Analytics Board",
+    label: "Intent",
+    href: "/demo-analytics",
+    icon: "ðŸ“¡",
+    description: "See behavior events, page attention, intent signals, and journey movement.",
+    tone: "sky",
+  },
+  {
+    title: "Business Briefing",
+    label: "Meeting View",
+    href: "/demo-business-briefing",
+    icon: "ðŸ™ï¸",
+    description: "Quick boardroom-style visual reference for inventory, leads, demand, and scope.",
+    tone: "orange",
+  },
+  {
+    title: "Data Vault",
+    label: "Backup",
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-hub\page.tsx
+LINE: 240
+MATCH: {hubCards.map((card) => (
+--- before ---
+            </div>
+
+            <div className="rounded-2xl border border-white/10 bg-slate-950/70 p-4">
+              <p className="text-xs font-black uppercase tracking-[0.18em] text-slate-400">
+                Sessions
+              </p>
+              <p className="mt-1 text-3xl font-black">{summary.sessions}</p>
+            </div>
+          </div>
+        </div>
+
+        <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+--- match ---
+          {hubCards.map((card) => (
+--- after ---
+            <a
+              key={card.href}
+              href={card.href}
+              className={`group rounded-[1.75rem] border p-5 shadow-xl transition hover:-translate-y-0.5 hover:shadow-2xl ${toneClasses(
+                card.tone
+              )}`}
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div className="grid h-14 w-14 place-items-center rounded-2xl bg-slate-950/50 text-3xl ring-1 ring-white/10">
+                  {card.icon}
+                </div>
+
+                <span className="rounded-full bg-slate-950/60 px-3 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-white/70">
+                  {card.label}
+                </span>
+              </div>
+
+              <h2 className="mt-5 text-2xl font-black text-white">{card.title}</h2>
+
+              <p className="mt-3 min-h-[4.5rem] text-sm font-semibold leading-6 text-white/65">
+                {card.description}
+              </p>
+
+              <div className="mt-4 inline-flex rounded-full bg-white px-4 py-2 text-xs font-black text-slate-950 transition group-hover:bg-amber-300">
+                Enter Section â†’
+              </div>
+            </a>
+          ))}
+        </section>
+
+        <section className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+          <div className="rounded-[2rem] border border-white/10 bg-slate-900 p-5">
+            <p className="text-xs font-black uppercase tracking-[0.24em] text-emerald-300">
+              Admin Map
+            </p>
+
+============================================================
+app\demo-admin-hub\page.tsx :: pattern [Listing Desk]
+============================================================
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-hub\page.tsx
+LINE: 20
+MATCH: title: "Listing Desk",
+--- before ---
+
+type HubCard = {
+  title: string;
+  label: string;
+  href: string;
+  icon: string;
+  description: string;
+  tone: "emerald" | "amber" | "sky" | "orange" | "slate";
+};
+
+const hubCards: HubCard[] = [
+  {
+--- match ---
+    title: "Listing Desk",
+--- after ---
+    label: "Inventory",
+    href: "/demo-admin-listings",
+    icon: "ðŸ—ï¸",
+    description: "Review shared property inventory, recent listing activity, and top listing signals.",
+    tone: "emerald",
+  },
+  {
+    title: "Lead Desk",
+    label: "Demand",
+    href: "/demo-admin-data-tools",
+    icon: "ðŸ“‹",
+    description: "Add, bulk import, assign, and export customer or business leads.",
+    tone: "amber",
+  },
+  {
+    title: "Analytics Board",
+    label: "Intent",
+    href: "/demo-analytics",
+    icon: "ðŸ“¡",
+    description: "See behavior events, page attention, intent signals, and journey movement.",
+    tone: "sky",
+  },
+  {
+    title: "Business Briefing",
+    label: "Meeting View",
+    href: "/demo-business-briefing",
+    icon: "ðŸ™ï¸",
+    description: "Quick boardroom-style visual reference for inventory, leads, demand, and scope.",
+    tone: "orange",
+  },
+  {
+    title: "Data Vault",
+    label: "Backup",
+    href: "/demo-vault",
+    icon: "ðŸ§°",
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-hub\page.tsx
+LINE: 281
+MATCH: ["ðŸ—ï¸", "Listing Desk", "Property supply, verification readiness, inventory quality."],
+--- before ---
+        </section>
+
+        <section className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+          <div className="rounded-[2rem] border border-white/10 bg-slate-900 p-5">
+            <p className="text-xs font-black uppercase tracking-[0.24em] text-emerald-300">
+              Admin Map
+            </p>
+
+            <h2 className="mt-2 text-2xl font-black">Office-room metaphor, without chaos</h2>
+
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              {[
+--- match ---
+                ["ðŸ—ï¸", "Listing Desk", "Property supply, verification readiness, inventory quality."],
+--- after ---
+                ["ðŸ“‹", "Lead Desk", "Demand intake, follow-up readiness, consultant handoff."],
+                ["ðŸ“¡", "Analytics Board", "Behavior, intent, conversion, attention signals."],
+                ["ðŸ™ï¸", "Briefing Room", "Meeting-ready business scope and potential."],
+              ].map(([icon, title, body]) => (
+                <div key={title} className="rounded-2xl bg-slate-950/70 p-4 ring-1 ring-white/10">
+                  <p className="text-3xl">{icon}</p>
+                  <h3 className="mt-3 font-black text-white">{title}</h3>
+                  <p className="mt-2 text-sm font-semibold leading-6 text-slate-400">{body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-[2rem] border border-amber-300/20 bg-amber-300/10 p-5">
+            <p className="text-xs font-black uppercase tracking-[0.24em] text-amber-200">
+              Current Intent Pulse
+            </p>
+
+            <h2 className="mt-2 text-2xl font-black text-amber-50">
+              {summary.topIntent.replaceAll("_", " ")}
+            </h2>
+
+            <p className="mt-3 text-sm font-semibold leading-6 text-amber-50/75">
+              This is the early intent signal from the demo event log. As the team browses,
+              lists, filters, shares, and adds leads, the platform starts forming a clearer
+              business intelligence picture.
+            </p>
+
+            <a
+              href="/demo-analytics"
+              className="mt-5 inline-flex rounded-full bg-amber-300 px-4 py-2 text-xs font-black text-slate-950"
+            >
+              Open Intent Analytics
+            </a>
+          </div>
+
+============================================================
+app\demo-admin-hub\page.tsx :: pattern [Lead Desk]
+============================================================
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-hub\page.tsx
+LINE: 28
+MATCH: title: "Lead Desk",
+--- before ---
+};
+
+const hubCards: HubCard[] = [
+  {
+    title: "Listing Desk",
+    label: "Inventory",
+    href: "/demo-admin-listings",
+    icon: "ðŸ—ï¸",
+    description: "Review shared property inventory, recent listing activity, and top listing signals.",
+    tone: "emerald",
+  },
+  {
+--- match ---
+    title: "Lead Desk",
+--- after ---
+    label: "Demand",
+    href: "/demo-admin-data-tools",
+    icon: "ðŸ“‹",
+    description: "Add, bulk import, assign, and export customer or business leads.",
+    tone: "amber",
+  },
+  {
+    title: "Analytics Board",
+    label: "Intent",
+    href: "/demo-analytics",
+    icon: "ðŸ“¡",
+    description: "See behavior events, page attention, intent signals, and journey movement.",
+    tone: "sky",
+  },
+  {
+    title: "Business Briefing",
+    label: "Meeting View",
+    href: "/demo-business-briefing",
+    icon: "ðŸ™ï¸",
+    description: "Quick boardroom-style visual reference for inventory, leads, demand, and scope.",
+    tone: "orange",
+  },
+  {
+    title: "Data Vault",
+    label: "Backup",
+    href: "/demo-vault",
+    icon: "ðŸ§°",
+    description: "View shared demo listings, local fallback listings, and saved demo inventory.",
+    tone: "slate",
+  },
+  {
+    title: "Create Listing",
+    label: "Intake",
+    href: "/demo-listing",
+    icon: "ðŸš§",
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-hub\page.tsx
+LINE: 282
+MATCH: ["ðŸ“‹", "Lead Desk", "Demand intake, follow-up readiness, consultant handoff."],
+--- before ---
+
+        <section className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+          <div className="rounded-[2rem] border border-white/10 bg-slate-900 p-5">
+            <p className="text-xs font-black uppercase tracking-[0.24em] text-emerald-300">
+              Admin Map
+            </p>
+
+            <h2 className="mt-2 text-2xl font-black">Office-room metaphor, without chaos</h2>
+
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              {[
+                ["ðŸ—ï¸", "Listing Desk", "Property supply, verification readiness, inventory quality."],
+--- match ---
+                ["ðŸ“‹", "Lead Desk", "Demand intake, follow-up readiness, consultant handoff."],
+--- after ---
+                ["ðŸ“¡", "Analytics Board", "Behavior, intent, conversion, attention signals."],
+                ["ðŸ™ï¸", "Briefing Room", "Meeting-ready business scope and potential."],
+              ].map(([icon, title, body]) => (
+                <div key={title} className="rounded-2xl bg-slate-950/70 p-4 ring-1 ring-white/10">
+                  <p className="text-3xl">{icon}</p>
+                  <h3 className="mt-3 font-black text-white">{title}</h3>
+                  <p className="mt-2 text-sm font-semibold leading-6 text-slate-400">{body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-[2rem] border border-amber-300/20 bg-amber-300/10 p-5">
+            <p className="text-xs font-black uppercase tracking-[0.24em] text-amber-200">
+              Current Intent Pulse
+            </p>
+
+            <h2 className="mt-2 text-2xl font-black text-amber-50">
+              {summary.topIntent.replaceAll("_", " ")}
+            </h2>
+
+            <p className="mt-3 text-sm font-semibold leading-6 text-amber-50/75">
+              This is the early intent signal from the demo event log. As the team browses,
+              lists, filters, shares, and adds leads, the platform starts forming a clearer
+              business intelligence picture.
+            </p>
+
+            <a
+              href="/demo-analytics"
+              className="mt-5 inline-flex rounded-full bg-amber-300 px-4 py-2 text-xs font-black text-slate-950"
+            >
+              Open Intent Analytics
+            </a>
+          </div>
+        </section>
+
+============================================================
+app\demo-admin-hub\page.tsx :: pattern [Analytics Board]
+============================================================
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-hub\page.tsx
+LINE: 36
+MATCH: title: "Analytics Board",
+--- before ---
+    description: "Review shared property inventory, recent listing activity, and top listing signals.",
+    tone: "emerald",
+  },
+  {
+    title: "Lead Desk",
+    label: "Demand",
+    href: "/demo-admin-data-tools",
+    icon: "ðŸ“‹",
+    description: "Add, bulk import, assign, and export customer or business leads.",
+    tone: "amber",
+  },
+  {
+--- match ---
+    title: "Analytics Board",
+--- after ---
+    label: "Intent",
+    href: "/demo-analytics",
+    icon: "ðŸ“¡",
+    description: "See behavior events, page attention, intent signals, and journey movement.",
+    tone: "sky",
+  },
+  {
+    title: "Business Briefing",
+    label: "Meeting View",
+    href: "/demo-business-briefing",
+    icon: "ðŸ™ï¸",
+    description: "Quick boardroom-style visual reference for inventory, leads, demand, and scope.",
+    tone: "orange",
+  },
+  {
+    title: "Data Vault",
+    label: "Backup",
+    href: "/demo-vault",
+    icon: "ðŸ§°",
+    description: "View shared demo listings, local fallback listings, and saved demo inventory.",
+    tone: "slate",
+  },
+  {
+    title: "Create Listing",
+    label: "Intake",
+    href: "/demo-listing",
+    icon: "ðŸš§",
+    description: "Open the listing journey to add new property supply into the shared workspace.",
+    tone: "emerald",
+  },
+  {
+    title: "Fullscreen Workspace",
+    label: "Presentation",
+    href: "/demo-fullscreen",
+    icon: "ðŸ–¥ï¸",
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-hub\page.tsx
+LINE: 283
+MATCH: ["ðŸ“¡", "Analytics Board", "Behavior, intent, conversion, attention signals."],
+--- before ---
+        <section className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+          <div className="rounded-[2rem] border border-white/10 bg-slate-900 p-5">
+            <p className="text-xs font-black uppercase tracking-[0.24em] text-emerald-300">
+              Admin Map
+            </p>
+
+            <h2 className="mt-2 text-2xl font-black">Office-room metaphor, without chaos</h2>
+
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              {[
+                ["ðŸ—ï¸", "Listing Desk", "Property supply, verification readiness, inventory quality."],
+                ["ðŸ“‹", "Lead Desk", "Demand intake, follow-up readiness, consultant handoff."],
+--- match ---
+                ["ðŸ“¡", "Analytics Board", "Behavior, intent, conversion, attention signals."],
+--- after ---
+                ["ðŸ™ï¸", "Briefing Room", "Meeting-ready business scope and potential."],
+              ].map(([icon, title, body]) => (
+                <div key={title} className="rounded-2xl bg-slate-950/70 p-4 ring-1 ring-white/10">
+                  <p className="text-3xl">{icon}</p>
+                  <h3 className="mt-3 font-black text-white">{title}</h3>
+                  <p className="mt-2 text-sm font-semibold leading-6 text-slate-400">{body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-[2rem] border border-amber-300/20 bg-amber-300/10 p-5">
+            <p className="text-xs font-black uppercase tracking-[0.24em] text-amber-200">
+              Current Intent Pulse
+            </p>
+
+            <h2 className="mt-2 text-2xl font-black text-amber-50">
+              {summary.topIntent.replaceAll("_", " ")}
+            </h2>
+
+            <p className="mt-3 text-sm font-semibold leading-6 text-amber-50/75">
+              This is the early intent signal from the demo event log. As the team browses,
+              lists, filters, shares, and adds leads, the platform starts forming a clearer
+              business intelligence picture.
+            </p>
+
+            <a
+              href="/demo-analytics"
+              className="mt-5 inline-flex rounded-full bg-amber-300 px-4 py-2 text-xs font-black text-slate-950"
+            >
+              Open Intent Analytics
+            </a>
+          </div>
+        </section>
+      </section>
+
+============================================================
+app\demo-admin-hub\page.tsx :: pattern [Business Briefing]
+============================================================
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-hub\page.tsx
+LINE: 44
+MATCH: title: "Business Briefing",
+--- before ---
+    description: "Add, bulk import, assign, and export customer or business leads.",
+    tone: "amber",
+  },
+  {
+    title: "Analytics Board",
+    label: "Intent",
+    href: "/demo-analytics",
+    icon: "ðŸ“¡",
+    description: "See behavior events, page attention, intent signals, and journey movement.",
+    tone: "sky",
+  },
+  {
+--- match ---
+    title: "Business Briefing",
+--- after ---
+    label: "Meeting View",
+    href: "/demo-business-briefing",
+    icon: "ðŸ™ï¸",
+    description: "Quick boardroom-style visual reference for inventory, leads, demand, and scope.",
+    tone: "orange",
+  },
+  {
+    title: "Data Vault",
+    label: "Backup",
+    href: "/demo-vault",
+    icon: "ðŸ§°",
+    description: "View shared demo listings, local fallback listings, and saved demo inventory.",
+    tone: "slate",
+  },
+  {
+    title: "Create Listing",
+    label: "Intake",
+    href: "/demo-listing",
+    icon: "ðŸš§",
+    description: "Open the listing journey to add new property supply into the shared workspace.",
+    tone: "emerald",
+  },
+  {
+    title: "Fullscreen Workspace",
+    label: "Presentation",
+    href: "/demo-fullscreen",
+    icon: "ðŸ–¥ï¸",
+    description: "Open the immersive command-center view for demos and shared browsing.",
+    tone: "sky",
+  },
+  {
+    title: "Readiness Gate",
+    label: "Pre-flight",
+    href: "/demo-readiness",
+    icon: "âœ…",
+
+============================================================
+app\demo-admin-hub\page.tsx :: pattern [icon]
+============================================================
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-hub\page.tsx
+LINE: 13
+MATCH: icon: string;
+--- before ---
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import DemoWorkspaceNav from "@/components/DemoWorkspaceNav";
+import { fetchCentralDemoListings, type CentralDemoListing } from "@/lib/demoCentralStore";
+import { fetchCentralDemoLeads, type CentralDemoLead } from "@/lib/demoLeadStore";
+import { fetchDemoEvents, summarizeDemoEvents, type DemoEventRow } from "@/lib/demoEventStore";
+
+type HubCard = {
+  title: string;
+  label: string;
+  href: string;
+--- match ---
+  icon: string;
+--- after ---
+  description: string;
+  tone: "emerald" | "amber" | "sky" | "orange" | "slate";
+};
+
+const hubCards: HubCard[] = [
+  {
+    title: "Listing Desk",
+    label: "Inventory",
+    href: "/demo-admin-listings",
+    icon: "ðŸ—ï¸",
+    description: "Review shared property inventory, recent listing activity, and top listing signals.",
+    tone: "emerald",
+  },
+  {
+    title: "Lead Desk",
+    label: "Demand",
+    href: "/demo-admin-data-tools",
+    icon: "ðŸ“‹",
+    description: "Add, bulk import, assign, and export customer or business leads.",
+    tone: "amber",
+  },
+  {
+    title: "Analytics Board",
+    label: "Intent",
+    href: "/demo-analytics",
+    icon: "ðŸ“¡",
+    description: "See behavior events, page attention, intent signals, and journey movement.",
+    tone: "sky",
+  },
+  {
+    title: "Business Briefing",
+    label: "Meeting View",
+    href: "/demo-business-briefing",
+    icon: "ðŸ™ï¸",
+    description: "Quick boardroom-style visual reference for inventory, leads, demand, and scope.",
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-hub\page.tsx
+LINE: 23
+MATCH: icon: "ðŸ—ï¸",
+--- before ---
+  label: string;
+  href: string;
+  icon: string;
+  description: string;
+  tone: "emerald" | "amber" | "sky" | "orange" | "slate";
+};
+
+const hubCards: HubCard[] = [
+  {
+    title: "Listing Desk",
+    label: "Inventory",
+    href: "/demo-admin-listings",
+--- match ---
+    icon: "ðŸ—ï¸",
+--- after ---
+    description: "Review shared property inventory, recent listing activity, and top listing signals.",
+    tone: "emerald",
+  },
+  {
+    title: "Lead Desk",
+    label: "Demand",
+    href: "/demo-admin-data-tools",
+    icon: "ðŸ“‹",
+    description: "Add, bulk import, assign, and export customer or business leads.",
+    tone: "amber",
+  },
+  {
+    title: "Analytics Board",
+    label: "Intent",
+    href: "/demo-analytics",
+    icon: "ðŸ“¡",
+    description: "See behavior events, page attention, intent signals, and journey movement.",
+    tone: "sky",
+  },
+  {
+    title: "Business Briefing",
+    label: "Meeting View",
+    href: "/demo-business-briefing",
+    icon: "ðŸ™ï¸",
+    description: "Quick boardroom-style visual reference for inventory, leads, demand, and scope.",
+    tone: "orange",
+  },
+  {
+    title: "Data Vault",
+    label: "Backup",
+    href: "/demo-vault",
+    icon: "ðŸ§°",
+    description: "View shared demo listings, local fallback listings, and saved demo inventory.",
+    tone: "slate",
+  },
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-hub\page.tsx
+LINE: 31
+MATCH: icon: "ðŸ“‹",
+--- before ---
+  {
+    title: "Listing Desk",
+    label: "Inventory",
+    href: "/demo-admin-listings",
+    icon: "ðŸ—ï¸",
+    description: "Review shared property inventory, recent listing activity, and top listing signals.",
+    tone: "emerald",
+  },
+  {
+    title: "Lead Desk",
+    label: "Demand",
+    href: "/demo-admin-data-tools",
+--- match ---
+    icon: "ðŸ“‹",
+--- after ---
+    description: "Add, bulk import, assign, and export customer or business leads.",
+    tone: "amber",
+  },
+  {
+    title: "Analytics Board",
+    label: "Intent",
+    href: "/demo-analytics",
+    icon: "ðŸ“¡",
+    description: "See behavior events, page attention, intent signals, and journey movement.",
+    tone: "sky",
+  },
+  {
+    title: "Business Briefing",
+    label: "Meeting View",
+    href: "/demo-business-briefing",
+    icon: "ðŸ™ï¸",
+    description: "Quick boardroom-style visual reference for inventory, leads, demand, and scope.",
+    tone: "orange",
+  },
+  {
+    title: "Data Vault",
+    label: "Backup",
+    href: "/demo-vault",
+    icon: "ðŸ§°",
+    description: "View shared demo listings, local fallback listings, and saved demo inventory.",
+    tone: "slate",
+  },
+  {
+    title: "Create Listing",
+    label: "Intake",
+    href: "/demo-listing",
+    icon: "ðŸš§",
+    description: "Open the listing journey to add new property supply into the shared workspace.",
+    tone: "emerald",
+  },
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-hub\page.tsx
+LINE: 39
+MATCH: icon: "ðŸ“¡",
+--- before ---
+  {
+    title: "Lead Desk",
+    label: "Demand",
+    href: "/demo-admin-data-tools",
+    icon: "ðŸ“‹",
+    description: "Add, bulk import, assign, and export customer or business leads.",
+    tone: "amber",
+  },
+  {
+    title: "Analytics Board",
+    label: "Intent",
+    href: "/demo-analytics",
+--- match ---
+    icon: "ðŸ“¡",
+--- after ---
+    description: "See behavior events, page attention, intent signals, and journey movement.",
+    tone: "sky",
+  },
+  {
+    title: "Business Briefing",
+    label: "Meeting View",
+    href: "/demo-business-briefing",
+    icon: "ðŸ™ï¸",
+    description: "Quick boardroom-style visual reference for inventory, leads, demand, and scope.",
+    tone: "orange",
+  },
+  {
+    title: "Data Vault",
+    label: "Backup",
+    href: "/demo-vault",
+    icon: "ðŸ§°",
+    description: "View shared demo listings, local fallback listings, and saved demo inventory.",
+    tone: "slate",
+  },
+  {
+    title: "Create Listing",
+    label: "Intake",
+    href: "/demo-listing",
+    icon: "ðŸš§",
+    description: "Open the listing journey to add new property supply into the shared workspace.",
+    tone: "emerald",
+  },
+  {
+    title: "Fullscreen Workspace",
+    label: "Presentation",
+    href: "/demo-fullscreen",
+    icon: "ðŸ–¥ï¸",
+    description: "Open the immersive command-center view for demos and shared browsing.",
+    tone: "sky",
+  },
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-hub\page.tsx
+LINE: 47
+MATCH: icon: "ðŸ™ï¸",
+--- before ---
+  {
+    title: "Analytics Board",
+    label: "Intent",
+    href: "/demo-analytics",
+    icon: "ðŸ“¡",
+    description: "See behavior events, page attention, intent signals, and journey movement.",
+    tone: "sky",
+  },
+  {
+    title: "Business Briefing",
+    label: "Meeting View",
+    href: "/demo-business-briefing",
+--- match ---
+    icon: "ðŸ™ï¸",
+--- after ---
+    description: "Quick boardroom-style visual reference for inventory, leads, demand, and scope.",
+    tone: "orange",
+  },
+  {
+    title: "Data Vault",
+    label: "Backup",
+    href: "/demo-vault",
+    icon: "ðŸ§°",
+    description: "View shared demo listings, local fallback listings, and saved demo inventory.",
+    tone: "slate",
+  },
+  {
+    title: "Create Listing",
+    label: "Intake",
+    href: "/demo-listing",
+    icon: "ðŸš§",
+    description: "Open the listing journey to add new property supply into the shared workspace.",
+    tone: "emerald",
+  },
+  {
+    title: "Fullscreen Workspace",
+    label: "Presentation",
+    href: "/demo-fullscreen",
+    icon: "ðŸ–¥ï¸",
+    description: "Open the immersive command-center view for demos and shared browsing.",
+    tone: "sky",
+  },
+  {
+    title: "Readiness Gate",
+    label: "Pre-flight",
+    href: "/demo-readiness",
+    icon: "âœ…",
+    description: "Check central storage, key links, demo status, and deployment readiness.",
+    tone: "amber",
+  },
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-hub\page.tsx
+LINE: 55
+MATCH: icon: "ðŸ§°",
+--- before ---
+  {
+    title: "Business Briefing",
+    label: "Meeting View",
+    href: "/demo-business-briefing",
+    icon: "ðŸ™ï¸",
+    description: "Quick boardroom-style visual reference for inventory, leads, demand, and scope.",
+    tone: "orange",
+  },
+  {
+    title: "Data Vault",
+    label: "Backup",
+    href: "/demo-vault",
+--- match ---
+    icon: "ðŸ§°",
+--- after ---
+    description: "View shared demo listings, local fallback listings, and saved demo inventory.",
+    tone: "slate",
+  },
+  {
+    title: "Create Listing",
+    label: "Intake",
+    href: "/demo-listing",
+    icon: "ðŸš§",
+    description: "Open the listing journey to add new property supply into the shared workspace.",
+    tone: "emerald",
+  },
+  {
+    title: "Fullscreen Workspace",
+    label: "Presentation",
+    href: "/demo-fullscreen",
+    icon: "ðŸ–¥ï¸",
+    description: "Open the immersive command-center view for demos and shared browsing.",
+    tone: "sky",
+  },
+  {
+    title: "Readiness Gate",
+    label: "Pre-flight",
+    href: "/demo-readiness",
+    icon: "âœ…",
+    description: "Check central storage, key links, demo status, and deployment readiness.",
+    tone: "amber",
+  },
+];
+
+function toneClasses(tone: HubCard["tone"]) {
+  if (tone === "emerald") return "border-emerald-300/25 bg-emerald-300/10 text-emerald-100";
+  if (tone === "amber") return "border-amber-300/25 bg-amber-300/10 text-amber-100";
+  if (tone === "sky") return "border-sky-300/25 bg-sky-300/10 text-sky-100";
+  if (tone === "orange") return "border-orange-300/25 bg-orange-300/10 text-orange-100";
+  return "border-white/10 bg-white/5 text-white";
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-hub\page.tsx
+LINE: 63
+MATCH: icon: "ðŸš§",
+--- before ---
+  {
+    title: "Data Vault",
+    label: "Backup",
+    href: "/demo-vault",
+    icon: "ðŸ§°",
+    description: "View shared demo listings, local fallback listings, and saved demo inventory.",
+    tone: "slate",
+  },
+  {
+    title: "Create Listing",
+    label: "Intake",
+    href: "/demo-listing",
+--- match ---
+    icon: "ðŸš§",
+--- after ---
+    description: "Open the listing journey to add new property supply into the shared workspace.",
+    tone: "emerald",
+  },
+  {
+    title: "Fullscreen Workspace",
+    label: "Presentation",
+    href: "/demo-fullscreen",
+    icon: "ðŸ–¥ï¸",
+    description: "Open the immersive command-center view for demos and shared browsing.",
+    tone: "sky",
+  },
+  {
+    title: "Readiness Gate",
+    label: "Pre-flight",
+    href: "/demo-readiness",
+    icon: "âœ…",
+    description: "Check central storage, key links, demo status, and deployment readiness.",
+    tone: "amber",
+  },
+];
+
+function toneClasses(tone: HubCard["tone"]) {
+  if (tone === "emerald") return "border-emerald-300/25 bg-emerald-300/10 text-emerald-100";
+  if (tone === "amber") return "border-amber-300/25 bg-amber-300/10 text-amber-100";
+  if (tone === "sky") return "border-sky-300/25 bg-sky-300/10 text-sky-100";
+  if (tone === "orange") return "border-orange-300/25 bg-orange-300/10 text-orange-100";
+  return "border-white/10 bg-white/5 text-white";
+}
+
+function countLuxuryListings(listings: CentralDemoListing[]) {
+  return listings.filter((listing) => {
+    const text = `${listing.title || ""} ${listing.city || ""} ${JSON.stringify(
+      listing.payload || {}
+    )}`.toLowerCase();
+
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-hub\page.tsx
+LINE: 71
+MATCH: icon: "ðŸ–¥ï¸",
+--- before ---
+  {
+    title: "Create Listing",
+    label: "Intake",
+    href: "/demo-listing",
+    icon: "ðŸš§",
+    description: "Open the listing journey to add new property supply into the shared workspace.",
+    tone: "emerald",
+  },
+  {
+    title: "Fullscreen Workspace",
+    label: "Presentation",
+    href: "/demo-fullscreen",
+--- match ---
+    icon: "ðŸ–¥ï¸",
+--- after ---
+    description: "Open the immersive command-center view for demos and shared browsing.",
+    tone: "sky",
+  },
+  {
+    title: "Readiness Gate",
+    label: "Pre-flight",
+    href: "/demo-readiness",
+    icon: "âœ…",
+    description: "Check central storage, key links, demo status, and deployment readiness.",
+    tone: "amber",
+  },
+];
+
+function toneClasses(tone: HubCard["tone"]) {
+  if (tone === "emerald") return "border-emerald-300/25 bg-emerald-300/10 text-emerald-100";
+  if (tone === "amber") return "border-amber-300/25 bg-amber-300/10 text-amber-100";
+  if (tone === "sky") return "border-sky-300/25 bg-sky-300/10 text-sky-100";
+  if (tone === "orange") return "border-orange-300/25 bg-orange-300/10 text-orange-100";
+  return "border-white/10 bg-white/5 text-white";
+}
+
+function countLuxuryListings(listings: CentralDemoListing[]) {
+  return listings.filter((listing) => {
+    const text = `${listing.title || ""} ${listing.city || ""} ${JSON.stringify(
+      listing.payload || {}
+    )}`.toLowerCase();
+
+    return (
+      text.includes("luxury") ||
+      text.includes("premium") ||
+      text.includes("villa") ||
+      text.includes("bungalow")
+    );
+  }).length;
+}
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-hub\page.tsx
+LINE: 79
+MATCH: icon: "âœ…",
+--- before ---
+  {
+    title: "Fullscreen Workspace",
+    label: "Presentation",
+    href: "/demo-fullscreen",
+    icon: "ðŸ–¥ï¸",
+    description: "Open the immersive command-center view for demos and shared browsing.",
+    tone: "sky",
+  },
+  {
+    title: "Readiness Gate",
+    label: "Pre-flight",
+    href: "/demo-readiness",
+--- match ---
+    icon: "âœ…",
+--- after ---
+    description: "Check central storage, key links, demo status, and deployment readiness.",
+    tone: "amber",
+  },
+];
+
+function toneClasses(tone: HubCard["tone"]) {
+  if (tone === "emerald") return "border-emerald-300/25 bg-emerald-300/10 text-emerald-100";
+  if (tone === "amber") return "border-amber-300/25 bg-amber-300/10 text-amber-100";
+  if (tone === "sky") return "border-sky-300/25 bg-sky-300/10 text-sky-100";
+  if (tone === "orange") return "border-orange-300/25 bg-orange-300/10 text-orange-100";
+  return "border-white/10 bg-white/5 text-white";
+}
+
+function countLuxuryListings(listings: CentralDemoListing[]) {
+  return listings.filter((listing) => {
+    const text = `${listing.title || ""} ${listing.city || ""} ${JSON.stringify(
+      listing.payload || {}
+    )}`.toLowerCase();
+
+    return (
+      text.includes("luxury") ||
+      text.includes("premium") ||
+      text.includes("villa") ||
+      text.includes("bungalow")
+    );
+  }).length;
+}
+
+function countAssignedLeads(leads: CentralDemoLead[]) {
+  return leads.filter((lead) => Boolean(lead.assigned_to)).length;
+}
+
+export default function DemoAdminHubPage() {
+  const [listings, setListings] = useState<CentralDemoListing[]>([]);
+  const [leads, setLeads] = useState<CentralDemoLead[]>([]);
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-hub\page.tsx
+LINE: 250
+MATCH: {card.icon}
+--- before ---
+
+        <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          {hubCards.map((card) => (
+            <a
+              key={card.href}
+              href={card.href}
+              className={`group rounded-[1.75rem] border p-5 shadow-xl transition hover:-translate-y-0.5 hover:shadow-2xl ${toneClasses(
+                card.tone
+              )}`}
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div className="grid h-14 w-14 place-items-center rounded-2xl bg-slate-950/50 text-3xl ring-1 ring-white/10">
+--- match ---
+                  {card.icon}
+--- after ---
+                </div>
+
+                <span className="rounded-full bg-slate-950/60 px-3 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-white/70">
+                  {card.label}
+                </span>
+              </div>
+
+              <h2 className="mt-5 text-2xl font-black text-white">{card.title}</h2>
+
+              <p className="mt-3 min-h-[4.5rem] text-sm font-semibold leading-6 text-white/65">
+                {card.description}
+              </p>
+
+              <div className="mt-4 inline-flex rounded-full bg-white px-4 py-2 text-xs font-black text-slate-950 transition group-hover:bg-amber-300">
+                Enter Section â†’
+              </div>
+            </a>
+          ))}
+        </section>
+
+        <section className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+          <div className="rounded-[2rem] border border-white/10 bg-slate-900 p-5">
+            <p className="text-xs font-black uppercase tracking-[0.24em] text-emerald-300">
+              Admin Map
+            </p>
+
+            <h2 className="mt-2 text-2xl font-black">Office-room metaphor, without chaos</h2>
+
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              {[
+                ["ðŸ—ï¸", "Listing Desk", "Property supply, verification readiness, inventory quality."],
+                ["ðŸ“‹", "Lead Desk", "Demand intake, follow-up readiness, consultant handoff."],
+                ["ðŸ“¡", "Analytics Board", "Behavior, intent, conversion, attention signals."],
+                ["ðŸ™ï¸", "Briefing Room", "Meeting-ready business scope and potential."],
+              ].map(([icon, title, body]) => (
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-hub\page.tsx
+LINE: 285
+MATCH: ].map(([icon, title, body]) => (
+--- before ---
+            <p className="text-xs font-black uppercase tracking-[0.24em] text-emerald-300">
+              Admin Map
+            </p>
+
+            <h2 className="mt-2 text-2xl font-black">Office-room metaphor, without chaos</h2>
+
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              {[
+                ["ðŸ—ï¸", "Listing Desk", "Property supply, verification readiness, inventory quality."],
+                ["ðŸ“‹", "Lead Desk", "Demand intake, follow-up readiness, consultant handoff."],
+                ["ðŸ“¡", "Analytics Board", "Behavior, intent, conversion, attention signals."],
+                ["ðŸ™ï¸", "Briefing Room", "Meeting-ready business scope and potential."],
+--- match ---
+              ].map(([icon, title, body]) => (
+--- after ---
+                <div key={title} className="rounded-2xl bg-slate-950/70 p-4 ring-1 ring-white/10">
+                  <p className="text-3xl">{icon}</p>
+                  <h3 className="mt-3 font-black text-white">{title}</h3>
+                  <p className="mt-2 text-sm font-semibold leading-6 text-slate-400">{body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-[2rem] border border-amber-300/20 bg-amber-300/10 p-5">
+            <p className="text-xs font-black uppercase tracking-[0.24em] text-amber-200">
+              Current Intent Pulse
+            </p>
+
+            <h2 className="mt-2 text-2xl font-black text-amber-50">
+              {summary.topIntent.replaceAll("_", " ")}
+            </h2>
+
+            <p className="mt-3 text-sm font-semibold leading-6 text-amber-50/75">
+              This is the early intent signal from the demo event log. As the team browses,
+              lists, filters, shares, and adds leads, the platform starts forming a clearer
+              business intelligence picture.
+            </p>
+
+            <a
+              href="/demo-analytics"
+              className="mt-5 inline-flex rounded-full bg-amber-300 px-4 py-2 text-xs font-black text-slate-950"
+            >
+              Open Intent Analytics
+            </a>
+          </div>
+        </section>
+      </section>
+    </main>
+  );
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-hub\page.tsx
+LINE: 287
+MATCH: <p className="text-3xl">{icon}</p>
+--- before ---
+            </p>
+
+            <h2 className="mt-2 text-2xl font-black">Office-room metaphor, without chaos</h2>
+
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              {[
+                ["ðŸ—ï¸", "Listing Desk", "Property supply, verification readiness, inventory quality."],
+                ["ðŸ“‹", "Lead Desk", "Demand intake, follow-up readiness, consultant handoff."],
+                ["ðŸ“¡", "Analytics Board", "Behavior, intent, conversion, attention signals."],
+                ["ðŸ™ï¸", "Briefing Room", "Meeting-ready business scope and potential."],
+              ].map(([icon, title, body]) => (
+                <div key={title} className="rounded-2xl bg-slate-950/70 p-4 ring-1 ring-white/10">
+--- match ---
+                  <p className="text-3xl">{icon}</p>
+--- after ---
+                  <h3 className="mt-3 font-black text-white">{title}</h3>
+                  <p className="mt-2 text-sm font-semibold leading-6 text-slate-400">{body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-[2rem] border border-amber-300/20 bg-amber-300/10 p-5">
+            <p className="text-xs font-black uppercase tracking-[0.24em] text-amber-200">
+              Current Intent Pulse
+            </p>
+
+            <h2 className="mt-2 text-2xl font-black text-amber-50">
+              {summary.topIntent.replaceAll("_", " ")}
+            </h2>
+
+            <p className="mt-3 text-sm font-semibold leading-6 text-amber-50/75">
+              This is the early intent signal from the demo event log. As the team browses,
+              lists, filters, shares, and adds leads, the platform starts forming a clearer
+              business intelligence picture.
+            </p>
+
+            <a
+              href="/demo-analytics"
+              className="mt-5 inline-flex rounded-full bg-amber-300 px-4 py-2 text-xs font-black text-slate-950"
+            >
+              Open Intent Analytics
+            </a>
+          </div>
+        </section>
+      </section>
+    </main>
+  );
+}
+
+
+============================================================
+app\demo-admin-hub\page.tsx :: pattern [href:]
+============================================================
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-hub\page.tsx
+LINE: 12
+MATCH: href: string;
+--- before ---
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import DemoWorkspaceNav from "@/components/DemoWorkspaceNav";
+import { fetchCentralDemoListings, type CentralDemoListing } from "@/lib/demoCentralStore";
+import { fetchCentralDemoLeads, type CentralDemoLead } from "@/lib/demoLeadStore";
+import { fetchDemoEvents, summarizeDemoEvents, type DemoEventRow } from "@/lib/demoEventStore";
+
+type HubCard = {
+  title: string;
+  label: string;
+--- match ---
+  href: string;
+--- after ---
+  icon: string;
+  description: string;
+  tone: "emerald" | "amber" | "sky" | "orange" | "slate";
+};
+
+const hubCards: HubCard[] = [
+  {
+    title: "Listing Desk",
+    label: "Inventory",
+    href: "/demo-admin-listings",
+    icon: "ðŸ—ï¸",
+    description: "Review shared property inventory, recent listing activity, and top listing signals.",
+    tone: "emerald",
+  },
+  {
+    title: "Lead Desk",
+    label: "Demand",
+    href: "/demo-admin-data-tools",
+    icon: "ðŸ“‹",
+    description: "Add, bulk import, assign, and export customer or business leads.",
+    tone: "amber",
+  },
+  {
+    title: "Analytics Board",
+    label: "Intent",
+    href: "/demo-analytics",
+    icon: "ðŸ“¡",
+    description: "See behavior events, page attention, intent signals, and journey movement.",
+    tone: "sky",
+  },
+  {
+    title: "Business Briefing",
+    label: "Meeting View",
+    href: "/demo-business-briefing",
+    icon: "ðŸ™ï¸",
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-hub\page.tsx
+LINE: 22
+MATCH: href: "/demo-admin-listings",
+--- before ---
+  title: string;
+  label: string;
+  href: string;
+  icon: string;
+  description: string;
+  tone: "emerald" | "amber" | "sky" | "orange" | "slate";
+};
+
+const hubCards: HubCard[] = [
+  {
+    title: "Listing Desk",
+    label: "Inventory",
+--- match ---
+    href: "/demo-admin-listings",
+--- after ---
+    icon: "ðŸ—ï¸",
+    description: "Review shared property inventory, recent listing activity, and top listing signals.",
+    tone: "emerald",
+  },
+  {
+    title: "Lead Desk",
+    label: "Demand",
+    href: "/demo-admin-data-tools",
+    icon: "ðŸ“‹",
+    description: "Add, bulk import, assign, and export customer or business leads.",
+    tone: "amber",
+  },
+  {
+    title: "Analytics Board",
+    label: "Intent",
+    href: "/demo-analytics",
+    icon: "ðŸ“¡",
+    description: "See behavior events, page attention, intent signals, and journey movement.",
+    tone: "sky",
+  },
+  {
+    title: "Business Briefing",
+    label: "Meeting View",
+    href: "/demo-business-briefing",
+    icon: "ðŸ™ï¸",
+    description: "Quick boardroom-style visual reference for inventory, leads, demand, and scope.",
+    tone: "orange",
+  },
+  {
+    title: "Data Vault",
+    label: "Backup",
+    href: "/demo-vault",
+    icon: "ðŸ§°",
+    description: "View shared demo listings, local fallback listings, and saved demo inventory.",
+    tone: "slate",
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-hub\page.tsx
+LINE: 30
+MATCH: href: "/demo-admin-data-tools",
+--- before ---
+const hubCards: HubCard[] = [
+  {
+    title: "Listing Desk",
+    label: "Inventory",
+    href: "/demo-admin-listings",
+    icon: "ðŸ—ï¸",
+    description: "Review shared property inventory, recent listing activity, and top listing signals.",
+    tone: "emerald",
+  },
+  {
+    title: "Lead Desk",
+    label: "Demand",
+--- match ---
+    href: "/demo-admin-data-tools",
+--- after ---
+    icon: "ðŸ“‹",
+    description: "Add, bulk import, assign, and export customer or business leads.",
+    tone: "amber",
+  },
+  {
+    title: "Analytics Board",
+    label: "Intent",
+    href: "/demo-analytics",
+    icon: "ðŸ“¡",
+    description: "See behavior events, page attention, intent signals, and journey movement.",
+    tone: "sky",
+  },
+  {
+    title: "Business Briefing",
+    label: "Meeting View",
+    href: "/demo-business-briefing",
+    icon: "ðŸ™ï¸",
+    description: "Quick boardroom-style visual reference for inventory, leads, demand, and scope.",
+    tone: "orange",
+  },
+  {
+    title: "Data Vault",
+    label: "Backup",
+    href: "/demo-vault",
+    icon: "ðŸ§°",
+    description: "View shared demo listings, local fallback listings, and saved demo inventory.",
+    tone: "slate",
+  },
+  {
+    title: "Create Listing",
+    label: "Intake",
+    href: "/demo-listing",
+    icon: "ðŸš§",
+    description: "Open the listing journey to add new property supply into the shared workspace.",
+    tone: "emerald",
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-hub\page.tsx
+LINE: 38
+MATCH: href: "/demo-analytics",
+--- before ---
+  },
+  {
+    title: "Lead Desk",
+    label: "Demand",
+    href: "/demo-admin-data-tools",
+    icon: "ðŸ“‹",
+    description: "Add, bulk import, assign, and export customer or business leads.",
+    tone: "amber",
+  },
+  {
+    title: "Analytics Board",
+    label: "Intent",
+--- match ---
+    href: "/demo-analytics",
+--- after ---
+    icon: "ðŸ“¡",
+    description: "See behavior events, page attention, intent signals, and journey movement.",
+    tone: "sky",
+  },
+  {
+    title: "Business Briefing",
+    label: "Meeting View",
+    href: "/demo-business-briefing",
+    icon: "ðŸ™ï¸",
+    description: "Quick boardroom-style visual reference for inventory, leads, demand, and scope.",
+    tone: "orange",
+  },
+  {
+    title: "Data Vault",
+    label: "Backup",
+    href: "/demo-vault",
+    icon: "ðŸ§°",
+    description: "View shared demo listings, local fallback listings, and saved demo inventory.",
+    tone: "slate",
+  },
+  {
+    title: "Create Listing",
+    label: "Intake",
+    href: "/demo-listing",
+    icon: "ðŸš§",
+    description: "Open the listing journey to add new property supply into the shared workspace.",
+    tone: "emerald",
+  },
+  {
+    title: "Fullscreen Workspace",
+    label: "Presentation",
+    href: "/demo-fullscreen",
+    icon: "ðŸ–¥ï¸",
+    description: "Open the immersive command-center view for demos and shared browsing.",
+    tone: "sky",
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-hub\page.tsx
+LINE: 46
+MATCH: href: "/demo-business-briefing",
+--- before ---
+  },
+  {
+    title: "Analytics Board",
+    label: "Intent",
+    href: "/demo-analytics",
+    icon: "ðŸ“¡",
+    description: "See behavior events, page attention, intent signals, and journey movement.",
+    tone: "sky",
+  },
+  {
+    title: "Business Briefing",
+    label: "Meeting View",
+--- match ---
+    href: "/demo-business-briefing",
+--- after ---
+    icon: "ðŸ™ï¸",
+    description: "Quick boardroom-style visual reference for inventory, leads, demand, and scope.",
+    tone: "orange",
+  },
+  {
+    title: "Data Vault",
+    label: "Backup",
+    href: "/demo-vault",
+    icon: "ðŸ§°",
+    description: "View shared demo listings, local fallback listings, and saved demo inventory.",
+    tone: "slate",
+  },
+  {
+    title: "Create Listing",
+    label: "Intake",
+    href: "/demo-listing",
+    icon: "ðŸš§",
+    description: "Open the listing journey to add new property supply into the shared workspace.",
+    tone: "emerald",
+  },
+  {
+    title: "Fullscreen Workspace",
+    label: "Presentation",
+    href: "/demo-fullscreen",
+    icon: "ðŸ–¥ï¸",
+    description: "Open the immersive command-center view for demos and shared browsing.",
+    tone: "sky",
+  },
+  {
+    title: "Readiness Gate",
+    label: "Pre-flight",
+    href: "/demo-readiness",
+    icon: "âœ…",
+    description: "Check central storage, key links, demo status, and deployment readiness.",
+    tone: "amber",
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-hub\page.tsx
+LINE: 54
+MATCH: href: "/demo-vault",
+--- before ---
+  },
+  {
+    title: "Business Briefing",
+    label: "Meeting View",
+    href: "/demo-business-briefing",
+    icon: "ðŸ™ï¸",
+    description: "Quick boardroom-style visual reference for inventory, leads, demand, and scope.",
+    tone: "orange",
+  },
+  {
+    title: "Data Vault",
+    label: "Backup",
+--- match ---
+    href: "/demo-vault",
+--- after ---
+    icon: "ðŸ§°",
+    description: "View shared demo listings, local fallback listings, and saved demo inventory.",
+    tone: "slate",
+  },
+  {
+    title: "Create Listing",
+    label: "Intake",
+    href: "/demo-listing",
+    icon: "ðŸš§",
+    description: "Open the listing journey to add new property supply into the shared workspace.",
+    tone: "emerald",
+  },
+  {
+    title: "Fullscreen Workspace",
+    label: "Presentation",
+    href: "/demo-fullscreen",
+    icon: "ðŸ–¥ï¸",
+    description: "Open the immersive command-center view for demos and shared browsing.",
+    tone: "sky",
+  },
+  {
+    title: "Readiness Gate",
+    label: "Pre-flight",
+    href: "/demo-readiness",
+    icon: "âœ…",
+    description: "Check central storage, key links, demo status, and deployment readiness.",
+    tone: "amber",
+  },
+];
+
+function toneClasses(tone: HubCard["tone"]) {
+  if (tone === "emerald") return "border-emerald-300/25 bg-emerald-300/10 text-emerald-100";
+  if (tone === "amber") return "border-amber-300/25 bg-amber-300/10 text-amber-100";
+  if (tone === "sky") return "border-sky-300/25 bg-sky-300/10 text-sky-100";
+  if (tone === "orange") return "border-orange-300/25 bg-orange-300/10 text-orange-100";
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-hub\page.tsx
+LINE: 62
+MATCH: href: "/demo-listing",
+--- before ---
+  },
+  {
+    title: "Data Vault",
+    label: "Backup",
+    href: "/demo-vault",
+    icon: "ðŸ§°",
+    description: "View shared demo listings, local fallback listings, and saved demo inventory.",
+    tone: "slate",
+  },
+  {
+    title: "Create Listing",
+    label: "Intake",
+--- match ---
+    href: "/demo-listing",
+--- after ---
+    icon: "ðŸš§",
+    description: "Open the listing journey to add new property supply into the shared workspace.",
+    tone: "emerald",
+  },
+  {
+    title: "Fullscreen Workspace",
+    label: "Presentation",
+    href: "/demo-fullscreen",
+    icon: "ðŸ–¥ï¸",
+    description: "Open the immersive command-center view for demos and shared browsing.",
+    tone: "sky",
+  },
+  {
+    title: "Readiness Gate",
+    label: "Pre-flight",
+    href: "/demo-readiness",
+    icon: "âœ…",
+    description: "Check central storage, key links, demo status, and deployment readiness.",
+    tone: "amber",
+  },
+];
+
+function toneClasses(tone: HubCard["tone"]) {
+  if (tone === "emerald") return "border-emerald-300/25 bg-emerald-300/10 text-emerald-100";
+  if (tone === "amber") return "border-amber-300/25 bg-amber-300/10 text-amber-100";
+  if (tone === "sky") return "border-sky-300/25 bg-sky-300/10 text-sky-100";
+  if (tone === "orange") return "border-orange-300/25 bg-orange-300/10 text-orange-100";
+  return "border-white/10 bg-white/5 text-white";
+}
+
+function countLuxuryListings(listings: CentralDemoListing[]) {
+  return listings.filter((listing) => {
+    const text = `${listing.title || ""} ${listing.city || ""} ${JSON.stringify(
+      listing.payload || {}
+    )}`.toLowerCase();
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-hub\page.tsx
+LINE: 70
+MATCH: href: "/demo-fullscreen",
+--- before ---
+  },
+  {
+    title: "Create Listing",
+    label: "Intake",
+    href: "/demo-listing",
+    icon: "ðŸš§",
+    description: "Open the listing journey to add new property supply into the shared workspace.",
+    tone: "emerald",
+  },
+  {
+    title: "Fullscreen Workspace",
+    label: "Presentation",
+--- match ---
+    href: "/demo-fullscreen",
+--- after ---
+    icon: "ðŸ–¥ï¸",
+    description: "Open the immersive command-center view for demos and shared browsing.",
+    tone: "sky",
+  },
+  {
+    title: "Readiness Gate",
+    label: "Pre-flight",
+    href: "/demo-readiness",
+    icon: "âœ…",
+    description: "Check central storage, key links, demo status, and deployment readiness.",
+    tone: "amber",
+  },
+];
+
+function toneClasses(tone: HubCard["tone"]) {
+  if (tone === "emerald") return "border-emerald-300/25 bg-emerald-300/10 text-emerald-100";
+  if (tone === "amber") return "border-amber-300/25 bg-amber-300/10 text-amber-100";
+  if (tone === "sky") return "border-sky-300/25 bg-sky-300/10 text-sky-100";
+  if (tone === "orange") return "border-orange-300/25 bg-orange-300/10 text-orange-100";
+  return "border-white/10 bg-white/5 text-white";
+}
+
+function countLuxuryListings(listings: CentralDemoListing[]) {
+  return listings.filter((listing) => {
+    const text = `${listing.title || ""} ${listing.city || ""} ${JSON.stringify(
+      listing.payload || {}
+    )}`.toLowerCase();
+
+    return (
+      text.includes("luxury") ||
+      text.includes("premium") ||
+      text.includes("villa") ||
+      text.includes("bungalow")
+    );
+  }).length;
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-hub\page.tsx
+LINE: 78
+MATCH: href: "/demo-readiness",
+--- before ---
+  },
+  {
+    title: "Fullscreen Workspace",
+    label: "Presentation",
+    href: "/demo-fullscreen",
+    icon: "ðŸ–¥ï¸",
+    description: "Open the immersive command-center view for demos and shared browsing.",
+    tone: "sky",
+  },
+  {
+    title: "Readiness Gate",
+    label: "Pre-flight",
+--- match ---
+    href: "/demo-readiness",
+--- after ---
+    icon: "âœ…",
+    description: "Check central storage, key links, demo status, and deployment readiness.",
+    tone: "amber",
+  },
+];
+
+function toneClasses(tone: HubCard["tone"]) {
+  if (tone === "emerald") return "border-emerald-300/25 bg-emerald-300/10 text-emerald-100";
+  if (tone === "amber") return "border-amber-300/25 bg-amber-300/10 text-amber-100";
+  if (tone === "sky") return "border-sky-300/25 bg-sky-300/10 text-sky-100";
+  if (tone === "orange") return "border-orange-300/25 bg-orange-300/10 text-orange-100";
+  return "border-white/10 bg-white/5 text-white";
+}
+
+function countLuxuryListings(listings: CentralDemoListing[]) {
+  return listings.filter((listing) => {
+    const text = `${listing.title || ""} ${listing.city || ""} ${JSON.stringify(
+      listing.payload || {}
+    )}`.toLowerCase();
+
+    return (
+      text.includes("luxury") ||
+      text.includes("premium") ||
+      text.includes("villa") ||
+      text.includes("bungalow")
+    );
+  }).length;
+}
+
+function countAssignedLeads(leads: CentralDemoLead[]) {
+  return leads.filter((lead) => Boolean(lead.assigned_to)).length;
+}
+
+export default function DemoAdminHubPage() {
+  const [listings, setListings] = useState<CentralDemoListing[]>([]);
+
+============================================================
+app\demo-admin-hub\page.tsx :: pattern [DemoWorkspaceNav]
+============================================================
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-hub\page.tsx
+LINE: 4
+MATCH: import DemoWorkspaceNav from "@/components/DemoWorkspaceNav";
+--- before ---
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+--- match ---
+import DemoWorkspaceNav from "@/components/DemoWorkspaceNav";
+--- after ---
+import { fetchCentralDemoListings, type CentralDemoListing } from "@/lib/demoCentralStore";
+import { fetchCentralDemoLeads, type CentralDemoLead } from "@/lib/demoLeadStore";
+import { fetchDemoEvents, summarizeDemoEvents, type DemoEventRow } from "@/lib/demoEventStore";
+
+type HubCard = {
+  title: string;
+  label: string;
+  href: string;
+  icon: string;
+  description: string;
+  tone: "emerald" | "amber" | "sky" | "orange" | "slate";
+};
+
+const hubCards: HubCard[] = [
+  {
+    title: "Listing Desk",
+    label: "Inventory",
+    href: "/demo-admin-listings",
+    icon: "ðŸ—ï¸",
+    description: "Review shared property inventory, recent listing activity, and top listing signals.",
+    tone: "emerald",
+  },
+  {
+    title: "Lead Desk",
+    label: "Demand",
+    href: "/demo-admin-data-tools",
+    icon: "ðŸ“‹",
+    description: "Add, bulk import, assign, and export customer or business leads.",
+    tone: "amber",
+  },
+  {
+    title: "Analytics Board",
+    label: "Intent",
+    href: "/demo-analytics",
+    icon: "ðŸ“¡",
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-hub\page.tsx
+LINE: 159
+MATCH: <DemoWorkspaceNav />
+--- before ---
+      listings: listings.length,
+      leads: leads.length,
+      luxury: countLuxuryListings(listings),
+      assignedLeads: countAssignedLeads(leads),
+      events: eventSummary.totalEvents,
+      sessions: eventSummary.uniqueSessions,
+      topIntent: eventSummary.byIntent[0]?.name || "unknown",
+    };
+  }, [listings, leads, events]);
+
+  return (
+    <main className="min-h-screen bg-slate-950 px-4 py-6 text-white">
+--- match ---
+      <DemoWorkspaceNav />
+--- after ---
+
+      <section className="mx-auto max-w-7xl space-y-6">
+        <div className="overflow-hidden rounded-[2rem] border border-amber-300/20 bg-slate-900 shadow-2xl">
+          <div className="border-b border-white/10 bg-[linear-gradient(135deg,rgba(251,191,36,0.18),rgba(16,185,129,0.12),rgba(15,23,42,0.6))] p-5">
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <p className="text-xs font-black uppercase tracking-[0.32em] text-amber-300">
+                  Navaxi Admin Domain
+                </p>
+
+                <h1 className="mt-2 text-3xl font-black tracking-tight md:text-5xl">
+                  Control Room Hub
+                </h1>
+
+                <p className="mt-3 max-w-4xl text-sm font-semibold leading-6 text-slate-200/80">
+                  A clear admin front-door for business operation, data control, intent analytics,
+                  and meeting-ready business visibility.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={loadHubData}
+                className="rounded-full bg-amber-300 px-4 py-2 text-xs font-black text-slate-950 shadow-lg"
+              >
+                Refresh Control Room
+              </button>
+            </div>
+
+            <p className="mt-4 rounded-2xl bg-slate-950/40 px-4 py-3 text-sm font-semibold text-white/75 ring-1 ring-white/10">
+              {status}
+            </p>
+          </div>
+
+          <div className="grid gap-3 p-5 md:grid-cols-3 lg:grid-cols-6">
+
+============================================================
+app\demo-admin-hub\page.tsx :: pattern [Enter Section]
+============================================================
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-hub\page.tsx
+LINE: 265
+MATCH: Enter Section â†’
+--- before ---
+                <span className="rounded-full bg-slate-950/60 px-3 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-white/70">
+                  {card.label}
+                </span>
+              </div>
+
+              <h2 className="mt-5 text-2xl font-black text-white">{card.title}</h2>
+
+              <p className="mt-3 min-h-[4.5rem] text-sm font-semibold leading-6 text-white/65">
+                {card.description}
+              </p>
+
+              <div className="mt-4 inline-flex rounded-full bg-white px-4 py-2 text-xs font-black text-slate-950 transition group-hover:bg-amber-300">
+--- match ---
+                Enter Section â†’
+--- after ---
+              </div>
+            </a>
+          ))}
+        </section>
+
+        <section className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+          <div className="rounded-[2rem] border border-white/10 bg-slate-900 p-5">
+            <p className="text-xs font-black uppercase tracking-[0.24em] text-emerald-300">
+              Admin Map
+            </p>
+
+            <h2 className="mt-2 text-2xl font-black">Office-room metaphor, without chaos</h2>
+
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              {[
+                ["ðŸ—ï¸", "Listing Desk", "Property supply, verification readiness, inventory quality."],
+                ["ðŸ“‹", "Lead Desk", "Demand intake, follow-up readiness, consultant handoff."],
+                ["ðŸ“¡", "Analytics Board", "Behavior, intent, conversion, attention signals."],
+                ["ðŸ™ï¸", "Briefing Room", "Meeting-ready business scope and potential."],
+              ].map(([icon, title, body]) => (
+                <div key={title} className="rounded-2xl bg-slate-950/70 p-4 ring-1 ring-white/10">
+                  <p className="text-3xl">{icon}</p>
+                  <h3 className="mt-3 font-black text-white">{title}</h3>
+                  <p className="mt-2 text-sm font-semibold leading-6 text-slate-400">{body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-[2rem] border border-amber-300/20 bg-amber-300/10 p-5">
+            <p className="text-xs font-black uppercase tracking-[0.24em] text-amber-200">
+              Current Intent Pulse
+            </p>
+
+            <h2 className="mt-2 text-2xl font-black text-amber-50">
+
+============================================================
+app\demo-admin-hub\page.tsx :: pattern [Admin Home]
+============================================================
+No matches for pattern: Admin Home
+
+============================================================
+app\demo-admin-hub\page.tsx :: pattern [Data Vault]
+============================================================
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-hub\page.tsx
+LINE: 52
+MATCH: title: "Data Vault",
+--- before ---
+    description: "See behavior events, page attention, intent signals, and journey movement.",
+    tone: "sky",
+  },
+  {
+    title: "Business Briefing",
+    label: "Meeting View",
+    href: "/demo-business-briefing",
+    icon: "ðŸ™ï¸",
+    description: "Quick boardroom-style visual reference for inventory, leads, demand, and scope.",
+    tone: "orange",
+  },
+  {
+--- match ---
+    title: "Data Vault",
+--- after ---
+    label: "Backup",
+    href: "/demo-vault",
+    icon: "ðŸ§°",
+    description: "View shared demo listings, local fallback listings, and saved demo inventory.",
+    tone: "slate",
+  },
+  {
+    title: "Create Listing",
+    label: "Intake",
+    href: "/demo-listing",
+    icon: "ðŸš§",
+    description: "Open the listing journey to add new property supply into the shared workspace.",
+    tone: "emerald",
+  },
+  {
+    title: "Fullscreen Workspace",
+    label: "Presentation",
+    href: "/demo-fullscreen",
+    icon: "ðŸ–¥ï¸",
+    description: "Open the immersive command-center view for demos and shared browsing.",
+    tone: "sky",
+  },
+  {
+    title: "Readiness Gate",
+    label: "Pre-flight",
+    href: "/demo-readiness",
+    icon: "âœ…",
+    description: "Check central storage, key links, demo status, and deployment readiness.",
+    tone: "amber",
+  },
+];
+
+function toneClasses(tone: HubCard["tone"]) {
+  if (tone === "emerald") return "border-emerald-300/25 bg-emerald-300/10 text-emerald-100";
+  if (tone === "amber") return "border-amber-300/25 bg-amber-300/10 text-amber-100";
+
+============================================================
+app\demo-admin-hub\page.tsx :: pattern [Create Listing]
+============================================================
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-hub\page.tsx
+LINE: 60
+MATCH: title: "Create Listing",
+--- before ---
+    description: "Quick boardroom-style visual reference for inventory, leads, demand, and scope.",
+    tone: "orange",
+  },
+  {
+    title: "Data Vault",
+    label: "Backup",
+    href: "/demo-vault",
+    icon: "ðŸ§°",
+    description: "View shared demo listings, local fallback listings, and saved demo inventory.",
+    tone: "slate",
+  },
+  {
+--- match ---
+    title: "Create Listing",
+--- after ---
+    label: "Intake",
+    href: "/demo-listing",
+    icon: "ðŸš§",
+    description: "Open the listing journey to add new property supply into the shared workspace.",
+    tone: "emerald",
+  },
+  {
+    title: "Fullscreen Workspace",
+    label: "Presentation",
+    href: "/demo-fullscreen",
+    icon: "ðŸ–¥ï¸",
+    description: "Open the immersive command-center view for demos and shared browsing.",
+    tone: "sky",
+  },
+  {
+    title: "Readiness Gate",
+    label: "Pre-flight",
+    href: "/demo-readiness",
+    icon: "âœ…",
+    description: "Check central storage, key links, demo status, and deployment readiness.",
+    tone: "amber",
+  },
+];
+
+function toneClasses(tone: HubCard["tone"]) {
+  if (tone === "emerald") return "border-emerald-300/25 bg-emerald-300/10 text-emerald-100";
+  if (tone === "amber") return "border-amber-300/25 bg-amber-300/10 text-amber-100";
+  if (tone === "sky") return "border-sky-300/25 bg-sky-300/10 text-sky-100";
+  if (tone === "orange") return "border-orange-300/25 bg-orange-300/10 text-orange-100";
+  return "border-white/10 bg-white/5 text-white";
+}
+
+function countLuxuryListings(listings: CentralDemoListing[]) {
+  return listings.filter((listing) => {
+    const text = `${listing.title || ""} ${listing.city || ""} ${JSON.stringify(
+
+============================================================
+app\demo-admin-hub\page.tsx :: pattern [Readiness Gate]
+============================================================
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-hub\page.tsx
+LINE: 76
+MATCH: title: "Readiness Gate",
+--- before ---
+    description: "Open the listing journey to add new property supply into the shared workspace.",
+    tone: "emerald",
+  },
+  {
+    title: "Fullscreen Workspace",
+    label: "Presentation",
+    href: "/demo-fullscreen",
+    icon: "ðŸ–¥ï¸",
+    description: "Open the immersive command-center view for demos and shared browsing.",
+    tone: "sky",
+  },
+  {
+--- match ---
+    title: "Readiness Gate",
+--- after ---
+    label: "Pre-flight",
+    href: "/demo-readiness",
+    icon: "âœ…",
+    description: "Check central storage, key links, demo status, and deployment readiness.",
+    tone: "amber",
+  },
+];
+
+function toneClasses(tone: HubCard["tone"]) {
+  if (tone === "emerald") return "border-emerald-300/25 bg-emerald-300/10 text-emerald-100";
+  if (tone === "amber") return "border-amber-300/25 bg-amber-300/10 text-amber-100";
+  if (tone === "sky") return "border-sky-300/25 bg-sky-300/10 text-sky-100";
+  if (tone === "orange") return "border-orange-300/25 bg-orange-300/10 text-orange-100";
+  return "border-white/10 bg-white/5 text-white";
+}
+
+function countLuxuryListings(listings: CentralDemoListing[]) {
+  return listings.filter((listing) => {
+    const text = `${listing.title || ""} ${listing.city || ""} ${JSON.stringify(
+      listing.payload || {}
+    )}`.toLowerCase();
+
+    return (
+      text.includes("luxury") ||
+      text.includes("premium") ||
+      text.includes("villa") ||
+      text.includes("bungalow")
+    );
+  }).length;
+}
+
+function countAssignedLeads(leads: CentralDemoLead[]) {
+  return leads.filter((lead) => Boolean(lead.assigned_to)).length;
+}
+
+
+============================================================
+app\demo-admin-listing\page.tsx top 180 lines
+============================================================
+Missing file: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-listing\page.tsx
+
+============================================================
+app\demo-admin-listing\page.tsx :: pattern [Control Room]
+============================================================
+Missing file: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-listing\page.tsx
+
+============================================================
+app\demo-admin-listing\page.tsx :: pattern [hubCards]
+============================================================
+Missing file: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-listing\page.tsx
+
+============================================================
+app\demo-admin-listing\page.tsx :: pattern [Listing Desk]
+============================================================
+Missing file: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-listing\page.tsx
+
+============================================================
+app\demo-admin-listing\page.tsx :: pattern [Lead Desk]
+============================================================
+Missing file: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-listing\page.tsx
+
+============================================================
+app\demo-admin-listing\page.tsx :: pattern [Analytics Board]
+============================================================
+Missing file: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-listing\page.tsx
+
+============================================================
+app\demo-admin-listing\page.tsx :: pattern [Business Briefing]
+============================================================
+Missing file: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-listing\page.tsx
+
+============================================================
+app\demo-admin-listing\page.tsx :: pattern [icon]
+============================================================
+Missing file: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-listing\page.tsx
+
+============================================================
+app\demo-admin-listing\page.tsx :: pattern [href:]
+============================================================
+Missing file: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-listing\page.tsx
+
+============================================================
+app\demo-admin-listing\page.tsx :: pattern [DemoWorkspaceNav]
+============================================================
+Missing file: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-listing\page.tsx
+
+============================================================
+app\demo-admin-listing\page.tsx :: pattern [Enter Section]
+============================================================
+Missing file: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-listing\page.tsx
+
+============================================================
+app\demo-admin-listing\page.tsx :: pattern [Admin Home]
+============================================================
+Missing file: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-listing\page.tsx
+
+============================================================
+app\demo-admin-listing\page.tsx :: pattern [Data Vault]
+============================================================
+Missing file: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-listing\page.tsx
+
+============================================================
+app\demo-admin-listing\page.tsx :: pattern [Create Listing]
+============================================================
+Missing file: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-listing\page.tsx
+
+============================================================
+app\demo-admin-listing\page.tsx :: pattern [Readiness Gate]
+============================================================
+Missing file: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-listing\page.tsx
+
+============================================================
+app\demo-admin-listings\page.tsx top 180 lines
+============================================================
+    1: "use client";
+    2: 
+    3: import DemoWorkspaceNav from "@/components/DemoWorkspaceNav";
+    4: 
+    5: import { useEffect, useMemo, useState } from "react";
+    6: import {
+    7:   formatDemoDate,
+    8:   loadDemoEvents,
+    9:   loadDemoListings,
+   10:   recordDemoEvent,
+   11:   type DemoActivityEvent,
+   12:   type DemoListing,
+   13: } from "@/lib/demoVault";
+   14: import { fetchCentralDemoListings, type CentralDemoListing } from "@/lib/demoCentralStore";
+   15: 
+   16: function AdminCard({
+   17:   title,
+   18:   value,
+   19:   helper,
+   20: }: {
+   21:   title: string;
+   22:   value: string | number;
+   23:   helper: string;
+   24: }) {
+   25:   return (
+   26:     <article className="rounded-[1.5rem] bg-white p-4 shadow-sm ring-1 ring-slate-200">
+   27:       <p className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-600">
+   28:         {title}
+   29:       </p>
+   30:       <p className="mt-2 text-3xl font-black text-slate-950">{value}</p>
+   31:       <p className="mt-1 text-sm font-semibold text-slate-500">{helper}</p>
+   32:     </article>
+   33:   );
+   34: }
+   35: 
+   36: function ControlPanel({
+   37:   title,
+   38:   helper,
+   39:   items,
+   40: }: {
+   41:   title: string;
+   42:   helper: string;
+   43:   items: string[];
+   44: }) {
+   45:   return (
+   46:     <section className="rounded-[1.75rem] bg-white p-4 shadow-sm ring-1 ring-slate-200">
+   47:       <p className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-600">
+   48:         {title}
+   49:       </p>
+   50:       <p className="mt-2 text-sm font-semibold leading-6 text-slate-500">{helper}</p>
+   51: 
+   52:       <div className="mt-4 grid gap-2">
+   53:         {items.map((item) => (
+   54:           <div
+   55:             key={item}
+   56:             className="rounded-[1rem] bg-slate-50 px-3 py-2 text-sm font-bold text-slate-700 ring-1 ring-slate-100"
+   57:           >
+   58:             {item}
+   59:           </div>
+   60:         ))}
+   61:       </div>
+   62:     </section>
+   63:   );
+   64: }
+   65: 
+   66: function readCentralPayloadString(
+   67:   payload: Record<string, unknown>,
+   68:   key: string,
+   69:   fallback = ""
+   70: ) {
+   71:   const value = payload[key];
+   72: 
+   73:   if (typeof value === "string" && value.trim().length > 0) {
+   74:     return value.trim();
+   75:   }
+   76: 
+   77:   return fallback;
+   78: }
+   79: 
+   80: function readCentralPayloadNumber(
+   81:   payload: Record<string, unknown>,
+   82:   key: string,
+   83:   fallback = 0
+   84: ) {
+   85:   const value = payload[key];
+   86: 
+   87:   if (typeof value === "number" && Number.isFinite(value)) {
+   88:     return value;
+   89:   }
+   90: 
+   91:   if (typeof value === "string") {
+   92:     const parsed = Number(value);
+   93:     return Number.isFinite(parsed) ? parsed : fallback;
+   94:   }
+   95: 
+   96:   return fallback;
+   97: }
+   98: 
+   99: function normalizeCentralPosterType(value: unknown): DemoListing["posterType"] {
+  100:   if (value === "regular") return "regular";
+  101:   if (value === "consultant") return "consultant";
+  102:   if (value === "admin") return "admin";
+  103:   return "unknown";
+  104: }
+  105: 
+  106: function centralListingToDemoListing(row: CentralDemoListing): DemoListing {
+  107:   const payload = row.payload || {};
+  108:   const localListingId = readCentralPayloadString(payload, "localListingId");
+  109: 
+  110:   return {
+  111:     id: localListingId || `central-${row.id}`,
+  112:     title: row.title || readCentralPayloadString(payload, "title", "Untitled central listing"),
+  113:     location: readCentralPayloadString(payload, "location", "Location not provided"),
+  114:     city: row.city || readCentralPayloadString(payload, "city", "City not provided"),
+  115:     price: readCentralPayloadString(payload, "price", "Price not provided"),
+  116:     type: readCentralPayloadString(payload, "type", "Demo Listing"),
+  117:     bedrooms: readCentralPayloadString(payload, "bedrooms", "-"),
+  118:     area: readCentralPayloadString(payload, "area", "Area not provided"),
+  119:     image: readCentralPayloadString(payload, "image", "/property1.jpg"),
+  120:     description:
+  121:       readCentralPayloadString(payload, "description") ||
+  122:       readCentralPayloadString(payload, "note", "Central shared demo listing."),
+  123:     status: readCentralPayloadString(payload, "status", row.status || "demo_visible"),
+  124:     postedBy:
+  125:       row.submitted_by ||
+  126:       readCentralPayloadString(payload, "postedBy", "Demo Team Member"),
+  127:     posterType: normalizeCentralPosterType(payload.posterType),
+  128:     createdAt: row.created_at,
+  129:     updatedAt: row.updated_at || row.created_at,
+  130:     openCount: readCentralPayloadNumber(payload, "openCount", 0),
+  131:     shareCount: readCentralPayloadNumber(payload, "shareCount", 0),
+  132:     source: "import",
+  133:     notes: readCentralPayloadString(payload, "notes", "Central shared listing"),
+  134:   };
+  135: }
+  136: 
+  137: function mergeLocalAndCentralListings(
+  138:   localListings: DemoListing[],
+  139:   centralRows: CentralDemoListing[]
+  140: ) {
+  141:   const localIds = new Set(localListings.map((listing) => listing.id));
+  142: 
+  143:   const centralListings = centralRows
+  144:     .map(centralListingToDemoListing)
+  145:     .filter((listing) => !localIds.has(listing.id));
+  146: 
+  147:   return [...centralListings, ...localListings];
+  148: }
+  149: export default function DemoAdminPage() {
+  150:   const [listings, setListings] = useState<DemoListing[]>([]);
+  151:   const [events, setEvents] = useState<DemoActivityEvent[]>([]);
+  152:   const [message, setMessage] = useState("Admin preview ready.");
+  153: 
+  154:   async function refreshAdmin() {
+  155:     const localListings = loadDemoListings();
+  156: 
+  157:     setListings(localListings);
+  158:     setEvents(loadDemoEvents());
+  159: 
+  160:     try {
+  161:       const centralRows = await fetchCentralDemoListings();
+  162:       setListings(mergeLocalAndCentralListings(localListings, centralRows));
+  163:     } catch (error) {
+  164:       console.error("Central demo admin load failed:", error);
+  165:       setMessage("Admin loaded local fallback. Central shared listings did not load.");
+  166:     }
+  167:   }
+  168: 
+  169:   useEffect(() => {
+  170:     recordDemoEvent("admin_preview_opened", {
+  171:       actorName: "Business Owner Demo",
+  172:       actorType: "admin",
+  173:       sourcePage: "demo-admin",
+  174:     });
+  175: 
+  176:     void refreshAdmin();
+  177:   }, []);
+  178: 
+  179:   const stats = useMemo(() => {
+  180:     const totalOpens = listings.reduce((sum, listing) => sum + Number(listing.openCount || 0), 0);
+
+============================================================
+app\demo-admin-listings\page.tsx :: pattern [Control Room]
+============================================================
+No matches for pattern: Control Room
+
+============================================================
+app\demo-admin-listings\page.tsx :: pattern [hubCards]
+============================================================
+No matches for pattern: hubCards
+
+============================================================
+app\demo-admin-listings\page.tsx :: pattern [Listing Desk]
+============================================================
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-listings\page.tsx
+LINE: 296
+MATCH: <h2 className="mt-1 text-xl font-black">Admin listing desk</h2>
+--- before ---
+          <AdminCard title="Pending" value={stats.pending} helper="Verification queue" />
+          <AdminCard title="Activity" value={stats.activityCount} helper="Tracked demo events" />
+        </section>
+
+        <section className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(22rem,0.85fr)]">
+          <div className="grid gap-5">
+            <section className="rounded-[2rem] bg-white p-4 shadow-sm ring-1 ring-slate-200">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-600">
+                    Listings Overview
+                  </p>
+--- match ---
+                  <h2 className="mt-1 text-xl font-black">Admin listing desk</h2>
+--- after ---
+                </div>
+
+                <a
+                  href="/demo-vault"
+                  className="rounded-full bg-slate-950 px-4 py-2 text-xs font-black text-white"
+                >
+                  Manage in Vault
+                </a>
+              </div>
+
+              <div className="mt-4 grid gap-3">
+                {listings.length === 0 ? (
+                  <div className="rounded-[1.5rem] bg-slate-50 p-5 text-sm font-semibold text-slate-500">
+                    No demo listings yet. Add listings from the demo journey or central shared storage.
+                  </div>
+                ) : (
+                  listings.slice(0, 6).map((listing) => (
+                    <article
+                      key={listing.id}
+                      className="grid gap-3 rounded-[1.5rem] bg-slate-50 p-3 ring-1 ring-slate-200 md:grid-cols-[7rem_1fr]"
+                    >
+                      <img
+                        src={listing.image}
+                        alt={listing.title}
+                        className="h-28 w-full rounded-[1rem] object-cover md:h-full"
+                      />
+
+                      <div>
+                        <div className="flex flex-wrap items-start justify-between gap-2">
+                          <div>
+                            <h3 className="text-base font-black text-slate-950">{listing.title}</h3>
+                            <p className="mt-1 text-sm font-semibold text-slate-500">
+                              {listing.area} Â· {listing.location}, {listing.city}
+                            </p>
+                          </div>
+
+============================================================
+app\demo-admin-listings\page.tsx :: pattern [Lead Desk]
+============================================================
+No matches for pattern: Lead Desk
+
+============================================================
+app\demo-admin-listings\page.tsx :: pattern [Analytics Board]
+============================================================
+No matches for pattern: Analytics Board
+
+============================================================
+app\demo-admin-listings\page.tsx :: pattern [Business Briefing]
+============================================================
+No matches for pattern: Business Briefing
+
+============================================================
+app\demo-admin-listings\page.tsx :: pattern [icon]
+============================================================
+No matches for pattern: icon
+
+============================================================
+app\demo-admin-listings\page.tsx :: pattern [href:]
+============================================================
+No matches for pattern: href:
+
+============================================================
+app\demo-admin-listings\page.tsx :: pattern [DemoWorkspaceNav]
+============================================================
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-listings\page.tsx
+LINE: 3
+MATCH: import DemoWorkspaceNav from "@/components/DemoWorkspaceNav";
+--- before ---
+"use client";
+
+--- match ---
+import DemoWorkspaceNav from "@/components/DemoWorkspaceNav";
+--- after ---
+
+import { useEffect, useMemo, useState } from "react";
+import {
+  formatDemoDate,
+  loadDemoEvents,
+  loadDemoListings,
+  recordDemoEvent,
+  type DemoActivityEvent,
+  type DemoListing,
+} from "@/lib/demoVault";
+import { fetchCentralDemoListings, type CentralDemoListing } from "@/lib/demoCentralStore";
+
+function AdminCard({
+  title,
+  value,
+  helper,
+}: {
+  title: string;
+  value: string | number;
+  helper: string;
+}) {
+  return (
+    <article className="rounded-[1.5rem] bg-white p-4 shadow-sm ring-1 ring-slate-200">
+      <p className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-600">
+        {title}
+      </p>
+      <p className="mt-2 text-3xl font-black text-slate-950">{value}</p>
+      <p className="mt-1 text-sm font-semibold text-slate-500">{helper}</p>
+    </article>
+  );
+}
+
+function ControlPanel({
+  title,
+  helper,
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin-listings\page.tsx
+LINE: 217
+MATCH: <DemoWorkspaceNav />
+--- before ---
+    });
+
+    void refreshAdmin();
+    setMessage(`Admin action logged: ${action}`);
+  }
+
+  const topListings = [...listings]
+    .sort((a, b) => Number(b.openCount || 0) + Number(b.shareCount || 0) - (Number(a.openCount || 0) + Number(a.shareCount || 0)))
+    .slice(0, 5);
+
+  return (
+    <main className="min-h-screen bg-slate-100 px-4 py-6 text-slate-950">
+--- match ---
+      <DemoWorkspaceNav />
+--- after ---
+      <section className="mx-auto max-w-7xl">
+        <div className="rounded-[2rem] bg-slate-950 p-5 text-white shadow-xl">
+          <p className="text-[11px] font-black uppercase tracking-[0.24em] text-emerald-300">
+            Navaxi AI Admin Preview
+          </p>
+
+          <h1 className="mt-3 text-3xl font-black tracking-tight md:text-5xl">
+            Business Owner Control Deck
+          </h1>
+
+          <p className="mt-3 max-w-3xl text-sm font-semibold leading-6 text-white/65">
+            A basic backend preview for the demo. This shows that the platform has a control side:
+            listings, leads, activity, verification, consultants, Maindesk, and data preservation.
+          </p>
+
+          <div className="mt-5 flex flex-wrap gap-2">
+            <a
+              href="/demo-vault"
+              className="rounded-full bg-emerald-400 px-4 py-2 text-xs font-black text-slate-950 shadow-sm"
+            >
+              Open Demo Vault
+            </a>
+            <a
+              href="/demo-accounts"
+              className="rounded-full bg-white px-4 py-2 text-xs font-black text-slate-950 shadow-sm"
+            >
+              Open Accounts
+            </a>
+
+            <a
+              href="/demo-admin-data-tools"
+              className="rounded-full bg-amber-300 px-4 py-2 text-xs font-black text-slate-950 shadow-sm"
+            >
+              Open Data Tools
+            </a>
+
+============================================================
+app\demo-admin-listings\page.tsx :: pattern [Enter Section]
+============================================================
+No matches for pattern: Enter Section
+
+============================================================
+app\demo-admin-listings\page.tsx :: pattern [Admin Home]
+============================================================
+No matches for pattern: Admin Home
+
+============================================================
+app\demo-admin-listings\page.tsx :: pattern [Data Vault]
+============================================================
+No matches for pattern: Data Vault
+
+============================================================
+app\demo-admin-listings\page.tsx :: pattern [Create Listing]
+============================================================
+No matches for pattern: Create Listing
+
+============================================================
+app\demo-admin-listings\page.tsx :: pattern [Readiness Gate]
+============================================================
+No matches for pattern: Readiness Gate
+
+============================================================
+components\DemoWorkspaceNav.tsx top 180 lines
+============================================================
+    1: "use client";
+    2: 
+    3: import { usePathname } from "next/navigation";
+    4: import DemoEventTracker from "@/components/DemoEventTracker";
+    5: 
+    6: const demoLinks = [
+    7:   { href: "/demo-readiness", label: "Readiness" },
+    8:   { href: "/demo-fullscreen", label: "Fullscreen" },
+    9:   { href: "/shellpage", label: "Shellpage" },
+   10:   { href: "/demo-listing", label: "Create Listing" },
+   11:   { href: "/demo-vault", label: "Demo Vault" },
+   12:   { href: "/demo-admin", label: "Admin Home" },
+   13:   { href: "/demo-admin-listings", label: "Listing Desk" },
+   14:   { href: "/demo-admin-data-tools", label: "Data Tools" },
+   15:   { href: "/demo-analytics", label: "Analytics" },
+   16:   { href: "/demo-business-briefing", label: "Briefing" },
+   17:   { href: "/demo-accounts", label: "Accounts" },
+   18: ];
+   19: 
+   20: export default function DemoWorkspaceNav() {
+   21:   const pathname = usePathname();
+   22: 
+   23:   if (pathname === "/demo-fullscreen") {
+   24:     return <DemoEventTracker mode="fullscreen" />;
+   25:   }
+   26: 
+   27:   return (
+   28:     <>
+   29:       <DemoEventTracker />
+   30: 
+   31:       <nav className="fixed bottom-3 right-3 z-[9998] max-w-[calc(100vw-1.5rem)] print:hidden">
+   32:         <details className="group rounded-2xl border border-white/15 bg-slate-950/90 p-2 text-white shadow-2xl backdrop-blur-xl open:w-[min(24rem,calc(100vw-1.5rem))]">
+   33:           <summary className="cursor-pointer list-none rounded-xl bg-emerald-300 px-4 py-3 text-center text-xs font-black uppercase tracking-[0.18em] text-slate-950 transition active:scale-[0.98]">
+   34:             Demo Nav
+   35:           </summary>
+   36: 
+   37:           <div className="mt-2 grid gap-2 rounded-xl bg-white/5 p-2">
+   38:             <p className="px-2 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-emerald-200">
+   39:               Navaxi Demo Workspace
+   40:             </p>
+   41: 
+   42:             <div className="grid grid-cols-2 gap-2">
+   43:               {demoLinks.map((link) => {
+   44:                 const active = pathname === link.href;
+   45: 
+   46:                 return (
+   47:                   <a
+   48:                     key={link.href}
+   49:                     href={link.href}
+   50:                     className={`rounded-xl px-3 py-2 text-center text-[11px] font-black transition ${
+   51:                       active
+   52:                         ? "bg-emerald-300 text-slate-950"
+   53:                         : "bg-white/10 text-white hover:bg-white/15"
+   54:                     }`}
+   55:                   >
+   56:                     {link.label}
+   57:                   </a>
+   58:                 );
+   59:               })}
+   60:             </div>
+   61: 
+   62:             <p className="px-2 pt-1 text-[10px] font-semibold leading-4 text-white/45">
+   63:               Shared listings use central storage. Local fallback stays protected.
+   64:             </p>
+   65:           </div>
+   66:         </details>
+   67:       </nav>
+   68:     </>
+   69:   );
+   70: }
+   71: 
+   72: 
+
+============================================================
+components\DemoWorkspaceNav.tsx :: pattern [Control Room]
+============================================================
+No matches for pattern: Control Room
+
+============================================================
+components\DemoWorkspaceNav.tsx :: pattern [hubCards]
+============================================================
+No matches for pattern: hubCards
+
+============================================================
+components\DemoWorkspaceNav.tsx :: pattern [Listing Desk]
+============================================================
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\components\DemoWorkspaceNav.tsx
+LINE: 13
+MATCH: { href: "/demo-admin-listings", label: "Listing Desk" },
+--- before ---
+"use client";
+
+import { usePathname } from "next/navigation";
+import DemoEventTracker from "@/components/DemoEventTracker";
+
+const demoLinks = [
+  { href: "/demo-readiness", label: "Readiness" },
+  { href: "/demo-fullscreen", label: "Fullscreen" },
+  { href: "/shellpage", label: "Shellpage" },
+  { href: "/demo-listing", label: "Create Listing" },
+  { href: "/demo-vault", label: "Demo Vault" },
+  { href: "/demo-admin", label: "Admin Home" },
+--- match ---
+  { href: "/demo-admin-listings", label: "Listing Desk" },
+--- after ---
+  { href: "/demo-admin-data-tools", label: "Data Tools" },
+  { href: "/demo-analytics", label: "Analytics" },
+  { href: "/demo-business-briefing", label: "Briefing" },
+  { href: "/demo-accounts", label: "Accounts" },
+];
+
+export default function DemoWorkspaceNav() {
+  const pathname = usePathname();
+
+  if (pathname === "/demo-fullscreen") {
+    return <DemoEventTracker mode="fullscreen" />;
+  }
+
+  return (
+    <>
+      <DemoEventTracker />
+
+      <nav className="fixed bottom-3 right-3 z-[9998] max-w-[calc(100vw-1.5rem)] print:hidden">
+        <details className="group rounded-2xl border border-white/15 bg-slate-950/90 p-2 text-white shadow-2xl backdrop-blur-xl open:w-[min(24rem,calc(100vw-1.5rem))]">
+          <summary className="cursor-pointer list-none rounded-xl bg-emerald-300 px-4 py-3 text-center text-xs font-black uppercase tracking-[0.18em] text-slate-950 transition active:scale-[0.98]">
+            Demo Nav
+          </summary>
+
+          <div className="mt-2 grid gap-2 rounded-xl bg-white/5 p-2">
+            <p className="px-2 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-emerald-200">
+              Navaxi Demo Workspace
+            </p>
+
+            <div className="grid grid-cols-2 gap-2">
+              {demoLinks.map((link) => {
+                const active = pathname === link.href;
+
+                return (
+                  <a
+                    key={link.href}
+
+============================================================
+components\DemoWorkspaceNav.tsx :: pattern [Lead Desk]
+============================================================
+No matches for pattern: Lead Desk
+
+============================================================
+components\DemoWorkspaceNav.tsx :: pattern [Analytics Board]
+============================================================
+No matches for pattern: Analytics Board
+
+============================================================
+components\DemoWorkspaceNav.tsx :: pattern [Business Briefing]
+============================================================
+No matches for pattern: Business Briefing
+
+============================================================
+components\DemoWorkspaceNav.tsx :: pattern [icon]
+============================================================
+No matches for pattern: icon
+
+============================================================
+components\DemoWorkspaceNav.tsx :: pattern [href:]
+============================================================
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\components\DemoWorkspaceNav.tsx
+LINE: 7
+MATCH: { href: "/demo-readiness", label: "Readiness" },
+--- before ---
+"use client";
+
+import { usePathname } from "next/navigation";
+import DemoEventTracker from "@/components/DemoEventTracker";
+
+const demoLinks = [
+--- match ---
+  { href: "/demo-readiness", label: "Readiness" },
+--- after ---
+  { href: "/demo-fullscreen", label: "Fullscreen" },
+  { href: "/shellpage", label: "Shellpage" },
+  { href: "/demo-listing", label: "Create Listing" },
+  { href: "/demo-vault", label: "Demo Vault" },
+  { href: "/demo-admin", label: "Admin Home" },
+  { href: "/demo-admin-listings", label: "Listing Desk" },
+  { href: "/demo-admin-data-tools", label: "Data Tools" },
+  { href: "/demo-analytics", label: "Analytics" },
+  { href: "/demo-business-briefing", label: "Briefing" },
+  { href: "/demo-accounts", label: "Accounts" },
+];
+
+export default function DemoWorkspaceNav() {
+  const pathname = usePathname();
+
+  if (pathname === "/demo-fullscreen") {
+    return <DemoEventTracker mode="fullscreen" />;
+  }
+
+  return (
+    <>
+      <DemoEventTracker />
+
+      <nav className="fixed bottom-3 right-3 z-[9998] max-w-[calc(100vw-1.5rem)] print:hidden">
+        <details className="group rounded-2xl border border-white/15 bg-slate-950/90 p-2 text-white shadow-2xl backdrop-blur-xl open:w-[min(24rem,calc(100vw-1.5rem))]">
+          <summary className="cursor-pointer list-none rounded-xl bg-emerald-300 px-4 py-3 text-center text-xs font-black uppercase tracking-[0.18em] text-slate-950 transition active:scale-[0.98]">
+            Demo Nav
+          </summary>
+
+          <div className="mt-2 grid gap-2 rounded-xl bg-white/5 p-2">
+            <p className="px-2 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-emerald-200">
+              Navaxi Demo Workspace
+            </p>
+
+            <div className="grid grid-cols-2 gap-2">
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\components\DemoWorkspaceNav.tsx
+LINE: 8
+MATCH: { href: "/demo-fullscreen", label: "Fullscreen" },
+--- before ---
+"use client";
+
+import { usePathname } from "next/navigation";
+import DemoEventTracker from "@/components/DemoEventTracker";
+
+const demoLinks = [
+  { href: "/demo-readiness", label: "Readiness" },
+--- match ---
+  { href: "/demo-fullscreen", label: "Fullscreen" },
+--- after ---
+  { href: "/shellpage", label: "Shellpage" },
+  { href: "/demo-listing", label: "Create Listing" },
+  { href: "/demo-vault", label: "Demo Vault" },
+  { href: "/demo-admin", label: "Admin Home" },
+  { href: "/demo-admin-listings", label: "Listing Desk" },
+  { href: "/demo-admin-data-tools", label: "Data Tools" },
+  { href: "/demo-analytics", label: "Analytics" },
+  { href: "/demo-business-briefing", label: "Briefing" },
+  { href: "/demo-accounts", label: "Accounts" },
+];
+
+export default function DemoWorkspaceNav() {
+  const pathname = usePathname();
+
+  if (pathname === "/demo-fullscreen") {
+    return <DemoEventTracker mode="fullscreen" />;
+  }
+
+  return (
+    <>
+      <DemoEventTracker />
+
+      <nav className="fixed bottom-3 right-3 z-[9998] max-w-[calc(100vw-1.5rem)] print:hidden">
+        <details className="group rounded-2xl border border-white/15 bg-slate-950/90 p-2 text-white shadow-2xl backdrop-blur-xl open:w-[min(24rem,calc(100vw-1.5rem))]">
+          <summary className="cursor-pointer list-none rounded-xl bg-emerald-300 px-4 py-3 text-center text-xs font-black uppercase tracking-[0.18em] text-slate-950 transition active:scale-[0.98]">
+            Demo Nav
+          </summary>
+
+          <div className="mt-2 grid gap-2 rounded-xl bg-white/5 p-2">
+            <p className="px-2 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-emerald-200">
+              Navaxi Demo Workspace
+            </p>
+
+            <div className="grid grid-cols-2 gap-2">
+              {demoLinks.map((link) => {
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\components\DemoWorkspaceNav.tsx
+LINE: 9
+MATCH: { href: "/shellpage", label: "Shellpage" },
+--- before ---
+"use client";
+
+import { usePathname } from "next/navigation";
+import DemoEventTracker from "@/components/DemoEventTracker";
+
+const demoLinks = [
+  { href: "/demo-readiness", label: "Readiness" },
+  { href: "/demo-fullscreen", label: "Fullscreen" },
+--- match ---
+  { href: "/shellpage", label: "Shellpage" },
+--- after ---
+  { href: "/demo-listing", label: "Create Listing" },
+  { href: "/demo-vault", label: "Demo Vault" },
+  { href: "/demo-admin", label: "Admin Home" },
+  { href: "/demo-admin-listings", label: "Listing Desk" },
+  { href: "/demo-admin-data-tools", label: "Data Tools" },
+  { href: "/demo-analytics", label: "Analytics" },
+  { href: "/demo-business-briefing", label: "Briefing" },
+  { href: "/demo-accounts", label: "Accounts" },
+];
+
+export default function DemoWorkspaceNav() {
+  const pathname = usePathname();
+
+  if (pathname === "/demo-fullscreen") {
+    return <DemoEventTracker mode="fullscreen" />;
+  }
+
+  return (
+    <>
+      <DemoEventTracker />
+
+      <nav className="fixed bottom-3 right-3 z-[9998] max-w-[calc(100vw-1.5rem)] print:hidden">
+        <details className="group rounded-2xl border border-white/15 bg-slate-950/90 p-2 text-white shadow-2xl backdrop-blur-xl open:w-[min(24rem,calc(100vw-1.5rem))]">
+          <summary className="cursor-pointer list-none rounded-xl bg-emerald-300 px-4 py-3 text-center text-xs font-black uppercase tracking-[0.18em] text-slate-950 transition active:scale-[0.98]">
+            Demo Nav
+          </summary>
+
+          <div className="mt-2 grid gap-2 rounded-xl bg-white/5 p-2">
+            <p className="px-2 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-emerald-200">
+              Navaxi Demo Workspace
+            </p>
+
+            <div className="grid grid-cols-2 gap-2">
+              {demoLinks.map((link) => {
+                const active = pathname === link.href;
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\components\DemoWorkspaceNav.tsx
+LINE: 10
+MATCH: { href: "/demo-listing", label: "Create Listing" },
+--- before ---
+"use client";
+
+import { usePathname } from "next/navigation";
+import DemoEventTracker from "@/components/DemoEventTracker";
+
+const demoLinks = [
+  { href: "/demo-readiness", label: "Readiness" },
+  { href: "/demo-fullscreen", label: "Fullscreen" },
+  { href: "/shellpage", label: "Shellpage" },
+--- match ---
+  { href: "/demo-listing", label: "Create Listing" },
+--- after ---
+  { href: "/demo-vault", label: "Demo Vault" },
+  { href: "/demo-admin", label: "Admin Home" },
+  { href: "/demo-admin-listings", label: "Listing Desk" },
+  { href: "/demo-admin-data-tools", label: "Data Tools" },
+  { href: "/demo-analytics", label: "Analytics" },
+  { href: "/demo-business-briefing", label: "Briefing" },
+  { href: "/demo-accounts", label: "Accounts" },
+];
+
+export default function DemoWorkspaceNav() {
+  const pathname = usePathname();
+
+  if (pathname === "/demo-fullscreen") {
+    return <DemoEventTracker mode="fullscreen" />;
+  }
+
+  return (
+    <>
+      <DemoEventTracker />
+
+      <nav className="fixed bottom-3 right-3 z-[9998] max-w-[calc(100vw-1.5rem)] print:hidden">
+        <details className="group rounded-2xl border border-white/15 bg-slate-950/90 p-2 text-white shadow-2xl backdrop-blur-xl open:w-[min(24rem,calc(100vw-1.5rem))]">
+          <summary className="cursor-pointer list-none rounded-xl bg-emerald-300 px-4 py-3 text-center text-xs font-black uppercase tracking-[0.18em] text-slate-950 transition active:scale-[0.98]">
+            Demo Nav
+          </summary>
+
+          <div className="mt-2 grid gap-2 rounded-xl bg-white/5 p-2">
+            <p className="px-2 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-emerald-200">
+              Navaxi Demo Workspace
+            </p>
+
+            <div className="grid grid-cols-2 gap-2">
+              {demoLinks.map((link) => {
+                const active = pathname === link.href;
+
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\components\DemoWorkspaceNav.tsx
+LINE: 11
+MATCH: { href: "/demo-vault", label: "Demo Vault" },
+--- before ---
+"use client";
+
+import { usePathname } from "next/navigation";
+import DemoEventTracker from "@/components/DemoEventTracker";
+
+const demoLinks = [
+  { href: "/demo-readiness", label: "Readiness" },
+  { href: "/demo-fullscreen", label: "Fullscreen" },
+  { href: "/shellpage", label: "Shellpage" },
+  { href: "/demo-listing", label: "Create Listing" },
+--- match ---
+  { href: "/demo-vault", label: "Demo Vault" },
+--- after ---
+  { href: "/demo-admin", label: "Admin Home" },
+  { href: "/demo-admin-listings", label: "Listing Desk" },
+  { href: "/demo-admin-data-tools", label: "Data Tools" },
+  { href: "/demo-analytics", label: "Analytics" },
+  { href: "/demo-business-briefing", label: "Briefing" },
+  { href: "/demo-accounts", label: "Accounts" },
+];
+
+export default function DemoWorkspaceNav() {
+  const pathname = usePathname();
+
+  if (pathname === "/demo-fullscreen") {
+    return <DemoEventTracker mode="fullscreen" />;
+  }
+
+  return (
+    <>
+      <DemoEventTracker />
+
+      <nav className="fixed bottom-3 right-3 z-[9998] max-w-[calc(100vw-1.5rem)] print:hidden">
+        <details className="group rounded-2xl border border-white/15 bg-slate-950/90 p-2 text-white shadow-2xl backdrop-blur-xl open:w-[min(24rem,calc(100vw-1.5rem))]">
+          <summary className="cursor-pointer list-none rounded-xl bg-emerald-300 px-4 py-3 text-center text-xs font-black uppercase tracking-[0.18em] text-slate-950 transition active:scale-[0.98]">
+            Demo Nav
+          </summary>
+
+          <div className="mt-2 grid gap-2 rounded-xl bg-white/5 p-2">
+            <p className="px-2 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-emerald-200">
+              Navaxi Demo Workspace
+            </p>
+
+            <div className="grid grid-cols-2 gap-2">
+              {demoLinks.map((link) => {
+                const active = pathname === link.href;
+
+                return (
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\components\DemoWorkspaceNav.tsx
+LINE: 12
+MATCH: { href: "/demo-admin", label: "Admin Home" },
+--- before ---
+"use client";
+
+import { usePathname } from "next/navigation";
+import DemoEventTracker from "@/components/DemoEventTracker";
+
+const demoLinks = [
+  { href: "/demo-readiness", label: "Readiness" },
+  { href: "/demo-fullscreen", label: "Fullscreen" },
+  { href: "/shellpage", label: "Shellpage" },
+  { href: "/demo-listing", label: "Create Listing" },
+  { href: "/demo-vault", label: "Demo Vault" },
+--- match ---
+  { href: "/demo-admin", label: "Admin Home" },
+--- after ---
+  { href: "/demo-admin-listings", label: "Listing Desk" },
+  { href: "/demo-admin-data-tools", label: "Data Tools" },
+  { href: "/demo-analytics", label: "Analytics" },
+  { href: "/demo-business-briefing", label: "Briefing" },
+  { href: "/demo-accounts", label: "Accounts" },
+];
+
+export default function DemoWorkspaceNav() {
+  const pathname = usePathname();
+
+  if (pathname === "/demo-fullscreen") {
+    return <DemoEventTracker mode="fullscreen" />;
+  }
+
+  return (
+    <>
+      <DemoEventTracker />
+
+      <nav className="fixed bottom-3 right-3 z-[9998] max-w-[calc(100vw-1.5rem)] print:hidden">
+        <details className="group rounded-2xl border border-white/15 bg-slate-950/90 p-2 text-white shadow-2xl backdrop-blur-xl open:w-[min(24rem,calc(100vw-1.5rem))]">
+          <summary className="cursor-pointer list-none rounded-xl bg-emerald-300 px-4 py-3 text-center text-xs font-black uppercase tracking-[0.18em] text-slate-950 transition active:scale-[0.98]">
+            Demo Nav
+          </summary>
+
+          <div className="mt-2 grid gap-2 rounded-xl bg-white/5 p-2">
+            <p className="px-2 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-emerald-200">
+              Navaxi Demo Workspace
+            </p>
+
+            <div className="grid grid-cols-2 gap-2">
+              {demoLinks.map((link) => {
+                const active = pathname === link.href;
+
+                return (
+                  <a
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\components\DemoWorkspaceNav.tsx
+LINE: 13
+MATCH: { href: "/demo-admin-listings", label: "Listing Desk" },
+--- before ---
+"use client";
+
+import { usePathname } from "next/navigation";
+import DemoEventTracker from "@/components/DemoEventTracker";
+
+const demoLinks = [
+  { href: "/demo-readiness", label: "Readiness" },
+  { href: "/demo-fullscreen", label: "Fullscreen" },
+  { href: "/shellpage", label: "Shellpage" },
+  { href: "/demo-listing", label: "Create Listing" },
+  { href: "/demo-vault", label: "Demo Vault" },
+  { href: "/demo-admin", label: "Admin Home" },
+--- match ---
+  { href: "/demo-admin-listings", label: "Listing Desk" },
+--- after ---
+  { href: "/demo-admin-data-tools", label: "Data Tools" },
+  { href: "/demo-analytics", label: "Analytics" },
+  { href: "/demo-business-briefing", label: "Briefing" },
+  { href: "/demo-accounts", label: "Accounts" },
+];
+
+export default function DemoWorkspaceNav() {
+  const pathname = usePathname();
+
+  if (pathname === "/demo-fullscreen") {
+    return <DemoEventTracker mode="fullscreen" />;
+  }
+
+  return (
+    <>
+      <DemoEventTracker />
+
+      <nav className="fixed bottom-3 right-3 z-[9998] max-w-[calc(100vw-1.5rem)] print:hidden">
+        <details className="group rounded-2xl border border-white/15 bg-slate-950/90 p-2 text-white shadow-2xl backdrop-blur-xl open:w-[min(24rem,calc(100vw-1.5rem))]">
+          <summary className="cursor-pointer list-none rounded-xl bg-emerald-300 px-4 py-3 text-center text-xs font-black uppercase tracking-[0.18em] text-slate-950 transition active:scale-[0.98]">
+            Demo Nav
+          </summary>
+
+          <div className="mt-2 grid gap-2 rounded-xl bg-white/5 p-2">
+            <p className="px-2 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-emerald-200">
+              Navaxi Demo Workspace
+            </p>
+
+            <div className="grid grid-cols-2 gap-2">
+              {demoLinks.map((link) => {
+                const active = pathname === link.href;
+
+                return (
+                  <a
+                    key={link.href}
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\components\DemoWorkspaceNav.tsx
+LINE: 14
+MATCH: { href: "/demo-admin-data-tools", label: "Data Tools" },
+--- before ---
+
+import { usePathname } from "next/navigation";
+import DemoEventTracker from "@/components/DemoEventTracker";
+
+const demoLinks = [
+  { href: "/demo-readiness", label: "Readiness" },
+  { href: "/demo-fullscreen", label: "Fullscreen" },
+  { href: "/shellpage", label: "Shellpage" },
+  { href: "/demo-listing", label: "Create Listing" },
+  { href: "/demo-vault", label: "Demo Vault" },
+  { href: "/demo-admin", label: "Admin Home" },
+  { href: "/demo-admin-listings", label: "Listing Desk" },
+--- match ---
+  { href: "/demo-admin-data-tools", label: "Data Tools" },
+--- after ---
+  { href: "/demo-analytics", label: "Analytics" },
+  { href: "/demo-business-briefing", label: "Briefing" },
+  { href: "/demo-accounts", label: "Accounts" },
+];
+
+export default function DemoWorkspaceNav() {
+  const pathname = usePathname();
+
+  if (pathname === "/demo-fullscreen") {
+    return <DemoEventTracker mode="fullscreen" />;
+  }
+
+  return (
+    <>
+      <DemoEventTracker />
+
+      <nav className="fixed bottom-3 right-3 z-[9998] max-w-[calc(100vw-1.5rem)] print:hidden">
+        <details className="group rounded-2xl border border-white/15 bg-slate-950/90 p-2 text-white shadow-2xl backdrop-blur-xl open:w-[min(24rem,calc(100vw-1.5rem))]">
+          <summary className="cursor-pointer list-none rounded-xl bg-emerald-300 px-4 py-3 text-center text-xs font-black uppercase tracking-[0.18em] text-slate-950 transition active:scale-[0.98]">
+            Demo Nav
+          </summary>
+
+          <div className="mt-2 grid gap-2 rounded-xl bg-white/5 p-2">
+            <p className="px-2 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-emerald-200">
+              Navaxi Demo Workspace
+            </p>
+
+            <div className="grid grid-cols-2 gap-2">
+              {demoLinks.map((link) => {
+                const active = pathname === link.href;
+
+                return (
+                  <a
+                    key={link.href}
+                    href={link.href}
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\components\DemoWorkspaceNav.tsx
+LINE: 15
+MATCH: { href: "/demo-analytics", label: "Analytics" },
+--- before ---
+import { usePathname } from "next/navigation";
+import DemoEventTracker from "@/components/DemoEventTracker";
+
+const demoLinks = [
+  { href: "/demo-readiness", label: "Readiness" },
+  { href: "/demo-fullscreen", label: "Fullscreen" },
+  { href: "/shellpage", label: "Shellpage" },
+  { href: "/demo-listing", label: "Create Listing" },
+  { href: "/demo-vault", label: "Demo Vault" },
+  { href: "/demo-admin", label: "Admin Home" },
+  { href: "/demo-admin-listings", label: "Listing Desk" },
+  { href: "/demo-admin-data-tools", label: "Data Tools" },
+--- match ---
+  { href: "/demo-analytics", label: "Analytics" },
+--- after ---
+  { href: "/demo-business-briefing", label: "Briefing" },
+  { href: "/demo-accounts", label: "Accounts" },
+];
+
+export default function DemoWorkspaceNav() {
+  const pathname = usePathname();
+
+  if (pathname === "/demo-fullscreen") {
+    return <DemoEventTracker mode="fullscreen" />;
+  }
+
+  return (
+    <>
+      <DemoEventTracker />
+
+      <nav className="fixed bottom-3 right-3 z-[9998] max-w-[calc(100vw-1.5rem)] print:hidden">
+        <details className="group rounded-2xl border border-white/15 bg-slate-950/90 p-2 text-white shadow-2xl backdrop-blur-xl open:w-[min(24rem,calc(100vw-1.5rem))]">
+          <summary className="cursor-pointer list-none rounded-xl bg-emerald-300 px-4 py-3 text-center text-xs font-black uppercase tracking-[0.18em] text-slate-950 transition active:scale-[0.98]">
+            Demo Nav
+          </summary>
+
+          <div className="mt-2 grid gap-2 rounded-xl bg-white/5 p-2">
+            <p className="px-2 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-emerald-200">
+              Navaxi Demo Workspace
+            </p>
+
+            <div className="grid grid-cols-2 gap-2">
+              {demoLinks.map((link) => {
+                const active = pathname === link.href;
+
+                return (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    className={`rounded-xl px-3 py-2 text-center text-[11px] font-black transition ${
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\components\DemoWorkspaceNav.tsx
+LINE: 16
+MATCH: { href: "/demo-business-briefing", label: "Briefing" },
+--- before ---
+import DemoEventTracker from "@/components/DemoEventTracker";
+
+const demoLinks = [
+  { href: "/demo-readiness", label: "Readiness" },
+  { href: "/demo-fullscreen", label: "Fullscreen" },
+  { href: "/shellpage", label: "Shellpage" },
+  { href: "/demo-listing", label: "Create Listing" },
+  { href: "/demo-vault", label: "Demo Vault" },
+  { href: "/demo-admin", label: "Admin Home" },
+  { href: "/demo-admin-listings", label: "Listing Desk" },
+  { href: "/demo-admin-data-tools", label: "Data Tools" },
+  { href: "/demo-analytics", label: "Analytics" },
+--- match ---
+  { href: "/demo-business-briefing", label: "Briefing" },
+--- after ---
+  { href: "/demo-accounts", label: "Accounts" },
+];
+
+export default function DemoWorkspaceNav() {
+  const pathname = usePathname();
+
+  if (pathname === "/demo-fullscreen") {
+    return <DemoEventTracker mode="fullscreen" />;
+  }
+
+  return (
+    <>
+      <DemoEventTracker />
+
+      <nav className="fixed bottom-3 right-3 z-[9998] max-w-[calc(100vw-1.5rem)] print:hidden">
+        <details className="group rounded-2xl border border-white/15 bg-slate-950/90 p-2 text-white shadow-2xl backdrop-blur-xl open:w-[min(24rem,calc(100vw-1.5rem))]">
+          <summary className="cursor-pointer list-none rounded-xl bg-emerald-300 px-4 py-3 text-center text-xs font-black uppercase tracking-[0.18em] text-slate-950 transition active:scale-[0.98]">
+            Demo Nav
+          </summary>
+
+          <div className="mt-2 grid gap-2 rounded-xl bg-white/5 p-2">
+            <p className="px-2 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-emerald-200">
+              Navaxi Demo Workspace
+            </p>
+
+            <div className="grid grid-cols-2 gap-2">
+              {demoLinks.map((link) => {
+                const active = pathname === link.href;
+
+                return (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    className={`rounded-xl px-3 py-2 text-center text-[11px] font-black transition ${
+                      active
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\components\DemoWorkspaceNav.tsx
+LINE: 17
+MATCH: { href: "/demo-accounts", label: "Accounts" },
+--- before ---
+
+const demoLinks = [
+  { href: "/demo-readiness", label: "Readiness" },
+  { href: "/demo-fullscreen", label: "Fullscreen" },
+  { href: "/shellpage", label: "Shellpage" },
+  { href: "/demo-listing", label: "Create Listing" },
+  { href: "/demo-vault", label: "Demo Vault" },
+  { href: "/demo-admin", label: "Admin Home" },
+  { href: "/demo-admin-listings", label: "Listing Desk" },
+  { href: "/demo-admin-data-tools", label: "Data Tools" },
+  { href: "/demo-analytics", label: "Analytics" },
+  { href: "/demo-business-briefing", label: "Briefing" },
+--- match ---
+  { href: "/demo-accounts", label: "Accounts" },
+--- after ---
+];
+
+export default function DemoWorkspaceNav() {
+  const pathname = usePathname();
+
+  if (pathname === "/demo-fullscreen") {
+    return <DemoEventTracker mode="fullscreen" />;
+  }
+
+  return (
+    <>
+      <DemoEventTracker />
+
+      <nav className="fixed bottom-3 right-3 z-[9998] max-w-[calc(100vw-1.5rem)] print:hidden">
+        <details className="group rounded-2xl border border-white/15 bg-slate-950/90 p-2 text-white shadow-2xl backdrop-blur-xl open:w-[min(24rem,calc(100vw-1.5rem))]">
+          <summary className="cursor-pointer list-none rounded-xl bg-emerald-300 px-4 py-3 text-center text-xs font-black uppercase tracking-[0.18em] text-slate-950 transition active:scale-[0.98]">
+            Demo Nav
+          </summary>
+
+          <div className="mt-2 grid gap-2 rounded-xl bg-white/5 p-2">
+            <p className="px-2 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-emerald-200">
+              Navaxi Demo Workspace
+            </p>
+
+            <div className="grid grid-cols-2 gap-2">
+              {demoLinks.map((link) => {
+                const active = pathname === link.href;
+
+                return (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    className={`rounded-xl px-3 py-2 text-center text-[11px] font-black transition ${
+                      active
+                        ? "bg-emerald-300 text-slate-950"
+
+============================================================
+components\DemoWorkspaceNav.tsx :: pattern [DemoWorkspaceNav]
+============================================================
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\components\DemoWorkspaceNav.tsx
+LINE: 20
+MATCH: export default function DemoWorkspaceNav() {
+--- before ---
+  { href: "/demo-fullscreen", label: "Fullscreen" },
+  { href: "/shellpage", label: "Shellpage" },
+  { href: "/demo-listing", label: "Create Listing" },
+  { href: "/demo-vault", label: "Demo Vault" },
+  { href: "/demo-admin", label: "Admin Home" },
+  { href: "/demo-admin-listings", label: "Listing Desk" },
+  { href: "/demo-admin-data-tools", label: "Data Tools" },
+  { href: "/demo-analytics", label: "Analytics" },
+  { href: "/demo-business-briefing", label: "Briefing" },
+  { href: "/demo-accounts", label: "Accounts" },
+];
+
+--- match ---
+export default function DemoWorkspaceNav() {
+--- after ---
+  const pathname = usePathname();
+
+  if (pathname === "/demo-fullscreen") {
+    return <DemoEventTracker mode="fullscreen" />;
+  }
+
+  return (
+    <>
+      <DemoEventTracker />
+
+      <nav className="fixed bottom-3 right-3 z-[9998] max-w-[calc(100vw-1.5rem)] print:hidden">
+        <details className="group rounded-2xl border border-white/15 bg-slate-950/90 p-2 text-white shadow-2xl backdrop-blur-xl open:w-[min(24rem,calc(100vw-1.5rem))]">
+          <summary className="cursor-pointer list-none rounded-xl bg-emerald-300 px-4 py-3 text-center text-xs font-black uppercase tracking-[0.18em] text-slate-950 transition active:scale-[0.98]">
+            Demo Nav
+          </summary>
+
+          <div className="mt-2 grid gap-2 rounded-xl bg-white/5 p-2">
+            <p className="px-2 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-emerald-200">
+              Navaxi Demo Workspace
+            </p>
+
+            <div className="grid grid-cols-2 gap-2">
+              {demoLinks.map((link) => {
+                const active = pathname === link.href;
+
+                return (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    className={`rounded-xl px-3 py-2 text-center text-[11px] font-black transition ${
+                      active
+                        ? "bg-emerald-300 text-slate-950"
+                        : "bg-white/10 text-white hover:bg-white/15"
+                    }`}
+                  >
+
+============================================================
+components\DemoWorkspaceNav.tsx :: pattern [Enter Section]
+============================================================
+No matches for pattern: Enter Section
+
+============================================================
+components\DemoWorkspaceNav.tsx :: pattern [Admin Home]
+============================================================
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\components\DemoWorkspaceNav.tsx
+LINE: 12
+MATCH: { href: "/demo-admin", label: "Admin Home" },
+--- before ---
+"use client";
+
+import { usePathname } from "next/navigation";
+import DemoEventTracker from "@/components/DemoEventTracker";
+
+const demoLinks = [
+  { href: "/demo-readiness", label: "Readiness" },
+  { href: "/demo-fullscreen", label: "Fullscreen" },
+  { href: "/shellpage", label: "Shellpage" },
+  { href: "/demo-listing", label: "Create Listing" },
+  { href: "/demo-vault", label: "Demo Vault" },
+--- match ---
+  { href: "/demo-admin", label: "Admin Home" },
+--- after ---
+  { href: "/demo-admin-listings", label: "Listing Desk" },
+  { href: "/demo-admin-data-tools", label: "Data Tools" },
+  { href: "/demo-analytics", label: "Analytics" },
+  { href: "/demo-business-briefing", label: "Briefing" },
+  { href: "/demo-accounts", label: "Accounts" },
+];
+
+export default function DemoWorkspaceNav() {
+  const pathname = usePathname();
+
+  if (pathname === "/demo-fullscreen") {
+    return <DemoEventTracker mode="fullscreen" />;
+  }
+
+  return (
+    <>
+      <DemoEventTracker />
+
+      <nav className="fixed bottom-3 right-3 z-[9998] max-w-[calc(100vw-1.5rem)] print:hidden">
+        <details className="group rounded-2xl border border-white/15 bg-slate-950/90 p-2 text-white shadow-2xl backdrop-blur-xl open:w-[min(24rem,calc(100vw-1.5rem))]">
+          <summary className="cursor-pointer list-none rounded-xl bg-emerald-300 px-4 py-3 text-center text-xs font-black uppercase tracking-[0.18em] text-slate-950 transition active:scale-[0.98]">
+            Demo Nav
+          </summary>
+
+          <div className="mt-2 grid gap-2 rounded-xl bg-white/5 p-2">
+            <p className="px-2 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-emerald-200">
+              Navaxi Demo Workspace
+            </p>
+
+            <div className="grid grid-cols-2 gap-2">
+              {demoLinks.map((link) => {
+                const active = pathname === link.href;
+
+                return (
+                  <a
+
+============================================================
+components\DemoWorkspaceNav.tsx :: pattern [Data Vault]
+============================================================
+No matches for pattern: Data Vault
+
+============================================================
+components\DemoWorkspaceNav.tsx :: pattern [Create Listing]
+============================================================
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\components\DemoWorkspaceNav.tsx
+LINE: 10
+MATCH: { href: "/demo-listing", label: "Create Listing" },
+--- before ---
+"use client";
+
+import { usePathname } from "next/navigation";
+import DemoEventTracker from "@/components/DemoEventTracker";
+
+const demoLinks = [
+  { href: "/demo-readiness", label: "Readiness" },
+  { href: "/demo-fullscreen", label: "Fullscreen" },
+  { href: "/shellpage", label: "Shellpage" },
+--- match ---
+  { href: "/demo-listing", label: "Create Listing" },
+--- after ---
+  { href: "/demo-vault", label: "Demo Vault" },
+  { href: "/demo-admin", label: "Admin Home" },
+  { href: "/demo-admin-listings", label: "Listing Desk" },
+  { href: "/demo-admin-data-tools", label: "Data Tools" },
+  { href: "/demo-analytics", label: "Analytics" },
+  { href: "/demo-business-briefing", label: "Briefing" },
+  { href: "/demo-accounts", label: "Accounts" },
+];
+
+export default function DemoWorkspaceNav() {
+  const pathname = usePathname();
+
+  if (pathname === "/demo-fullscreen") {
+    return <DemoEventTracker mode="fullscreen" />;
+  }
+
+  return (
+    <>
+      <DemoEventTracker />
+
+      <nav className="fixed bottom-3 right-3 z-[9998] max-w-[calc(100vw-1.5rem)] print:hidden">
+        <details className="group rounded-2xl border border-white/15 bg-slate-950/90 p-2 text-white shadow-2xl backdrop-blur-xl open:w-[min(24rem,calc(100vw-1.5rem))]">
+          <summary className="cursor-pointer list-none rounded-xl bg-emerald-300 px-4 py-3 text-center text-xs font-black uppercase tracking-[0.18em] text-slate-950 transition active:scale-[0.98]">
+            Demo Nav
+          </summary>
+
+          <div className="mt-2 grid gap-2 rounded-xl bg-white/5 p-2">
+            <p className="px-2 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-emerald-200">
+              Navaxi Demo Workspace
+            </p>
+
+            <div className="grid grid-cols-2 gap-2">
+              {demoLinks.map((link) => {
+                const active = pathname === link.href;
+
+
+============================================================
+components\DemoWorkspaceNav.tsx :: pattern [Readiness Gate]
+============================================================
+No matches for pattern: Readiness Gate

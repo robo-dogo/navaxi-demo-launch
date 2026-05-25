@@ -1,0 +1,7 @@
+Patch: copy app/page shell behavior to listing shell
+Time: 05/10/2026 09:26:42
+Backup: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\debug-output\backup-copy-app-shell-to-listing-v2-20260510-092642
+
+Restored PublicAIShell from previous v1 backup:
+C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\debug-output\backup-shell-standardization-v1-20260510-083744\PublicAIShell.tsx
+

@@ -1,0 +1,112 @@
+﻿
+> app\admin\services\page.tsx:1:import Link from "next/link";
+> app\admin\services\page.tsx:2:import { businessServices } from 
+"@/data/adminExpansion";
+  app\admin\services\page.tsx:3:
+> app\admin\services\page.tsx:4:const statusClasses = {
+  app\admin\services\page.tsx:5:  Active: "bg-green-100 text-green-700 
+border-green-200",
+  app\admin\services\page.tsx:6:  Draft: "bg-yellow-100 
+text-yellow-700 border-yellow-200",
+  app\admin\services\page.tsx:8:};
+  app\admin\services\page.tsx:9:
+> app\admin\services\page.tsx:10:export default function 
+AdminServicesPage() {
+> app\admin\services\page.tsx:11:  return (
+  app\admin\services\page.tsx:12:    <main className="min-h-screen 
+bg-gray-50 px-4 py-8 text-gray-900">
+  app\admin\services\page.tsx:13:      <div className="mx-auto 
+max-w-6xl">
+  app\admin\services\page.tsx:15:          <div>
+  app\admin\services\page.tsx:16:            <p className="text-sm 
+font-semibold text-blue-600">Admin Module</p>
+> app\admin\services\page.tsx:17:            <h1 className="text-3xl 
+font-bold">Services</h1>
+  app\admin\services\page.tsx:18:            <p className="mt-2 
+max-w-3xl text-sm text-gray-600">
+> app\admin\services\page.tsx:19:              Add and manage services 
+that extend the StayFinder business
+  app\admin\services\page.tsx:20:              without changing the 
+website identity.
+  app\admin\services\page.tsx:21:            </p>
+  app\admin\services\page.tsx:22:          </div>
+  app\admin\services\page.tsx:23:
+> app\admin\services\page.tsx:24:          <Link
+  app\admin\services\page.tsx:25:            href="/admin/modules"
+  app\admin\services\page.tsx:26:            className="rounded-xl 
+border bg-white px-4 py-2 text-sm font-semibold shadow-sm 
+hover:bg-gray-100"
+  app\admin\services\page.tsx:27:          >
+  app\admin\services\page.tsx:28:            Back to Modules
+> app\admin\services\page.tsx:29:          </Link>
+  app\admin\services\page.tsx:30:        </div>
+  app\admin\services\page.tsx:31:
+  app\admin\services\page.tsx:35:          </h2>
+  app\admin\services\page.tsx:36:          <p className="mt-2 text-sm 
+text-blue-800">
+> app\admin\services\page.tsx:37:            The owner can add useful 
+property-related or collaborative services.
+  app\admin\services\page.tsx:38:            The owner cannot turn 
+StayFinder into a different brand or unrelated
+  app\admin\services\page.tsx:39:            marketplace from this 
+panel.
+  app\admin\services\page.tsx:42:
+  app\admin\services\page.tsx:43:        <section className="grid 
+gap-4 md:grid-cols-2">
+> app\admin\services\page.tsx:44:          
+{businessServices.map((service) => (
+  app\admin\services\page.tsx:45:            <article
+> app\admin\services\page.tsx:46:              key={service.name}
+  app\admin\services\page.tsx:47:              className="rounded-2xl 
+border bg-white p-5 shadow-sm"
+  app\admin\services\page.tsx:48:            >
+  app\admin\services\page.tsx:50:                <div>
+  app\admin\services\page.tsx:51:                  <p 
+className="text-sm font-semibold text-gray-500">
+> app\admin\services\page.tsx:52:                    {service.category}
+  app\admin\services\page.tsx:53:                  </p>
+> app\admin\services\page.tsx:54:                  <h2 className="mt-1 
+text-xl font-bold">{service.name}</h2>
+  app\admin\services\page.tsx:55:                  <p className="mt-2 
+text-sm text-gray-600">
+> app\admin\services\page.tsx:56:                    
+{service.description}
+  app\admin\services\page.tsx:57:                  </p>
+  app\admin\services\page.tsx:58:                </div>
+  app\admin\services\page.tsx:60:                <span
+  app\admin\services\page.tsx:61:                  
+className={`rounded-full border px-3 py-1 text-xs font-bold ${
+> app\admin\services\page.tsx:62:                    
+statusClasses[service.status]
+  app\admin\services\page.tsx:63:                  }`}
+  app\admin\services\page.tsx:64:                >
+> app\admin\services\page.tsx:65:                  {service.status}
+  app\admin\services\page.tsx:66:                </span>
+  app\admin\services\page.tsx:67:              </div>
+  app\admin\services\page.tsx:70:                <p className="text-sm 
+font-semibold">Owner Controls</p>
+  app\admin\services\page.tsx:71:                <p className="mt-1 
+text-sm text-gray-600">
+> app\admin\services\page.tsx:72:                  
+{service.ownerControl}
+  app\admin\services\page.tsx:73:                </p>
+  app\admin\services\page.tsx:74:              </div>
+  app\admin\services\page.tsx:77:                <div>
+  app\admin\services\page.tsx:78:                  <p 
+className="text-xs text-gray-500">Leads</p>
+> app\admin\services\page.tsx:79:                  <p 
+className="text-2xl font-bold">{service.leads}</p>
+  app\admin\services\page.tsx:80:                </div>
+  app\admin\services\page.tsx:81:
+> app\admin\services\page.tsx:82:                <Link
+> app\admin\services\page.tsx:83:                  href={service.route}
+  app\admin\services\page.tsx:84:                  
+className="rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold 
+text-white hover:bg-blue-700"
+  app\admin\services\page.tsx:85:                >
+  app\admin\services\page.tsx:86:                  Manage
+> app\admin\services\page.tsx:87:                </Link>
+  app\admin\services\page.tsx:88:              </div>
+  app\admin\services\page.tsx:89:            </article>
+
+

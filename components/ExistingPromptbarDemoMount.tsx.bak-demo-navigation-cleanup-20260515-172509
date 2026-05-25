@@ -1,0 +1,61 @@
+﻿"use client";
+
+import { usePathname } from "next/navigation";
+import PublicAIShell from "@/components/PublicAIShell";
+
+const visibleRoutes = [
+  "/",
+  "/create-account",
+  "/demo-accounts",
+  "/demo-listing",
+  "/list-property",
+  "/build-project",
+  "/support",
+  "/demo-readiness",
+  "/demo-vault",
+  "/consultant-workspace",
+  "/demo-edit-listing",
+  "/contact",
+];
+
+const protectedRoutes = [
+  "/shellpage",
+  "/demo-fullscreen",
+  "/admin",
+  "/demo-admin",
+  "/demo-admin-data-tools",
+  "/demo-analytics",
+  "/properties",
+  "/property",
+  "/basic-view",
+  "/api",
+];
+
+function matchesRoute(pathname: string, route: string) {
+  if (route === "/") return pathname === "/";
+  return pathname === route || pathname.startsWith(`${route}/`);
+}
+
+function shouldShowPromptbar(pathname: string) {
+  const protectedMatch = protectedRoutes.some((route) => matchesRoute(pathname, route));
+  if (protectedMatch) return false;
+
+  return visibleRoutes.some((route) => matchesRoute(pathname, route));
+}
+
+export default function ExistingPromptbarDemoMount() {
+  const pathname = usePathname() || "/";
+
+  if (!shouldShowPromptbar(pathname)) return null;
+
+  return (
+    <div className="navaxi-existing-promptbar-demo-mount">
+      <PublicAIShell
+        placeholder="Search listings: 2BHK in Sakchi, rent under 20000, land in Mango..."
+      />
+    </div>
+  );
+}
+
+
+

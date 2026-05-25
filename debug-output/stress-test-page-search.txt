@@ -1,0 +1,532 @@
+﻿
+  app\admin\stress-test\page.tsx:1:"use client";
+  app\admin\stress-test\page.tsx:2:
+> app\admin\stress-test\page.tsx:3:import Link from "next/link";
+> app\admin\stress-test\page.tsx:4:import { useEffect, useState } from 
+"react";
+  app\admin\stress-test\page.tsx:5:
+> app\admin\stress-test\page.tsx:6:type FieldType = "text" | "number" 
+| "boolean" | "select" | "textarea";
+  app\admin\stress-test\page.tsx:7:
+> app\admin\stress-test\page.tsx:8:type PropertyField = {
+  app\admin\stress-test\page.tsx:9:  key: string;
+  app\admin\stress-test\page.tsx:10:  label: string;
+  app\admin\stress-test\page.tsx:11:  icon: string;
+> app\admin\stress-test\page.tsx:12:  type: FieldType;
+  app\admin\stress-test\page.tsx:13:  visible: boolean;
+  app\admin\stress-test\page.tsx:14:  core: boolean;
+  app\admin\stress-test\page.tsx:15:};
+  app\admin\stress-test\page.tsx:16:
+> app\admin\stress-test\page.tsx:17:type StressProperty = {
+  app\admin\stress-test\page.tsx:18:  id: string;
+  app\admin\stress-test\page.tsx:19:  title: string;
+  app\admin\stress-test\page.tsx:22:  price: string;
+  app\admin\stress-test\page.tsx:23:  type: string;
+> app\admin\stress-test\page.tsx:24:  status: string;
+  app\admin\stress-test\page.tsx:25:  image: string;
+  app\admin\stress-test\page.tsx:26:  area: string;
+  app\admin\stress-test\page.tsx:36:};
+  app\admin\stress-test\page.tsx:37:
+> app\admin\stress-test\page.tsx:38:const STRESS_PROPERTIES_KEY = 
+"stayfinder_stress_test_properties";
+> app\admin\stress-test\page.tsx:39:const FIELD_SETTINGS_KEY = 
+"stayfinder_property_fields";
+> app\admin\stress-test\page.tsx:40:const FIELD_BACKUP_KEY = 
+"stayfinder_backup_property_fields_before_stress";
+  app\admin\stress-test\page.tsx:41:
+> app\admin\stress-test\page.tsx:42:const stressFieldSettings: 
+PropertyField[] = [
+  app\admin\stress-test\page.tsx:43:  {
+  app\admin\stress-test\page.tsx:44:    key: "bedrooms",
+  app\admin\stress-test\page.tsx:83:  {
+  app\admin\stress-test\page.tsx:84:    key: "balcony",
+> app\admin\stress-test\page.tsx:85:    label: "Balcony Hidden Test",
+  app\admin\stress-test\page.tsx:86:    icon: "🌅",
+  app\admin\stress-test\page.tsx:87:    type: "number",
+  app\admin\stress-test\page.tsx:106:  },
+  app\admin\stress-test\page.tsx:107:  {
+> app\admin\stress-test\page.tsx:108:    key: "status",
+> app\admin\stress-test\page.tsx:109:    label: "Status Hidden Test",
+  app\admin\stress-test\page.tsx:110:    icon: "✅",
+  app\admin\stress-test\page.tsx:111:    type: "text",
+  app\admin\stress-test\page.tsx:146:  },
+  app\admin\stress-test\page.tsx:147:  {
+> app\admin\stress-test\page.tsx:148:    key: "propertyAge",
+> app\admin\stress-test\page.tsx:149:    label: "Property Age",
+  app\admin\stress-test\page.tsx:150:    icon: "🕰️",
+  app\admin\stress-test\page.tsx:151:    type: "text",
+  app\admin\stress-test\page.tsx:235:  {
+  app\admin\stress-test\page.tsx:236:    key: "ownerNote",
+> app\admin\stress-test\page.tsx:237:    label: "Owner Note Hidden 
+Test",
+  app\admin\stress-test\page.tsx:238:    icon: "🙈",
+  app\admin\stress-test\page.tsx:239:    type: "textarea",
+  app\admin\stress-test\page.tsx:243:];
+  app\admin\stress-test\page.tsx:244:
+> app\admin\stress-test\page.tsx:245:const stressProperties: 
+StressProperty[] = [
+  app\admin\stress-test\page.tsx:246:  {
+> app\admin\stress-test\page.tsx:247:    id: "stress-001",
+> app\admin\stress-test\page.tsx:248:    title: "Stress Test Full 
+Feature Apartment",
+  app\admin\stress-test\page.tsx:249:    location: "Panaji, Goa",
+  app\admin\stress-test\page.tsx:250:    city: "Panaji",
+  app\admin\stress-test\page.tsx:251:    price: "₹42,000/month",
+  app\admin\stress-test\page.tsx:252:    type: "Flat",
+> app\admin\stress-test\page.tsx:253:    status: "Available",
+> app\admin\stress-test\page.tsx:254:    image: "/property1.jpg",
+  app\admin\stress-test\page.tsx:255:    area: "1450 sq.ft",
+  app\admin\stress-test\page.tsx:256:    bedrooms: 3,
+  app\admin\stress-test\page.tsx:261:    terraceArea: 1,
+  app\admin\stress-test\page.tsx:262:    description:
+> app\admin\stress-test\page.tsx:263:      "Full-feature stress test 
+property with almost every available field filled.",
+  app\admin\stress-test\page.tsx:264:    parking: "Covered parking",
+  app\admin\stress-test\page.tsx:265:    furnishing: "Fully furnished",
+  app\admin\stress-test\page.tsx:266:    floor: "4th floor",
+  app\admin\stress-test\page.tsx:267:    facing: "East facing",
+> app\admin\stress-test\page.tsx:268:    propertyAge: "3 years",
+  app\admin\stress-test\page.tsx:269:    petFriendly: true,
+  app\admin\stress-test\page.tsx:270:    waterSupply: "24/7 municipal 
++ borewell",
+  app\admin\stress-test\page.tsx:281:      occupancyCertificate: true,
+  app\admin\stress-test\page.tsx:282:    },
+> app\admin\stress-test\page.tsx:283:    ownerNote: "This should stay 
+hidden if field settings are respected.",
+  app\admin\stress-test\page.tsx:284:  },
+  app\admin\stress-test\page.tsx:285:  {
+> app\admin\stress-test\page.tsx:286:    id: "stress-002",
+> app\admin\stress-test\page.tsx:287:    title: "Stress Test Minimal 
+Listing",
+  app\admin\stress-test\page.tsx:288:    location: "Margao, Goa",
+  app\admin\stress-test\page.tsx:289:    city: "Margao",
+  app\admin\stress-test\page.tsx:290:    price: "",
+  app\admin\stress-test\page.tsx:291:    type: "Room",
+> app\admin\stress-test\page.tsx:292:    status: "Draft",
+> app\admin\stress-test\page.tsx:293:    image: "/property2.jpg",
+  app\admin\stress-test\page.tsx:294:    area: "",
+  app\admin\stress-test\page.tsx:295:    bedrooms: 0,
+  app\admin\stress-test\page.tsx:300:    terraceArea: 0,
+  app\admin\stress-test\page.tsx:301:    description:
+> app\admin\stress-test\page.tsx:302:      "Minimal property. This 
+tests empty values and Not specified fallbacks.",
+  app\admin\stress-test\page.tsx:303:    parking: "",
+  app\admin\stress-test\page.tsx:304:    furnishing: "",
+  app\admin\stress-test\page.tsx:309:  },
+  app\admin\stress-test\page.tsx:310:  {
+> app\admin\stress-test\page.tsx:311:    id: "stress-003",
+> app\admin\stress-test\page.tsx:312:    title: "Stress Test Land 
+Plot",
+> app\admin\stress-test\page.tsx:313:    location: "Mapusa, Goa",
+> app\admin\stress-test\page.tsx:314:    city: "Mapusa",
+  app\admin\stress-test\page.tsx:315:    price: "₹85,00,000",
+  app\admin\stress-test\page.tsx:316:    type: "Land",
+> app\admin\stress-test\page.tsx:317:    status: "For Sale",
+> app\admin\stress-test\page.tsx:318:    image: "/property3.jpg",
+  app\admin\stress-test\page.tsx:319:    area: "6000 sq.ft",
+  app\admin\stress-test\page.tsx:320:    bedrooms: 0,
+  app\admin\stress-test\page.tsx:325:    terraceArea: 0,
+  app\admin\stress-test\page.tsx:326:    description:
+> app\admin\stress-test\page.tsx:327:      "Land listing with 
+property-specific values. Tests non-apartment data.",
+  app\admin\stress-test\page.tsx:328:    facing: "North-East",
+  app\admin\stress-test\page.tsx:329:    waterSupply: "Nearby 
+connection available",
+  app\admin\stress-test\page.tsx:334:  },
+  app\admin\stress-test\page.tsx:335:  {
+> app\admin\stress-test\page.tsx:336:    id: "stress-004",
+> app\admin\stress-test\page.tsx:337:    title: "Stress Test Office 
+Space",
+  app\admin\stress-test\page.tsx:338:    location: "Vasco, Goa",
+  app\admin\stress-test\page.tsx:339:    city: "Vasco",
+  app\admin\stress-test\page.tsx:340:    price: "₹65,000/month",
+  app\admin\stress-test\page.tsx:341:    type: "Office",
+> app\admin\stress-test\page.tsx:342:    status: "Available",
+> app\admin\stress-test\page.tsx:343:    image: "/property4.jpg",
+  app\admin\stress-test\page.tsx:344:    area: "2200 sq.ft",
+  app\admin\stress-test\page.tsx:345:    bedrooms: 0,
+  app\admin\stress-test\page.tsx:350:    terraceArea: 1,
+  app\admin\stress-test\page.tsx:351:    description:
+> app\admin\stress-test\page.tsx:352:      "Office listing to test 
+business-style fields inside the same detail page.",
+  app\admin\stress-test\page.tsx:353:    parking: "6 car parks",
+  app\admin\stress-test\page.tsx:354:    furnishing: "Semi furnished",
+  app\admin\stress-test\page.tsx:361:  },
+  app\admin\stress-test\page.tsx:362:  {
+> app\admin\stress-test\page.tsx:363:    id: "stress-005",
+> app\admin\stress-test\page.tsx:364:    title: "Stress Test PG 
+Listing",
+  app\admin\stress-test\page.tsx:365:    location: "Porvorim, Goa",
+  app\admin\stress-test\page.tsx:366:    city: "Porvorim",
+  app\admin\stress-test\page.tsx:367:    price: "₹9,500/month",
+  app\admin\stress-test\page.tsx:368:    type: "PG",
+> app\admin\stress-test\page.tsx:369:    status: "Available",
+> app\admin\stress-test\page.tsx:370:    image: "/property5.jpg",
+  app\admin\stress-test\page.tsx:371:    area: "Shared room",
+  app\admin\stress-test\page.tsx:372:    bedrooms: 1,
+  app\admin\stress-test\page.tsx:377:    terraceArea: 0,
+  app\admin\stress-test\page.tsx:378:    description:
+> app\admin\stress-test\page.tsx:379:      "PG-style listing. Tests 
+shared-living data and boolean fields.",
+  app\admin\stress-test\page.tsx:380:    furnishing: "Bed + cupboard",
+  app\admin\stress-test\page.tsx:381:    petFriendly: false,
+  app\admin\stress-test\page.tsx:389:];
+  app\admin\stress-test\page.tsx:390:
+> app\admin\stress-test\page.tsx:391:type Status = {
+> app\admin\stress-test\page.tsx:392:  stressPropertyCount: number;
+> app\admin\stress-test\page.tsx:393:  fieldSettingsActive: boolean;
+  app\admin\stress-test\page.tsx:394:  backupAvailable: boolean;
+  app\admin\stress-test\page.tsx:395:};
+  app\admin\stress-test\page.tsx:396:
+> app\admin\stress-test\page.tsx:397:function readStatus(): Status {
+> app\admin\stress-test\page.tsx:398:  const storedProperties = 
+localStorage.getItem(STRESS_PROPERTIES_KEY);
+> app\admin\stress-test\page.tsx:399:  const storedFields = 
+localStorage.getItem(FIELD_SETTINGS_KEY);
+> app\admin\stress-test\page.tsx:400:  const backupFields = 
+localStorage.getItem(FIELD_BACKUP_KEY);
+  app\admin\stress-test\page.tsx:401:
+  app\admin\stress-test\page.tsx:402:  let count = 0;
+  app\admin\stress-test\page.tsx:403:
+> app\admin\stress-test\page.tsx:404:  if (storedProperties) {
+  app\admin\stress-test\page.tsx:405:    try {
+> app\admin\stress-test\page.tsx:406:      const parsed = 
+JSON.parse(storedProperties);
+  app\admin\stress-test\page.tsx:407:
+  app\admin\stress-test\page.tsx:408:      if (Array.isArray(parsed)) {
+  app\admin\stress-test\page.tsx:414:  }
+  app\admin\stress-test\page.tsx:415:
+> app\admin\stress-test\page.tsx:416:  return {
+> app\admin\stress-test\page.tsx:417:    stressPropertyCount: count,
+> app\admin\stress-test\page.tsx:418:    fieldSettingsActive: 
+Boolean(storedFields),
+> app\admin\stress-test\page.tsx:419:    backupAvailable: 
+Boolean(backupFields),
+  app\admin\stress-test\page.tsx:420:  };
+  app\admin\stress-test\page.tsx:421:}
+  app\admin\stress-test\page.tsx:422:
+> app\admin\stress-test\page.tsx:423:export default function 
+AdminStressTestPage() {
+> app\admin\stress-test\page.tsx:424:  const [status, setStatus] = 
+useState<Status>({
+> app\admin\stress-test\page.tsx:425:    stressPropertyCount: 0,
+> app\admin\stress-test\page.tsx:426:    fieldSettingsActive: false,
+  app\admin\stress-test\page.tsx:427:    backupAvailable: false,
+  app\admin\stress-test\page.tsx:428:  });
+  app\admin\stress-test\page.tsx:429:
+  app\admin\stress-test\page.tsx:430:  useEffect(() => {
+> app\admin\stress-test\page.tsx:431:    setStatus(readStatus());
+  app\admin\stress-test\page.tsx:432:  }, []);
+  app\admin\stress-test\page.tsx:433:
+> app\admin\stress-test\page.tsx:434:  function refreshStatus() {
+> app\admin\stress-test\page.tsx:435:    setStatus(readStatus());
+  app\admin\stress-test\page.tsx:436:  }
+  app\admin\stress-test\page.tsx:437:
+> app\admin\stress-test\page.tsx:438:  function seedStressProperties() 
+{
+  app\admin\stress-test\page.tsx:439:    localStorage.setItem(
+> app\admin\stress-test\page.tsx:440:      STRESS_PROPERTIES_KEY,
+> app\admin\stress-test\page.tsx:441:      
+JSON.stringify(stressProperties)
+  app\admin\stress-test\page.tsx:442:    );
+  app\admin\stress-test\page.tsx:443:
+> app\admin\stress-test\page.tsx:444:    refreshStatus();
+> app\admin\stress-test\page.tsx:445:    alert("Stress test properties 
+added.");
+  app\admin\stress-test\page.tsx:446:  }
+  app\admin\stress-test\page.tsx:447:
+> app\admin\stress-test\page.tsx:448:  function 
+clearStressProperties() {
+> app\admin\stress-test\page.tsx:449:    
+localStorage.removeItem(STRESS_PROPERTIES_KEY);
+  app\admin\stress-test\page.tsx:450:
+> app\admin\stress-test\page.tsx:451:    refreshStatus();
+> app\admin\stress-test\page.tsx:452:    alert("Stress test properties 
+cleared.");
+  app\admin\stress-test\page.tsx:453:  }
+  app\admin\stress-test\page.tsx:454:
+> app\admin\stress-test\page.tsx:455:  function 
+seedStressFieldSettings() {
+> app\admin\stress-test\page.tsx:456:    const existingBackup = 
+localStorage.getItem(FIELD_BACKUP_KEY);
+> app\admin\stress-test\page.tsx:457:    const currentFields = 
+localStorage.getItem(FIELD_SETTINGS_KEY);
+  app\admin\stress-test\page.tsx:458:
+  app\admin\stress-test\page.tsx:459:    if (!existingBackup) {
+  app\admin\stress-test\page.tsx:460:      localStorage.setItem(
+> app\admin\stress-test\page.tsx:461:        FIELD_BACKUP_KEY,
+  app\admin\stress-test\page.tsx:462:        JSON.stringify({
+> app\admin\stress-test\page.tsx:463:          existed: 
+Boolean(currentFields),
+> app\admin\stress-test\page.tsx:464:          value: currentFields,
+  app\admin\stress-test\page.tsx:465:        })
+  app\admin\stress-test\page.tsx:466:      );
+  app\admin\stress-test\page.tsx:468:
+  app\admin\stress-test\page.tsx:469:    localStorage.setItem(
+> app\admin\stress-test\page.tsx:470:      FIELD_SETTINGS_KEY,
+> app\admin\stress-test\page.tsx:471:      
+JSON.stringify(stressFieldSettings)
+  app\admin\stress-test\page.tsx:472:    );
+  app\admin\stress-test\page.tsx:473:
+> app\admin\stress-test\page.tsx:474:    refreshStatus();
+> app\admin\stress-test\page.tsx:475:    alert("Stress field settings 
+applied. Existing settings were backed up.");
+  app\admin\stress-test\page.tsx:476:  }
+  app\admin\stress-test\page.tsx:477:
+> app\admin\stress-test\page.tsx:478:  function restoreFieldSettings() 
+{
+> app\admin\stress-test\page.tsx:479:    const backup = 
+localStorage.getItem(FIELD_BACKUP_KEY);
+  app\admin\stress-test\page.tsx:480:
+  app\admin\stress-test\page.tsx:481:    if (!backup) {
+> app\admin\stress-test\page.tsx:482:      alert("No field settings 
+backup found.");
+> app\admin\stress-test\page.tsx:483:      return;
+  app\admin\stress-test\page.tsx:484:    }
+  app\admin\stress-test\page.tsx:485:
+  app\admin\stress-test\page.tsx:488:
+  app\admin\stress-test\page.tsx:489:      if (parsed.existed && 
+parsed.value) {
+> app\admin\stress-test\page.tsx:490:        
+localStorage.setItem(FIELD_SETTINGS_KEY, parsed.value);
+  app\admin\stress-test\page.tsx:491:      } else {
+> app\admin\stress-test\page.tsx:492:        
+localStorage.removeItem(FIELD_SETTINGS_KEY);
+  app\admin\stress-test\page.tsx:493:      }
+  app\admin\stress-test\page.tsx:494:
+> app\admin\stress-test\page.tsx:495:      
+localStorage.removeItem(FIELD_BACKUP_KEY);
+  app\admin\stress-test\page.tsx:496:
+> app\admin\stress-test\page.tsx:497:      refreshStatus();
+> app\admin\stress-test\page.tsx:498:      alert("Original field 
+settings restored.");
+  app\admin\stress-test\page.tsx:499:    } catch {
+> app\admin\stress-test\page.tsx:500:      alert("Backup was damaged. 
+Could not restore field settings.");
+  app\admin\stress-test\page.tsx:501:    }
+  app\admin\stress-test\page.tsx:502:  }
+  app\admin\stress-test\page.tsx:503:
+> app\admin\stress-test\page.tsx:504:  function fullCleanStressTest() {
+> app\admin\stress-test\page.tsx:505:    
+localStorage.removeItem(STRESS_PROPERTIES_KEY);
+  app\admin\stress-test\page.tsx:506:
+> app\admin\stress-test\page.tsx:507:    const backup = 
+localStorage.getItem(FIELD_BACKUP_KEY);
+  app\admin\stress-test\page.tsx:508:
+  app\admin\stress-test\page.tsx:509:    if (backup) {
+  app\admin\stress-test\page.tsx:512:
+  app\admin\stress-test\page.tsx:513:        if (parsed.existed && 
+parsed.value) {
+> app\admin\stress-test\page.tsx:514:          
+localStorage.setItem(FIELD_SETTINGS_KEY, parsed.value);
+  app\admin\stress-test\page.tsx:515:        } else {
+> app\admin\stress-test\page.tsx:516:          
+localStorage.removeItem(FIELD_SETTINGS_KEY);
+  app\admin\stress-test\page.tsx:517:        }
+  app\admin\stress-test\page.tsx:518:
+> app\admin\stress-test\page.tsx:519:        
+localStorage.removeItem(FIELD_BACKUP_KEY);
+  app\admin\stress-test\page.tsx:520:      } catch {
+> app\admin\stress-test\page.tsx:521:        
+localStorage.removeItem(FIELD_BACKUP_KEY);
+  app\admin\stress-test\page.tsx:522:      }
+  app\admin\stress-test\page.tsx:523:    }
+  app\admin\stress-test\page.tsx:524:
+> app\admin\stress-test\page.tsx:525:    refreshStatus();
+> app\admin\stress-test\page.tsx:526:    alert("Stress test cleaned 
+up.");
+  app\admin\stress-test\page.tsx:527:  }
+  app\admin\stress-test\page.tsx:528:
+> app\admin\stress-test\page.tsx:529:  return (
+  app\admin\stress-test\page.tsx:530:    <main className="min-h-screen 
+bg-slate-100 px-6 py-28">
+  app\admin\stress-test\page.tsx:531:      <section className="mx-auto 
+max-w-6xl">
+  app\admin\stress-test\page.tsx:532:        <div className="mb-8">
+> app\admin\stress-test\page.tsx:533:          <Link
+> app\admin\stress-test\page.tsx:534:            href="/admin"
+  app\admin\stress-test\page.tsx:535:            className="mb-3 
+inline-block text-sm font-semibold text-slate-600 hover:text-slate-950"
+  app\admin\stress-test\page.tsx:536:          >
+> app\admin\stress-test\page.tsx:537:            ← Back to Admin
+> app\admin\stress-test\page.tsx:538:          </Link>
+  app\admin\stress-test\page.tsx:539:
+  app\admin\stress-test\page.tsx:540:          <h1 className="text-3xl 
+font-bold text-slate-900">
+> app\admin\stress-test\page.tsx:541:            StayFinder Stress Test
+  app\admin\stress-test\page.tsx:542:          </h1>
+  app\admin\stress-test\page.tsx:543:
+  app\admin\stress-test\page.tsx:544:          <p className="mt-2 
+max-w-3xl text-slate-600">
+> app\admin\stress-test\page.tsx:545:            This page creates 
+test listings and test field settings to check the
+> app\admin\stress-test\page.tsx:546:            property detail page, 
+hidden fields, custom fields, boolean values,
+  app\admin\stress-test\page.tsx:547:            empty values, arrays, 
+and object values.
+  app\admin\stress-test\page.tsx:548:          </p>
+  app\admin\stress-test\page.tsx:555:            <div className="mt-5 
+space-y-3">
+  app\admin\stress-test\page.tsx:556:              <button
+> app\admin\stress-test\page.tsx:557:                
+onClick={seedStressProperties}
+  app\admin\stress-test\page.tsx:558:                className="w-full 
+rounded-xl bg-green-600 px-5 py-3 font-bold text-white 
+hover:bg-green-700"
+  app\admin\stress-test\page.tsx:559:              >
+> app\admin\stress-test\page.tsx:560:                1. Add Stress 
+Test Properties
+  app\admin\stress-test\page.tsx:561:              </button>
+  app\admin\stress-test\page.tsx:562:
+  app\admin\stress-test\page.tsx:563:              <button
+> app\admin\stress-test\page.tsx:564:                
+onClick={seedStressFieldSettings}
+  app\admin\stress-test\page.tsx:565:                className="w-full 
+rounded-xl bg-blue-600 px-5 py-3 font-bold text-white 
+hover:bg-blue-700"
+  app\admin\stress-test\page.tsx:566:              >
+> app\admin\stress-test\page.tsx:567:                2. Apply Stress 
+Field Settings
+  app\admin\stress-test\page.tsx:568:              </button>
+  app\admin\stress-test\page.tsx:569:
+  app\admin\stress-test\page.tsx:570:              <button
+> app\admin\stress-test\page.tsx:571:                
+onClick={restoreFieldSettings}
+  app\admin\stress-test\page.tsx:572:                className="w-full 
+rounded-xl bg-amber-500 px-5 py-3 font-bold text-white 
+hover:bg-amber-600"
+  app\admin\stress-test\page.tsx:573:              >
+> app\admin\stress-test\page.tsx:574:                Restore Original 
+Field Settings
+  app\admin\stress-test\page.tsx:575:              </button>
+  app\admin\stress-test\page.tsx:576:
+  app\admin\stress-test\page.tsx:577:              <button
+> app\admin\stress-test\page.tsx:578:                
+onClick={clearStressProperties}
+  app\admin\stress-test\page.tsx:579:                className="w-full 
+rounded-xl bg-red-600 px-5 py-3 font-bold text-white hover:bg-red-700"
+  app\admin\stress-test\page.tsx:580:              >
+> app\admin\stress-test\page.tsx:581:                Clear Stress Test 
+Properties
+  app\admin\stress-test\page.tsx:582:              </button>
+  app\admin\stress-test\page.tsx:583:
+  app\admin\stress-test\page.tsx:584:              <button
+> app\admin\stress-test\page.tsx:585:                
+onClick={fullCleanStressTest}
+  app\admin\stress-test\page.tsx:586:                className="w-full 
+rounded-xl border border-slate-300 bg-white px-5 py-3 font-bold 
+text-slate-800 hover:bg-slate-50"
+  app\admin\stress-test\page.tsx:587:              >
+> app\admin\stress-test\page.tsx:588:                Full Clean Stress 
+Test
+  app\admin\stress-test\page.tsx:589:              </button>
+  app\admin\stress-test\page.tsx:590:            </div>
+  app\admin\stress-test\page.tsx:592:
+  app\admin\stress-test\page.tsx:593:          <section 
+className="rounded-2xl bg-white p-5 shadow">
+> app\admin\stress-test\page.tsx:594:            <h2 
+className="text-xl font-bold text-slate-900">Current Status</h2>
+  app\admin\stress-test\page.tsx:595:
+  app\admin\stress-test\page.tsx:596:            <div className="mt-5 
+space-y-3">
+  app\admin\stress-test\page.tsx:597:              <div 
+className="rounded-xl bg-slate-100 p-4">
+  app\admin\stress-test\page.tsx:598:                <p 
+className="text-sm text-slate-500">
+> app\admin\stress-test\page.tsx:599:                  Stress test 
+properties
+  app\admin\stress-test\page.tsx:600:                </p>
+  app\admin\stress-test\page.tsx:601:                <p 
+className="text-2xl font-bold text-slate-900">
+> app\admin\stress-test\page.tsx:602:                  
+{status.stressPropertyCount}
+  app\admin\stress-test\page.tsx:603:                </p>
+  app\admin\stress-test\page.tsx:604:              </div>
+  app\admin\stress-test\page.tsx:605:
+  app\admin\stress-test\page.tsx:606:              <div 
+className="rounded-xl bg-slate-100 p-4">
+> app\admin\stress-test\page.tsx:607:                <p 
+className="text-sm text-slate-500">Field settings active</p>
+  app\admin\stress-test\page.tsx:608:                <p 
+className="text-2xl font-bold text-slate-900">
+> app\admin\stress-test\page.tsx:609:                  
+{status.fieldSettingsActive ? "Yes" : "No"}
+  app\admin\stress-test\page.tsx:610:                </p>
+  app\admin\stress-test\page.tsx:611:              </div>
+  app\admin\stress-test\page.tsx:614:                <p 
+className="text-sm text-slate-500">Backup available</p>
+  app\admin\stress-test\page.tsx:615:                <p 
+className="text-2xl font-bold text-slate-900">
+> app\admin\stress-test\page.tsx:616:                  
+{status.backupAvailable ? "Yes" : "No"}
+  app\admin\stress-test\page.tsx:617:                </p>
+  app\admin\stress-test\page.tsx:618:              </div>
+  app\admin\stress-test\page.tsx:619:
+  app\admin\stress-test\page.tsx:620:              <button
+> app\admin\stress-test\page.tsx:621:                
+onClick={refreshStatus}
+  app\admin\stress-test\page.tsx:622:                className="w-full 
+rounded-xl bg-slate-900 px-5 py-3 font-bold text-white 
+hover:bg-slate-800"
+  app\admin\stress-test\page.tsx:623:              >
+> app\admin\stress-test\page.tsx:624:                Refresh Status
+  app\admin\stress-test\page.tsx:625:              </button>
+  app\admin\stress-test\page.tsx:626:            </div>
+  app\admin\stress-test\page.tsx:630:        <section className="mt-6 
+rounded-2xl bg-white p-5 shadow">
+  app\admin\stress-test\page.tsx:631:          <h2 className="text-xl 
+font-bold text-slate-900">
+> app\admin\stress-test\page.tsx:632:            Open Stress Test 
+Detail Pages
+  app\admin\stress-test\page.tsx:633:          </h2>
+  app\admin\stress-test\page.tsx:634:
+  app\admin\stress-test\page.tsx:635:          <p className="mt-2 
+text-slate-600">
+> app\admin\stress-test\page.tsx:636:            After adding stress 
+properties, open these links and check the detail
+  app\admin\stress-test\page.tsx:637:            page behavior.
+  app\admin\stress-test\page.tsx:638:          </p>
+  app\admin\stress-test\page.tsx:639:
+  app\admin\stress-test\page.tsx:640:          <div className="mt-5 
+grid gap-4 md:grid-cols-2">
+> app\admin\stress-test\page.tsx:641:            
+{stressProperties.map((property) => (
+> app\admin\stress-test\page.tsx:642:              <Link
+> app\admin\stress-test\page.tsx:643:                key={property.id}
+> app\admin\stress-test\page.tsx:644:                
+href={`/property/${property.id}`}
+  app\admin\stress-test\page.tsx:645:                
+className="rounded-xl border border-slate-200 bg-slate-50 p-4 
+hover:border-slate-900"
+  app\admin\stress-test\page.tsx:646:              >
+> app\admin\stress-test\page.tsx:647:                <p 
+className="font-bold text-slate-900">{property.title}</p>
+  app\admin\stress-test\page.tsx:648:                <p 
+className="mt-1 text-sm text-slate-600">
+> app\admin\stress-test\page.tsx:649:                  
+/property/{property.id}
+  app\admin\stress-test\page.tsx:650:                </p>
+> app\admin\stress-test\page.tsx:651:              </Link>
+  app\admin\stress-test\page.tsx:652:            ))}
+  app\admin\stress-test\page.tsx:653:          </div>
+  app\admin\stress-test\page.tsx:660:
+  app\admin\stress-test\page.tsx:661:          <div className="mt-4 
+space-y-2 text-slate-700">
+> app\admin\stress-test\page.tsx:662:            <p>✅ Stress 
+properties should open at /property/stress-001 etc.</p>
+> app\admin\stress-test\page.tsx:663:            <p>✅ Balcony should 
+be hidden because stress settings hide it.</p>
+> app\admin\stress-test\page.tsx:664:            <p>✅ Status should be 
+hidden because stress settings hide it.</p>
+  app\admin\stress-test\page.tsx:665:            <p>✅ Garden should 
+show with 🌹.</p>
+> app\admin\stress-test\page.tsx:666:            <p>✅ Custom fields 
+should appear under More Details.</p>
+> app\admin\stress-test\page.tsx:667:            <p>✅ False boolean 
+fields should show as No.</p>
+  app\admin\stress-test\page.tsx:668:            <p>✅ Empty values 
+should show as Not specified or stay hidden.</p>
+  app\admin\stress-test\page.tsx:669:            <p>✅ Owner Note 
+should not appear because it is hidden.</p>
+
+

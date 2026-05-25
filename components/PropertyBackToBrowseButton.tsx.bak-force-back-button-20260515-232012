@@ -1,0 +1,42 @@
+﻿"use client";
+
+import { usePathname, useRouter } from "next/navigation";
+
+const RESTORE_FLAG_KEY = "navaxi.demoView.shouldRestore.v3";
+
+function isPropertyRoute(pathname: string) {
+  return pathname === "/property" || pathname.startsWith("/property/");
+}
+
+export default function PropertyBackToBrowseButton() {
+  const pathname = usePathname() || "/";
+  const router = useRouter();
+
+  if (!isPropertyRoute(pathname)) return null;
+
+  function goBackToListings() {
+    try {
+      window.sessionStorage.setItem(RESTORE_FLAG_KEY, "yes");
+    } catch {
+      // Demo only.
+    }
+
+    if (typeof window !== "undefined" && window.history.length > 1) {
+      window.history.back();
+      return;
+    }
+
+    router.push("/demo-view");
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={goBackToListings}
+      className="fixed left-3 top-[4.35rem] z-[999] rounded-full border border-white/20 bg-slate-950/95 px-3 py-2 text-[11px] font-black uppercase tracking-[0.12em] text-white shadow-2xl shadow-slate-950/40 backdrop-blur active:scale-95 md:left-4 md:top-[4.6rem]"
+      aria-label="Back to Listings"
+    >
+      â† Back to Listings
+    </button>
+  );
+}

@@ -1,0 +1,226 @@
+MISSION:
+Create an isolated Navaxi AI / Roxy demo launch app in G drive by safely extracting or recreating the currently acceptable mobile UI and making it functional, shared-data-ready, deployable, and stable.
+
+CRITICAL CONTEXT:
+The existing mobile UI is already approved and looks good on handheld devices including iPhones, Samsung/Galaxy, and Pixel-style phones.
+Do NOT redesign the mobile UI.
+Do NOT broadly move layout.
+Do NOT make UI/UX experiments.
+The main issues are functionality, data persistence, shared team workflow, admin workflow, deployment, and tablet/desktop containment.
+
+WORKSPACE:
+Create/use this isolated folder:
+G:\AI-WORKBENCH\03_REPOS\navaxi-demo-launch
+
+REFERENCE PROJECT:
+Older/current project may be used as read-only reference:
+C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app
+
+IMPORTANT SAFETY RULE:
+Do not modify the old C-drive project unless explicitly asked.
+Copy/reference only what is needed.
+The G-drive project is the safe working project.
+
+PRIMARY OBJECTIVE:
+Launch a stable Navaxi demo app that a real-estate team can actually use to organize listings, leads, and property information.
+
+THIS IS NOT A FAKE LOCALSTORAGE DEMO.
+The app must be designed around shared data.
+
+DATA RULE:
+Do not rely on localStorage as the primary data store.
+LocalStorage may only be used for temporary drafts or emergency fallback.
+Real listings/leads/admin activity must be structured for shared backend storage.
+
+BACKEND:
+Use Supabase if existing project configuration or environment variables are available.
+If Supabase credentials are not available, create:
+1. a clean backend adapter layer,
+2. .env.example,
+3. SQL/schema setup instructions,
+4. clear TODO telling the user what Supabase variables are required.
+
+Do not silently fall back to localStorage as if it is production/demo-ready shared storage.
+
+CORE USER EXPERIENCE:
+The app should feel like a private real-estate team workspace, not a random webpage shortcut.
+
+Required workspaces:
+1. Regular User workspace
+2. Consultant / Agent workspace
+3. Admin workspace protected route
+
+Terminology:
+Use “Consultant” or “Senior Consultant” publicly.
+Do not expose “HumanAgent” as public wording.
+
+MINIMUM ACCOUNT / WORKSPACE REQUIREMENTS:
+- demo account/create account style entry
+- role/workspace selection
+- user name/profile context where possible
+- consultant workspace
+- admin workspace
+- admin should be protected by simple demo auth/passcode if full auth is not ready
+- activity log should record meaningful actions
+
+LISTING REQUIREMENTS:
+A consultant/admin should be able to:
+- add listing
+- edit listing
+- delete/archive listing
+- view listing
+- share listing
+- see listing in browse/feed
+- open property detail page
+- send/share property on WhatsApp
+
+Listing fields should include at minimum:
+- listing ID
+- title
+- category
+- rent/sale type
+- city
+- area/locality
+- price
+- bedrooms/BHK if applicable
+- area/size if available
+- description/context
+- contact name
+- contact phone
+- image/photo URL or upload placeholder
+- status
+- created by
+- created at
+- updated at
+
+LEAD CAPTURE PIPELINE:
+Lead capture is a raw information intake system, not just a polished form.
+
+A consultant/agent should be able to capture any partial field information:
+- property photo
+- for-sale board photo
+- phone number
+- person name
+- broker/owner/security guard info
+- rough location
+- landmark
+- WhatsApp number
+- raw context paragraph
+- “I passed by and saw this”
+- “someone told me this property may be available”
+- “need admin to verify”
+- any other partial property or client information
+
+Lead capture UI should support:
+- quick title
+- lead type/category
+- photo/image upload or image URL placeholder
+- phone/contact field
+- location/city/area field
+- free context paragraph
+- priority
+- created by
+- created at
+- status
+
+Lead statuses:
+- Raw
+- Needs Review
+- Needs Verification
+- Contacted
+- Converted To Listing
+- Archived / Rejected
+
+Routing:
+All captured leads must route to Admin Lead Inbox / Raw Leads Desk.
+
+Admin should be able to:
+- view raw leads
+- update lead status
+- add admin notes
+- optionally convert a lead into a listing if enough information exists
+- see who submitted the lead
+- see timestamp/activity history
+
+Future AI accommodation:
+Add fields/hooks in the data model for future AI processing:
+- aiStatus
+- aiExtractedSummary
+- aiSuggestedNextAction
+- aiConfidence
+- normalizedFields
+Do not build AI now. Only accommodate cleanly.
+
+UNDER CONSTRUCTION NOTICE:
+Add small text on main public/demo pages:
+“This website is under construction.”
+
+It should be visible but not alarming.
+Purpose: users understand this is a live construction/demo zone and can report inconsistencies.
+
+BROWSING JOURNEY REQUIREMENT:
+Browsing journey must be current and stable:
+- property feed opens
+- property card opens detail page
+- returning from detail page should not destroy browsing context when possible
+- mobile browsing must remain smooth
+
+MOBILE UI RULE:
+Mobile UI is already accepted.
+Do not change mobile layout except where strictly necessary for function.
+If fixing tablet/desktop layout, use responsive containment only.
+Do not damage handheld layout.
+
+TABLET/DESKTOP ISSUE:
+Tablet/desktop currently has layout/image stretch problems.
+Fix by containment only:
+- prevent giant stretched images
+- set sane max widths/heights
+- preserve aspect ratio
+- keep cards readable
+- do not redesign mobile layout
+
+ADMIN ROUTE:
+Create/admin route or workspace should include:
+- listing manager
+- lead inbox/raw leads desk
+- activity log
+- basic stats
+- status controls
+- export/download data if possible
+
+DEPLOYMENT:
+Prepare for Vercel deployment.
+App must pass:
+npm install
+npm run build
+npm run dev
+
+Deliver:
+- working isolated project
+- README with run/build/deploy instructions
+- .env.example
+- backend/schema setup notes
+- stress test checklist
+
+DO NOT:
+- rebuild from scratch unless absolutely necessary
+- redesign mobile UI
+- rely on localStorage for shared data
+- touch SafeMove
+- touch Mycelium
+- modify the old C-drive project directly
+- build full AI/chatbot now
+- build separate native admin app now
+
+SUCCESS CRITERIA:
+1. Mobile UI remains good.
+2. Listings can be created/edited/shared.
+3. Leads can be captured from partial field information.
+4. Leads route to admin.
+5. Admin can process/view leads/listings.
+6. Data architecture is shared-backend-ready, preferably Supabase.
+7. App deploys cleanly.
+8. Website under construction notice appears.
+9. Old project remains safe.
+10. G-drive isolated launch project is ready for testing/deployment.

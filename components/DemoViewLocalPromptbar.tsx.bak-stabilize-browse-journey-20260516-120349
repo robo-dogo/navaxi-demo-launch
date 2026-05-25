@@ -1,0 +1,138 @@
+﻿"use client";
+
+import { FormEvent, useEffect, useMemo, useState } from "react";
+import { usePathname } from "next/navigation";
+
+function isDemoView(pathname: string) {
+  return pathname === "/demo-view" || pathname.startsWith("/demo-view/");
+}
+
+function normalize(value: string) {
+  return value.trim().toLowerCase();
+}
+
+function findSearchableCards() {
+  return Array.from(
+    document.querySelectorAll<HTMLElement>(
+      "main article, main button, main a, main [data-property-id], main [data-id]"
+    )
+  ).filter((element) => {
+    const text = element.textContent?.trim() || "";
+    const hasImage = Boolean(element.querySelector("img"));
+    return text.length > 12 || hasImage;
+  });
+}
+
+function applyDemoSearch(query: string) {
+  const clean = normalize(query);
+  const cards = findSearchableCards();
+
+  for (const card of cards) {
+    if (!clean) {
+      card.style.removeProperty("display");
+      card.style.removeProperty("opacity");
+      card.style.removeProperty("filter");
+      continue;
+    }
+
+    const haystack = normalize(
+      [
+        card.textContent || "",
+        card.getAttribute("aria-label") || "",
+        card.getAttribute("title") || "",
+        card.querySelector("img")?.getAttribute("alt") || "",
+      ].join(" ")
+    );
+
+    const matches = haystack.includes(clean);
+
+    if (matches) {
+      card.style.removeProperty("display");
+      card.style.removeProperty("opacity");
+      card.style.removeProperty("filter");
+    } else {
+      card.style.opacity = "0.32";
+      card.style.filter = "grayscale(0.35)";
+    }
+  }
+}
+
+export default function DemoViewLocalPromptbar() {
+  const pathname = usePathname() || "/";
+  const [query, setQuery] = useState("");
+
+  const visible = useMemo(() => isDemoView(pathname), [pathname]);
+
+  useEffect(() => {
+    if (!visible) return;
+    applyDemoSearch(query);
+  }, [visible, query]);
+
+  if (!visible) return null;
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    applyDemoSearch(query);
+
+    const firstMatch = findSearchableCards().find((card) => {
+      if (!query.trim()) return false;
+      const text = normalize(card.textContent || "");
+      return text.includes(normalize(query));
+    });
+
+    firstMatch?.scrollIntoView({
+      behavior: "smooth",
+      block: "center",
+    });
+  }
+
+  return (
+    <section className="navaxi-demo-view-local-promptbar fixed inset-x-0 top-[3.55rem] z-[88] mx-auto w-full px-3 md:top-[3.75rem] lg:top-[3.85rem] lg:px-6">
+      <div className="mx-auto w-full max-w-5xl">
+        <form
+          onSubmit={handleSubmit}
+          className="mx-auto flex w-full max-w-3xl items-center gap-2 rounded-[2rem] p-[2px] shadow-2xl"
+          style={{
+            background:
+              "linear-gradient(135deg, rgb(56, 189, 248) 0%, rgb(96, 165, 250) 18%, rgb(59, 130, 246) 36%, rgb(99, 102, 241) 54%, rgb(139, 92, 246) 72%, rgb(168, 85, 247) 88%, rgb(56, 189, 248) 100%)",
+          }}
+        >
+          <div className="flex w-full items-center gap-2 rounded-[1.85rem] bg-white/95 px-2 py-1.5 shadow-inner backdrop-blur">
+            <div
+              aria-hidden="true"
+              className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-slate-950 text-[10px] font-black text-white"
+              title="Search ready"
+            >
+              AI
+            </div>
+
+            <input
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Search listings: 2BHK, Sakchi, land, rent, Mango..."
+              className="min-h-9 min-w-0 flex-1 bg-transparent px-1 text-sm font-bold text-slate-950 outline-none placeholder:text-slate-400"
+            />
+
+            {query ? (
+              <button
+                type="button"
+                onClick={() => setQuery("")}
+                className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-slate-100 text-xs font-black text-slate-600 active:scale-95"
+                aria-label="Clear search"
+              >
+                Ã—
+              </button>
+            ) : null}
+
+            <button
+              type="submit"
+              className="shrink-0 rounded-full bg-emerald-300 px-3 py-2 text-[10px] font-black uppercase tracking-[0.12em] text-slate-950 active:scale-95"
+            >
+              Search
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  );
+}

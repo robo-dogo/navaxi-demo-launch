@@ -1,0 +1,188 @@
+﻿"use client";
+
+import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
+
+function isDemoView(pathname: string) {
+  return pathname === "/demo-view" || pathname.startsWith("/demo-view/");
+}
+
+function isInteractiveTarget(target: EventTarget | null) {
+  const element = target as HTMLElement | null;
+  if (!element) return false;
+
+  return Boolean(
+    element.closest(
+      [
+        "input",
+        "textarea",
+        "select",
+        "[contenteditable='true']",
+        ".navaxi-demo-view-five-slot-navbar",
+        ".navaxi-demo-view-local-promptbar",
+        ".navaxi-demo-view-city-control",
+        ".navaxi-demo-city-dropdown",
+        ".navaxi-demo-view-top-controls",
+      ].join(",")
+    )
+  );
+}
+
+function forceBodyScrollable() {
+  const html = document.documentElement;
+  const body = document.body;
+
+  html.style.overflowY = "auto";
+  html.style.overflowX = "hidden";
+  html.style.height = "auto";
+  html.style.touchAction = "pan-y";
+
+  body.style.overflowY = "auto";
+  body.style.overflowX = "hidden";
+  body.style.height = "auto";
+  body.style.minHeight = "100vh";
+  body.style.position = "static";
+  body.style.touchAction = "pan-y";
+
+  document.body.classList.add("navaxi-demo-view-manual-scroll-active");
+}
+
+export default function DemoViewManualScrollBridge() {
+  const pathname = usePathname() || "/";
+  const touchYRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (!isDemoView(pathname)) return;
+
+    forceBodyScrollable();
+
+    function onWheel(event: WheelEvent) {
+      if (!isDemoView(window.location.pathname)) return;
+      if (isInteractiveTarget(event.target)) return;
+
+      const delta = event.deltaY || 0;
+      if (Math.abs(delta) < 1) return;
+
+      event.preventDefault();
+      event.stopPropagation();
+
+      window.scrollBy({
+        top: delta,
+        left: 0,
+        behavior: "auto",
+      });
+    }
+
+    function onTouchStart(event: TouchEvent) {
+      if (!isDemoView(window.location.pathname)) return;
+      if (isInteractiveTarget(event.target)) {
+        touchYRef.current = null;
+        return;
+      }
+
+      touchYRef.current = event.touches[0]?.clientY ?? null;
+    }
+
+    function onTouchMove(event: TouchEvent) {
+      if (!isDemoView(window.location.pathname)) return;
+      if (isInteractiveTarget(event.target)) return;
+
+      const previousY = touchYRef.current;
+      const currentY = event.touches[0]?.clientY ?? null;
+
+      if (previousY === null || currentY === null) {
+        touchYRef.current = currentY;
+        return;
+      }
+
+      const delta = previousY - currentY;
+
+      if (Math.abs(delta) < 2) return;
+
+      event.preventDefault();
+      event.stopPropagation();
+
+      window.scrollBy({
+        top: delta,
+        left: 0,
+        behavior: "auto",
+      });
+
+      touchYRef.current = currentY;
+    }
+
+    function onTouchEnd() {
+      touchYRef.current = null;
+    }
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (!isDemoView(window.location.pathname)) return;
+      if (isInteractiveTarget(event.target)) return;
+
+      const keyScroll: Record<string, number> = {
+        ArrowDown: 80,
+        ArrowUp: -80,
+        PageDown: window.innerHeight * 0.85,
+        PageUp: -window.innerHeight * 0.85,
+        Space: window.innerHeight * 0.75,
+      };
+
+      const delta = keyScroll[event.code] ?? keyScroll[event.key];
+
+      if (!delta) return;
+
+      event.preventDefault();
+
+      window.scrollBy({
+        top: delta,
+        left: 0,
+        behavior: "auto",
+      });
+    }
+
+    window.addEventListener("wheel", onWheel, {
+      capture: true,
+      passive: false,
+    });
+
+    window.addEventListener("touchstart", onTouchStart, {
+      capture: true,
+      passive: true,
+    });
+
+    window.addEventListener("touchmove", onTouchMove, {
+      capture: true,
+      passive: false,
+    });
+
+    window.addEventListener("touchend", onTouchEnd, {
+      capture: true,
+      passive: true,
+    });
+
+    window.addEventListener("keydown", onKeyDown, {
+      capture: true,
+    });
+
+    const timers = [
+      window.setTimeout(forceBodyScrollable, 100),
+      window.setTimeout(forceBodyScrollable, 500),
+      window.setTimeout(forceBodyScrollable, 1200),
+    ];
+
+    return () => {
+      window.removeEventListener("wheel", onWheel, true);
+      window.removeEventListener("touchstart", onTouchStart, true);
+      window.removeEventListener("touchmove", onTouchMove, true);
+      window.removeEventListener("touchend", onTouchEnd, true);
+      window.removeEventListener("keydown", onKeyDown, true);
+
+      timers.forEach((timer) => window.clearTimeout(timer));
+
+      document.body.classList.remove("navaxi-demo-view-manual-scroll-active");
+      touchYRef.current = null;
+    };
+  }, [pathname]);
+
+  return null;
+}

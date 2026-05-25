@@ -1,0 +1,45 @@
+﻿import "./globals.css";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import FrontendJourneyUiRouteClass from "@/components/FrontendJourneyUiRouteClass";
+import ExistingPromptbarDemoMount from "@/components/ExistingPromptbarDemoMount";
+import DemoViewRouteClass from "@/components/DemoViewRouteClass";
+import DemoViewBasicActions from "@/components/DemoViewBasicActions";
+import DemoBrowsingContinuity from "@/components/DemoBrowsingContinuity";
+import PropertyBackToBrowseButton from "@/components/PropertyBackToBrowseButton";
+import DemoViewScrollRescue from "@/components/DemoViewScrollRescue";
+export const metadata = {
+  title: "StayFinder",
+  description: "Real estate rental website",
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en">
+      <body>
+        <DemoViewScrollRescue />
+        <PropertyBackToBrowseButton />
+        <DemoBrowsingContinuity />
+        <DemoViewBasicActions />
+        <DemoViewRouteClass />
+        <ExistingPromptbarDemoMount />
+        <FrontendJourneyUiRouteClass />
+        <Navbar />
+        <div className="pt-20 min-h-screen">{children}</div>
+        <Footer />
+      </body>
+    </html>
+  );
+}
+
+
+
+
+
+
+
+

@@ -1,0 +1,2750 @@
+
+============================================================
+PROJECT INSPECTION HEADER
+============================================================
+Root: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app
+Generated: 05/09/2026 22:08:10
+
+
+============================================================
+TOP LEVEL FILES
+============================================================
+[FILE]  .gitignore
+[FILE]  add-mobile-listing-form-tab-v1.ps1
+[FILE]  add-modular-listing-journey-schema.ps1
+[FILE]  AGENTS.md
+[FILE]  backup-userAttempt.ps1
+[FILE]  capture-error.ps1
+[FILE]  capture-error_1.ps1
+[FILE]  CLAUDE.md
+[FILE]  debug-audit-log.ps1
+[FILE]  debug-fields.ps1
+[FILE]  debug-homepage-sections.ps1
+[FILE]  debug-human-agents.ps1
+[FILE]  debug-lead-inbox.ps1
+[FILE]  debug-lead-routing.ps1
+[FILE]  debug-main-admin.ps1
+[FILE]  debug-modules.ps1
+[FILE]  debug-rupee-symbol.ps1
+[FILE]  debug-services.ps1
+[FILE]  debug-stress-test.ps1
+[FILE]  eslint.config.mjs
+[FILE]  fix-admin-expansion-rupee.ps1
+[FILE]  fix-admin-services-homepage-section-typecheck.ps1
+[FILE]  fix-admin-services-homepage-section-typecheck-v2.ps1
+[FILE]  fix-debug-output-build-clean.ps1
+[FILE]  fix-debug-output-typecheck.ps1
+[FILE]  fix-encoding-symbols.ps1
+[FILE]  fix-human-agent-commission-display.ps1
+[FILE]  fix-human-agent-slug-typecheck.ps1
+[FILE]  fix-listing-carousel-hydration.ps1
+[FILE]  fix-listing-glass-slab-visibility.ps1
+[FILE]  fix-property-detail-fragments.ps1
+[FILE]  fix-rupee-symbol-force.ps1
+[FILE]  fix-tsconfig-clean.ps1
+[FILE]  inspect-admin-shell.ps1
+[FILE]  inspect-final-shell-lock.ps1
+[FILE]  inspect-homepage.ps1
+[FILE]  inspect-listing-carousel-current.ps1
+[FILE]  inspect-listing-carousel-current-v2.ps1
+[FILE]  inspect-listing-journey-shell-move.ps1
+[FILE]  inspect-list-property-mobile-frame.ps1
+[FILE]  inspect-list-property-runtime-button.ps1
+[FILE]  inspect-list-property-safe.ps1
+[FILE]  inspect-property-detail-literal.ps1
+[FILE]  inspect-public-ai-shell-frame.ps1
+[FILE]  inspect-shell-propagation.ps1
+[FILE]  inspect-site-state.ps1
+[FILE]  next.config.ts
+[FILE]  next-env.d.ts
+[FILE]  open-latest-runtime-button-report.ps1
+[FILE]  package.json
+[FILE]  package-lock.json
+[FILE]  patch-actual-carousel-stage.ps1
+[FILE]  patch-admin-main-metro-bridge.ps1
+[FILE]  patch-admin-metro-station.ps1
+[FILE]  patch-ai-frame-coach-bubble.ps1
+[FILE]  patch-audit-log.ps1
+[FILE]  patch-carousel-border-radius-final.ps1
+[FILE]  patch-carousel-bottom-line-test.ps1
+[FILE]  patch-carousel-fixed-pills-autoscroll.ps1
+[FILE]  patch-carousel-internal-progress-stages.ps1
+[FILE]  patch-carousel-stage-no-collapse.ps1
+[FILE]  patch-chatbot-flow-and-basic-cards.ps1
+[FILE]  patch-chatbot-hero-cleanup.ps1
+[FILE]  patch-chatbot-open-minimize.ps1
+[FILE]  patch-chatbot-tunnel-saka-border.ps1
+[FILE]  patch-contact-consultation-page.ps1
+[FILE]  patch-crystal-slab-button-wrapper.ps1
+[FILE]  patch-desktop-bottom-ai-shell.ps1
+[FILE]  patch-desktop-left-rail-shell.ps1
+[FILE]  patch-fields.ps1
+[FILE]  patch-final-homepage-polish.ps1
+[FILE]  patch-fixed-tunnel-and-listing-view.ps1
+[FILE]  patch-form-journey-shell-v1.ps1
+[FILE]  patch-hide-footer-on-list-property.ps1
+[FILE]  patch-homepage-ai-hero.ps1
+[FILE]  patch-homepage-card-mode-correction.ps1
+[FILE]  patch-homepage-correction.ps1
+[FILE]  patch-homepage-nav.ps1
+[FILE]  patch-homepage-sections.ps1
+[FILE]  patch-human-agents.ps1
+[FILE]  patch-label-pill-blunt-pencil-radius.ps1
+[FILE]  patch-label-pill-border-radius-final.ps1
+[FILE]  patch-label-pill-hydration-rounded.ps1
+[FILE]  patch-label-pill-no-nested-buttons.ps1
+[FILE]  patch-label-pill-standard.ps1
+[FILE]  patch-lead-inbox.ps1
+[FILE]  patch-lead-routing.ps1
+[FILE]  patch-listing-form-tab-inside-public-ai-shell.ps1
+[FILE]  patch-listing-form-tab-scroll-and-primary.ps1
+[FILE]  patch-listing-intake-carousel.ps1
+[FILE]  patch-listing-intake-glass-slab-v2.ps1
+[FILE]  patch-listing-intelligence.ps1
+[FILE]  patch-list-property-bottom-align-after-footer-removal.ps1
+[FILE]  patch-list-property-bottom-anchored-carousel.ps1
+[FILE]  patch-list-property-carousel-layout-focus.ps1
+[FILE]  patch-list-property-glass-classes.ps1
+[FILE]  patch-list-property-mobile-bottom-spacing.ps1
+[FILE]  patch-list-property-mobile-fixed-bottom-appscreen.ps1
+[FILE]  patch-list-property-shell-safe-mobile-frame.ps1
+[FILE]  patch-locked-spacing-and-tile-fix.ps1
+[FILE]  patch-lock-listing-form-tab-shell-size.ps1
+[FILE]  patch-main-admin-light.ps1
+[FILE]  patch-master-control.ps1
+[FILE]  patch-mobile-shell-controls.ps1
+[FILE]  patch-modules.ps1
+[FILE]  patch-navbar-contact-link.ps1
+[FILE]  patch-platform-shell-behavior.ps1
+[FILE]  patch-platform-shell-polish.ps1
+[FILE]  patch-platform-vision.ps1
+[FILE]  patch-remove-disabled-and-round-more.ps1
+[FILE]  patch-services.ps1
+[FILE]  patch-shell-doctrine-lock.ps1
+[FILE]  patch-shell-list-property.ps1
+[FILE]  patch-shell-lock-admin-promptbar-and-form-scroll.ps1
+[FILE]  patch-shell-property-detail.ps1
+[FILE]  patch-shell-saved-page.ps1
+[FILE]  patch-spacing-and-mobile-tiles.ps1
+[FILE]  patch-stress-test.ps1
+[FILE]  patch-tablet-breakpoint-shell.ps1
+[FILE]  patch-universal-image-grid-shell.ps1
+[FILE]  patch-universal-listing-intake-v1.ps1
+[FILE]  patch-visible-carousel-card.ps1
+[FILE]  patch-visible-crystal-slab.ps1
+[FILE]  postcss.config.mjs
+[FILE]  README.md
+[FILE]  repair-option-counter-buttons.ps1
+[FILE]  restore-admin-page-after-promptbar-error.ps1
+[FILE]  restore-before-bottom-line-test.ps1
+[FILE]  restore-before-listing-form-tab.ps1
+[FILE]  restore-before-mobile-fixed-bottom-appscreen.ps1
+[FILE]  restore-list-property-before-carousel.ps1
+[FILE]  restore-list-property-stable-intake.ps1
+[FILE]  restore-shell-lock-and-fix-form-scroll.ps1
+[FILE]  shell-smoke-test.ps1
+[FILE]  smoke-test-admin-routes.ps1
+[FILE]  STAYFINDER_PROJECT_RULES.md
+[FILE]  tsconfig.json
+[FILE]  tsconfig.json.backup-before-debug-output-exclude-20260508-050609
+[FILE]  verify-list-property-after-crystal-patch.ps1
+[DIR]   app
+[DIR]   components
+[DIR]   data
+[DIR]   debug-output
+[DIR]   public
+[DIR]   src
+
+============================================================
+PACKAGE JSON
+============================================================
+{
+  "name": "real-estate-app",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "next": "16.2.4",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.4",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}
+
+============================================================
+APP ROUTES
+============================================================
+app\admin\fields\page.tsx
+app\admin\homepage-sections\[slug]\page.tsx
+app\admin\homepage-sections\page.tsx
+app\admin\human-agents\[slug]\page.tsx
+app\admin\human-agents\page.tsx
+app\admin\master-control\audit-log\page.tsx
+app\admin\master-control\lead-inbox\page.tsx
+app\admin\master-control\lead-routing\page.tsx
+app\admin\master-control\listing-intelligence\page.tsx
+app\admin\master-control\page.tsx
+app\admin\modules\page.tsx
+app\admin\page.tsx
+app\admin\services\[slug]\page.tsx
+app\admin\services\page.tsx
+app\admin\stress-test\page.tsx
+app\api\properties\[id]\route.ts
+app\api\properties\route.ts
+app\contact\page.tsx
+app\layout.tsx
+app\list-property\page.tsx
+app\page.tsx
+app\property\[id]\page.tsx
+app\saved\page.tsx
+
+============================================================
+COMPONENT FILES
+============================================================
+components\AdminPropertyForm.tsx
+components\AdminPropertyManager.tsx
+components\ContactSection.tsx
+components\Footer.tsx
+components\Hero.tsx
+components\journey\MobileListingJourneyTab.tsx
+components\Listings.tsx
+components\Navbar.tsx
+components\PromptSearchBar.tsx
+components\PropertyActionBox.tsx
+components\PropertyCard.tsx
+components\PropertyDetailClient.tsx
+components\PropertyImageGallery.tsx
+components\PropertyList.tsx
+components\PublicAIShell.tsx
+components\SavePropertyButton.tsx
+components\ThemeProvider.tsx
+
+============================================================
+DATA FILES
+============================================================
+data\adminExpansion.ts
+data\adminLeads.ts
+data\leadRouting.ts
+data\listingIntelligence.ts
+data\listingJourneySchema.ts
+data\properties.ts
+
+============================================================
+LIKELY SHELL / AI / CHAT FILES
+============================================================
+app\layout.tsx
+components\journey\MobileListingJourneyTab.tsx
+components\Navbar.tsx
+components\PromptSearchBar.tsx
+components\PropertyDetailClient.tsx
+components\PublicAIShell.tsx
+
+============================================================
+FILE PREVIEW: app\layout.tsx
+============================================================
+FullPath: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\layout.tsx
+LastWriteTime: 05/01/2026 02:50:32
+SizeBytes: 471
+
+TotalLines: 24
+Showing first 220 lines:
+
+    1: import "./globals.css";
+    2: import Navbar from "@/components/Navbar";
+    3: import Footer from "@/components/Footer";
+    4: 
+    5: export const metadata = {
+    6:   title: "StayFinder",
+    7:   description: "Real estate rental website",
+    8: };
+    9: 
+   10: export default function RootLayout({
+   11:   children,
+   12: }: {
+   13:   children: React.ReactNode;
+   14: }) {
+   15:   return (
+   16:     <html lang="en">
+   17:       <body>
+   18:         <Navbar />
+   19:         <div className="pt-20 min-h-screen">{children}</div>
+   20:         <Footer />
+   21:       </body>
+   22:     </html>
+   23:   );
+   24: }
+
+============================================================
+FILE PREVIEW: app\page.tsx
+============================================================
+FullPath: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\page.tsx
+LastWriteTime: 05/07/2026 16:47:18
+SizeBytes: 38828
+
+TotalLines: 1082
+Showing first 220 lines:
+
+    1: "use client";
+    2: 
+    3: import type { FormEvent, ReactNode } from "react";
+    4: import Link from "next/link";
+    5: import { useEffect, useMemo, useState } from "react";
+    6: import { properties } from "@/data/properties";
+    7: 
+    8: type Property = {
+    9:   id: string | number;
+   10:   title?: string;
+   11:   location?: string;
+   12:   city?: string;
+   13:   price?: string | number;
+   14:   type?: string;
+   15:   purpose?: string;
+   16:   bedrooms?: string | number;
+   17:   bathrooms?: string | number;
+   18:   livingRoom?: string | number | boolean;
+   19:   balcony?: string | number | boolean;
+   20:   gardenArea?: string | number | boolean;
+   21:   terraceArea?: string | number | boolean;
+   22:   area?: string | number;
+   23:   status?: string;
+   24:   description?: string;
+   25:   image?: string;
+   26:   isFeatured?: boolean;
+   27:   isVerified?: boolean;
+   28:   amenities?: string[];
+   29:   furnishingStatus?: string;
+   30:   availableFrom?: string;
+   31:   parking?: string | number | boolean;
+   32:   [key: string]: unknown;
+   33: };
+   34: 
+   35: type ChatMessage = {
+   36:   id: string;
+   37:   role: "user" | "assistant";
+   38:   text: string;
+   39: };
+   40: 
+   41: type ChatThread = {
+   42:   id: string;
+   43:   title: string;
+   44:   query: string;
+   45:   mode: "AI Search";
+   46:   messages: ChatMessage[];
+   47: };
+   48: 
+   49: type ListingView = "tiles" | "basic";
+   50: 
+   51: const SAVED_PROPERTIES_KEY = "stayfinder_saved_properties";
+   52: const GUEST_AI_THREADS_KEY = "stayfinder_guest_ai_threads_session";
+   53: const LIKED_PROPERTIES_KEY = "stayfinder_liked_property_ids";
+   54: const BOOKMARKED_PROPERTIES_KEY = "stayfinder_favorite_property_ids";
+   55: 
+   56: const promptCoachTips = [
+   57:   "Try: 3BHK in Indiranagar that is kid and pet friendly, within 5 km of a school.",
+   58:   "Try: A safe PG for girls with Wi-Fi near Loyola College.",
+   59:   "Try: A quiet 2BHK with parking near the market under â‚¹30k.",
+   60: ];
+   61: 
+   62: function makeId(prefix: string) {
+   63:   return `${prefix}-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+   64: }
+   65: 
+   66: function createThread(index = 1): ChatThread {
+   67:   return {
+   68:     id: makeId("thread"),
+   69:     title: `Context ${index}`,
+   70:     query: "",
+   71:     mode: "AI Search",
+   72:     messages: [],
+   73:   };
+   74: }
+   75: 
+   76: function safeText(value: unknown): string {
+   77:   if (value === null || value === undefined) return "";
+   78:   if (typeof value === "boolean") return value ? "Yes" : "No";
+   79:   return String(value);
+   80: }
+   81: 
+   82: function displayText(value: unknown): string {
+   83:   return safeText(value)
+   84:     .replace(/Ã¢â€šÂ¹/g, "\u20B9")
+   85:     .replace(/Ã¢â€ â€™/g, "\u2192")
+   86:     .replace(/Ã¢Å“â€¦/g, "Verified");
+   87: }
+   88: 
+   89: function normalizeImageSrc(image?: string): string {
+   90:   if (!image) return "/property1.jpg";
+   91:   if (image.startsWith("/")) return image;
+   92:   return `/${image}`;
+   93: }
+   94: 
+   95: function getPropertyId(property: Property): string {
+   96:   return String(property.id);
+   97: }
+   98: 
+   99: function readStringArray(key: string): string[] {
+  100:   try {
+  101:     const raw = window.localStorage.getItem(key);
+  102:     const parsed = raw ? JSON.parse(raw) : [];
+  103: 
+  104:     return Array.isArray(parsed) ? parsed.map(String) : [];
+  105:   } catch {
+  106:     return [];
+  107:   }
+  108: }
+  109: 
+  110: function writeStringArray(key: string, value: string[]) {
+  111:   window.localStorage.setItem(key, JSON.stringify(value));
+  112: }
+  113: 
+  114: function isListingIntent(query: string): boolean {
+  115:   const q = query.toLowerCase();
+  116: 
+  117:   return [
+  118:     "list my property",
+  119:     "add property",
+  120:     "post property",
+  121:     "create listing",
+  122:     "make listing",
+  123:     "rent out",
+  124:     "sell my property",
+  125:     "list property",
+  126:   ].some((phrase) => q.includes(phrase));
+  127: }
+  128: 
+  129: function propertySearchText(property: Property): string {
+  130:   const values = Object.values(property).map(safeText).join(" ");
+  131: 
+  132:   const bedrooms = safeText(property.bedrooms);
+  133:   const bhkText = bedrooms ? `${bedrooms}bhk ${bedrooms} bedroom ${bedrooms} bedrooms` : "";
+  134: 
+  135:   const featureText = [
+  136:     property.balcony ? "balcony" : "",
+  137:     property.gardenArea ? "garden garden area" : "",
+  138:     property.terraceArea ? "terrace" : "",
+  139:     property.livingRoom ? "living room hall" : "",
+  140:   ].join(" ");
+  141: 
+  142:   return `${values} ${bhkText} ${featureText}`.toLowerCase();
+  143: }
+  144: 
+  145: function propertyMatchesQuery(property: Property, query: string): boolean {
+  146:   const q = query.trim().toLowerCase();
+  147: 
+  148:   if (!q) return true;
+  149: 
+  150:   const searchable = propertySearchText(property);
+  151: 
+  152:   const normalizedQuery = q
+  153:     .replace(/\s+/g, " ")
+  154:     .replace("wi-fi", "wifi")
+  155:     .replace("wi fi", "wifi");
+  156: 
+  157:   const normalizedSearchable = searchable
+  158:     .replace(/\s+/g, " ")
+  159:     .replace("wi-fi", "wifi")
+  160:     .replace("wi fi", "wifi");
+  161: 
+  162:   const tokens = normalizedQuery
+  163:     .split(" ")
+  164:     .map((token) => token.trim())
+  165:     .filter(Boolean)
+  166:     .filter((token) => !["in", "with", "near", "for", "a", "an", "the"].includes(token));
+  167: 
+  168:   if (normalizedSearchable.includes(normalizedQuery)) return true;
+  169: 
+  170:   return tokens.every((token) => normalizedSearchable.includes(token));
+  171: }
+  172: 
+  173: function filterProperties(sourceProperties: Property[], query: string, listingIntent: boolean) {
+  174:   if (listingIntent) return sourceProperties;
+  175: 
+  176:   return sourceProperties.filter((property) => propertyMatchesQuery(property, query));
+  177: }
+  178: 
+  179: function getAssistantReply(resultCount: number, listingIntent: boolean) {
+  180:   if (listingIntent) {
+  181:     return "Listing flow detected. Use the List button in the navbar.";
+  182:   }
+  183: 
+  184:   if (resultCount === 0) {
+  185:     return "No clean match yet. Try a city, property type, or simpler phrase.";
+  186:   }
+  187: 
+  188:   return `${resultCount} result${resultCount === 1 ? "" : "s"} found.`;
+  189: }
+  190: 
+  191: function amenityBadgeLabel(amenity: string) {
+  192:   const clean = amenity.toLowerCase();
+  193: 
+  194:   if (clean.includes("wifi")) return "Wi";
+  195:   if (clean.includes("parking")) return "P";
+  196:   if (clean.includes("ac")) return "AC";
+  197:   if (clean.includes("lift")) return "L";
+  198:   if (clean.includes("security")) return "Sec";
+  199:   if (clean.includes("cctv")) return "Cam";
+  200:   if (clean.includes("backup")) return "Pow";
+  201:   if (clean.includes("water")) return "Wat";
+  202:   if (clean.includes("kitchen")) return "Kit";
+  203:   if (clean.includes("machine")) return "Wash";
+  204:   if (clean.includes("fridge")) return "Fr";
+  205:   if (clean.includes("gym")) return "Gym";
+  206:   if (clean.includes("pool")) return "Pool";
+  207:   if (clean.includes("garden")) return "Grd";
+  208:   if (clean.includes("housekeeping")) return "HK";
+  209:   if (clean.includes("laundry")) return "Lau";
+  210: 
+  211:   return amenity.slice(0, 3);
+  212: }
+  213: 
+  214: function SakaFrame({
+  215:   children,
+  216:   className = "",
+  217: }: {
+  218:   children: ReactNode;
+  219:   className?: string;
+  220: }) {
+
+...TRUNCATED...
+
+============================================================
+FILE PREVIEW: app\app\page.tsx
+============================================================
+MISSING: app\app\page.tsx
+
+============================================================
+FILE PREVIEW: app\list-property\page.tsx
+============================================================
+FullPath: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\list-property\page.tsx
+LastWriteTime: 05/09/2026 20:49:00
+SizeBytes: 64624
+
+TotalLines: 1531
+Showing first 420 lines:
+
+    1: "use client";
+    2: 
+    3: import Link from "next/link";
+    4: import { useEffect, useMemo, useRef, useState } from "react";
+    5: import PublicAIShell from "@/components/PublicAIShell";
+    6: import MobileListingJourneyTab from "@/components/journey/MobileListingJourneyTab";
+    7: 
+    8: type ListingDimension =
+    9:   | "Property"
+   10:   | "Build Project"
+   11:   | "Hotel"
+   12:   | "B&B"
+   13:   | "PG / Hostel"
+   14:   | "Service";
+   15: 
+   16: type VerificationStatus =
+   17:   | "Draft"
+   18:   | "Missing Required Info"
+   19:   | "Human Verification Pending";
+   20: 
+   21: type IconName =
+   22:   | "home"
+   23:   | "build"
+   24:   | "building"
+   25:   | "bed"
+   26:   | "service"
+   27:   | "map"
+   28:   | "tag"
+   29:   | "grid"
+   30:   | "image"
+   31:   | "text"
+   32:   | "shield"
+   33:   | "phone"
+   34:   | "check"
+   35:   | "auction";
+   36: 
+   37: type Option = {
+   38:   label: string;
+   39:   description: string;
+   40:   icon: IconName;
+   41: };
+   42: 
+   43: type IntakeListing = {
+   44:   id: string;
+   45:   createdAt: string;
+   46:   dimension: ListingDimension;
+   47:   city: string;
+   48:   purpose: string;
+   49:   subcategory: string;
+   50:   title: string;
+   51:   location: string;
+   52:   address: string;
+   53:   pinCode: string;
+   54:   googlePin: string;
+   55:   type: string;
+   56:   status: string;
+   57:   legalStatus: string;
+   58:   price: string;
+   59:   priceUnit: string;
+   60:   projectBudget: string;
+   61:   constructionType: string;
+   62:   projectStartDate: string;
+   63:   targetCompletionDate: string;
+   64:   landStatus: string;
+   65:   contactName: string;
+   66:   contactPhone: string;
+   67:   contactRole: string;
+   68:   description: string;
+   69:   localContext: string;
+   70:   legalNote: string;
+   71:   images: string[];
+   72:   counts: Record<string, number>;
+   73:   features: Record<string, boolean>;
+   74:   needsHumanAgentHelp: boolean;
+   75:   auctionRequested: boolean;
+   76:   verificationStatus: VerificationStatus;
+   77:   missingFields: string[];
+   78: };
+   79: 
+   80: const UNIVERSAL_LISTINGS_KEY = "stayfinder_universal_intake_listings";
+   81: const SUPPORT_TICKETS_KEY = "stayfinder_support_tickets";
+   82: 
+   83: const dimensions: Option[] = [
+   84:   {
+   85:     label: "Property",
+   86:     description: "Rent, sale, lease, flats, villas, land, commercial.",
+   87:     icon: "home",
+   88:   },
+   89:   {
+   90:     label: "Build Project",
+   91:     description: "Build a house, property, commercial space, or renovation.",
+   92:     icon: "build",
+   93:   },
+   94:   {
+   95:     label: "Hotel",
+   96:     description: "Hotels, lodges, resorts, room inventory.",
+   97:     icon: "building",
+   98:   },
+   99:   {
+  100:     label: "B&B",
+  101:     description: "Homestays, guest houses, holiday stays.",
+  102:     icon: "bed",
+  103:   },
+  104:   {
+  105:     label: "PG / Hostel",
+  106:     description: "PGs, hostels, student stays, co-living.",
+  107:     icon: "bed",
+  108:   },
+  109:   {
+  110:     label: "Service",
+  111:     description: "Repairs, travel, legal, rental, property support.",
+  112:     icon: "service",
+  113:   },
+  114: ];
+  115: 
+  116: const purposeOptions: Record<ListingDimension, Option[]> = {
+  117:   Property: [
+  118:     { label: "Rent", description: "Monthly rental listing.", icon: "home" },
+  119:     { label: "Sale", description: "Property available for sale.", icon: "tag" },
+  120:     { label: "Lease", description: "Long-term lease listing.", icon: "shield" },
+  121:     { label: "Short Stay", description: "Short stay or vacation use.", icon: "bed" },
+  122:   ],
+  123:   "Build Project": [
+  124:     { label: "Build Home", description: "House, villa, bungalow, farmhouse.", icon: "build" },
+  125:     { label: "Commercial Build", description: "Shop, office, warehouse, business space.", icon: "building" },
+  126:     { label: "Renovation", description: "Repair, extension, remodeling, interiors.", icon: "service" },
+  127:     { label: "Land Development", description: "Plot preparation, boundary, services.", icon: "map" },
+  128:   ],
+  129:   Hotel: [
+  130:     { label: "Rooms", description: "Room booking inventory.", icon: "bed" },
+  131:     { label: "Seasonal Stay", description: "Holiday or seasonal availability.", icon: "building" },
+  132:     { label: "Corporate Stay", description: "Business guest availability.", icon: "shield" },
+  133:   ],
+  134:   "B&B": [
+  135:     { label: "Homestay", description: "Hosted stay with local context.", icon: "home" },
+  136:     { label: "Guest Stay", description: "Guest house or B&B rooms.", icon: "bed" },
+  137:     { label: "Holiday Stay", description: "Vacation-focused stay.", icon: "building" },
+  138:   ],
+  139:   "PG / Hostel": [
+  140:     { label: "Student Stay", description: "Student PG or hostel.", icon: "bed" },
+  141:     { label: "Working Professional", description: "PG for working adults.", icon: "building" },
+  142:     { label: "Co-living", description: "Managed shared living.", icon: "home" },
+  143:   ],
+  144:   Service: [
+  145:     { label: "Offer Service", description: "List a business service.", icon: "service" },
+  146:     { label: "Emergency Service", description: "Urgent support service.", icon: "shield" },
+  147:     { label: "Scheduled Service", description: "Appointment-based service.", icon: "check" },
+  148:   ],
+  149: };
+  150: 
+  151: const subcategoryOptions: Record<ListingDimension, Option[]> = {
+  152:   Property: [
+  153:     { label: "Residential", description: "Flat, villa, house, studio.", icon: "home" },
+  154:     { label: "Commercial", description: "Office, shop, showroom, warehouse.", icon: "building" },
+  155:     { label: "Land / Plot", description: "Residential, commercial, farm, industrial plot.", icon: "map" },
+  156:     { label: "Agricultural", description: "Farm land or agricultural property.", icon: "map" },
+  157:   ],
+  158:   "Build Project": [
+  159:     { label: "Independent House", description: "Single home construction.", icon: "home" },
+  160:     { label: "Villa / Bungalow", description: "Premium home build.", icon: "home" },
+  161:     { label: "Commercial Space", description: "Shop, office, warehouse construction.", icon: "building" },
+  162:     { label: "Renovation / Extension", description: "Upgrade or expand an existing property.", icon: "service" },
+  163:     { label: "Farmhouse / Land Build", description: "Construction on plot or farm land.", icon: "map" },
+  164:   ],
+  165:   Hotel: [
+  166:     { label: "Budget Hotel", description: "Affordable hotel inventory.", icon: "building" },
+  167:     { label: "Boutique Hotel", description: "Curated stay experience.", icon: "building" },
+  168:     { label: "Resort", description: "Resort or vacation property.", icon: "bed" },
+  169:     { label: "Lodge", description: "Basic stay or travel lodge.", icon: "home" },
+  170:   ],
+  171:   "B&B": [
+  172:     { label: "Homestay", description: "Owner/host-connected stay.", icon: "home" },
+  173:     { label: "Guest House", description: "Guest rooms and shared spaces.", icon: "bed" },
+  174:     { label: "Holiday Home", description: "Private holiday stay.", icon: "building" },
+  175:   ],
+  176:   "PG / Hostel": [
+  177:     { label: "Girls PG", description: "Women-only PG or hostel.", icon: "bed" },
+  178:     { label: "Boys PG", description: "Men-only PG or hostel.", icon: "bed" },
+  179:     { label: "Co-living", description: "Managed shared living.", icon: "home" },
+  180:     { label: "Student Hostel", description: "Student-focused accommodation.", icon: "building" },
+  181:   ],
+  182:   Service: [
+  183:     { label: "Home Maintenance", description: "Repairs, plumbing, electrical, cleaning.", icon: "service" },
+  184:     { label: "Property Management", description: "Owner support, visits, tenants.", icon: "shield" },
+  185:     { label: "Travel / Taxi", description: "Transport and travel assistance.", icon: "map" },
+  186:     { label: "Furniture / Rental", description: "Furniture, appliances, setup services.", icon: "building" },
+  187:     { label: "Legal / Documentation", description: "Property paperwork and compliance.", icon: "shield" },
+  188:   ],
+  189: };
+  190: 
+  191: const typeOptions: Record<ListingDimension, string[]> = {
+  192:   Property: [
+  193:     "Apartment / Flat",
+  194:     "Villa",
+  195:     "Independent House",
+  196:     "Bungalow",
+  197:     "Studio",
+  198:     "Office",
+  199:     "Shop",
+  200:     "Showroom",
+  201:     "Warehouse",
+  202:     "Plot",
+  203:     "Farm Land",
+  204:   ],
+  205:   "Build Project": [
+  206:     "New Construction",
+  207:     "Renovation",
+  208:     "Interior + Build",
+  209:     "Turnkey Project",
+  210:     "Boundary Wall",
+  211:     "Farmhouse Build",
+  212:     "Commercial Construction",
+  213:   ],
+  214:   Hotel: ["Budget Hotel", "Business Hotel", "Boutique Hotel", "Resort", "Lodge"],
+  215:   "B&B": ["Homestay", "Guest House", "Private Room", "Holiday Home"],
+  216:   "PG / Hostel": [
+  217:     "Girls PG",
+  218:     "Boys PG",
+  219:     "Co-living",
+  220:     "Student Hostel",
+  221:     "Working Professionals PG",
+  222:   ],
+  223:   Service: [
+  224:     "Plumbing",
+  225:     "Electrical",
+  226:     "Cleaning",
+  227:     "Appliance Repair",
+  228:     "Property Management",
+  229:     "Legal Help",
+  230:     "Taxi / Travel",
+  231:     "Furniture Rental",
+  232:   ],
+  233: };
+  234: 
+  235: const statusOptions: Record<ListingDimension, string[]> = {
+  236:   Property: [
+  237:     "Ready to move",
+  238:     "Under construction",
+  239:     "Furnished",
+  240:     "Semi-furnished",
+  241:     "Unfurnished",
+  242:     "Resale",
+  243:     "Newly built",
+  244:   ],
+  245:   "Build Project": [
+  246:     "Planning",
+  247:     "Land identified",
+  248:     "Design needed",
+  249:     "Permissions needed",
+  250:     "Ready to start",
+  251:     "Under construction",
+  252:   ],
+  253:   Hotel: ["Active", "Seasonal", "Limited inventory", "Under renovation"],
+  254:   "B&B": ["Active", "Seasonal", "Host available", "Limited availability"],
+  255:   "PG / Hostel": ["Active", "Beds available", "Full currently", "Available soon"],
+  256:   Service: ["Active", "Appointment based", "Emergency available", "Available on request"],
+  257: };
+  258: 
+  259: const priceUnits: Record<ListingDimension, string[]> = {
+  260:   Property: ["Total price", "Monthly rent", "Per night", "Per sq.ft", "Starting from"],
+  261:   "Build Project": ["Total budget", "Estimated budget", "Per sq.ft", "Phase-wise", "Starting from"],
+  262:   Hotel: ["Per night", "Per room", "Starting from", "Seasonal rate"],
+  263:   "B&B": ["Per night", "Per guest", "Per room", "Weekly", "Monthly"],
+  264:   "PG / Hostel": ["Per bed", "Per room", "Monthly", "Security deposit"],
+  265:   Service: ["Per visit", "Starting from", "Inspection charge", "Package price", "Hourly"],
+  266: };
+  267: 
+  268: const spatialFields: Record<ListingDimension, string[]> = {
+  269:   Property: [
+  270:     "Bedrooms",
+  271:     "Bathrooms",
+  272:     "Kitchen",
+  273:     "Living Room",
+  274:     "Balcony",
+  275:     "Garden",
+  276:     "Terrace",
+  277:     "Parking",
+  278:     "Floors",
+  279:     "Store Room",
+  280:   ],
+  281:   "Build Project": [
+  282:     "Bedrooms",
+  283:     "Bathrooms",
+  284:     "Floors",
+  285:     "Kitchen",
+  286:     "Parking",
+  287:     "Garden",
+  288:     "Terrace",
+  289:     "Units",
+  290:     "Rooms",
+  291:     "Work Zones",
+  292:   ],
+  293:   Hotel: [
+  294:     "Total Rooms",
+  295:     "Available Rooms",
+  296:     "Beds",
+  297:     "Attached Bathrooms",
+  298:     "Common Bathrooms",
+  299:     "AC Rooms",
+  300:     "Parking",
+  301:     "Dining Capacity",
+  302:   ],
+  303:   "B&B": [
+  304:     "Rooms",
+  305:     "Beds",
+  306:     "Bathrooms",
+  307:     "Shared Spaces",
+  308:     "Kitchen Access",
+  309:     "Parking",
+  310:     "Outdoor Area",
+  311:   ],
+  312:   "PG / Hostel": [
+  313:     "Beds",
+  314:     "Rooms",
+  315:     "Attached Bathrooms",
+  316:     "Common Bathrooms",
+  317:     "Study Area",
+  318:     "Parking",
+  319:     "Floors",
+  320:   ],
+  321:   Service: [
+  322:     "Team Size",
+  323:     "Service Radius",
+  324:     "Daily Capacity",
+  325:     "Vehicles",
+  326:     "Emergency Teams",
+  327:     "Support Areas",
+  328:   ],
+  329: };
+  330: 
+  331: const featureFields: Record<ListingDimension, string[]> = {
+  332:   Property: [
+  333:     "Parking",
+  334:     "Lift",
+  335:     "Power Backup",
+  336:     "Security",
+  337:     "CCTV",
+  338:     "Water Supply",
+  339:     "Wi-Fi",
+  340:     "Pet Friendly",
+  341:     "Kids Friendly",
+  342:     "Wheelchair Access",
+  343:     "AC",
+  344:     "Near School",
+  345:     "Near Hospital",
+  346:     "Public Transport",
+  347:   ],
+  348:   "Build Project": [
+  349:     "Architect Needed",
+  350:     "Contractor Needed",
+  351:     "Interior Needed",
+  352:     "Material Supply Needed",
+  353:     "Legal Permission Help",
+  354:     "Vastu Preference",
+  355:     "Eco Friendly",
+  356:     "Solar Ready",
+  357:     "Rainwater Harvesting",
+  358:     "Wheelchair Access",
+  359:     "Smart Home",
+  360:     "Project Management Needed",
+  361:   ],
+  362:   Hotel: [
+  363:     "Wi-Fi",
+  364:     "AC",
+  365:     "TV",
+  366:     "Housekeeping",
+  367:     "Laundry",
+  368:     "Meals",
+  369:     "Parking",
+  370:     "Hot Water",
+  371:     "CCTV",
+  372:     "Reception",
+  373:     "Family Friendly",
+  374:     "Pet Friendly",
+  375:   ],
+  376:   "B&B": [
+  377:     "Breakfast",
+  378:     "Wi-Fi",
+  379:     "Kitchen Access",
+  380:     "Private Room",
+  381:     "Shared Space",
+  382:     "Housekeeping",
+  383:     "Parking",
+  384:     "Pet Friendly",
+  385:     "Family Friendly",
+  386:     "Host On Property",
+  387:   ],
+  388:   "PG / Hostel": [
+  389:     "Wi-Fi",
+  390:     "Meals",
+  391:     "Laundry",
+  392:     "Housekeeping",
+  393:     "Warden",
+  394:     "CCTV",
+  395:     "Power Backup",
+  396:     "Hot Water",
+  397:     "Students Allowed",
+  398:     "Professionals Allowed",
+  399:     "Women Only",
+  400:     "Men Only",
+  401:   ],
+  402:   Service: [
+  403:     "24/7 Support",
+  404:     "Emergency Response",
+  405:     "Certified Staff",
+  406:     "GST Billing",
+  407:     "Home Visit",
+  408:     "Warranty",
+  409:     "Same Day Service",
+  410:     "Digital Payments",
+  411:     "On-call Consultation",
+  412:   ],
+  413: };
+  414: 
+  415: const mandatoryLabels = [
+  416:   "Agreement accepted",
+  417:   "City",
+  418:   "Listing type",
+  419:   "Purpose",
+  420:   "Subcategory",
+
+...TRUNCATED...
+
+============================================================
+FILE PREVIEW: app\admin\page.tsx
+============================================================
+FullPath: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\admin\page.tsx
+LastWriteTime: 05/07/2026 19:07:57
+SizeBytes: 89660
+
+TotalLines: 2558
+Showing first 300 lines:
+
+    1: "use client";
+    2: 
+    3: import Link from "next/link";
+    4: import { useEffect, useMemo, useState } from "react";
+    5: import { properties } from "@/data/properties";
+    6: 
+    7: type PropertySource = "starter" | "user" | "stress";
+    8: 
+    9: type Property = {
+   10:   id: string | number;
+   11:   title?: string;
+   12:   location?: string;
+   13:   city?: string;
+   14:   price?: string | number;
+   15:   type?: string;
+   16:   status?: string;
+   17:   bedrooms?: string | number;
+   18:   bathrooms?: string | number;
+   19:   area?: string | number;
+   20:   lat?: string | number;
+   21:   lng?: string | number;
+   22:   ownerName?: string;
+   23:   ownerEmail?: string;
+   24:   ownerPhone?: string;
+   25:   contactName?: string;
+   26:   contactEmail?: string;
+   27:   contactPhone?: string;
+   28:   description?: string;
+   29:   image?: string;
+   30:   landmark?: string;
+   31:   nearbySchool?: string;
+   32:   waterSupply?: string;
+   33:   propertyAge?: string | number;
+   34:   age?: string | number;
+   35:   [key: string]: unknown;
+   36: };
+   37: 
+   38: type AdminProperty = Property & {
+   39:   __source: PropertySource;
+   40: };
+   41: 
+   42: type Enquiry = {
+   43:   id?: string;
+   44:   propertyId?: string | number;
+   45:   propertyTitle?: string;
+   46:   name?: string;
+   47:   phone?: string;
+   48:   email?: string;
+   49:   message?: string;
+   50:   createdAt?: string;
+   51:   [key: string]: unknown;
+   52: };
+   53: 
+   54: type FieldSetting = {
+   55:   id?: string;
+   56:   key: string;
+   57:   fieldKey?: string;
+   58:   name?: string;
+   59:   label: string;
+   60:   visible?: boolean;
+   61:   isVisible?: boolean;
+   62:   hidden?: boolean;
+   63:   isCore?: boolean;
+   64:   type?: "text" | "number" | "boolean" | "select" | string;
+   65:   inputType?: string;
+   66:   options?: string[];
+   67:   [key: string]: unknown;
+   68: };
+   69: 
+   70: type BlacklistRecord = {
+   71:   id: string;
+   72:   propertyId: string | number;
+   73:   propertyTitle: string;
+   74:   reason: string;
+   75:   notes: string;
+   76:   lat: string;
+   77:   lng: string;
+   78:   createdAt: string;
+   79: };
+   80: 
+   81: type AdminMessage = {
+   82:   id: string;
+   83:   targetType: "property_owner" | "enquiry_user" | "general_user";
+   84:   propertyId?: string | number;
+   85:   propertyTitle?: string;
+   86:   recipientName: string;
+   87:   recipientEmail: string;
+   88:   recipientPhone: string;
+   89:   subject: string;
+   90:   message: string;
+   91:   createdAt: string;
+   92:   status: "stored_local_only";
+   93: };
+   94: 
+   95: type FilterOption = {
+   96:   value: string;
+   97:   label: string;
+   98: };
+   99: 
+  100: const STORAGE_KEYS = {
+  101:   savedProperties: "stayfinder_saved_properties",
+  102:   fieldSettings: "stayfinder_property_fields",
+  103:   stressTestProperties: "stayfinder_stress_test_properties",
+  104:   stressBackupFields: "stayfinder_backup_property_fields_before_stress",
+  105:   enquiries: "stayfinder_property_enquiries",
+  106:   favoriteIds: "stayfinder_favorite_property_ids",
+  107:   blacklist: "stayfinder_blacklisted_properties",
+  108:   adminMessages: "stayfinder_admin_messages",
+  109: };
+  110: 
+  111: const PRICE_MIN_LIMIT = 1000;
+  112: const PRICE_MAX_LIMIT = 10000000;
+  113: const ROOM_MAX_LIMIT = 27;
+  114: const PROPERTY_AGE_MAX_LIMIT = 100;
+  115: const FALLBACK_AREA_MAX = 50000;
+  116: 
+  117: const defaultSelectFields: FieldSetting[] = [
+  118:   { key: "houseType", label: "House Type", type: "select", visible: true, isCore: false },
+  119:   { key: "waterSupply", label: "Water Supply", type: "select", visible: true, isCore: false },
+  120:   { key: "landmark", label: "Landmark", type: "text", visible: true, isCore: false },
+  121: ];
+  122: 
+  123: const defaultBooleanFields: FieldSetting[] = [
+  124:   { key: "wifi", label: "Wi-Fi", type: "boolean", visible: true, isCore: false },
+  125:   { key: "parking", label: "Parking", type: "boolean", visible: true, isCore: false },
+  126:   { key: "furnished", label: "Furnished", type: "boolean", visible: true, isCore: false },
+  127:   { key: "petFriendly", label: "Pet Friendly", type: "boolean", visible: true, isCore: false },
+  128:   { key: "balcony", label: "Balcony", type: "boolean", visible: true, isCore: true },
+  129:   { key: "gardenArea", label: "Garden", type: "boolean", visible: true, isCore: true },
+  130:   { key: "terraceArea", label: "Terrace", type: "boolean", visible: true, isCore: true },
+  131:   { key: "lift", label: "Lift", type: "boolean", visible: true, isCore: false },
+  132:   { key: "powerBackup", label: "Power Backup", type: "boolean", visible: true, isCore: false },
+  133:   { key: "gatedSociety", label: "Gated Society", type: "boolean", visible: true, isCore: false },
+  134:   { key: "solarPowered", label: "Solar Powered", type: "boolean", visible: true, isCore: false },
+  135:   { key: "coWorkingSpace", label: "Co-working", type: "boolean", visible: true, isCore: false },
+  136:   { key: "hotelStay", label: "Hotel Stay", type: "boolean", visible: true, isCore: false },
+  137:   { key: "sublettingAllowed", label: "Subletting", type: "boolean", visible: true, isCore: false },
+  138:   { key: "roommateFriendly", label: "Roommate", type: "boolean", visible: true, isCore: false },
+  139: ];
+  140: 
+  141: const emptyEditForm: Partial<Property> = {
+  142:   title: "",
+  143:   location: "",
+  144:   city: "",
+  145:   price: "",
+  146:   type: "",
+  147:   status: "",
+  148:   bedrooms: "",
+  149:   bathrooms: "",
+  150:   area: "",
+  151:   lat: "",
+  152:   lng: "",
+  153:   landmark: "",
+  154:   waterSupply: "",
+  155:   propertyAge: "",
+  156:   ownerName: "",
+  157:   ownerEmail: "",
+  158:   ownerPhone: "",
+  159:   description: "",
+  160: };
+  161: 
+  162: const emptyGeneralMessage: AdminMessage = {
+  163:   id: "",
+  164:   targetType: "general_user",
+  165:   recipientName: "",
+  166:   recipientEmail: "",
+  167:   recipientPhone: "",
+  168:   subject: "",
+  169:   message: "",
+  170:   createdAt: "",
+  171:   status: "stored_local_only",
+  172: };
+  173: 
+  174: function safeText(value: unknown): string {
+  175:   if (value === null || value === undefined) return "";
+  176:   if (typeof value === "boolean") return value ? "Yes" : "No";
+  177:   return String(value);
+  178: }
+  179: 
+  180: function normalizeValue(value: unknown): string {
+  181:   return safeText(value).trim().toLowerCase().replace(/\s+/g, " ");
+  182: }
+  183: 
+  184: function slugifyFieldKey(label: string): string {
+  185:   return label
+  186:     .trim()
+  187:     .toLowerCase()
+  188:     .replace(/[^a-z0-9\s-]/g, "")
+  189:     .replace(/[\s-]+(.)/g, (_, char: string) => char.toUpperCase())
+  190:     .replace(/^[A-Z]/, (char) => char.toLowerCase());
+  191: }
+  192: 
+  193: function getFieldKey(field: FieldSetting): string {
+  194:   return safeText(field.key || field.fieldKey || field.id);
+  195: }
+  196: 
+  197: function getFieldLabel(field: FieldSetting): string {
+  198:   return safeText(field.label || field.name || field.key || field.fieldKey || field.id);
+  199: }
+  200: 
+  201: function parseNumber(value: unknown): number | null {
+  202:   const text = safeText(value).trim();
+  203:   if (!text) return null;
+  204: 
+  205:   const cleaned = text.replace(/[^\d.-]/g, "");
+  206:   if (!cleaned) return null;
+  207: 
+  208:   const parsed = Number(cleaned);
+  209:   return Number.isFinite(parsed) ? parsed : null;
+  210: }
+  211: 
+  212: function truthyFeature(value: unknown): boolean {
+  213:   const normalized = normalizeValue(value);
+  214:   if (!normalized) return false;
+  215: 
+  216:   return !["no", "false", "0", "none", "not available", "na", "n/a"].includes(normalized);
+  217: }
+  218: 
+  219: function readArrayFromStorage<T>(key: string): T[] {
+  220:   try {
+  221:     const raw = localStorage.getItem(key);
+  222:     const parsed = raw ? JSON.parse(raw) : [];
+  223:     return Array.isArray(parsed) ? parsed : [];
+  224:   } catch {
+  225:     return [];
+  226:   }
+  227: }
+  228: 
+  229: function writeArrayToStorage<T>(key: string, value: T[]) {
+  230:   localStorage.setItem(key, JSON.stringify(value));
+  231: }
+  232: 
+  233: function makeId(prefix: string) {
+  234:   return `${prefix}-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+  235: }
+  236: 
+  237: function formatDate(value?: string) {
+  238:   if (!value) return "No date";
+  239:   const date = new Date(value);
+  240:   return Number.isNaN(date.getTime()) ? value : date.toLocaleString();
+  241: }
+  242: 
+  243: function formatMoney(value: number) {
+  244:   return `â‚¹${value.toLocaleString("en-IN")}`;
+  245: }
+  246: 
+  247: function downloadJson(filename: string, data: unknown) {
+  248:   const json = JSON.stringify(data, null, 2);
+  249:   const blob = new Blob([json], { type: "application/json" });
+  250:   const url = URL.createObjectURL(blob);
+  251: 
+  252:   const anchor = document.createElement("a");
+  253:   anchor.href = url;
+  254:   anchor.download = filename;
+  255:   anchor.click();
+  256: 
+  257:   URL.revokeObjectURL(url);
+  258: }
+  259: 
+  260: function buildCleanOptions(values: unknown[]): FilterOption[] {
+  261:   const blocked = new Set(["", "undefined", "null", "nan", "yes", "no"]);
+  262:   const map = new Map<string, string>();
+  263: 
+  264:   values.forEach((value) => {
+  265:     const label = safeText(value).trim();
+  266:     const normalized = normalizeValue(label);
+  267: 
+  268:     if (blocked.has(normalized)) return;
+  269: 
+  270:     if (!map.has(normalized)) {
+  271:       map.set(normalized, label);
+  272:     }
+  273:   });
+  274: 
+  275:   return Array.from(map.entries())
+  276:     .map(([value, label]) => ({ value, label }))
+  277:     .sort((a, b) => a.label.localeCompare(b.label));
+  278: }
+  279: 
+  280: function searchablePropertyText(property: AdminProperty) {
+  281:   return Object.entries(property)
+  282:     .filter(([key]) => key !== "__source")
+  283:     .map(([, value]) => safeText(value))
+  284:     .join(" ")
+  285:     .concat(` ${property.__source}`)
+  286:     .toLowerCase();
+  287: }
+  288: 
+  289: function getOwnerName(property: Property) {
+  290:   return safeText(property.ownerName) || safeText(property.contactName) || "Property Owner";
+  291: }
+  292: 
+  293: function getOwnerEmail(property: Property) {
+  294:   return safeText(property.ownerEmail) || safeText(property.contactEmail);
+  295: }
+  296: 
+  297: function getOwnerPhone(property: Property) {
+  298:   return safeText(property.ownerPhone) || safeText(property.contactPhone);
+  299: }
+  300: 
+
+...TRUNCATED...
+
+============================================================
+FILE PREVIEW: app\properties\[id]\page.tsx
+============================================================
+MISSING: app\properties\[id]\page.tsx
+
+============================================================
+FILE PREVIEW: app\globals.css
+============================================================
+FullPath: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\globals.css
+LastWriteTime: 05/01/2026 00:45:33
+SizeBytes: 175
+
+TotalLines: 16
+Showing first 260 lines:
+
+    1: @import "tailwindcss";
+    2: 
+    3: /* Reset basics */
+    4: * {
+    5:   box-sizing: border-box;
+    6: }
+    7: 
+    8: body {
+    9:   margin: 0;
+   10:   padding: 0;
+   11: }
+   12: 
+   13: /* Optional smooth font */
+   14: html {
+   15:   scroll-behavior: smooth;
+   16: }
+
+============================================================
+FILE PREVIEW: components\PublicAIShell.tsx
+============================================================
+FullPath: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\components\PublicAIShell.tsx
+LastWriteTime: 05/09/2026 20:49:00
+SizeBytes: 16269
+
+TotalLines: 469
+Showing first 420 lines:
+
+    1: "use client";
+    2: 
+    3: import { FormEvent, ReactNode, useEffect, useState } from "react";
+    4: import { useRouter } from "next/navigation";
+    5: 
+    6: type ChatMessage = {
+    7:   id: string;
+    8:   role: "user" | "assistant";
+    9:   text: string;
+   10: };
+   11: 
+   12: type ChatThread = {
+   13:   id: string;
+   14:   title: string;
+   15:   messages: ChatMessage[];
+   16: };
+   17: 
+   18: type PublicAIShellProps = {
+   19:   defaultOpen?: boolean;
+   20:   placeholder?: string;
+   21:   compactLabel?: string;
+   22:   listingJourney?: ReactNode;
+   23:   listingJourneyLabel?: string;
+   24: };
+   25: 
+   26: const GUEST_AI_THREADS_KEY = "stayfinder_public_ai_threads_session";
+   27: 
+   28: const coachTips = [
+   29:   "Try: Help me list a rental property with complete details.",
+   30:   "Try: Find 2BHK homes near schools with parking.",
+   31:   "Try: What details should I add for a verified property listing?",
+   32: ];
+   33: 
+   34: function makeId(prefix: string) {
+   35:   return `${prefix}-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+   36: }
+   37: 
+   38: function createThread(index = 1): ChatThread {
+   39:   return {
+   40:     id: makeId("thread"),
+   41:     title: `Context ${index}`,
+   42:     messages: [],
+   43:   };
+   44: }
+   45: 
+   46: function isListingIntent(prompt: string) {
+   47:   const text = prompt.toLowerCase();
+   48: 
+   49:   return [
+   50:     "list",
+   51:     "add property",
+   52:     "post property",
+   53:     "create listing",
+   54:     "make listing",
+   55:     "rent out",
+   56:     "sell my property",
+   57:   ].some((term) => text.includes(term));
+   58: }
+   59: 
+   60: function SakaFrame({
+   61:   children,
+   62:   className = "",
+   63: }: {
+   64:   children: ReactNode;
+   65:   className?: string;
+   66: }) {
+   67:   return (
+   68:     <div
+   69:       className={`rounded-[2rem] p-[2px] shadow-2xl ${className}`}
+   70:       style={{
+   71:         background:
+   72:           "linear-gradient(135deg,#38bdf8 0%,#60a5fa 18%,#3b82f6 36%,#6366f1 54%,#8b5cf6 72%,#a855f7 88%,#38bdf8 100%)",
+   73:       }}
+   74:     >
+   75:       <div className="overflow-hidden rounded-[1.86rem] bg-slate-950">{children}</div>
+   76:     </div>
+   77:   );
+   78: }
+   79: 
+   80: export default function PublicAIShell({
+   81:   defaultOpen = false,
+   82:   placeholder = "Tell me what you need...",
+   83:   compactLabel = "AI",
+   84:   listingJourney,
+   85:   listingJourneyLabel = "Listing Form",
+   86: }: PublicAIShellProps) {
+   87:   const router = useRouter();
+   88: 
+   89:   const [query, setQuery] = useState("");
+   90:   const [isOpen, setIsOpen] = useState(defaultOpen);
+   91:   const [coachIndex, setCoachIndex] = useState(0);
+   92:   const [threads, setThreads] = useState<ChatThread[]>(() => [createThread(1)]);
+   93:   const [activeThreadId, setActiveThreadId] = useState("");
+   94:   const [activeShellPanel, setActiveShellPanel] = useState<"listing" | "chat">("chat");
+   95: 
+   96:   useEffect(() => {
+   97:     const interval = window.setInterval(() => {
+   98:       setCoachIndex((current) => (current + 1) % coachTips.length);
+   99:     }, 6500);
+  100: 
+  101:     return () => window.clearInterval(interval);
+  102:   }, []);
+  103: 
+  104:   useEffect(() => {
+  105:     try {
+  106:       const storedThreads = window.sessionStorage.getItem(GUEST_AI_THREADS_KEY);
+  107: 
+  108:       if (storedThreads) {
+  109:         const parsed = JSON.parse(storedThreads);
+  110: 
+  111:         if (Array.isArray(parsed) && parsed.length > 0) {
+  112:           setThreads(parsed);
+  113:           setActiveThreadId(parsed[0].id);
+  114:           return;
+  115:         }
+  116:       }
+  117:     } catch {
+  118:       // Fresh session.
+  119:     }
+  120: 
+  121:     setThreads((current) => {
+  122:       if (current.length > 0) {
+  123:         setActiveThreadId(current[0].id);
+  124:         return current;
+  125:       }
+  126: 
+  127:       const firstThread = createThread(1);
+  128:       setActiveThreadId(firstThread.id);
+  129:       return [firstThread];
+  130:     });
+  131:   }, []);
+  132: 
+  133:   useEffect(() => {
+  134:     window.sessionStorage.setItem(GUEST_AI_THREADS_KEY, JSON.stringify(threads));
+  135:   }, [threads]);
+  136: 
+  137:   useEffect(() => {
+  138:     const shellState = isOpen ? "open" : "closed";
+  139: 
+  140:     document.documentElement.dataset.publicAiShell = shellState;
+  141:     document.body.dataset.publicAiShell = shellState;
+  142: 
+  143:     window.dispatchEvent(
+  144:       new CustomEvent("stayfinder-public-ai-shell", {
+  145:         detail: { isOpen },
+  146:       })
+  147:     );
+  148: 
+  149:     return () => {
+  150:       delete document.documentElement.dataset.publicAiShell;
+  151:       delete document.body.dataset.publicAiShell;
+  152:     };
+  153:   }, [isOpen]);
+  154: 
+  155:   const activeThread = threads.find((thread) => thread.id === activeThreadId) || threads[0];
+  156:   const hasListingJourney = Boolean(listingJourney);
+  157:   // Listing journey tab auto-open shell-locked.
+  158:   useEffect(() => {
+  159:     if (!hasListingJourney) return;
+  160: 
+  161:     setIsOpen(true);
+  162:     setActiveShellPanel("listing");
+  163:   }, [hasListingJourney]);
+  164: 
+  165: 
+  166:   // Mobile/tablet listing journey tab auto-open.
+  167:   useEffect(() => {
+  168:     if (!hasListingJourney) return;
+  169: 
+  170:     const mediaQuery = window.matchMedia("(max-width: 1023px)");
+  171: 
+  172:     if (mediaQuery.matches) {
+  173:       setIsOpen(true);
+  174:       setActiveShellPanel("listing");
+  175:     }
+  176:   }, [hasListingJourney]);
+  177: 
+  178: 
+  179:   function updateActiveThread(messagePair: ChatMessage[]) {
+  180:     setThreads((current) =>
+  181:       current.map((thread) =>
+  182:         thread.id === activeThread?.id
+  183:           ? {
+  184:               ...thread,
+  185:               title:
+  186:                 thread.messages.length === 0 && thread.title.startsWith("Context")
+  187:                   ? query.trim().slice(0, 22) || thread.title
+  188:                   : thread.title,
+  189:               messages: [...thread.messages, ...messagePair],
+  190:             }
+  191:           : thread
+  192:       )
+  193:     );
+  194:   }
+  195: 
+  196:   function createNewThread() {
+  197:     const nextThread = createThread(threads.length + 1);
+  198: 
+  199:     setThreads((current) => [nextThread, ...current]);
+  200:     setActiveThreadId(nextThread.id);
+  201:     setQuery("");
+  202:     setIsOpen(true);
+  203:   }
+  204: 
+  205:   function closeThread(threadId: string) {
+  206:     setThreads((current) => {
+  207:       if (current.length <= 1) {
+  208:         const freshThread = createThread(1);
+  209:         setActiveThreadId(freshThread.id);
+  210:         return [freshThread];
+  211:       }
+  212: 
+  213:       const nextThreads = current.filter((thread) => thread.id !== threadId);
+  214: 
+  215:       if (activeThreadId === threadId) {
+  216:         setActiveThreadId(nextThreads[0]?.id || "");
+  217:       }
+  218: 
+  219:       return nextThreads;
+  220:     });
+  221:   }
+  222: 
+  223:   function selectThread(thread: ChatThread) {
+  224:     setActiveThreadId(thread.id);
+  225:     setIsOpen(true);
+  226:   }
+  227: 
+  228:   function clearCurrentThread() {
+  229:     if (!activeThread) return;
+  230: 
+  231:     setThreads((current) =>
+  232:       current.map((thread) =>
+  233:         thread.id === activeThread.id
+  234:           ? {
+  235:               ...thread,
+  236:               messages: [],
+  237:             }
+  238:           : thread
+  239:       )
+  240:     );
+  241: 
+  242:     setQuery("");
+  243:   }
+  244: 
+  245:   function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  246:     event.preventDefault();
+  247: 
+  248:     const cleanQuery = query.trim();
+  249: 
+  250:     if (!cleanQuery) return;
+  251: 
+  252:     const reply = isListingIntent(cleanQuery)
+  253:       ? "Listing help is ready. This page is the property intake flow."
+  254:       : "I can help route this request. For property discovery, I will take you back to the visual feed.";
+  255: 
+  256:     updateActiveThread([
+  257:       {
+  258:         id: makeId("user"),
+  259:         role: "user",
+  260:         text: cleanQuery,
+  261:       },
+  262:       {
+  263:         id: makeId("assistant"),
+  264:         role: "assistant",
+  265:         text: reply,
+  266:       },
+  267:     ]);
+  268: 
+  269:     setQuery("");
+  270: 
+  271:     if (!isListingIntent(cleanQuery)) {
+  272:       router.push(`/?q=${encodeURIComponent(cleanQuery)}#properties`);
+  273:     } else {
+  274:       setIsOpen(false);
+  275:     }
+  276:   }
+  277: 
+  278:   const composer = (
+  279:     <form onSubmit={handleSubmit} className="w-full max-w-full">
+  280:       <div className="flex w-full max-w-full items-end gap-2 rounded-3xl bg-white p-2 text-slate-950 shadow-xl">
+  281:         <label className="grid h-10 w-10 shrink-0 cursor-pointer place-items-center rounded-2xl bg-slate-100 text-lg font-black text-slate-700 transition hover:bg-slate-200 md:h-11 md:w-11">
+  282:           +
+  283:           <input type="file" className="hidden" aria-label="Attach file" />
+  284:         </label>
+  285: 
+  286:         <textarea
+  287:           value={query}
+  288:           onFocus={() => {
+  289:             setIsOpen(true);
+  290:             setActiveShellPanel("chat");
+  291:           }}
+  292:           onChange={(event) => setQuery(event.target.value)}
+  293:           placeholder={placeholder}
+  294:           rows={2}
+  295:           className="min-h-10 min-w-0 flex-1 resize-none rounded-2xl border border-slate-100 px-3 py-3 text-sm text-slate-950 outline-none transition focus:border-emerald-400 md:min-h-11 md:px-4"
+  296:         />
+  297: 
+  298:         <button
+  299:           type="submit"
+  300:           className="grid h-10 shrink-0 place-items-center rounded-2xl bg-emerald-600 px-3 text-xs font-black text-white transition hover:bg-emerald-700 md:h-11 md:px-4 md:text-sm"
+  301:         >
+  302:           Send
+  303:         </button>
+  304:       </div>
+  305:     </form>
+  306:   );
+  307: 
+  308:   return (
+  309:     <section className="fixed inset-x-0 top-[3.55rem] z-40 mx-auto w-full px-3 lg:top-auto lg:bottom-4 lg:px-6">
+  310:       <div className="mx-auto w-full max-w-5xl">
+  311:         {isOpen ? (
+  312:           <SakaFrame>
+  313:             <div className="relative flex w-full max-w-full max-h-[calc(100svh-11.25rem)] flex-col overflow-hidden rounded-[1.72rem] bg-slate-950 text-white md:min-h-[calc(100svh-17rem)] md:max-h-[calc(100svh-12rem)] lg:min-h-[calc(100svh-8.25rem)] lg:max-h-[calc(100svh-8.25rem)]">
+  314:               <div className="flex w-full max-w-full items-center gap-2 overflow-x-auto border-b border-white/10 px-2 py-3 md:px-4">
+  315:                 {hasListingJourney && (
+  316:                   <button
+  317:                     type="button"
+  318:                     onClick={() => {
+  319:                       setIsOpen(true);
+  320:                       setActiveShellPanel("listing");
+  321:                     }}
+  322:                     className={`listing-form-shell-tab shrink-0 rounded-full px-3 py-1.5 text-xs font-black transition ${
+  323:                       activeShellPanel === "listing"
+  324:                         ? "bg-emerald-300 text-slate-950"
+  325:                         : "bg-white/10 text-white/80 hover:bg-white/20 hover:text-white"
+  326:                     }`}
+  327:                   >
+  328:                     {listingJourneyLabel}
+  329:                   </button>
+  330:                 )}
+  331:                 {threads.map((thread) => (
+  332:                   <div
+  333:                     key={thread.id}
+  334:                     className={`flex shrink-0 items-center gap-1 rounded-full px-2 py-1.5 text-xs font-black transition ${
+  335:                       activeThread?.id === thread.id
+  336:                         ? "bg-white text-slate-950"
+  337:                         : "bg-white/10 text-white ring-1 ring-white/10 hover:bg-white/20"
+  338:                     }`}
+  339:                   >
+  340:                     <button
+  341:                       type="button"
+  342:                       onClick={() => selectThread(thread)}
+  343:                       className="max-w-28 truncate px-1"
+  344:                     >
+  345:                       {thread.title}
+  346:                     </button>
+  347: 
+  348:                     <button
+  349:                       type="button"
+  350:                       onClick={() => closeThread(thread.id)}
+  351:                       className={`grid h-5 w-5 place-items-center rounded-full text-[10px] transition ${
+  352:                         activeThread?.id === thread.id
+  353:                           ? "bg-slate-950/10 text-slate-700 hover:bg-slate-950/20"
+  354:                           : "bg-white/10 text-white/80 hover:bg-white/20 hover:text-white"
+  355:                       }`}
+  356:                       aria-label={`Close ${thread.title}`}
+  357:                     >
+  358:                       x
+  359:                     </button>
+  360:                   </div>
+  361:                 ))}
+  362: 
+  363:                 <button
+  364:                   type="button"
+  365:                   onClick={createNewThread}
+  366:                   className="shrink-0 rounded-full bg-emerald-500 px-3 py-2 text-xs font-black text-white transition hover:bg-emerald-600"
+  367:                 >
+  368:                   + New
+  369:                 </button>
+  370:               </div>
+  371: 
+  372:               <div className="flex min-h-[calc(100svh-18rem)] flex-1 overflow-y-auto px-2 py-4 md:min-h-[calc(100svh-20rem)] md:px-4">
+  373:                 {activeShellPanel === "listing" && listingJourney ? (
+  374:                   <div className="listing-form-shell-panel h-full min-h-0 w-full overflow-hidden rounded-[1.35rem] bg-white/5 p-1.5 ring-1 ring-white/10 md:p-2">
+  375:                     {listingJourney}
+  376:                   </div>
+  377:                 ) : activeThread?.messages.length ? (
+  378:                   <div className="flex min-h-full w-full flex-col justify-end gap-3">
+  379:                     {activeThread.messages.map((message) => (
+  380:                       <div
+  381:                         key={message.id}
+  382:                         className={`flex ${
+  383:                           message.role === "user" ? "justify-end" : "justify-start"
+  384:                         }`}
+  385:                       >
+  386:                         <div
+  387:                           className={`max-w-[86%] rounded-3xl px-4 py-3 text-sm leading-6 ${
+  388:                             message.role === "user"
+  389:                               ? "bg-white text-slate-950"
+  390:                               : "border border-white/10 bg-white/10 text-slate-100"
+  391:                           }`}
+  392:                         >
+  393:                           {message.text}
+  394:                         </div>
+  395:                       </div>
+  396:                     ))}
+  397:                   </div>
+  398:                 ) : (
+  399:                   <div className="grid min-h-full w-full place-items-center">
+  400:                     <div className="grid place-items-center gap-3">
+  401:                       <div className="grid h-16 w-16 place-items-center rounded-3xl bg-white text-lg font-black text-slate-950 shadow-2xl">
+  402:                         {compactLabel}
+  403:                       </div>
+  404: 
+  405:                       <div className="relative max-w-[18rem] rounded-3xl border-2 border-white bg-white px-4 py-3 text-xs font-black leading-5 text-slate-950 shadow-xl">
+  406:                         {coachTips[coachIndex]}
+  407:                         <span className="absolute -bottom-2 left-8 h-4 w-4 rotate-45 border-b-2 border-r-2 border-white bg-white" />
+  408:                       </div>
+  409:                     </div>
+  410:                   </div>
+  411:                 )}
+  412:               </div>
+  413: 
+  414:               <div className="shrink-0 border-t border-white/10 bg-slate-900/95 p-2 backdrop-blur md:p-3">
+  415:                 {composer}
+  416: 
+  417:                 <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-1 pb-[2px] pt-[3px]">
+  418:                   <div className="min-w-0" />
+  419: 
+  420:                   <button
+
+...TRUNCATED...
+
+============================================================
+FILE PREVIEW: components\AppShell.tsx
+============================================================
+MISSING: components\AppShell.tsx
+
+============================================================
+FILE PREVIEW: components\Navbar.tsx
+============================================================
+FullPath: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\components\Navbar.tsx
+LastWriteTime: 05/08/2026 02:56:47
+SizeBytes: 9971
+
+TotalLines: 276
+Showing first 260 lines:
+
+    1: "use client";
+    2: 
+    3: import Link from "next/link";
+    4: import { usePathname } from "next/navigation";
+    5: import { useEffect, useMemo, useState } from "react";
+    6: 
+    7: type NavLink = {
+    8:   label: string;
+    9:   shortLabel: string;
+   10:   href: string;
+   11: };
+   12: 
+   13: const portalLinks: NavLink[] = [
+   14:   {
+   15:     label: "Properties",
+   16:     shortLabel: "P",
+   17:     href: "/#properties",
+   18:   },
+   19:   {
+   20:     label: "Hotels",
+   21:     shortLabel: "Ho",
+   22:     href: "/#hotels",
+   23:   },
+   24:   {
+   25:     label: "B&B",
+   26:     shortLabel: "B",
+   27:     href: "/#bnb",
+   28:   },
+   29:   {
+   30:     label: "PG",
+   31:     shortLabel: "PG",
+   32:     href: "/#pg",
+   33:   },
+   34:   {
+   35:     label: "Services",
+   36:     shortLabel: "S",
+   37:     href: "/#services",
+   38:   },
+   39: ];
+   40: 
+   41: const menuLinks = [
+   42:   {
+   43:     label: "Saved",
+   44:     href: "/saved",
+   45:   },
+   46:   {
+   47:     label: "Admin",
+   48:     href: "/admin",
+   49:   },
+   50:   {
+   51:     label: "Contact",
+   52:     href: "/contact#consultation",
+   53:   },
+   54: ];
+   55: 
+   56: export default function Navbar() {
+   57:   const pathname = usePathname();
+   58:   const [isScrolled, setIsScrolled] = useState(false);
+   59:   const [menuOpen, setMenuOpen] = useState(false);
+   60:   const [themeLabel, setThemeLabel] = useState("Dark");
+   61: 
+   62:   useEffect(() => {
+   63:     function handleScroll() {
+   64:       setIsScrolled(window.scrollY > 28);
+   65:     }
+   66: 
+   67:     handleScroll();
+   68: 
+   69:     window.addEventListener("scroll", handleScroll, { passive: true });
+   70: 
+   71:     return () => window.removeEventListener("scroll", handleScroll);
+   72:   }, []);
+   73: 
+   74:   useEffect(() => {
+   75:     const savedTheme = window.localStorage.getItem("theme");
+   76: 
+   77:     if (savedTheme === "dark") {
+   78:       document.documentElement.classList.add("dark");
+   79:       setThemeLabel("Light");
+   80:     } else {
+   81:       document.documentElement.classList.remove("dark");
+   82:       setThemeLabel("Dark");
+   83:     }
+   84:   }, []);
+   85: 
+   86:   const activePath = useMemo(() => pathname || "/", [pathname]);
+   87: 
+   88:   function isActive(href: string) {
+   89:     if (href === "/") {
+   90:       return activePath === "/";
+   91:     }
+   92: 
+   93:     if (href.startsWith("/#")) {
+   94:       return activePath === "/";
+   95:     }
+   96: 
+   97:     return activePath.startsWith(href);
+   98:   }
+   99: 
+  100:   function toggleTheme() {
+  101:     const isDark = document.documentElement.classList.toggle("dark");
+  102: 
+  103:     window.localStorage.setItem("theme", isDark ? "dark" : "light");
+  104:     setThemeLabel(isDark ? "Light" : "Dark");
+  105:   }
+  106: 
+  107:   return (
+  108:     <>
+  109:       <header className="fixed left-0 top-0 z-50 w-full border-0 bg-transparent shadow-none outline-none">
+  110:         <nav
+  111:           className={`mx-auto grid max-w-7xl grid-cols-[auto_1fr_auto] items-start gap-2 px-3 transition-all duration-300 lg:px-6 ${
+  112:             isScrolled ? "py-0.5" : "py-1"
+  113:           }`}
+  114:         >
+  115:           <div className="grid gap-1">
+  116:             <div className="flex min-w-0 items-center gap-2">
+  117:               <Link
+  118:                 href="/"
+  119:                 className="flex min-w-0 items-center gap-2 rounded-full bg-white/70 px-3 py-2 text-xl font-black tracking-tight text-slate-950 ring-1 ring-slate-200/70 backdrop-blur transition hover:bg-white dark:bg-white/10 dark:text-white dark:ring-white/10 lg:text-2xl"
+  120:                 onClick={() => setMenuOpen(false)}
+  121:               >
+  122:                 <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-slate-950 text-sm font-black text-white dark:bg-white dark:text-slate-950">
+  123:                   {"\u2302"}
+  124:                 </span>
+  125: 
+  126:                 <span className="truncate">StayFinder</span>
+  127:               </Link>
+  128: 
+  129:               <button
+  130:                 type="button"
+  131:                 onClick={() => setMenuOpen((current) => !current)}
+  132:                 className="hidden h-10 w-10 place-items-center rounded-full bg-slate-950 text-lg font-black text-white shadow-sm transition hover:bg-slate-800 dark:bg-white dark:text-slate-950 lg:grid"
+  133:                 aria-expanded={menuOpen}
+  134:                 aria-label="Open navigation menu"
+  135:                 title="Menu"
+  136:               >
+  137:                 =
+  138:               </button>
+  139:             </div>
+  140:           </div>
+  141: 
+  142:           <div className="hidden justify-center lg:flex">
+  143:             <div className="flex items-center gap-2 rounded-full bg-white/35 p-1 ring-1 ring-white/30 backdrop-blur-xl dark:bg-slate-950/30 dark:ring-white/10">
+  144:               {portalLinks.map((link) => (
+  145:                 <Link
+  146:                   key={link.href}
+  147:                   href={link.href}
+  148:                   aria-label={link.label}
+  149:                   title={link.label}
+  150:                   className={`group relative grid h-10 min-w-10 place-items-center rounded-full px-3 text-center transition ${
+  151:                     isActive(link.href)
+  152:                       ? "bg-slate-950 text-white dark:bg-white dark:text-slate-950"
+  153:                       : "text-slate-800 hover:bg-white/80 hover:text-slate-950 dark:text-white/80 dark:hover:bg-white/10 dark:hover:text-white"
+  154:                   }`}
+  155:                 >
+  156:                   <span className="text-xs font-black">{link.shortLabel}</span>
+  157: 
+  158:                   <span className="pointer-events-none absolute top-12 scale-95 whitespace-nowrap rounded-full bg-slate-950/90 px-3 py-2 text-xs font-black text-white opacity-0 shadow-xl ring-1 ring-white/10 transition group-hover:scale-100 group-hover:opacity-100">
+  159:                     {link.label}
+  160:                   </span>
+  161:                 </Link>
+  162:               ))}
+  163:             </div>
+  164:           </div>
+  165: 
+  166:           <div className="hidden items-center justify-end gap-2 lg:flex">
+  167:             <button
+  168:               type="button"
+  169:               className="rounded-full bg-white/70 px-4 py-2 text-sm font-bold text-slate-700 ring-1 ring-slate-200/80 backdrop-blur transition hover:bg-white dark:bg-white/10 dark:text-slate-200 dark:ring-white/10 dark:hover:bg-white/15"
+  170:             >
+  171:               Goa
+  172:             </button>
+  173: 
+  174:             <Link
+  175:               href="/list-property"
+  176:               className="rounded-full bg-emerald-600 px-4 py-2 text-sm font-black text-white shadow-sm transition hover:bg-emerald-700"
+  177:             >
+  178:               + List
+  179:             </Link>
+  180:           </div>
+  181: 
+  182:           <div className="col-start-3 row-start-1 flex shrink-0 items-center gap-1.5 lg:hidden">
+  183:             <button
+  184:               type="button"
+  185:               className="rounded-full bg-slate-950 px-3 py-2 text-xs font-black text-white shadow-sm transition hover:bg-slate-800 dark:bg-white dark:text-slate-950"
+  186:             >
+  187:               Goa
+  188:             </button>
+  189: 
+  190:             <Link
+  191:               href="/list-property"
+  192:               onClick={() => setMenuOpen(false)}
+  193:               className="rounded-full bg-emerald-600 px-3 py-2 text-xs font-black text-white shadow-sm transition hover:bg-emerald-700"
+  194:             >
+  195:               List
+  196:             </Link>
+  197: 
+  198:             <button
+  199:               type="button"
+  200:               onClick={() => setMenuOpen((current) => !current)}
+  201:               className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-slate-950 text-white shadow-sm transition hover:bg-slate-800 dark:bg-white dark:text-slate-950"
+  202:               aria-expanded={menuOpen}
+  203:               aria-label="Open navigation menu"
+  204:             >
+  205:               <span className="text-lg leading-none">{menuOpen ? "x" : "="}</span>
+  206:             </button>
+  207:           </div>
+  208:         </nav>
+  209: 
+  210:         {menuOpen && (
+  211:           <div className="mx-auto max-w-7xl px-4 pb-4 lg:px-6">
+  212:             <div className="ml-auto grid gap-2 rounded-3xl border border-slate-200 bg-white/95 p-3 shadow-xl backdrop-blur dark:border-white/10 dark:bg-slate-950/95 lg:max-w-sm">
+  213:               <div className="grid grid-cols-3 gap-2">
+  214:                 <button
+  215:                   type="button"
+  216:                   className="rounded-2xl bg-slate-100 px-3 py-3 text-sm font-black text-slate-900 dark:bg-white/10 dark:text-white"
+  217:                 >
+  218:                   City: Goa
+  219:                 </button>
+  220: 
+  221:                 <button
+  222:                   type="button"
+  223:                   className="rounded-2xl bg-slate-100 px-3 py-3 text-sm font-black text-slate-900 dark:bg-white/10 dark:text-white"
+  224:                 >
+  225:                   Lang: EN
+  226:                 </button>
+  227: 
+  228:                 <button
+  229:                   type="button"
+  230:                   onClick={toggleTheme}
+  231:                   className="rounded-2xl bg-slate-100 px-3 py-3 text-sm font-black text-slate-900 dark:bg-white/10 dark:text-white"
+  232:                 >
+  233:                   {themeLabel}
+  234:                 </button>
+  235:               </div>
+  236: 
+  237:               {menuLinks.map((link) => (
+  238:                 <Link
+  239:                   key={link.href}
+  240:                   href={link.href}
+  241:                   onClick={() => setMenuOpen(false)}
+  242:                   className="rounded-2xl px-4 py-3 text-sm font-bold text-slate-700 transition hover:bg-slate-100 hover:text-slate-950 dark:text-slate-200 dark:hover:bg-white/10 dark:hover:text-white"
+  243:                 >
+  244:                   {link.label}
+  245:                 </Link>
+  246:               ))}
+  247:             </div>
+  248:           </div>
+  249:         )}
+  250:       </header>
+  251: 
+  252:       <nav className="fixed inset-x-0 bottom-0 z-50 border-t border-white/20 bg-slate-950/92 px-1 py-1 shadow-2xl backdrop-blur-xl lg:hidden">
+  253:         <div className="mx-auto grid max-w-md grid-cols-5 gap-1">
+  254:           {portalLinks.map((link) => (
+  255:             <Link
+  256:               key={link.href}
+  257:               href={link.href}
+  258:               aria-label={link.label}
+  259:               title={link.label}
+  260:               className={`flex items-center justify-center rounded-2xl px-1 py-2 text-center transition ${
+
+...TRUNCATED...
+
+============================================================
+FILE PREVIEW: components\PromptBar.tsx
+============================================================
+MISSING: components\PromptBar.tsx
+
+============================================================
+FILE PREVIEW: components\AIChat.tsx
+============================================================
+MISSING: components\AIChat.tsx
+
+============================================================
+FILE PREVIEW: components\BusinessDock.tsx
+============================================================
+MISSING: components\BusinessDock.tsx
+
+============================================================
+FILE PREVIEW: components\PropertyCard.tsx
+============================================================
+FullPath: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\components\PropertyCard.tsx
+LastWriteTime: 05/01/2026 02:32:26
+SizeBytes: 1326
+
+TotalLines: 40
+Showing first 260 lines:
+
+    1: import Link from "next/link";
+    2: import type { Property } from "@/data/properties";
+    3: 
+    4: export default function PropertyCard({ property }: { property: Property }) {
+    5:   return (
+    6:     <Link href={`/property/${property.id}`}>
+    7:       <div className="bg-white rounded-xl shadow-md overflow-hidden cursor-pointer hover:shadow-xl transition">
+    8:         <img
+    9:           src={property.image}
+   10:           alt={property.title}
+   11:           className="w-full h-56 object-cover"
+   12:         />
+   13: 
+   14:         <div className="p-4">
+   15:           <div className="flex justify-between items-start gap-3">
+   16:             <h2 className="text-xl font-bold text-gray-900">
+   17:               {property.title}
+   18:             </h2>
+   19: 
+   20:             <span className="text-sm bg-green-100 text-green-700 px-2 py-1 rounded">
+   21:               {property.status}
+   22:             </span>
+   23:           </div>
+   24: 
+   25:           <p className="text-gray-500 mt-1">{property.location}</p>
+   26: 
+   27:           <p className="text-blue-600 font-semibold text-lg mt-3">
+   28:             {property.price}
+   29:           </p>
+   30: 
+   31:           <div className="flex gap-4 text-sm text-gray-600 mt-3 flex-wrap">
+   32:             <span>{property.bedrooms} Beds</span>
+   33:             <span>{property.bathrooms} Baths</span>
+   34:             <span>{property.area}</span>
+   35:           </div>
+   36:         </div>
+   37:       </div>
+   38:     </Link>
+   39:   );
+   40: }
+
+============================================================
+TERM SEARCH: app\app\page.tsx
+============================================================
+MISSING: app\app\page.tsx
+
+============================================================
+TERM SEARCH: app\list-property\page.tsx
+============================================================
+
+---- TERM: carousel ----
+No matches.
+
+---- TERM: Listing Form ----
+
+Line 1045:         listingJourneyLabel="Listing Form"
+          compactLabel="SF"
+          defaultOpen
+          listingJourney={<MobileListingJourneyTab />}
+>         listingJourneyLabel="Listing Form"
+        />
+        <main className="hidden fixed inset-x-0 bottom-[3.35rem] top-[9.15rem] overflow-hidden bg-[#f8fafc] px-2 text-slate-950 dark:bg-slate-950 dark:text-white sm:px-3 sm:top-[9.45rem] md:bottom-[3.45rem] md:px-4 md:top-[9.75rem] lg:static lg:min-h-screen lg:overflow-visible lg:px-6 lg:pb-44 lg:pt-24">
+          <section className="mx-auto flex h-full max-w-7xl flex-col justify-end gap-3 overflow-hidden pb-0 lg:h-auto lg:min-h-[calc(100vh-13rem)] lg:justify-center lg:overflow-visible lg:pb-0">
+  <section className="order-1 relative flex h-full w-full items-end overflow-visible pb-0 lg:block lg:h-auto lg:pb-6">
+              {slabSteps.map((step, index) => (
+
+---- TERM: stage ----
+
+Line 792:   const stagePillRefs = useRef<Array<HTMLElement | null>>([]);
+  
+  export default function ListPropertyPage() {
+    const [activeStep, setActiveStep] = useState(0);
+>   const stagePillRefs = useRef<Array<HTMLElement | null>>([]);
+    const [agreementAccepted, setAgreementAccepted] = useState(false);
+    const [showAgreementDetails, setShowAgreementDetails] = useState(false);
+  
+    const [city, setCity] = useState("");
+    const [dimension, setDimension] = useState<ListingDimension>("Property");
+
+Line 896:   const stageChecks = [
+      contactPhone,
+    ]);
+  
+>   const stageChecks = [
+      agreementAccepted,
+      Boolean(city && dimension),
+      Boolean(purpose && subcategory),
+      Boolean(title && location && type && status && price),
+      Boolean(projectBudget || dimension !== "Build Project"),
+
+Line 912:     (stageChecks.filter(Boolean).length / stageChecks.length) * 100
+    ];
+  
+    const progressPercent = Math.round(
+>     (stageChecks.filter(Boolean).length / stageChecks.length) * 100
+    );
+  
+    function updateCount(label: string, value: number) {
+      setCounts((current) => ({ ...current, [label]: value }));
+    }
+
+Line 934:     stagePillRefs.current[activeStep]?.scrollIntoView({
+      setFeatures({});
+    }
+  useEffect(() => {
+>     stagePillRefs.current[activeStep]?.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest",
+        inline: "center",
+      });
+    }, [activeStep]);
+
+Line 1065:                           Stage {activeStep + 1} of {slabSteps.length}
+                            {step.title}
+                          </h2>
+                          <p className="mt-0.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
+>                           Stage {activeStep + 1} of {slabSteps.length}
+                          </p>
+                        </div>
+  
+                        <div className="flex shrink-0 flex-wrap items-center gap-2">
+                          <div
+
+Line 1121:                               stagePillRefs.current[navIndex] = node;
+                            <span
+                              key={navStep.short}
+                              ref={(node) => {
+>                               stagePillRefs.current[navIndex] = node;
+                              }}
+                              role="button"
+                              tabIndex={0}
+                              onClick={() => goToStep(navIndex)}
+                              onKeyDown={(event) => {
+
+---- TERM: prompt ----
+No matches.
+
+---- TERM: chat ----
+
+Line 592:   // Stable app-window height, like chatbot shell behavior, but for form journey.
+        : "pointer-events-none absolute inset-0 translate-x-[112%] opacity-0 scale-[0.94] z-0";
+  
+    // FORM JOURNEY SHELL V1:
+>   // Stable app-window height, like chatbot shell behavior, but for form journey.
+    const frameHeight = "min(100%, clamp(27rem, calc(100svh - 12.75rem), 42rem))";
+  
+    return (
+      <section
+        className={`transition-all duration-500 ease-out ${positionClass}`}
+
+---- TERM: fixed ----
+
+Line 1047:       <main className="hidden fixed inset-x-0 bottom-[3.35rem] top-[9.15rem] overflow-hidden bg-[#f8fafc] px-2 text-slate-950 dark:bg-slate-950 dark:text-white sm:px-3 sm:top-[9.45rem] md:bottom-[3.45rem] md:px-4 md:top-[9.75rem] lg:static lg:min-h-screen lg:overflow-visible lg:px-6 lg:pb-44 lg:pt-24">
+          listingJourney={<MobileListingJourneyTab />}
+          listingJourneyLabel="Listing Form"
+        />
+>       <main className="hidden fixed inset-x-0 bottom-[3.35rem] top-[9.15rem] overflow-hidden bg-[#f8fafc] px-2 text-slate-950 dark:bg-slate-950 dark:text-white sm:px-3 sm:top-[9.45rem] md:bottom-[3.45rem] md:px-4 md:top-[9.75rem] lg:static lg:min-h-screen lg:overflow-visible lg:px-6 lg:pb-44 lg:pt-24">
+          <section className="mx-auto flex h-full max-w-7xl flex-col justify-end gap-3 overflow-hidden pb-0 lg:h-auto lg:min-h-[calc(100vh-13rem)] lg:justify-center lg:overflow-visible lg:pb-0">
+  <section className="order-1 relative flex h-full w-full items-end overflow-visible pb-0 lg:block lg:h-auto lg:pb-6">
+              {slabSteps.map((step, index) => (
+                <CrystalSlab
+                  key={step.short}
+
+---- TERM: bottom ----
+
+Line 641:             className="pointer-events-none absolute bottom-[-6rem] left-1/3 h-72 w-72 rounded-full"
+              style={{ background: "rgba(14,165,233,0.36)", filter: "blur(46px)" }}
+            />
+            <div
+>             className="pointer-events-none absolute bottom-[-6rem] left-1/3 h-72 w-72 rounded-full"
+              style={{ background: "rgba(168,85,247,0.30)", filter: "blur(52px)" }}
+            />
+  
+            <div className="relative h-full overflow-y-auto p-1 sm:p-2 md:p-4 lg:p-5">
+              <div
+
+Line 1047:       <main className="hidden fixed inset-x-0 bottom-[3.35rem] top-[9.15rem] overflow-hidden bg-[#f8fafc] px-2 text-slate-950 dark:bg-slate-950 dark:text-white sm:px-3 sm:top-[9.45rem] md:bottom-[3.45rem] md:px-4 md:top-[9.75rem] lg:static lg:min-h-screen lg:overflow-visible lg:px-6 lg:pb-44 lg:pt-24">
+          listingJourney={<MobileListingJourneyTab />}
+          listingJourneyLabel="Listing Form"
+        />
+>       <main className="hidden fixed inset-x-0 bottom-[3.35rem] top-[9.15rem] overflow-hidden bg-[#f8fafc] px-2 text-slate-950 dark:bg-slate-950 dark:text-white sm:px-3 sm:top-[9.45rem] md:bottom-[3.45rem] md:px-4 md:top-[9.75rem] lg:static lg:min-h-screen lg:overflow-visible lg:px-6 lg:pb-44 lg:pt-24">
+          <section className="mx-auto flex h-full max-w-7xl flex-col justify-end gap-3 overflow-hidden pb-0 lg:h-auto lg:min-h-[calc(100vh-13rem)] lg:justify-center lg:overflow-visible lg:pb-0">
+  <section className="order-1 relative flex h-full w-full items-end overflow-visible pb-0 lg:block lg:h-auto lg:pb-6">
+              {slabSteps.map((step, index) => (
+                <CrystalSlab
+                  key={step.short}
+
+---- TERM: PublicAIShell ----
+
+Line 5: import PublicAIShell from "@/components/PublicAIShell";
+  
+  import Link from "next/link";
+  import { useEffect, useMemo, useRef, useState } from "react";
+> import PublicAIShell from "@/components/PublicAIShell";
+  import MobileListingJourneyTab from "@/components/journey/MobileListingJourneyTab";
+  
+  type ListingDimension =
+    | "Property"
+    | "Build Project"
+
+Line 1040:             <PublicAIShell
+  
+    return (
+      <>
+>             <PublicAIShell
+          placeholder="Ask for listing help, legal guidance, media standards, or HumanAgent support..."
+          compactLabel="SF"
+          defaultOpen
+          listingJourney={<MobileListingJourneyTab />}
+          listingJourneyLabel="Listing Form"
+
+============================================================
+TERM SEARCH: components\PublicAIShell.tsx
+============================================================
+
+---- TERM: chat ----
+
+Line 6: type ChatMessage = {
+  import { FormEvent, ReactNode, useEffect, useState } from "react";
+  import { useRouter } from "next/navigation";
+  
+> type ChatMessage = {
+    id: string;
+    role: "user" | "assistant";
+    text: string;
+  };
+  
+
+Line 12: type ChatThread = {
+    text: string;
+  };
+  
+> type ChatThread = {
+    id: string;
+    title: string;
+    messages: ChatMessage[];
+  };
+  
+
+Line 15:   messages: ChatMessage[];
+  type ChatThread = {
+    id: string;
+    title: string;
+>   messages: ChatMessage[];
+  };
+  
+  type PublicAIShellProps = {
+    defaultOpen?: boolean;
+    placeholder?: string;
+
+Line 38: function createThread(index = 1): ChatThread {
+    return `${prefix}-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+  }
+  
+> function createThread(index = 1): ChatThread {
+    return {
+      id: makeId("thread"),
+      title: `Context ${index}`,
+      messages: [],
+    };
+
+Line 92:   const [threads, setThreads] = useState<ChatThread[]>(() => [createThread(1)]);
+    const [query, setQuery] = useState("");
+    const [isOpen, setIsOpen] = useState(defaultOpen);
+    const [coachIndex, setCoachIndex] = useState(0);
+>   const [threads, setThreads] = useState<ChatThread[]>(() => [createThread(1)]);
+    const [activeThreadId, setActiveThreadId] = useState("");
+    const [activeShellPanel, setActiveShellPanel] = useState<"listing" | "chat">("chat");
+  
+    useEffect(() => {
+      const interval = window.setInterval(() => {
+
+Line 94:   const [activeShellPanel, setActiveShellPanel] = useState<"listing" | "chat">("chat");
+    const [coachIndex, setCoachIndex] = useState(0);
+    const [threads, setThreads] = useState<ChatThread[]>(() => [createThread(1)]);
+    const [activeThreadId, setActiveThreadId] = useState("");
+>   const [activeShellPanel, setActiveShellPanel] = useState<"listing" | "chat">("chat");
+  
+    useEffect(() => {
+      const interval = window.setInterval(() => {
+        setCoachIndex((current) => (current + 1) % coachTips.length);
+      }, 6500);
+
+Line 179:   function updateActiveThread(messagePair: ChatMessage[]) {
+    }, [hasListingJourney]);
+  
+  
+>   function updateActiveThread(messagePair: ChatMessage[]) {
+      setThreads((current) =>
+        current.map((thread) =>
+          thread.id === activeThread?.id
+            ? {
+                ...thread,
+
+Line 223:   function selectThread(thread: ChatThread) {
+      });
+    }
+  
+>   function selectThread(thread: ChatThread) {
+      setActiveThreadId(thread.id);
+      setIsOpen(true);
+    }
+  
+    function clearCurrentThread() {
+
+Line 290:             setActiveShellPanel("chat");
+            value={query}
+            onFocus={() => {
+              setIsOpen(true);
+>             setActiveShellPanel("chat");
+            }}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder={placeholder}
+            rows={2}
+            className="min-h-10 min-w-0 flex-1 resize-none rounded-2xl border border-slate-100 px-3 py-3 text-sm text-slate-950 outline-none transition focus:border-emerald-400 md:min-h-11 md:px-4"
+
+Line 434:                         aria-label="Clear chat"
+                          type="button"
+                          onClick={clearCurrentThread}
+                          className="grid h-8 w-8 place-items-center rounded-full bg-white/10 text-xs font-black text-white ring-1 ring-white/15 transition hover:bg-white/20 active:scale-95"
+>                         aria-label="Clear chat"
+                          title="Clear chat"
+                        >
+                          x
+                        </button>
+                      )}
+
+Line 435:                         title="Clear chat"
+                          onClick={clearCurrentThread}
+                          className="grid h-8 w-8 place-items-center rounded-full bg-white/10 text-xs font-black text-white ring-1 ring-white/15 transition hover:bg-white/20 active:scale-95"
+                          aria-label="Clear chat"
+>                         title="Clear chat"
+                        >
+                          x
+                        </button>
+                      )}
+                    </div>
+
+---- TERM: prompt ----
+
+Line 46: function isListingIntent(prompt: string) {
+    };
+  }
+  
+> function isListingIntent(prompt: string) {
+    const text = prompt.toLowerCase();
+  
+    return [
+      "list",
+      "add property",
+
+Line 47:   const text = prompt.toLowerCase();
+  }
+  
+  function isListingIntent(prompt: string) {
+>   const text = prompt.toLowerCase();
+  
+    return [
+      "list",
+      "add property",
+      "post property",
+
+---- TERM: business ----
+No matches.
+
+---- TERM: dock ----
+No matches.
+
+---- TERM: bottom ----
+
+Line 309:     <section className="fixed inset-x-0 top-[3.55rem] z-40 mx-auto w-full px-3 lg:top-auto lg:bottom-4 lg:px-6">
+    );
+  
+    return (
+>     <section className="fixed inset-x-0 top-[3.55rem] z-40 mx-auto w-full px-3 lg:top-auto lg:bottom-4 lg:px-6">
+        <div className="mx-auto w-full max-w-5xl">
+          {isOpen ? (
+            <SakaFrame>
+              <div className="relative flex w-full max-w-full max-h-[calc(100svh-11.25rem)] flex-col overflow-hidden rounded-[1.72rem] bg-slate-950 text-white md:min-h-[calc(100svh-17rem)] md:max-h-[calc(100svh-12rem)] lg:min-h-[calc(100svh-8.25rem)] lg:max-h-[calc(100svh-8.25rem)]">
+                <div className="flex w-full max-w-full items-center gap-2 overflow-x-auto border-b border-white/10 px-2 py-3 md:px-4">
+
+Line 407:                         <span className="absolute -bottom-2 left-8 h-4 w-4 rotate-45 border-b-2 border-r-2 border-white bg-white" />
+  
+                        <div className="relative max-w-[18rem] rounded-3xl border-2 border-white bg-white px-4 py-3 text-xs font-black leading-5 text-slate-950 shadow-xl">
+                          {coachTips[coachIndex]}
+>                         <span className="absolute -bottom-2 left-8 h-4 w-4 rotate-45 border-b-2 border-r-2 border-white bg-white" />
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+---- TERM: fixed ----
+
+Line 309:     <section className="fixed inset-x-0 top-[3.55rem] z-40 mx-auto w-full px-3 lg:top-auto lg:bottom-4 lg:px-6">
+    );
+  
+    return (
+>     <section className="fixed inset-x-0 top-[3.55rem] z-40 mx-auto w-full px-3 lg:top-auto lg:bottom-4 lg:px-6">
+        <div className="mx-auto w-full max-w-5xl">
+          {isOpen ? (
+            <SakaFrame>
+              <div className="relative flex w-full max-w-full max-h-[calc(100svh-11.25rem)] flex-col overflow-hidden rounded-[1.72rem] bg-slate-950 text-white md:min-h-[calc(100svh-17rem)] md:max-h-[calc(100svh-12rem)] lg:min-h-[calc(100svh-8.25rem)] lg:max-h-[calc(100svh-8.25rem)]">
+                <div className="flex w-full max-w-full items-center gap-2 overflow-x-auto border-b border-white/10 px-2 py-3 md:px-4">
+
+---- TERM: open ----
+
+Line 19:   defaultOpen?: boolean;
+  };
+  
+  type PublicAIShellProps = {
+>   defaultOpen?: boolean;
+    placeholder?: string;
+    compactLabel?: string;
+    listingJourney?: ReactNode;
+    listingJourneyLabel?: string;
+  };
+
+Line 81:   defaultOpen = false,
+  }
+  
+  export default function PublicAIShell({
+>   defaultOpen = false,
+    placeholder = "Tell me what you need...",
+    compactLabel = "AI",
+    listingJourney,
+    listingJourneyLabel = "Listing Form",
+  }: PublicAIShellProps) {
+
+Line 90:   const [isOpen, setIsOpen] = useState(defaultOpen);
+    const router = useRouter();
+  
+    const [query, setQuery] = useState("");
+>   const [isOpen, setIsOpen] = useState(defaultOpen);
+    const [coachIndex, setCoachIndex] = useState(0);
+    const [threads, setThreads] = useState<ChatThread[]>(() => [createThread(1)]);
+    const [activeThreadId, setActiveThreadId] = useState("");
+    const [activeShellPanel, setActiveShellPanel] = useState<"listing" | "chat">("chat");
+  
+
+Line 138:     const shellState = isOpen ? "open" : "closed";
+    }, [threads]);
+  
+    useEffect(() => {
+>     const shellState = isOpen ? "open" : "closed";
+  
+      document.documentElement.dataset.publicAiShell = shellState;
+      document.body.dataset.publicAiShell = shellState;
+  
+      window.dispatchEvent(
+
+Line 145:         detail: { isOpen },
+  
+      window.dispatchEvent(
+        new CustomEvent("stayfinder-public-ai-shell", {
+>         detail: { isOpen },
+        })
+      );
+  
+      return () => {
+        delete document.documentElement.dataset.publicAiShell;
+
+Line 153:   }, [isOpen]);
+        delete document.documentElement.dataset.publicAiShell;
+        delete document.body.dataset.publicAiShell;
+      };
+>   }, [isOpen]);
+  
+    const activeThread = threads.find((thread) => thread.id === activeThreadId) || threads[0];
+    const hasListingJourney = Boolean(listingJourney);
+    // Listing journey tab auto-open shell-locked.
+    useEffect(() => {
+
+Line 157:   // Listing journey tab auto-open shell-locked.
+  
+    const activeThread = threads.find((thread) => thread.id === activeThreadId) || threads[0];
+    const hasListingJourney = Boolean(listingJourney);
+>   // Listing journey tab auto-open shell-locked.
+    useEffect(() => {
+      if (!hasListingJourney) return;
+  
+      setIsOpen(true);
+      setActiveShellPanel("listing");
+
+Line 161:     setIsOpen(true);
+    useEffect(() => {
+      if (!hasListingJourney) return;
+  
+>     setIsOpen(true);
+      setActiveShellPanel("listing");
+    }, [hasListingJourney]);
+  
+  
+    // Mobile/tablet listing journey tab auto-open.
+
+Line 166:   // Mobile/tablet listing journey tab auto-open.
+    }, [hasListingJourney]);
+  
+  
+>   // Mobile/tablet listing journey tab auto-open.
+    useEffect(() => {
+      if (!hasListingJourney) return;
+  
+      const mediaQuery = window.matchMedia("(max-width: 1023px)");
+  
+
+Line 173:       setIsOpen(true);
+      const mediaQuery = window.matchMedia("(max-width: 1023px)");
+  
+      if (mediaQuery.matches) {
+>       setIsOpen(true);
+        setActiveShellPanel("listing");
+      }
+    }, [hasListingJourney]);
+  
+  
+
+Line 202:     setIsOpen(true);
+      setThreads((current) => [nextThread, ...current]);
+      setActiveThreadId(nextThread.id);
+      setQuery("");
+>     setIsOpen(true);
+    }
+  
+    function closeThread(threadId: string) {
+      setThreads((current) => {
+        if (current.length <= 1) {
+
+Line 225:     setIsOpen(true);
+  
+    function selectThread(thread: ChatThread) {
+      setActiveThreadId(thread.id);
+>     setIsOpen(true);
+    }
+  
+    function clearCurrentThread() {
+      if (!activeThread) return;
+  
+
+Line 274:       setIsOpen(false);
+      if (!isListingIntent(cleanQuery)) {
+        router.push(`/?q=${encodeURIComponent(cleanQuery)}#properties`);
+      } else {
+>       setIsOpen(false);
+      }
+    }
+  
+    const composer = (
+      <form onSubmit={handleSubmit} className="w-full max-w-full">
+
+Line 289:             setIsOpen(true);
+          <textarea
+            value={query}
+            onFocus={() => {
+>             setIsOpen(true);
+              setActiveShellPanel("chat");
+            }}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder={placeholder}
+            rows={2}
+
+Line 311:         {isOpen ? (
+    return (
+      <section className="fixed inset-x-0 top-[3.55rem] z-40 mx-auto w-full px-3 lg:top-auto lg:bottom-4 lg:px-6">
+        <div className="mx-auto w-full max-w-5xl">
+>         {isOpen ? (
+            <SakaFrame>
+              <div className="relative flex w-full max-w-full max-h-[calc(100svh-11.25rem)] flex-col overflow-hidden rounded-[1.72rem] bg-slate-950 text-white md:min-h-[calc(100svh-17rem)] md:max-h-[calc(100svh-12rem)] lg:min-h-[calc(100svh-8.25rem)] lg:max-h-[calc(100svh-8.25rem)]">
+                <div className="flex w-full max-w-full items-center gap-2 overflow-x-auto border-b border-white/10 px-2 py-3 md:px-4">
+                  {hasListingJourney && (
+                    <button
+
+Line 319:                       setIsOpen(true);
+                    <button
+                      type="button"
+                      onClick={() => {
+>                       setIsOpen(true);
+                        setActiveShellPanel("listing");
+                      }}
+                      className={`listing-form-shell-tab shrink-0 rounded-full px-3 py-1.5 text-xs font-black transition ${
+                        activeShellPanel === "listing"
+                          ? "bg-emerald-300 text-slate-950"
+
+Line 422:                     onClick={() => setIsOpen(false)}
+  
+                    <button
+                      type="button"
+>                     onClick={() => setIsOpen(false)}
+                      className="touch-manipulation rounded-full bg-gradient-to-r from-emerald-300 via-emerald-500 to-teal-500 px-3 py-[4px] text-[10.5px] font-black leading-none text-slate-950 shadow-md shadow-emerald-500/20 transition active:scale-95"
+                    >
+                      AI ACTIVATED
+                    </button>
+  
+
+Line 455:                   onClick={() => setIsOpen(true)}
+  
+                  <button
+                    type="button"
+>                   onClick={() => setIsOpen(true)}
+                    className="touch-manipulation rounded-full bg-gradient-to-r from-amber-200 via-yellow-300 to-orange-300 px-3 py-[4px] text-[10.5px] font-black leading-none text-slate-950 shadow-md shadow-yellow-400/20 transition active:scale-95"
+                  >
+                    AI ON STANDBY
+                  </button>
+  
+
+---- TERM: expanded ----
+No matches.
+
+---- TERM: tab ----
+
+Line 157:   // Listing journey tab auto-open shell-locked.
+  
+    const activeThread = threads.find((thread) => thread.id === activeThreadId) || threads[0];
+    const hasListingJourney = Boolean(listingJourney);
+>   // Listing journey tab auto-open shell-locked.
+    useEffect(() => {
+      if (!hasListingJourney) return;
+  
+      setIsOpen(true);
+      setActiveShellPanel("listing");
+
+Line 166:   // Mobile/tablet listing journey tab auto-open.
+    }, [hasListingJourney]);
+  
+  
+>   // Mobile/tablet listing journey tab auto-open.
+    useEffect(() => {
+      if (!hasListingJourney) return;
+  
+      const mediaQuery = window.matchMedia("(max-width: 1023px)");
+  
+
+Line 322:                     className={`listing-form-shell-tab shrink-0 rounded-full px-3 py-1.5 text-xs font-black transition ${
+                        setIsOpen(true);
+                        setActiveShellPanel("listing");
+                      }}
+>                     className={`listing-form-shell-tab shrink-0 rounded-full px-3 py-1.5 text-xs font-black transition ${
+                        activeShellPanel === "listing"
+                          ? "bg-emerald-300 text-slate-950"
+                          : "bg-white/10 text-white/80 hover:bg-white/20 hover:text-white"
+                      }`}
+                    >
+
+============================================================
+TYPESCRIPT CHECK
+============================================================
+npm run typecheck exited with code 1
+npm error Missing script: "typecheck"
+npm error
+npm error To see a list of scripts, run:
+npm error   npm run
+npm error A complete log of this run can be found in: C:\Users\Nikhil\AppData\Local\npm-cache\_logs\2026-05-09T16_38_58_339Z-debug-0.log
+
+============================================================
+BUILD CHECK
+============================================================
+
+> real-estate-app@0.1.0 build
+> next build
+
+Gû¦ Next.js 16.2.4 (Turbopack)
+
+  Creating an optimized production build ...
+G£ô Compiled successfully in 3.8s
+  Running TypeScript ...
+  Finished TypeScript in 7.1s ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/20) ...
+  Generating static pages using 7 workers (5/20) 
+  Generating static pages using 7 workers (10/20) 
+  Generating static pages using 7 workers (15/20) 
+G£ô Generating static pages using 7 workers (20/20) in 757ms
+  Finalizing page optimization ...
+
+Route (app)
+Göî Gùï /
+Gö£ Gùï /_not-found
+Gö£ Gùï /admin
+Gö£ Gùï /admin/fields
+Gö£ Gùï /admin/homepage-sections
+Gö£ ¦Æ /admin/homepage-sections/[slug]
+Gö£ Gùï /admin/human-agents
+Gö£ ¦Æ /admin/human-agents/[slug]
+Gö£ Gùï /admin/master-control
+Gö£ Gùï /admin/master-control/audit-log
+Gö£ Gùï /admin/master-control/lead-inbox
+Gö£ Gùï /admin/master-control/lead-routing
+Gö£ Gùï /admin/master-control/listing-intelligence
+Gö£ Gùï /admin/modules
+Gö£ Gùï /admin/services
+Gö£ ¦Æ /admin/services/[slug]
+Gö£ Gùï /admin/stress-test
+Gö£ ¦Æ /api/properties
+Gö£ ¦Æ /api/properties/[id]
+Gö£ Gùï /contact
+Gö£ Gùï /list-property
+Gö£ ¦Æ /property/[id]
+Göö Gùï /saved
+
+
+Gùï  (Static)   prerendered as static content
+¦Æ  (Dynamic)  server-rendered on demand
+
+
+============================================================
+REPORT LOCATION
+============================================================
+C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\debug-output\site-inspection-20260509-220810.txt

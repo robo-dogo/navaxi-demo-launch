@@ -1,0 +1,63 @@
+﻿import Link from "next/link";
+
+const accountPaths = [
+  {
+    title: "Property Consultant",
+    body: "Create a workspace to add, review, and manage property listings.",
+    href: "/demo-accounts?role=consultant",
+  },
+  {
+    title: "Property Owner",
+    body: "Start a listing and keep property information organized for review.",
+    href: "/demo-listing",
+  },
+  {
+    title: "Business Admin",
+    body: "Open the demo admin control room for listing and data review.",
+    href: "/demo-admin",
+  },
+  {
+    title: "Browse First",
+    body: "View existing listings before creating a workspace.",
+    href: "/",
+  },
+];
+
+export default function CreateAccountPage() {
+  return (
+    <main className="min-h-screen bg-white px-3 py-4 text-slate-950 sm:px-4 md:px-6">
+      <section className="mx-auto max-w-6xl">
+        <div className="rounded-[1.5rem] border border-slate-200 bg-white p-4 shadow-sm md:p-6">
+          <p className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-600">
+            Create Account
+          </p>
+          <h1 className="mt-2 text-2xl font-black tracking-tight md:text-4xl">
+            Choose how you want to use Navaxi.
+          </h1>
+          <p className="mt-3 max-w-3xl text-sm font-semibold leading-6 text-slate-600 md:text-base">
+            For this demo, account creation opens a simple workspace path.
+            Full login, verification, and permissions will be expanded after feedback.
+          </p>
+        </div>
+
+        <div className="mt-4 grid grid-cols-2 gap-2 md:grid-cols-4">
+          {accountPaths.map((path) => (
+            <Link
+              key={path.title}
+              href={path.href}
+              className="rounded-[1.15rem] border border-slate-200 bg-white p-3 shadow-sm transition active:scale-[0.99]"
+            >
+              <div className="mb-2 grid h-8 w-8 place-items-center rounded-xl bg-emerald-100 text-xs font-black text-emerald-700">
+                GO
+              </div>
+              <h2 className="text-sm font-black leading-5">{path.title}</h2>
+              <p className="mt-2 text-xs font-semibold leading-5 text-slate-500">
+                {path.body}
+              </p>
+            </Link>
+          ))}
+        </div>
+      </section>
+    </main>
+  );
+}

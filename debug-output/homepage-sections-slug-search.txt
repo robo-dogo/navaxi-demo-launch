@@ -1,0 +1,270 @@
+﻿
+> app\admin\homepage-sections\[slug]\page.tsx:1:import Link from 
+"next/link";
+> app\admin\homepage-sections\[slug]\page.tsx:2:import { notFound } 
+from "next/navigation";
+> app\admin\homepage-sections\[slug]\page.tsx:3:import { 
+homepageSections } from "@/data/adminExpansion";
+  app\admin\homepage-sections\[slug]\page.tsx:4:
+> app\admin\homepage-sections\[slug]\page.tsx:5:type 
+HomepageSectionManagePageProps = {
+> app\admin\homepage-sections\[slug]\page.tsx:6:  params: Promise<{
+> app\admin\homepage-sections\[slug]\page.tsx:7:    slug: string;
+  app\admin\homepage-sections\[slug]\page.tsx:8:  }>;
+  app\admin\homepage-sections\[slug]\page.tsx:9:};
+  app\admin\homepage-sections\[slug]\page.tsx:10:
+> app\admin\homepage-sections\[slug]\page.tsx:11:const statusClasses = 
+{
+> app\admin\homepage-sections\[slug]\page.tsx:12:  Locked: 
+"bg-gray-100 text-gray-700 border-gray-200",
+> app\admin\homepage-sections\[slug]\page.tsx:13:  Visible: 
+"bg-green-100 text-green-700 border-green-200",
+> app\admin\homepage-sections\[slug]\page.tsx:14:  Hidden: 
+"bg-yellow-100 text-yellow-700 border-yellow-200",
+  app\admin\homepage-sections\[slug]\page.tsx:15:};
+  app\admin\homepage-sections\[slug]\page.tsx:16:
+> app\admin\homepage-sections\[slug]\page.tsx:17:export default async 
+function HomepageSectionManagePage({
+> app\admin\homepage-sections\[slug]\page.tsx:18:  params,
+> app\admin\homepage-sections\[slug]\page.tsx:19:}: 
+HomepageSectionManagePageProps) {
+> app\admin\homepage-sections\[slug]\page.tsx:20:  const { slug } = 
+await params;
+> app\admin\homepage-sections\[slug]\page.tsx:21:  const section = 
+homepageSections.find((item) => item.slug === slug);
+  app\admin\homepage-sections\[slug]\page.tsx:22:
+> app\admin\homepage-sections\[slug]\page.tsx:23:  if (!section) {
+  app\admin\homepage-sections\[slug]\page.tsx:24:    notFound();
+  app\admin\homepage-sections\[slug]\page.tsx:25:  }
+  app\admin\homepage-sections\[slug]\page.tsx:26:
+> app\admin\homepage-sections\[slug]\page.tsx:27:  return (
+  app\admin\homepage-sections\[slug]\page.tsx:28:    <main 
+className="min-h-screen bg-gray-50 px-4 py-8 text-gray-900">
+  app\admin\homepage-sections\[slug]\page.tsx:29:      <div 
+className="mx-auto max-w-6xl">
+  app\admin\homepage-sections\[slug]\page.tsx:31:          <div>
+  app\admin\homepage-sections\[slug]\page.tsx:32:            <p 
+className="text-sm font-semibold text-blue-600">
+> app\admin\homepage-sections\[slug]\page.tsx:33:              
+Homepage Section Management
+  app\admin\homepage-sections\[slug]\page.tsx:34:            </p>
+> app\admin\homepage-sections\[slug]\page.tsx:35:            <h1 
+className="text-3xl font-bold">{section.title}</h1>
+  app\admin\homepage-sections\[slug]\page.tsx:36:            <p 
+className="mt-2 max-w-3xl text-sm text-gray-600">
+> app\admin\homepage-sections\[slug]\page.tsx:37:              
+{section.description}
+  app\admin\homepage-sections\[slug]\page.tsx:38:            </p>
+  app\admin\homepage-sections\[slug]\page.tsx:39:          </div>
+  app\admin\homepage-sections\[slug]\page.tsx:40:
+  app\admin\homepage-sections\[slug]\page.tsx:41:          <div 
+className="flex flex-wrap gap-2">
+> app\admin\homepage-sections\[slug]\page.tsx:42:            <Link
+> app\admin\homepage-sections\[slug]\page.tsx:43:              
+href="/admin/homepage-sections"
+> app\admin\homepage-sections\[slug]\page.tsx:44:              
+className="rounded-xl border bg-white px-4 py-2 text-sm font-semibold 
+shadow-sm hover:bg-gray-100"
+  app\admin\homepage-sections\[slug]\page.tsx:45:            >
+> app\admin\homepage-sections\[slug]\page.tsx:46:              Back to 
+Sections
+> app\admin\homepage-sections\[slug]\page.tsx:47:            </Link>
+  app\admin\homepage-sections\[slug]\page.tsx:48:
+> app\admin\homepage-sections\[slug]\page.tsx:49:            <Link
+  app\admin\homepage-sections\[slug]\page.tsx:50:              
+href="/admin/modules"
+> app\admin\homepage-sections\[slug]\page.tsx:51:              
+className="rounded-xl border bg-white px-4 py-2 text-sm font-semibold 
+shadow-sm hover:bg-gray-100"
+  app\admin\homepage-sections\[slug]\page.tsx:52:            >
+  app\admin\homepage-sections\[slug]\page.tsx:53:              Modules
+> app\admin\homepage-sections\[slug]\page.tsx:54:            </Link>
+  app\admin\homepage-sections\[slug]\page.tsx:55:          </div>
+  app\admin\homepage-sections\[slug]\page.tsx:56:        </div>
+  app\admin\homepage-sections\[slug]\page.tsx:57:
+> app\admin\homepage-sections\[slug]\page.tsx:58:        <section 
+className="mb-6 grid gap-4 md:grid-cols-4">
+> app\admin\homepage-sections\[slug]\page.tsx:59:          <div 
+className="rounded-2xl border bg-white p-5 shadow-sm">
+> app\admin\homepage-sections\[slug]\page.tsx:60:            <p 
+className="text-sm text-gray-500">Status</p>
+  app\admin\homepage-sections\[slug]\page.tsx:61:            <span
+> app\admin\homepage-sections\[slug]\page.tsx:62:              
+className={`mt-3 inline-flex rounded-full border px-3 py-1 text-xs 
+font-bold ${
+> app\admin\homepage-sections\[slug]\page.tsx:63:                
+statusClasses[section.status]
+  app\admin\homepage-sections\[slug]\page.tsx:64:              }`}
+  app\admin\homepage-sections\[slug]\page.tsx:65:            >
+> app\admin\homepage-sections\[slug]\page.tsx:66:              
+{section.status}
+  app\admin\homepage-sections\[slug]\page.tsx:67:            </span>
+  app\admin\homepage-sections\[slug]\page.tsx:68:          </div>
+  app\admin\homepage-sections\[slug]\page.tsx:69:
+> app\admin\homepage-sections\[slug]\page.tsx:70:          <div 
+className="rounded-2xl border bg-white p-5 shadow-sm">
+> app\admin\homepage-sections\[slug]\page.tsx:71:            <p 
+className="text-sm text-gray-500">Order</p>
+> app\admin\homepage-sections\[slug]\page.tsx:72:            <p 
+className="mt-2 text-3xl font-bold">{section.order}</p>
+  app\admin\homepage-sections\[slug]\page.tsx:73:          </div>
+  app\admin\homepage-sections\[slug]\page.tsx:74:
+> app\admin\homepage-sections\[slug]\page.tsx:75:          <div 
+className="rounded-2xl border bg-white p-5 shadow-sm">
+  app\admin\homepage-sections\[slug]\page.tsx:76:            <p 
+className="text-sm text-gray-500">Type</p>
+> app\admin\homepage-sections\[slug]\page.tsx:77:            <p 
+className="mt-2 text-lg font-bold">{section.type}</p>
+  app\admin\homepage-sections\[slug]\page.tsx:78:          </div>
+  app\admin\homepage-sections\[slug]\page.tsx:79:
+> app\admin\homepage-sections\[slug]\page.tsx:80:          <div 
+className="rounded-2xl border bg-white p-5 shadow-sm">
+  app\admin\homepage-sections\[slug]\page.tsx:81:            <p 
+className="text-sm text-gray-500">Template</p>
+> app\admin\homepage-sections\[slug]\page.tsx:82:            <p 
+className="mt-2 text-lg font-bold">{section.template}</p>
+  app\admin\homepage-sections\[slug]\page.tsx:83:          </div>
+> app\admin\homepage-sections\[slug]\page.tsx:84:        </section>
+  app\admin\homepage-sections\[slug]\page.tsx:85:
+> app\admin\homepage-sections\[slug]\page.tsx:86:        <section 
+className="mb-6 grid gap-4 lg:grid-cols-2">
+> app\admin\homepage-sections\[slug]\page.tsx:87:          <article 
+className="rounded-2xl border bg-white p-5 shadow-sm">
+> app\admin\homepage-sections\[slug]\page.tsx:88:            <h2 
+className="text-xl font-bold">Section Configuration</h2>
+  app\admin\homepage-sections\[slug]\page.tsx:89:
+  app\admin\homepage-sections\[slug]\page.tsx:90:            <div 
+className="mt-5 space-y-4">
+  app\admin\homepage-sections\[slug]\page.tsx:91:              <div 
+className="rounded-xl bg-gray-50 p-4">
+> app\admin\homepage-sections\[slug]\page.tsx:92:                <p 
+className="text-sm font-semibold">Linked Route</p>
+  app\admin\homepage-sections\[slug]\page.tsx:93:                <p 
+className="mt-1 text-sm text-gray-600">
+> app\admin\homepage-sections\[slug]\page.tsx:94:                  
+{section.linkedRoute}
+  app\admin\homepage-sections\[slug]\page.tsx:95:                </p>
+  app\admin\homepage-sections\[slug]\page.tsx:96:              </div>
+  app\admin\homepage-sections\[slug]\page.tsx:99:                <p 
+className="text-sm font-semibold">Button Text</p>
+  app\admin\homepage-sections\[slug]\page.tsx:100:                <p 
+className="mt-1 text-sm text-gray-600">
+> app\admin\homepage-sections\[slug]\page.tsx:101:                  
+{section.buttonText}
+  app\admin\homepage-sections\[slug]\page.tsx:102:                </p>
+  app\admin\homepage-sections\[slug]\page.tsx:103:              </div>
+  app\admin\homepage-sections\[slug]\page.tsx:106:                <p 
+className="text-sm font-semibold">Lead Routing</p>
+  app\admin\homepage-sections\[slug]\page.tsx:107:                <p 
+className="mt-1 text-sm text-gray-600">
+> app\admin\homepage-sections\[slug]\page.tsx:108:                  
+{section.leadRouting}
+  app\admin\homepage-sections\[slug]\page.tsx:109:                </p>
+  app\admin\homepage-sections\[slug]\page.tsx:110:              </div>
+  app\admin\homepage-sections\[slug]\page.tsx:113:                <p 
+className="text-sm font-semibold">Editable Controls</p>
+  app\admin\homepage-sections\[slug]\page.tsx:114:                <p 
+className="mt-1 text-sm text-gray-600">
+> app\admin\homepage-sections\[slug]\page.tsx:115:                  
+{section.controls}
+  app\admin\homepage-sections\[slug]\page.tsx:116:                </p>
+  app\admin\homepage-sections\[slug]\page.tsx:117:              </div>
+  app\admin\homepage-sections\[slug]\page.tsx:119:          </article>
+  app\admin\homepage-sections\[slug]\page.tsx:120:
+> app\admin\homepage-sections\[slug]\page.tsx:121:          <article 
+className="rounded-2xl border bg-white p-5 shadow-sm">
+  app\admin\homepage-sections\[slug]\page.tsx:122:            <h2 
+className="text-xl font-bold">Safe Template Lock</h2>
+  app\admin\homepage-sections\[slug]\page.tsx:123:
+  app\admin\homepage-sections\[slug]\page.tsx:128:            </p>
+  app\admin\homepage-sections\[slug]\page.tsx:129:
+> app\admin\homepage-sections\[slug]\page.tsx:130:            <div 
+className="mt-5 rounded-xl border border-blue-100 bg-blue-50 p-4">
+  app\admin\homepage-sections\[slug]\page.tsx:131:              <p 
+className="text-sm font-semibold text-blue-900">
+  app\admin\homepage-sections\[slug]\page.tsx:132:                
+Current rule
+  app\admin\homepage-sections\[slug]\page.tsx:133:              </p>
+  app\admin\homepage-sections\[slug]\page.tsx:134:              <p 
+className="mt-1 text-sm text-blue-800">
+> app\admin\homepage-sections\[slug]\page.tsx:135:                
+Business owner can manage visibility, content, order, links, and
+  app\admin\homepage-sections\[slug]\page.tsx:136:                lead 
+routing inside predefined safe templates.
+  app\admin\homepage-sections\[slug]\page.tsx:137:              </p>
+  app\admin\homepage-sections\[slug]\page.tsx:138:            </div>
+  app\admin\homepage-sections\[slug]\page.tsx:139:          </article>
+> app\admin\homepage-sections\[slug]\page.tsx:140:        </section>
+  app\admin\homepage-sections\[slug]\page.tsx:141:
+> app\admin\homepage-sections\[slug]\page.tsx:142:        <section 
+className="mb-6 grid gap-4 lg:grid-cols-2">
+> app\admin\homepage-sections\[slug]\page.tsx:143:          <article 
+className="rounded-2xl border bg-white p-5 shadow-sm">
+  app\admin\homepage-sections\[slug]\page.tsx:144:            <h2 
+className="text-xl font-bold">Allowed Controls</h2>
+  app\admin\homepage-sections\[slug]\page.tsx:145:
+  app\admin\homepage-sections\[slug]\page.tsx:146:            <ul 
+className="mt-4 space-y-2">
+> app\admin\homepage-sections\[slug]\page.tsx:147:              
+{section.allowedControls.map((control) => (
+  app\admin\homepage-sections\[slug]\page.tsx:148:                <li
+  app\admin\homepage-sections\[slug]\page.tsx:149:                  
+key={control}
+  app\admin\homepage-sections\[slug]\page.tsx:156:          </article>
+  app\admin\homepage-sections\[slug]\page.tsx:157:
+> app\admin\homepage-sections\[slug]\page.tsx:158:          <article 
+className="rounded-2xl border bg-white p-5 shadow-sm">
+  app\admin\homepage-sections\[slug]\page.tsx:159:            <h2 
+className="text-xl font-bold">Blocked Controls</h2>
+  app\admin\homepage-sections\[slug]\page.tsx:160:
+  app\admin\homepage-sections\[slug]\page.tsx:161:            <ul 
+className="mt-4 space-y-2">
+> app\admin\homepage-sections\[slug]\page.tsx:162:              
+{section.blockedControls.map((control) => (
+  app\admin\homepage-sections\[slug]\page.tsx:163:                <li
+  app\admin\homepage-sections\[slug]\page.tsx:164:                  
+key={control}
+  app\admin\homepage-sections\[slug]\page.tsx:170:            </ul>
+  app\admin\homepage-sections\[slug]\page.tsx:171:          </article>
+> app\admin\homepage-sections\[slug]\page.tsx:172:        </section>
+  app\admin\homepage-sections\[slug]\page.tsx:173:
+> app\admin\homepage-sections\[slug]\page.tsx:174:        <section 
+className="rounded-2xl border bg-white p-5 shadow-sm">
+> app\admin\homepage-sections\[slug]\page.tsx:175:          <h2 
+className="text-xl font-bold">Section Actions</h2>
+  app\admin\homepage-sections\[slug]\page.tsx:176:
+  app\admin\homepage-sections\[slug]\page.tsx:177:          <div 
+className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+  app\admin\homepage-sections\[slug]\page.tsx:178:            <button 
+className="rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold 
+text-white hover:bg-blue-700">
+> app\admin\homepage-sections\[slug]\page.tsx:179:              Save 
+Section Draft
+  app\admin\homepage-sections\[slug]\page.tsx:180:            </button>
+  app\admin\homepage-sections\[slug]\page.tsx:181:
+> app\admin\homepage-sections\[slug]\page.tsx:182:            <button 
+className="rounded-xl border px-4 py-3 text-sm font-semibold 
+hover:bg-gray-100">
+  app\admin\homepage-sections\[slug]\page.tsx:183:              Toggle 
+Visibility
+  app\admin\homepage-sections\[slug]\page.tsx:184:            </button>
+  app\admin\homepage-sections\[slug]\page.tsx:185:
+> app\admin\homepage-sections\[slug]\page.tsx:186:            <button 
+className="rounded-xl border px-4 py-3 text-sm font-semibold 
+hover:bg-gray-100">
+  app\admin\homepage-sections\[slug]\page.tsx:187:              
+Preview Homepage Block
+  app\admin\homepage-sections\[slug]\page.tsx:188:            </button>
+  app\admin\homepage-sections\[slug]\page.tsx:189:
+> app\admin\homepage-sections\[slug]\page.tsx:190:            <button 
+className="rounded-xl border px-4 py-3 text-sm font-semibold 
+hover:bg-gray-100">
+  app\admin\homepage-sections\[slug]\page.tsx:191:              View 
+Lead Routing
+  app\admin\homepage-sections\[slug]\page.tsx:192:            </button>
+  app\admin\homepage-sections\[slug]\page.tsx:193:          </div>
+> app\admin\homepage-sections\[slug]\page.tsx:194:        </section>
+  app\admin\homepage-sections\[slug]\page.tsx:195:      </div>
+  app\admin\homepage-sections\[slug]\page.tsx:196:    </main>
+
+

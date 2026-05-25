@@ -1,0 +1,455 @@
+﻿
+  app\admin\fields\page.tsx:1:"use client";
+  app\admin\fields\page.tsx:2:
+> app\admin\fields\page.tsx:3:import { useEffect, useMemo, useState } 
+from "react";
+> app\admin\fields\page.tsx:4:import Link from "next/link";
+  app\admin\fields\page.tsx:5:
+> app\admin\fields\page.tsx:6:type FieldType = "text" | "number" | 
+"boolean" | "select" | "textarea";
+  app\admin\fields\page.tsx:7:
+> app\admin\fields\page.tsx:8:type PropertyField = {
+  app\admin\fields\page.tsx:9:  key: string;
+  app\admin\fields\page.tsx:10:  label: string;
+  app\admin\fields\page.tsx:11:  icon: string;
+> app\admin\fields\page.tsx:12:  type: FieldType;
+  app\admin\fields\page.tsx:13:  visible: boolean;
+  app\admin\fields\page.tsx:14:  core: boolean;
+  app\admin\fields\page.tsx:15:};
+  app\admin\fields\page.tsx:16:
+> app\admin\fields\page.tsx:17:const STORAGE_KEY = 
+"stayfinder_property_fields";
+  app\admin\fields\page.tsx:18:
+> app\admin\fields\page.tsx:19:const defaultFields: PropertyField[] = [
+  app\admin\fields\page.tsx:20:  {
+  app\admin\fields\page.tsx:21:    key: "bedrooms",
+  app\admin\fields\page.tsx:123:  },
+  app\admin\fields\page.tsx:124:  {
+> app\admin\fields\page.tsx:125:    key: "propertyAge",
+> app\admin\fields\page.tsx:126:    label: "Property Age",
+  app\admin\fields\page.tsx:127:    icon: "🕰️",
+  app\admin\fields\page.tsx:128:    type: "text",
+  app\admin\fields\page.tsx:252:];
+  app\admin\fields\page.tsx:253:
+> app\admin\fields\page.tsx:254:const emptyField: PropertyField = {
+  app\admin\fields\page.tsx:255:  key: "",
+  app\admin\fields\page.tsx:256:  label: "",
+  app\admin\fields\page.tsx:262:
+  app\admin\fields\page.tsx:263:function makeKey(label: string) {
+> app\admin\fields\page.tsx:264:  return label
+  app\admin\fields\page.tsx:265:    .trim()
+  app\admin\fields\page.tsx:266:    .replace(/[^a-zA-Z0-9\s]/g, "")
+  app\admin\fields\page.tsx:269:}
+  app\admin\fields\page.tsx:270:
+> app\admin\fields\page.tsx:271:function loadFieldsFromStorage(): 
+PropertyField[] {
+  app\admin\fields\page.tsx:272:  const saved = 
+localStorage.getItem(STORAGE_KEY);
+  app\admin\fields\page.tsx:273:
+  app\admin\fields\page.tsx:274:  if (!saved) {
+> app\admin\fields\page.tsx:275:    return defaultFields;
+  app\admin\fields\page.tsx:276:  }
+  app\admin\fields\page.tsx:277:
+  app\admin\fields\page.tsx:280:
+  app\admin\fields\page.tsx:281:    if (!Array.isArray(parsed)) {
+> app\admin\fields\page.tsx:282:      return defaultFields;
+  app\admin\fields\page.tsx:283:    }
+  app\admin\fields\page.tsx:284:
+> app\admin\fields\page.tsx:285:    const savedMap = new Map<string, 
+PropertyField>();
+  app\admin\fields\page.tsx:286:
+> app\admin\fields\page.tsx:287:    parsed.forEach((field: 
+PropertyField) => {
+> app\admin\fields\page.tsx:288:      if (field?.key) {
+> app\admin\fields\page.tsx:289:        savedMap.set(field.key, field);
+  app\admin\fields\page.tsx:290:      }
+  app\admin\fields\page.tsx:291:    });
+  app\admin\fields\page.tsx:292:
+> app\admin\fields\page.tsx:293:    const mergedDefaults = 
+defaultFields.map((field) => {
+> app\admin\fields\page.tsx:294:      const savedField = 
+savedMap.get(field.key);
+  app\admin\fields\page.tsx:295:
+> app\admin\fields\page.tsx:296:      return savedField
+  app\admin\fields\page.tsx:297:        ? {
+> app\admin\fields\page.tsx:298:            ...field,
+> app\admin\fields\page.tsx:299:            ...savedField,
+> app\admin\fields\page.tsx:300:            core: field.core,
+  app\admin\fields\page.tsx:301:          }
+> app\admin\fields\page.tsx:302:        : field;
+  app\admin\fields\page.tsx:303:    });
+  app\admin\fields\page.tsx:304:
+> app\admin\fields\page.tsx:305:    const customFields = parsed.filter(
+> app\admin\fields\page.tsx:306:      (field: PropertyField) =>
+> app\admin\fields\page.tsx:307:        field?.key && 
+!defaultFields.some((defaultField) => defaultField.key === field.key)
+  app\admin\fields\page.tsx:308:    );
+  app\admin\fields\page.tsx:309:
+> app\admin\fields\page.tsx:310:    return [...mergedDefaults, 
+...customFields];
+  app\admin\fields\page.tsx:311:  } catch {
+> app\admin\fields\page.tsx:312:    return defaultFields;
+  app\admin\fields\page.tsx:313:  }
+  app\admin\fields\page.tsx:314:}
+  app\admin\fields\page.tsx:315:
+> app\admin\fields\page.tsx:316:export default function 
+AdminFieldSettingsPage() {
+> app\admin\fields\page.tsx:317:  const [fields, setFields] = 
+useState<PropertyField[]>(defaultFields);
+> app\admin\fields\page.tsx:318:  const [draftField, setDraftField] = 
+useState<PropertyField>(emptyField);
+  app\admin\fields\page.tsx:319:  const [search, setSearch] = 
+useState("");
+  app\admin\fields\page.tsx:320:
+  app\admin\fields\page.tsx:321:  useEffect(() => {
+> app\admin\fields\page.tsx:322:    setFields(loadFieldsFromStorage());
+  app\admin\fields\page.tsx:323:  }, []);
+  app\admin\fields\page.tsx:324:
+  app\admin\fields\page.tsx:325:  useEffect(() => {
+> app\admin\fields\page.tsx:326:    localStorage.setItem(STORAGE_KEY, 
+JSON.stringify(fields));
+> app\admin\fields\page.tsx:327:  }, [fields]);
+  app\admin\fields\page.tsx:328:
+> app\admin\fields\page.tsx:329:  const filteredFields = useMemo(() => 
+{
+  app\admin\fields\page.tsx:330:    const query = 
+search.trim().toLowerCase();
+  app\admin\fields\page.tsx:331:
+> app\admin\fields\page.tsx:332:    if (!query) return fields;
+  app\admin\fields\page.tsx:333:
+> app\admin\fields\page.tsx:334:    return fields.filter((field) => {
+> app\admin\fields\page.tsx:335:      return (
+> app\admin\fields\page.tsx:336:        
+field.label.toLowerCase().includes(query) ||
+> app\admin\fields\page.tsx:337:        
+field.key.toLowerCase().includes(query) ||
+> app\admin\fields\page.tsx:338:        
+field.type.toLowerCase().includes(query)
+  app\admin\fields\page.tsx:339:      );
+  app\admin\fields\page.tsx:340:    });
+> app\admin\fields\page.tsx:341:  }, [fields, search]);
+  app\admin\fields\page.tsx:342:
+> app\admin\fields\page.tsx:343:  function updateField(key: string, 
+updates: Partial<PropertyField>) {
+> app\admin\fields\page.tsx:344:    setFields((prev) =>
+> app\admin\fields\page.tsx:345:      prev.map((field) =>
+> app\admin\fields\page.tsx:346:        field.key === key
+  app\admin\fields\page.tsx:347:          ? {
+> app\admin\fields\page.tsx:348:              ...field,
+  app\admin\fields\page.tsx:349:              ...updates,
+  app\admin\fields\page.tsx:350:            }
+> app\admin\fields\page.tsx:351:          : field
+  app\admin\fields\page.tsx:352:      )
+  app\admin\fields\page.tsx:353:    );
+  app\admin\fields\page.tsx:354:  }
+  app\admin\fields\page.tsx:355:
+> app\admin\fields\page.tsx:356:  function addField() {
+> app\admin\fields\page.tsx:357:    const label = 
+draftField.label.trim();
+  app\admin\fields\page.tsx:358:
+  app\admin\fields\page.tsx:359:    if (!label) {
+> app\admin\fields\page.tsx:360:      alert("Field label is 
+required.");
+> app\admin\fields\page.tsx:361:      return;
+  app\admin\fields\page.tsx:362:    }
+  app\admin\fields\page.tsx:363:
+> app\admin\fields\page.tsx:364:    const key = draftField.key.trim() 
+|| makeKey(label);
+  app\admin\fields\page.tsx:365:
+  app\admin\fields\page.tsx:366:    if (!key) {
+> app\admin\fields\page.tsx:367:      alert("Field key could not be 
+generated.");
+> app\admin\fields\page.tsx:368:      return;
+  app\admin\fields\page.tsx:369:    }
+  app\admin\fields\page.tsx:370:
+> app\admin\fields\page.tsx:371:    const alreadyExists = 
+fields.some((field) => field.key === key);
+  app\admin\fields\page.tsx:372:
+  app\admin\fields\page.tsx:373:    if (alreadyExists) {
+> app\admin\fields\page.tsx:374:      alert("A field with this key 
+already exists.");
+> app\admin\fields\page.tsx:375:      return;
+  app\admin\fields\page.tsx:376:    }
+  app\admin\fields\page.tsx:377:
+> app\admin\fields\page.tsx:378:    const newField: PropertyField = {
+> app\admin\fields\page.tsx:379:      ...draftField,
+  app\admin\fields\page.tsx:380:      key,
+  app\admin\fields\page.tsx:381:      label,
+> app\admin\fields\page.tsx:382:      icon: draftField.icon.trim() || 
+"✨",
+  app\admin\fields\page.tsx:383:      core: false,
+  app\admin\fields\page.tsx:384:    };
+  app\admin\fields\page.tsx:385:
+> app\admin\fields\page.tsx:386:    setFields((prev) => [...prev, 
+newField]);
+> app\admin\fields\page.tsx:387:    setDraftField(emptyField);
+  app\admin\fields\page.tsx:388:  }
+  app\admin\fields\page.tsx:389:
+> app\admin\fields\page.tsx:390:  function deleteField(key: string) {
+> app\admin\fields\page.tsx:391:    setFields((prev) => 
+prev.filter((field) => field.key !== key));
+  app\admin\fields\page.tsx:392:  }
+  app\admin\fields\page.tsx:393:
+> app\admin\fields\page.tsx:394:  function resetFields() {
+  app\admin\fields\page.tsx:395:    const confirmed = confirm(
+> app\admin\fields\page.tsx:396:      "Reset all property fields to 
+default settings?"
+  app\admin\fields\page.tsx:397:    );
+  app\admin\fields\page.tsx:398:
+> app\admin\fields\page.tsx:399:    if (!confirmed) return;
+  app\admin\fields\page.tsx:400:
+> app\admin\fields\page.tsx:401:    setFields(defaultFields);
+  app\admin\fields\page.tsx:402:  }
+  app\admin\fields\page.tsx:403:
+> app\admin\fields\page.tsx:404:  return (
+  app\admin\fields\page.tsx:405:    <main className="min-h-screen 
+bg-slate-100 px-6 py-28">
+  app\admin\fields\page.tsx:406:      <section className="mx-auto 
+max-w-7xl">
+  app\admin\fields\page.tsx:407:        <div className="mb-8 flex 
+flex-col gap-4 md:flex-row md:items-start md:justify-between">
+  app\admin\fields\page.tsx:408:          <div>
+> app\admin\fields\page.tsx:409:            <Link
+  app\admin\fields\page.tsx:410:              href="/admin"
+  app\admin\fields\page.tsx:411:              className="mb-3 
+inline-block text-sm font-semibold text-slate-600 hover:text-slate-950"
+  app\admin\fields\page.tsx:412:            >
+  app\admin\fields\page.tsx:413:              ← Back to Admin
+> app\admin\fields\page.tsx:414:            </Link>
+  app\admin\fields\page.tsx:415:
+  app\admin\fields\page.tsx:416:            <h1 className="text-3xl 
+font-bold text-slate-900">
+> app\admin\fields\page.tsx:417:              Property Field Settings
+  app\admin\fields\page.tsx:418:            </h1>
+  app\admin\fields\page.tsx:419:
+  app\admin\fields\page.tsx:420:            <p className="mt-2 
+max-w-2xl text-slate-600">
+> app\admin\fields\page.tsx:421:              Add, hide, show, rename, 
+or remove fields used by property
+> app\admin\fields\page.tsx:422:              listings. Core fields 
+can be hidden, but not deleted.
+  app\admin\fields\page.tsx:423:            </p>
+  app\admin\fields\page.tsx:424:          </div>
+  app\admin\fields\page.tsx:425:
+  app\admin\fields\page.tsx:426:          <button
+> app\admin\fields\page.tsx:427:            onClick={resetFields}
+  app\admin\fields\page.tsx:428:            className="rounded-xl 
+border border-slate-300 bg-white px-5 py-3 font-semibold 
+text-slate-800 hover:bg-slate-50"
+  app\admin\fields\page.tsx:429:          >
+  app\admin\fields\page.tsx:435:          <section 
+className="rounded-2xl bg-white p-5 shadow">
+  app\admin\fields\page.tsx:436:            <h2 className="text-xl 
+font-bold text-slate-900">
+> app\admin\fields\page.tsx:437:              Add New Field
+  app\admin\fields\page.tsx:438:            </h2>
+  app\admin\fields\page.tsx:439:
+  app\admin\fields\page.tsx:444:                </label>
+  app\admin\fields\page.tsx:445:                <input
+> app\admin\fields\page.tsx:446:                  
+value={draftField.label}
+  app\admin\fields\page.tsx:447:                  onChange={(event) =>
+> app\admin\fields\page.tsx:448:                    
+setDraftField((prev) => ({
+  app\admin\fields\page.tsx:449:                      ...prev,
+  app\admin\fields\page.tsx:450:                      label: 
+event.target.value,
+  app\admin\fields\page.tsx:459:              <div>
+  app\admin\fields\page.tsx:460:                <label className="mb-1 
+block text-sm font-semibold text-slate-700">
+> app\admin\fields\page.tsx:461:                  Field Key
+  app\admin\fields\page.tsx:462:                </label>
+  app\admin\fields\page.tsx:463:                <input
+> app\admin\fields\page.tsx:464:                  
+value={draftField.key}
+  app\admin\fields\page.tsx:465:                  onChange={(event) =>
+> app\admin\fields\page.tsx:466:                    
+setDraftField((prev) => ({
+  app\admin\fields\page.tsx:467:                      ...prev,
+  app\admin\fields\page.tsx:468:                      key: 
+event.target.value,
+  app\admin\fields\page.tsx:479:                </label>
+  app\admin\fields\page.tsx:480:                <input
+> app\admin\fields\page.tsx:481:                  
+value={draftField.icon}
+  app\admin\fields\page.tsx:482:                  onChange={(event) =>
+> app\admin\fields\page.tsx:483:                    
+setDraftField((prev) => ({
+  app\admin\fields\page.tsx:484:                      ...prev,
+  app\admin\fields\page.tsx:485:                      icon: 
+event.target.value,
+  app\admin\fields\page.tsx:493:              <div>
+  app\admin\fields\page.tsx:494:                <label className="mb-1 
+block text-sm font-semibold text-slate-700">
+> app\admin\fields\page.tsx:495:                  Field Type
+  app\admin\fields\page.tsx:496:                </label>
+  app\admin\fields\page.tsx:497:                <select
+> app\admin\fields\page.tsx:498:                  
+value={draftField.type}
+  app\admin\fields\page.tsx:499:                  onChange={(event) =>
+> app\admin\fields\page.tsx:500:                    
+setDraftField((prev) => ({
+  app\admin\fields\page.tsx:501:                      ...prev,
+> app\admin\fields\page.tsx:502:                      type: 
+event.target.value as FieldType,
+  app\admin\fields\page.tsx:503:                    }))
+  app\admin\fields\page.tsx:504:                  }
+  app\admin\fields\page.tsx:516:                <input
+  app\admin\fields\page.tsx:517:                  type="checkbox"
+> app\admin\fields\page.tsx:518:                  
+checked={draftField.visible}
+  app\admin\fields\page.tsx:519:                  onChange={(event) =>
+> app\admin\fields\page.tsx:520:                    
+setDraftField((prev) => ({
+  app\admin\fields\page.tsx:521:                      ...prev,
+  app\admin\fields\page.tsx:522:                      visible: 
+event.target.checked,
+  app\admin\fields\page.tsx:528:
+  app\admin\fields\page.tsx:529:              <button
+> app\admin\fields\page.tsx:530:                onClick={addField}
+  app\admin\fields\page.tsx:531:                className="w-full 
+rounded-xl bg-slate-900 px-5 py-3 font-bold text-white 
+hover:bg-slate-800"
+  app\admin\fields\page.tsx:532:              >
+> app\admin\fields\page.tsx:533:                Add Field
+  app\admin\fields\page.tsx:534:              </button>
+  app\admin\fields\page.tsx:535:            </div>
+  app\admin\fields\page.tsx:540:              <div>
+  app\admin\fields\page.tsx:541:                <h2 className="text-xl 
+font-bold text-slate-900">
+> app\admin\fields\page.tsx:542:                  Current Fields
+  app\admin\fields\page.tsx:543:                </h2>
+  app\admin\fields\page.tsx:544:                <p className="mt-1 
+text-sm text-slate-500">
+> app\admin\fields\page.tsx:545:                  Total fields: 
+{fields.length}
+  app\admin\fields\page.tsx:546:                </p>
+  app\admin\fields\page.tsx:547:              </div>
+  app\admin\fields\page.tsx:550:                value={search}
+  app\admin\fields\page.tsx:551:                onChange={(event) => 
+setSearch(event.target.value)}
+> app\admin\fields\page.tsx:552:                placeholder="Search 
+fields..."
+  app\admin\fields\page.tsx:553:                className="rounded-xl 
+border border-slate-300 px-4 py-3 outline-none focus:border-slate-900"
+  app\admin\fields\page.tsx:554:              />
+  app\admin\fields\page.tsx:556:
+  app\admin\fields\page.tsx:557:            <div className="space-y-4">
+> app\admin\fields\page.tsx:558:              
+{filteredFields.map((field) => (
+  app\admin\fields\page.tsx:559:                <div
+> app\admin\fields\page.tsx:560:                  key={field.key}
+  app\admin\fields\page.tsx:561:                  
+className="rounded-2xl border border-slate-200 bg-slate-50 p-4"
+  app\admin\fields\page.tsx:562:                >
+  app\admin\fields\page.tsx:567:                      </label>
+  app\admin\fields\page.tsx:568:                      <input
+> app\admin\fields\page.tsx:569:                        
+value={field.icon}
+  app\admin\fields\page.tsx:570:                        
+onChange={(event) =>
+> app\admin\fields\page.tsx:571:                          
+updateField(field.key, {
+  app\admin\fields\page.tsx:572:                            icon: 
+event.target.value,
+  app\admin\fields\page.tsx:573:                          })
+  app\admin\fields\page.tsx:582:                      </label>
+  app\admin\fields\page.tsx:583:                      <input
+> app\admin\fields\page.tsx:584:                        
+value={field.label}
+  app\admin\fields\page.tsx:585:                        
+onChange={(event) =>
+> app\admin\fields\page.tsx:586:                          
+updateField(field.key, {
+  app\admin\fields\page.tsx:587:                            label: 
+event.target.value,
+  app\admin\fields\page.tsx:588:                          })
+  app\admin\fields\page.tsx:597:                      </label>
+  app\admin\fields\page.tsx:598:                      <input
+> app\admin\fields\page.tsx:599:                        
+value={field.key}
+> app\admin\fields\page.tsx:600:                        
+disabled={field.core}
+  app\admin\fields\page.tsx:601:                        
+onChange={(event) =>
+> app\admin\fields\page.tsx:602:                          
+updateField(field.key, {
+  app\admin\fields\page.tsx:603:                            key: 
+event.target.value,
+  app\admin\fields\page.tsx:604:                          })
+  app\admin\fields\page.tsx:613:                      </label>
+  app\admin\fields\page.tsx:614:                      <select
+> app\admin\fields\page.tsx:615:                        
+value={field.type}
+  app\admin\fields\page.tsx:616:                        
+onChange={(event) =>
+> app\admin\fields\page.tsx:617:                          
+updateField(field.key, {
+> app\admin\fields\page.tsx:618:                            type: 
+event.target.value as FieldType,
+  app\admin\fields\page.tsx:619:                          })
+  app\admin\fields\page.tsx:620:                        }
+  app\admin\fields\page.tsx:634:                      <span
+  app\admin\fields\page.tsx:635:                        
+className={`rounded-full px-3 py-1 text-xs font-bold ${
+> app\admin\fields\page.tsx:636:                          field.core
+  app\admin\fields\page.tsx:637:                            ? 
+"bg-blue-100 text-blue-700"
+  app\admin\fields\page.tsx:638:                            : 
+"bg-purple-100 text-purple-700"
+  app\admin\fields\page.tsx:639:                        }`}
+  app\admin\fields\page.tsx:640:                      >
+> app\admin\fields\page.tsx:641:                        {field.core ? 
+"Core Field" : "Custom Field"}
+  app\admin\fields\page.tsx:642:                      </span>
+  app\admin\fields\page.tsx:643:
+  app\admin\fields\page.tsx:644:                      <span
+  app\admin\fields\page.tsx:645:                        
+className={`rounded-full px-3 py-1 text-xs font-bold ${
+> app\admin\fields\page.tsx:646:                          field.visible
+  app\admin\fields\page.tsx:647:                            ? 
+"bg-green-100 text-green-700"
+  app\admin\fields\page.tsx:648:                            : 
+"bg-slate-200 text-slate-600"
+  app\admin\fields\page.tsx:649:                        }`}
+  app\admin\fields\page.tsx:650:                      >
+> app\admin\fields\page.tsx:651:                        {field.visible 
+? "Visible" : "Hidden"}
+  app\admin\fields\page.tsx:652:                      </span>
+  app\admin\fields\page.tsx:653:                    </div>
+  app\admin\fields\page.tsx:656:                      <button
+  app\admin\fields\page.tsx:657:                        onClick={() =>
+> app\admin\fields\page.tsx:658:                          
+updateField(field.key, {
+> app\admin\fields\page.tsx:659:                            visible: 
+!field.visible,
+  app\admin\fields\page.tsx:660:                          })
+  app\admin\fields\page.tsx:661:                        }
+  app\admin\fields\page.tsx:662:                        
+className="rounded-xl bg-amber-500 px-4 py-2 text-sm font-bold 
+text-white hover:bg-amber-600"
+  app\admin\fields\page.tsx:663:                      >
+> app\admin\fields\page.tsx:664:                        {field.visible 
+? "Hide" : "Show"}
+  app\admin\fields\page.tsx:665:                      </button>
+  app\admin\fields\page.tsx:666:
+> app\admin\fields\page.tsx:667:                      {!field.core && (
+  app\admin\fields\page.tsx:668:                        <button
+> app\admin\fields\page.tsx:669:                          onClick={() 
+=> deleteField(field.key)}
+  app\admin\fields\page.tsx:670:                          
+className="rounded-xl bg-red-600 px-4 py-2 text-sm font-bold 
+text-white hover:bg-red-700"
+  app\admin\fields\page.tsx:671:                        >
+  app\admin\fields\page.tsx:678:              ))}
+  app\admin\fields\page.tsx:679:
+> app\admin\fields\page.tsx:680:              {filteredFields.length 
+=== 0 && (
+  app\admin\fields\page.tsx:681:                <p 
+className="rounded-xl bg-slate-100 p-4 text-slate-500">
+> app\admin\fields\page.tsx:682:                  No matching fields 
+found.
+  app\admin\fields\page.tsx:683:                </p>
+  app\admin\fields\page.tsx:684:              )}
+
+

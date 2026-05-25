@@ -1,0 +1,320 @@
+﻿"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+
+type FieldType = "text" | "number" | "boolean" | "select" | "textarea";
+
+type PropertyField = {
+  key: string;
+  label: string;
+  icon: string;
+  type: FieldType;
+  visible: boolean;
+  core: boolean;
+};
+
+type StressProperty = {
+  id: string;
+  title: string;
+  location: string;
+  city: string;
+  price: string;
+  type: string;
+  status: string;
+  image: string;
+  area: string;
+  bedrooms: number;
+  bathrooms: number;
+  livingRoom: number;
+  balcony: number;
+  gardenArea: number;
+  terraceArea: number;
+  description: string;
+  hidden?: boolean;
+  [key: string]: any;
+};
+
+const STRESS_PROPERTIES_KEY = "stayfinder_stress_test_properties";
+const FIELD_SETTINGS_KEY = "stayfinder_property_fields";
+const FIELD_BACKUP_KEY = "stayfinder_backup_property_fields_before_stress";
+
+const stressFieldSettings: PropertyField[] = [
+  {
+    key: "bedrooms",
+    label: "Bedrooms",
+    icon: "ðŸ›ï¸",
+    type: "number",
+    visible: true,
+    core: true,
+  },
+  {
+    key: "bathrooms",
+    label: "Bathrooms",
+    icon: "ðŸ›",
+    type: "number",
+    visible: true,
+    core: true,
+  },
+  {
+    key: "area",
+    label: "Area",
+    icon: "ðŸ“",
+    type: "text",
+    visible: true,
+    core: true,
+  },
+  {
+    key: "type",
+    label: "Type",
+    icon: "ðŸ·ï¸",
+    type: "text",
+    visible: true,
+    core: true,
+  },
+  {
+    key: "livingRoom",
+    label: "Living Room",
+    icon: "ðŸ›‹ï¸",
+    type: "number",
+    visible: true,
+    core: true,
+  },
+  {
+    key: "balcony",
+    label: "Balcony Hidden Test",
+    icon: "ðŸŒ…",
+    type: "number",
+    visible: false,
+    core: true,
+  },
+  {
+    key: "gardenArea",
+    label: "Garden",
+    icon: "ðŸŒ¹",
+    type: "number",
+    visible: true,
+    core: true,
+  },
+  {
+    key: "terraceArea",
+    label: "Terrace",
+    icon: "ðŸ ",
+    type: "number",
+    visible: true,
+    core: true,
+  },
+  {
+    key: "status",
+    label: "Status Hidden Test",
+    icon: "âœ…",
+    type: "text",
+    visible: false,
+    core: true,
+  },
+  {
+    key: "parking",
+    label: "Parking",
+    icon: "ðŸš—",
+    type: "text",
+    visible: true,
+    core: false,
+  },
+  {
+    key: "furnishing",
+    label: "Furnishing",
+    icon: "ðŸª‘",
+    type: "text",
+    visible: true,
+    core: false,
+  },
+  {
+    key: "floor",
+    label: "Floor",
+    icon: "ðŸ¢",
+    type: "text",
+    visible: true,
+    core: false,
+  },
+  {
+    key: "facing",
+    label: "Facing",
+    icon: "ðŸ§­",
+    type: "text",
+    visible: true,
+    core: false,
+  },
+  {
+    key: "propertyAge",
+    label: "Property Age",
+    icon: "ðŸ•°ï¸",
+    type: "text",
+    visible: true,
+    core: false,
+  },
+  {
+    key: "petFriendly",
+    label: "Pet Friendly",
+    icon: "ðŸ¾",
+    type: "boolean",
+    visible: true,
+    core: false,
+  },
+  {
+    key: "waterSupply",
+    label: "Water Supply",
+    icon: "ðŸ’§",
+    type: "text",
+    visible: true,
+    core: false,
+  },
+  {
+    key: "powerBackup",
+    label: "Power Backup",
+    icon: "âš¡",
+    type: "boolean",
+    visible: true,
+    core: false,
+  },
+  {
+    key: "wifi",
+    label: "Wi-Fi",
+    icon: "ðŸ“¶",
+    type: "boolean",
+    visible: true,
+    core: false,
+  },
+  {
+    key: "security",
+    label: "Security",
+    icon: "ðŸ›¡ï¸",
+    type: "text",
+    visible: true,
+    core: false,
+  },
+  {
+    key: "lift",
+    label: "Lift",
+    icon: "ðŸ›—",
+    type: "boolean",
+    visible: true,
+    core: false,
+  },
+  {
+    key: "kitchen",
+    label: "Kitchen",
+    icon: "ðŸ³",
+    type: "text",
+    visible: true,
+    core: false,
+  },
+  {
+    key: "deposit",
+    label: "Deposit",
+    icon: "ðŸ’°",
+    type: "text",
+    visible: true,
+    core: false,
+  },
+  {
+    key: "amenities",
+    label: "Amenities",
+    icon: "âœ¨",
+    type: "text",
+    visible: true,
+    core: false,
+  },
+  {
+    key: "documents",
+    label: "Documents",
+    icon: "ðŸ“„",
+    type: "text",
+    visible: true,
+    core: false,
+  },
+  {
+    key: "ownerNote",
+    label: "Owner Note Hidden Test",
+    icon: "ðŸ™ˆ",
+    type: "textarea",
+    visible: false,
+    core: false,
+  },
+];
+
+const stressProperties: StressProperty[] = [
+  {
+    id: "stress-001",
+    title: "Stress Test Full Feature Apartment",
+    location: "Panaji, Goa",
+    city: "Panaji",
+    price: "â‚¹42,000/month",
+    type: "Flat",
+    status: "Available",
+    image: "/property1.jpg",
+    area: "1450 sq.ft",
+    bedrooms: 3,
+    bathrooms: 2,
+    livingRoom: 1,
+    balcony: 2,
+    gardenArea: 1,
+    terraceArea: 1,
+    description:
+      "Full-feature stress test property with almost every available field filled.",
+    parking: "Covered parking",
+    furnishing: "Fully furnished",
+    floor: "4th floor",
+    facing: "East facing",
+    propertyAge: "3 years",
+    petFriendly: true,
+    waterSupply: "24/7 municipal + borewell",
+    powerBackup: true,
+    wifi: true,
+    security: "CCTV + guard",
+    lift: true,
+    kitchen: "Modular kitchen",
+    deposit: "2 months",
+    amenities: ["Gym", "Pool", "Clubhouse"],
+    documents: {
+      titleClear: true,
+      taxPaid: true,
+      occupancyCertificate: true,
+    },
+    ownerNote: "This should stay hidden if field settings are respected.",
+  },
+  {
+    id: "stress-002",
+    title: "Stress Test Minimal Listing",
+    location: "Margao, Goa",
+    city: "Margao",
+    price: "",
+    type: "Room",
+    status: "Draft",
+    image: "/property2.jpg",
+    area: "",
+    bedrooms: 0,
+    bathrooms: 0,
+    livingRoom: 0,
+    balcony: 0,
+    gardenArea: 0,
+    terraceArea: 0,
+    description:
+      "Minimal property. This tests empty values and Not specified fallbacks.",
+    parking: "",
+    furnishing: "",
+    petFriendly: false,
+    powerBackup: false,
+    wifi: false,
+    lift: false,
+  },
+  {
+    id: "stress-003",
+    title: "Stress Test Land Plot",
+    location: "Mapusa, Goa",
+    city: "Mapusa",
+    price: "â‚¹85,00,000",
+    type: "Land",
+    status: "For Sale",
+    image: "/property3.jpg",
+    area: "6000 sq.ft",
+    bedrooms: 0,

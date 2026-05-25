@@ -1,0 +1,1466 @@
+﻿
+  app\shellpage\page.tsx:418:    event.currentTarget.reset();
+  app\shellpage\page.tsx:419:  }
+  app\shellpage\page.tsx:420:
+> app\shellpage\page.tsx:421:  function renderBrowseMode() {
+  app\shellpage\page.tsx:422:    return (
+> app\shellpage\page.tsx:423:      <div className="grid h-full min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-3">
+> app\shellpage\page.tsx:424:        <div className="shrink-0 rounded-[1.35rem] bg-white/8 p-3 ring-1 ring-white/10">
+> app\shellpage\page.tsx:425:          <div className="flex flex-wrap items-start justify-between gap-3">
+  app\shellpage\page.tsx:426:            <div>
+  app\shellpage\page.tsx:427:              <p className="text-[10px] font-black uppercase tracking-[0.22em] 
+text-emerald-300">
+  app\shellpage\page.tsx:428:                Navaxi Browse
+  app\shellpage\page.tsx:429:              </p>
+  app\shellpage\page.tsx:430:              <h2 className="mt-1 text-lg font-black text-white">
+  app\shellpage\page.tsx:435:              </p>
+  app\shellpage\page.tsx:436:            </div>
+  app\shellpage\page.tsx:437:
+> app\shellpage\page.tsx:438:            <div className="flex gap-2">
+  app\shellpage\page.tsx:439:              <button
+  app\shellpage\page.tsx:440:                type="button"
+  app\shellpage\page.tsx:441:                onClick={() => setActiveMode("listing")}
+> app\shellpage\page.tsx:442:                className="rounded-full bg-emerald-300 px-3 py-2 text-xs font-black 
+text-slate-950 transition active:scale-95"
+  app\shellpage\page.tsx:443:              >
+  app\shellpage\page.tsx:444:                Post
+  app\shellpage\page.tsx:445:              </button>
+  app\shellpage\page.tsx:446:
+  app\shellpage\page.tsx:447:              {demoListings.length > 0 && (
+  app\shellpage\page.tsx:451:                    setDemoListings([]);
+  app\shellpage\page.tsx:452:                    setDemoListingSuccess("");
+  app\shellpage\page.tsx:453:                  }}
+> app\shellpage\page.tsx:454:                  className="rounded-full bg-white/10 px-3 py-2 text-xs font-black 
+text-white transition hover:bg-white/15 active:scale-95"
+  app\shellpage\page.tsx:455:                >
+  app\shellpage\page.tsx:456:                  Clear demo
+  app\shellpage\page.tsx:457:                </button>
+  app\shellpage\page.tsx:458:              )}
+  app\shellpage\page.tsx:459:            </div>
+  app\shellpage\page.tsx:460:          </div>
+  app\shellpage\page.tsx:461:        </div>
+  app\shellpage\page.tsx:462:
+> app\shellpage\page.tsx:463:        <div className="min-h-0 overflow-y-auto overscroll-contain pr-1">
+  app\shellpage\page.tsx:464:          {demoListings.length > 0 && (
+> app\shellpage\page.tsx:465:            <div className="mb-2 rounded-[1.1rem] bg-emerald-300 px-3 py-2 
+text-slate-950">
+  app\shellpage\page.tsx:466:              <p className="text-[10px] font-black uppercase tracking-[0.2em] 
+text-slate-700">
+  app\shellpage\page.tsx:467:                Demo listings active
+  app\shellpage\page.tsx:468:              </p>
+  app\shellpage\page.tsx:469:              <p className="mt-0.5 text-xs font-black">
+  app\shellpage\page.tsx:470:                {demoListings.length} posted listing{demoListings.length === 1 ? "" : 
+"s"} in this browser.
+  app\shellpage\page.tsx:472:            </div>
+  app\shellpage\page.tsx:473:          )}
+  app\shellpage\page.tsx:474:
+> app\shellpage\page.tsx:475:          <div className="navaxi-mobile-edge-photo-grid grid grid-cols-3 gap-[2px] 
+sm:gap-[6px] lg:grid-cols-5 lg:gap-2">
+  app\shellpage\page.tsx:476:            {combinedProperties.slice(0, 20).map((property) => {
+  app\shellpage\page.tsx:477:              const isDemoListing = String(property.id).startsWith("demo-");
+  app\shellpage\page.tsx:478:
+  app\shellpage\page.tsx:479:              return (
+  app\shellpage\page.tsx:480:                <button
+  app\shellpage\page.tsx:481:                  key={String(property.id)}
+  app\shellpage\page.tsx:482:                  type="button"
+  app\shellpage\page.tsx:483:                  onClick={() => openProperty(property)}
+> app\shellpage\page.tsx:484:                  className="group relative aspect-square overflow-hidden bg-slate-200 
+focus:outline-none"
+  app\shellpage\page.tsx:485:                  title={safeText(property.title) || "Property"}
+  app\shellpage\page.tsx:486:                >
+  app\shellpage\page.tsx:487:                  <img
+  app\shellpage\page.tsx:488:                    src={normalizeImageSrc(property.image)}
+  app\shellpage\page.tsx:489:                    alt={safeText(property.title) || "Property image"}
+  app\shellpage\page.tsx:490:                    className="h-full w-full object-cover transition duration-300 
+group-hover:scale-105 group-focus:scale-105 group-active:scale-105"
+  app\shellpage\page.tsx:491:                  />
+  app\shellpage\page.tsx:492:
+> app\shellpage\page.tsx:493:                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t 
+from-slate-950/90 via-slate-950/45 to-transparent p-2 opacity-100 transition md:opacity-0 md:group-hover:opacity-100 
+md:group-focus:opacity-100">
+  app\shellpage\page.tsx:494:                    <p className="line-clamp-1 text-[10px] font-black text-white">
+  app\shellpage\page.tsx:495:                      {safeText(property.title) || "Property"}
+  app\shellpage\page.tsx:496:                    </p>
+  app\shellpage\page.tsx:497:                    <p className="mt-0.5 line-clamp-1 text-[9px] font-bold text-white/70">
+  app\shellpage\page.tsx:498:                      {safeText(property.price) || "On request"}
+  app\shellpage\page.tsx:539:    ];
+  app\shellpage\page.tsx:540:
+  app\shellpage\page.tsx:541:    return (
+> app\shellpage\page.tsx:542:      <div className="grid h-full min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-3">
+> app\shellpage\page.tsx:543:        <div className="shrink-0 rounded-[1.35rem] bg-emerald-300 p-3 text-slate-950">
+  app\shellpage\page.tsx:544:          <p className="text-[10px] font-black uppercase tracking-[0.22em]">
+  app\shellpage\page.tsx:545:            Demo listing journey
+  app\shellpage\page.tsx:546:          </p>
+  app\shellpage\page.tsx:547:          <h2 className="mt-1 text-lg font-black">
+  app\shellpage\page.tsx:548:            Post â†’ Feed â†’ Detail â†’ Share
+  app\shellpage\page.tsx:552:          </p>
+  app\shellpage\page.tsx:553:        </div>
+  app\shellpage\page.tsx:554:
+> app\shellpage\page.tsx:555:        <div className="min-h-0 overflow-y-auto overscroll-contain pr-1">
+  app\shellpage\page.tsx:556:          {demoListingSuccess && (
+> app\shellpage\page.tsx:557:            <div className="mb-3 rounded-[1.25rem] bg-emerald-300 p-3 text-slate-950">
+  app\shellpage\page.tsx:558:              <p className="text-[10px] font-black uppercase tracking-[0.2em] 
+text-slate-700">
+  app\shellpage\page.tsx:559:                Posted
+  app\shellpage\page.tsx:560:              </p>
+  app\shellpage\page.tsx:561:              <p className="mt-1 text-sm font-black">{demoListingSuccess}</p>
+  app\shellpage\page.tsx:562:              <p className="mt-1 text-xs font-bold text-slate-700">
+  app\shellpage\page.tsx:565:            </div>
+  app\shellpage\page.tsx:566:          )}
+  app\shellpage\page.tsx:567:
+> app\shellpage\page.tsx:568:          <div className="mb-3 grid gap-2">
+  app\shellpage\page.tsx:569:            {listingJourney.map(([num, title, body]) => (
+> app\shellpage\page.tsx:570:              <div key={title} className="grid grid-cols-[2.25rem_1fr] gap-2 
+rounded-[1.2rem] bg-white/8 p-3 ring-1 ring-white/10">
+  app\shellpage\page.tsx:571:                <div className="grid h-8 w-8 place-items-center rounded-xl bg-white 
+text-xs font-black text-slate-950">
+  app\shellpage\page.tsx:572:                  {num}
+  app\shellpage\page.tsx:573:                </div>
+  app\shellpage\page.tsx:574:                <div>
+  app\shellpage\page.tsx:575:                  <h3 className="text-sm font-black text-white">{title}</h3>
+  app\shellpage\page.tsx:579:            ))}
+  app\shellpage\page.tsx:580:          </div>
+  app\shellpage\page.tsx:581:
+> app\shellpage\page.tsx:582:          <form onSubmit={handleDemoListingSubmit} className="grid gap-2 
+rounded-[1.35rem] bg-white/8 p-3 ring-1 ring-white/10">
+> app\shellpage\page.tsx:583:            <div className="grid gap-2">
+  app\shellpage\page.tsx:584:              <input
+  app\shellpage\page.tsx:585:                name="title"
+  app\shellpage\page.tsx:586:                required
+  app\shellpage\page.tsx:587:                placeholder="Property title e.g. 2BHK near main road"
+> app\shellpage\page.tsx:588:                className="rounded-2xl bg-white px-4 py-3 text-sm font-bold 
+text-slate-950 outline-none"
+  app\shellpage\page.tsx:589:              />
+  app\shellpage\page.tsx:590:              <input
+  app\shellpage\page.tsx:591:                name="location"
+  app\shellpage\page.tsx:592:                required
+  app\shellpage\page.tsx:593:                placeholder="Location / city / landmark"
+> app\shellpage\page.tsx:594:                className="rounded-2xl bg-white px-4 py-3 text-sm font-bold 
+text-slate-950 outline-none"
+  app\shellpage\page.tsx:595:              />
+  app\shellpage\page.tsx:596:            </div>
+  app\shellpage\page.tsx:597:
+> app\shellpage\page.tsx:598:            <div className="grid grid-cols-2 gap-2">
+  app\shellpage\page.tsx:599:              <input
+  app\shellpage\page.tsx:600:                name="price"
+  app\shellpage\page.tsx:601:                placeholder="Price e.g. â‚¹28,000/month"
+> app\shellpage\page.tsx:602:                className="rounded-2xl bg-white px-4 py-3 text-sm font-bold 
+text-slate-950 outline-none"
+  app\shellpage\page.tsx:603:              />
+  app\shellpage\page.tsx:604:              <select
+  app\shellpage\page.tsx:605:                name="type"
+> app\shellpage\page.tsx:606:                className="rounded-2xl bg-white px-4 py-3 text-sm font-bold 
+text-slate-950 outline-none"
+  app\shellpage\page.tsx:607:                defaultValue="Flat"
+  app\shellpage\page.tsx:608:              >
+  app\shellpage\page.tsx:609:                <option>Flat</option>
+  app\shellpage\page.tsx:610:                <option>House</option>
+  app\shellpage\page.tsx:611:                <option>Land / Plot</option>
+  app\shellpage\page.tsx:615:              </select>
+  app\shellpage\page.tsx:616:            </div>
+  app\shellpage\page.tsx:617:
+> app\shellpage\page.tsx:618:            <div className="grid grid-cols-2 gap-2">
+  app\shellpage\page.tsx:619:              <input
+  app\shellpage\page.tsx:620:                name="bedrooms"
+  app\shellpage\page.tsx:621:                placeholder="Bedrooms"
+> app\shellpage\page.tsx:622:                className="rounded-2xl bg-white px-4 py-3 text-sm font-bold 
+text-slate-950 outline-none"
+  app\shellpage\page.tsx:623:              />
+  app\shellpage\page.tsx:624:              <input
+  app\shellpage\page.tsx:625:                name="area"
+  app\shellpage\page.tsx:626:                placeholder="Area e.g. 1200 sq.ft"
+> app\shellpage\page.tsx:627:                className="rounded-2xl bg-white px-4 py-3 text-sm font-bold 
+text-slate-950 outline-none"
+  app\shellpage\page.tsx:628:              />
+  app\shellpage\page.tsx:629:            </div>
+  app\shellpage\page.tsx:630:
+  app\shellpage\page.tsx:631:            <select
+  app\shellpage\page.tsx:632:              name="status"
+> app\shellpage\page.tsx:633:              className="rounded-2xl bg-white px-4 py-3 text-sm font-bold text-slate-950 
+outline-none"
+  app\shellpage\page.tsx:634:              defaultValue="Needs Human Verification"
+  app\shellpage\page.tsx:635:            >
+  app\shellpage\page.tsx:636:              <option>Needs Human Verification</option>
+  app\shellpage\page.tsx:637:              <option>Demo Visible</option>
+  app\shellpage\page.tsx:638:              <option>Owner Review Pending</option>
+  app\shellpage\page.tsx:639:              <option>Media Incomplete</option>
+  app\shellpage\page.tsx:640:            </select>
+  app\shellpage\page.tsx:641:
+> app\shellpage\page.tsx:642:            <div className="rounded-[1.25rem] bg-white/8 p-3 ring-1 ring-white/10">
+  app\shellpage\page.tsx:643:              <p className="text-[10px] font-black uppercase tracking-[0.2em] 
+text-white/35">
+  app\shellpage\page.tsx:644:                Cover image
+  app\shellpage\page.tsx:645:              </p>
+> app\shellpage\page.tsx:646:              <div className="mt-2 grid grid-cols-5 gap-2">
+  app\shellpage\page.tsx:647:                {demoImageOptions.map(([src, label]) => (
+> app\shellpage\page.tsx:648:                  <label key={src} className="cursor-pointer overflow-hidden rounded-2xl 
+bg-white/8 ring-1 ring-white/10">
+  app\shellpage\page.tsx:649:                    <input
+  app\shellpage\page.tsx:650:                      type="radio"
+  app\shellpage\page.tsx:651:                      name="image"
+  app\shellpage\page.tsx:652:                      value={src}
+  app\shellpage\page.tsx:653:                      defaultChecked={src === "/property1.jpg"}
+  app\shellpage\page.tsx:666:              name="description"
+  app\shellpage\page.tsx:667:              placeholder="Short description / notes / owner context"
+  app\shellpage\page.tsx:668:              rows={3}
+> app\shellpage\page.tsx:669:              className="resize-none rounded-2xl bg-white px-4 py-3 text-sm font-bold 
+text-slate-950 outline-none"
+  app\shellpage\page.tsx:670:            />
+  app\shellpage\page.tsx:671:
+> app\shellpage\page.tsx:672:            <div className="rounded-[1.25rem] bg-amber-300/15 p-3 ring-1 
+ring-amber-200/20">
+  app\shellpage\page.tsx:673:              <p className="text-[10px] font-black uppercase tracking-[0.2em] 
+text-amber-200">
+  app\shellpage\page.tsx:674:                Demo note
+  app\shellpage\page.tsx:675:              </p>
+  app\shellpage\page.tsx:676:              <p className="mt-1 text-xs font-semibold leading-5 text-white/65">
+  app\shellpage\page.tsx:677:                Real Navaxi listings will require stronger media standards, legal checks, 
+and human verification before public approval.
+  app\shellpage\page.tsx:683:            </button>
+  app\shellpage\page.tsx:684:          </form>
+  app\shellpage\page.tsx:685:
+> app\shellpage\page.tsx:686:          <div className="mt-3 grid gap-2">
+  app\shellpage\page.tsx:687:            {["Property", "Hotel", "B&B", "PG / Hostel", "Service", 
+"Commercial"].map((item) => (
+> app\shellpage\page.tsx:688:              <div key={item} className="rounded-[1.25rem] bg-white/8 p-3 ring-1 
+ring-white/10">
+  app\shellpage\page.tsx:689:                <h3 className="text-sm font-black text-white">{item}</h3>
+  app\shellpage\page.tsx:690:                <p className="mt-1 text-xs font-semibold leading-5 text-white/55">
+  app\shellpage\page.tsx:691:                  Future intake: fields, media rules, AI checks, human verification, 
+approval.
+  app\shellpage\page.tsx:692:                </p>
+  app\shellpage\page.tsx:693:              </div>
+  app\shellpage\page.tsx:713:    }
+  app\shellpage\page.tsx:714:
+  app\shellpage\page.tsx:715:    return (
+> app\shellpage\page.tsx:716:      <div className="h-full min-h-0 overflow-y-auto overscroll-contain pr-1">
+> app\shellpage\page.tsx:717:        <div className="overflow-hidden rounded-[1.5rem] bg-white/8 ring-1 ring-white/10">
+  app\shellpage\page.tsx:718:          <img
+  app\shellpage\page.tsx:719:            src={normalizeImageSrc(selectedProperty.image)}
+  app\shellpage\page.tsx:720:            alt={safeText(selectedProperty.title) || "Property detail"}
+  app\shellpage\page.tsx:721:            className="h-64 w-full object-cover"
+  app\shellpage\page.tsx:722:          />
+  app\shellpage\page.tsx:723:
+> app\shellpage\page.tsx:724:          <div className="p-4">
+  app\shellpage\page.tsx:725:            <p className="text-[10px] font-black uppercase tracking-[0.22em] 
+text-emerald-300">
+  app\shellpage\page.tsx:726:              Property detail payload
+  app\shellpage\page.tsx:727:            </p>
+  app\shellpage\page.tsx:728:            <h2 className="mt-2 text-2xl font-black text-white">
+  app\shellpage\page.tsx:729:              {safeText(selectedProperty.title) || "Selected property"}
+  app\shellpage\page.tsx:732:              {safeText(selectedProperty.location) || safeText(selectedProperty.city)}
+  app\shellpage\page.tsx:733:            </p>
+  app\shellpage\page.tsx:734:
+> app\shellpage\page.tsx:735:            <div className="mt-4 grid grid-cols-2 gap-2 md:grid-cols-4">
+  app\shellpage\page.tsx:736:              {[
+  app\shellpage\page.tsx:737:                ["Price", safeText(selectedProperty.price) || "On request"],
+  app\shellpage\page.tsx:738:                ["Type", safeText(selectedProperty.type) || "Property"],
+  app\shellpage\page.tsx:739:                ["Beds", safeText(selectedProperty.bedrooms) || "-"],
+  app\shellpage\page.tsx:740:                ["Area", safeText(selectedProperty.area) || "-"],
+  app\shellpage\page.tsx:741:              ].map(([label, value]) => (
+> app\shellpage\page.tsx:742:                <div key={label} className="rounded-2xl bg-slate-950 p-3 ring-1 
+ring-white/10">
+  app\shellpage\page.tsx:743:                  <p className="text-[10px] font-black uppercase tracking-[0.14em] 
+text-white/35">
+  app\shellpage\page.tsx:744:                    {label}
+  app\shellpage\page.tsx:745:                  </p>
+  app\shellpage\page.tsx:746:                  <p className="mt-1 text-sm font-black text-white">{value}</p>
+  app\shellpage\page.tsx:747:                </div>
+  app\shellpage\page.tsx:773:    }
+  app\shellpage\page.tsx:774:
+  app\shellpage\page.tsx:775:    return (
+> app\shellpage\page.tsx:776:      <div className="h-full min-h-0 overflow-y-auto overscroll-contain rounded-[1.35rem] 
+bg-[#f8fafc] p-3 text-slate-950">
+> app\shellpage\page.tsx:777:        <div className="mx-auto grid max-w-5xl gap-4">
+> app\shellpage\page.tsx:778:          <div className="overflow-hidden rounded-[1.6rem] bg-white shadow-xl ring-1 
+ring-slate-200">
+  app\shellpage\page.tsx:779:            <img
+  app\shellpage\page.tsx:780:              src={normalizeImageSrc(selectedProperty.image)}
+  app\shellpage\page.tsx:781:              alt={safeText(selectedProperty.title) || "Property detail"}
+  app\shellpage\page.tsx:782:              className="h-56 w-full object-cover md:h-72"
+  app\shellpage\page.tsx:783:            />
+  app\shellpage\page.tsx:784:
+> app\shellpage\page.tsx:785:            <div className="grid gap-4 p-4 md:grid-cols-[1fr_18rem] md:p-6">
+  app\shellpage\page.tsx:786:              <div>
+  app\shellpage\page.tsx:787:                <p className="text-[11px] font-black uppercase tracking-[0.22em] 
+text-emerald-600">
+  app\shellpage\page.tsx:788:                  Regular website detail
+  app\shellpage\page.tsx:789:                </p>
+  app\shellpage\page.tsx:790:
+  app\shellpage\page.tsx:796:                  {safeText(selectedProperty.location) || safeText(selectedProperty.city)}
+  app\shellpage\page.tsx:797:                </p>
+  app\shellpage\page.tsx:798:
+> app\shellpage\page.tsx:799:                <div className="mt-4 grid grid-cols-2 gap-2 md:grid-cols-4">
+  app\shellpage\page.tsx:800:                  {[
+  app\shellpage\page.tsx:801:                    ["Price", safeText(selectedProperty.price) || "On request"],
+  app\shellpage\page.tsx:802:                    ["Type", safeText(selectedProperty.type) || "Property"],
+  app\shellpage\page.tsx:803:                    ["Beds", safeText(selectedProperty.bedrooms) || "-"],
+  app\shellpage\page.tsx:804:                    ["Area", safeText(selectedProperty.area) || "-"],
+  app\shellpage\page.tsx:805:                  ].map(([label, value]) => (
+> app\shellpage\page.tsx:806:                    <div key={label} className="rounded-2xl bg-slate-50 p-3 ring-1 
+ring-slate-200">
+  app\shellpage\page.tsx:807:                      <p className="text-[10px] font-black uppercase tracking-[0.14em] 
+text-slate-400">
+  app\shellpage\page.tsx:808:                        {label}
+  app\shellpage\page.tsx:809:                      </p>
+  app\shellpage\page.tsx:810:                      <p className="mt-1 text-sm font-black text-slate-950">{value}</p>
+  app\shellpage\page.tsx:811:                    </div>
+  app\shellpage\page.tsx:818:                </p>
+  app\shellpage\page.tsx:819:              </div>
+  app\shellpage\page.tsx:820:
+> app\shellpage\page.tsx:821:              <aside className="rounded-[1.4rem] bg-slate-950 p-4 text-white shadow-xl">
+  app\shellpage\page.tsx:822:                <p className="text-[10px] font-black uppercase tracking-[0.2em] 
+text-emerald-300">
+  app\shellpage\page.tsx:823:                  Inquiry
+  app\shellpage\page.tsx:824:                </p>
+  app\shellpage\page.tsx:825:                <h3 className="mt-2 text-lg font-black">Interested?</h3>
+  app\shellpage\page.tsx:826:                <p className="mt-2 text-xs font-semibold leading-5 text-white/60">
+  app\shellpage\page.tsx:827:                  Contact the owner or request human verification support.
+  app\shellpage\page.tsx:828:                </p>
+  app\shellpage\page.tsx:829:
+> app\shellpage\page.tsx:830:                <div className="mt-4 grid gap-2">
+> app\shellpage\page.tsx:831:                  <button type="button" className="rounded-full bg-emerald-400 px-4 py-3 
+text-sm font-black text-slate-950">
+  app\shellpage\page.tsx:832:                    Contact Owner
+  app\shellpage\page.tsx:833:                  </button>
+  app\shellpage\page.tsx:834:                  <button
+  app\shellpage\page.tsx:835:                    type="button"
+  app\shellpage\page.tsx:836:                    onClick={() => copyDemoListingLink(selectedProperty)}
+> app\shellpage\page.tsx:837:                    className="rounded-full bg-white/10 px-4 py-3 text-sm font-black 
+text-white"
+  app\shellpage\page.tsx:838:                  >
+  app\shellpage\page.tsx:839:                    Copy share link
+  app\shellpage\page.tsx:840:                  </button>
+> app\shellpage\page.tsx:841:                  <button type="button" className="rounded-full bg-white/10 px-4 py-3 
+text-sm font-black text-white">
+  app\shellpage\page.tsx:842:                    Contact AI
+  app\shellpage\page.tsx:843:                  </button>
+  app\shellpage\page.tsx:844:                </div>
+  app\shellpage\page.tsx:845:              </aside>
+  app\shellpage\page.tsx:846:            </div>
+  app\shellpage\page.tsx:851:  }
+  app\shellpage\page.tsx:852:  function renderChatMode() {
+  app\shellpage\page.tsx:853:    return (
+> app\shellpage\page.tsx:854:      <div className="grid h-full min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-3">
+> app\shellpage\page.tsx:855:        <div className="shrink-0 rounded-[1.35rem] bg-white/8 p-3 ring-1 ring-white/10">
+  app\shellpage\page.tsx:856:          <p className="text-[10px] font-black uppercase tracking-[0.22em] 
+text-emerald-300">
+  app\shellpage\page.tsx:857:            Chat payload
+  app\shellpage\page.tsx:858:          </p>
+  app\shellpage\page.tsx:859:          <h2 className="mt-1 text-lg font-black text-white">
+  app\shellpage\page.tsx:860:            Conversation grows inside the fixed shell
+  app\shellpage\page.tsx:861:          </h2>
+  app\shellpage\page.tsx:862:        </div>
+  app\shellpage\page.tsx:863:
+> app\shellpage\page.tsx:864:        <div className="min-h-0 overflow-y-auto overscroll-contain pr-1">
+> app\shellpage\page.tsx:865:          <div className="flex min-h-full flex-col justify-end gap-2">
+  app\shellpage\page.tsx:866:            {messages.map((message) => (
+  app\shellpage\page.tsx:867:              <div
+  app\shellpage\page.tsx:868:                key={message.id}
+  app\shellpage\page.tsx:869:                className={`flex ${message.role === "user" ? "justify-end" : 
+"justify-start"}`}
+  app\shellpage\page.tsx:870:              >
+  app\shellpage\page.tsx:871:                <div
+> app\shellpage\page.tsx:872:                  className={`max-w-[84%] rounded-3xl px-4 py-3 text-sm font-semibold 
+leading-6 ${
+  app\shellpage\page.tsx:873:                    message.role === "user"
+  app\shellpage\page.tsx:874:                      ? "bg-white text-slate-950"
+  app\shellpage\page.tsx:875:                      : "bg-white/10 text-white ring-1 ring-white/10"
+  app\shellpage\page.tsx:876:                  }`}
+  app\shellpage\page.tsx:877:                >
+  app\shellpage\page.tsx:887:
+  app\shellpage\page.tsx:888:  function renderSavedMode() {
+  app\shellpage\page.tsx:889:    return (
+> app\shellpage\page.tsx:890:      <div className="grid h-full min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-3">
+> app\shellpage\page.tsx:891:        <div className="shrink-0 rounded-[1.35rem] bg-white/8 p-3 ring-1 ring-white/10">
+  app\shellpage\page.tsx:892:          <p className="text-[10px] font-black uppercase tracking-[0.22em] 
+text-emerald-300">
+  app\shellpage\page.tsx:893:            Saved payload
+  app\shellpage\page.tsx:894:          </p>
+  app\shellpage\page.tsx:895:          <h2 className="mt-1 text-lg font-black text-white">
+  app\shellpage\page.tsx:896:            Saved properties inside fixed shell
+  app\shellpage\page.tsx:897:          </h2>
+  app\shellpage\page.tsx:898:        </div>
+  app\shellpage\page.tsx:899:
+> app\shellpage\page.tsx:900:        <div className="min-h-0 overflow-y-auto overscroll-contain pr-1">
+> app\shellpage\page.tsx:901:          <div className="grid gap-2">
+  app\shellpage\page.tsx:902:            {combinedProperties.slice(0, 3).map((property) => (
+  app\shellpage\page.tsx:903:              <button
+  app\shellpage\page.tsx:904:                key={String(property.id)}
+  app\shellpage\page.tsx:905:                type="button"
+  app\shellpage\page.tsx:906:                onClick={() => openProperty(property)}
+> app\shellpage\page.tsx:907:                className="flex items-center gap-3 rounded-[1.25rem] bg-white/8 p-2 
+text-left ring-1 ring-white/10 transition hover:bg-white/12"
+  app\shellpage\page.tsx:908:              >
+  app\shellpage\page.tsx:909:                <img
+  app\shellpage\page.tsx:910:                  src={normalizeImageSrc(property.image)}
+  app\shellpage\page.tsx:911:                  alt={safeText(property.title) || "Saved property"}
+  app\shellpage\page.tsx:912:                  className="h-16 w-16 shrink-0 rounded-2xl object-cover"
+  app\shellpage\page.tsx:961:      ];
+  app\shellpage\page.tsx:962:
+  app\shellpage\page.tsx:963:      return (
+> app\shellpage\page.tsx:964:        <div className="grid gap-4">
+  app\shellpage\page.tsx:965:          <div className="rounded-[1.7rem] bg-slate-950 p-5 text-white shadow-xl">
+> app\shellpage\page.tsx:966:            <div className="flex flex-wrap items-start justify-between gap-4">
+  app\shellpage\page.tsx:967:              <div>
+  app\shellpage\page.tsx:968:                <p className="text-[11px] font-black uppercase tracking-[0.22em] 
+text-emerald-300">
+  app\shellpage\page.tsx:969:                  Contact Maindesk
+  app\shellpage\page.tsx:970:                </p>
+  app\shellpage\page.tsx:971:                <h2 className="mt-2 text-3xl font-black">Central support for Navaxi 
+work</h2>
+  app\shellpage\page.tsx:975:                </p>
+  app\shellpage\page.tsx:976:              </div>
+  app\shellpage\page.tsx:977:
+> app\shellpage\page.tsx:978:              <div className="rounded-[1.2rem] bg-emerald-300 px-4 py-3 text-slate-950">
+  app\shellpage\page.tsx:979:                <p className="text-[10px] font-black uppercase tracking-[0.18em] 
+text-slate-700">
+  app\shellpage\page.tsx:980:                  Maindesk Status
+  app\shellpage\page.tsx:981:                </p>
+  app\shellpage\page.tsx:982:                <p className="mt-1 text-lg font-black">Available</p>
+  app\shellpage\page.tsx:983:                <p className="text-xs font-bold text-slate-700">Requests: Normal load</p>
+  app\shellpage\page.tsx:985:            </div>
+  app\shellpage\page.tsx:986:          </div>
+  app\shellpage\page.tsx:987:
+> app\shellpage\page.tsx:988:          <div className="grid gap-4 lg:grid-cols-[1fr_22rem]">
+> app\shellpage\page.tsx:989:            <form onSubmit={handleMaindeskTicketSubmit} className="grid gap-3 
+rounded-[1.7rem] bg-white p-5 shadow-sm ring-1 ring-slate-200">
+  app\shellpage\page.tsx:990:              <div>
+  app\shellpage\page.tsx:991:                <p className="text-[11px] font-black uppercase tracking-[0.22em] 
+text-emerald-600">
+  app\shellpage\page.tsx:992:                  Create ticket
+  app\shellpage\page.tsx:993:                </p>
+  app\shellpage\page.tsx:994:                <h3 className="mt-1 text-2xl font-black text-slate-950">Ask Maindesk for 
+assistance</h3>
+  app\shellpage\page.tsx:998:                name="title"
+  app\shellpage\page.tsx:999:                required
+  app\shellpage\page.tsx:1000:                placeholder="Ticket title"
+> app\shellpage\page.tsx:1001:                className="rounded-2xl bg-slate-50 px-4 py-3 text-sm font-bold 
+outline-none ring-1 ring-slate-200"
+  app\shellpage\page.tsx:1002:              />
+  app\shellpage\page.tsx:1003:
+> app\shellpage\page.tsx:1004:              <div className="grid gap-2 md:grid-cols-2">
+> app\shellpage\page.tsx:1005:                <select name="category" className="rounded-2xl bg-slate-50 px-4 py-3 
+text-sm font-bold outline-none ring-1 ring-slate-200">
+  app\shellpage\page.tsx:1006:                  <option>Listing issue</option>
+  app\shellpage\page.tsx:1007:                  <option>Verification help</option>
+  app\shellpage\page.tsx:1008:                  <option>Client/customer issue</option>
+  app\shellpage\page.tsx:1009:                  <option>Payment or commission question</option>
+  app\shellpage\page.tsx:1010:                  <option>Legal / policy clarification</option>
+  app\shellpage\page.tsx:1013:                  <option>Other</option>
+  app\shellpage\page.tsx:1014:                </select>
+  app\shellpage\page.tsx:1015:
+> app\shellpage\page.tsx:1016:                <select name="priority" className="rounded-2xl bg-slate-50 px-4 py-3 
+text-sm font-bold outline-none ring-1 ring-slate-200">
+  app\shellpage\page.tsx:1017:                  <option>Normal</option>
+  app\shellpage\page.tsx:1018:                  <option>Urgent</option>
+  app\shellpage\page.tsx:1019:                  <option>Critical</option>
+  app\shellpage\page.tsx:1020:                </select>
+  app\shellpage\page.tsx:1021:              </div>
+  app\shellpage\page.tsx:1024:                name="body"
+  app\shellpage\page.tsx:1025:                rows={4}
+  app\shellpage\page.tsx:1026:                placeholder="Explain the issue or assistance needed"
+> app\shellpage\page.tsx:1027:                className="resize-none rounded-2xl bg-slate-50 px-4 py-3 text-sm 
+font-bold outline-none ring-1 ring-slate-200"
+  app\shellpage\page.tsx:1028:              />
+  app\shellpage\page.tsx:1029:
+  app\shellpage\page.tsx:1030:              <button type="submit" className="rounded-full bg-slate-950 px-5 py-3 
+text-sm font-black text-white">
+  app\shellpage\page.tsx:1031:                Submit Ticket
+  app\shellpage\page.tsx:1032:              </button>
+  app\shellpage\page.tsx:1033:            </form>
+  app\shellpage\page.tsx:1034:
+> app\shellpage\page.tsx:1035:            <div className="grid gap-3">
+  app\shellpage\page.tsx:1036:              <div className="rounded-[1.7rem] bg-emerald-50 p-5 ring-1 
+ring-emerald-200">
+  app\shellpage\page.tsx:1037:                <p className="text-[11px] font-black uppercase tracking-[0.22em] 
+text-emerald-700">
+  app\shellpage\page.tsx:1038:                  Request call
+  app\shellpage\page.tsx:1039:                </p>
+  app\shellpage\page.tsx:1040:                <h3 className="mt-2 text-xl font-black text-slate-950">Call Maindesk 
+directly</h3>
+  app\shellpage\page.tsx:1041:                <p className="mt-2 text-sm font-semibold leading-6 text-slate-600">
+  app\shellpage\page.tsx:1042:                  Use this when a consultant or team member needs quick guidance on a 
+live issue.
+  app\shellpage\page.tsx:1043:                </p>
+> app\shellpage\page.tsx:1044:                <button type="button" className="mt-4 rounded-full bg-emerald-400 px-4 
+py-3 text-sm font-black text-slate-950">
+  app\shellpage\page.tsx:1045:                  Request callback
+  app\shellpage\page.tsx:1046:                </button>
+  app\shellpage\page.tsx:1047:              </div>
+  app\shellpage\page.tsx:1048:
+  app\shellpage\page.tsx:1049:              <div className="rounded-[1.7rem] bg-amber-50 p-5 ring-1 ring-amber-200">
+  app\shellpage\page.tsx:1058:            </div>
+  app\shellpage\page.tsx:1059:          </div>
+  app\shellpage\page.tsx:1060:
+> app\shellpage\page.tsx:1061:          <div className="grid gap-4 lg:grid-cols-2">
+  app\shellpage\page.tsx:1062:            <section className="rounded-[1.7rem] bg-white p-5 shadow-sm ring-1 
+ring-slate-200">
+  app\shellpage\page.tsx:1063:              <p className="text-[11px] font-black uppercase tracking-[0.22em] 
+text-emerald-600">
+  app\shellpage\page.tsx:1064:                Consultant tickets
+  app\shellpage\page.tsx:1065:              </p>
+> app\shellpage\page.tsx:1066:              <div className="mt-4 grid gap-3">
+  app\shellpage\page.tsx:1067:                {maindeskTickets.map((ticket) => (
+> app\shellpage\page.tsx:1068:                  <div key={ticket.id} className="rounded-[1.25rem] bg-slate-50 p-4 
+ring-1 ring-slate-200">
+> app\shellpage\page.tsx:1069:                    <div className="flex flex-wrap items-center justify-between gap-2">
+  app\shellpage\page.tsx:1070:                      <h4 className="text-base font-black 
+text-slate-950">{ticket.title}</h4>
+> app\shellpage\page.tsx:1071:                      <span className="rounded-full bg-white px-3 py-1.5 text-[11px] 
+font-black text-slate-700 ring-1 ring-slate-200">
+  app\shellpage\page.tsx:1072:                        {ticket.status}
+  app\shellpage\page.tsx:1073:                      </span>
+  app\shellpage\page.tsx:1074:                    </div>
+  app\shellpage\page.tsx:1075:                    <p className="mt-2 text-xs font-black uppercase tracking-[0.18em] 
+text-slate-400">
+  app\shellpage\page.tsx:1076:                      {ticket.category} Â· {ticket.priority}
+  app\shellpage\page.tsx:1081:              </div>
+  app\shellpage\page.tsx:1082:            </section>
+  app\shellpage\page.tsx:1083:
+> app\shellpage\page.tsx:1084:            <section className="grid gap-4">
+  app\shellpage\page.tsx:1085:              <div className="rounded-[1.7rem] bg-white p-5 shadow-sm ring-1 
+ring-slate-200">
+  app\shellpage\page.tsx:1086:                <p className="text-[11px] font-black uppercase tracking-[0.22em] 
+text-emerald-600">
+  app\shellpage\page.tsx:1087:                  FAQ
+  app\shellpage\page.tsx:1088:                </p>
+> app\shellpage\page.tsx:1089:                <div className="mt-4 grid gap-2">
+  app\shellpage\page.tsx:1090:                  {faqItems.map((item) => (
+> app\shellpage\page.tsx:1091:                    <div key={item} className="rounded-2xl bg-slate-50 px-4 py-3 text-sm 
+font-bold text-slate-700 ring-1 ring-slate-200">
+  app\shellpage\page.tsx:1092:                      {item}
+  app\shellpage\page.tsx:1093:                    </div>
+  app\shellpage\page.tsx:1094:                  ))}
+  app\shellpage\page.tsx:1095:                </div>
+  app\shellpage\page.tsx:1096:              </div>
+  app\shellpage\page.tsx:1099:                <p className="text-[11px] font-black uppercase tracking-[0.22em] 
+text-emerald-600">
+  app\shellpage\page.tsx:1100:                  Legal / policy information
+  app\shellpage\page.tsx:1101:                </p>
+> app\shellpage\page.tsx:1102:                <div className="mt-4 grid gap-2">
+  app\shellpage\page.tsx:1103:                  {legalItems.map((item) => (
+> app\shellpage\page.tsx:1104:                    <div key={item} className="rounded-2xl bg-slate-50 px-4 py-3 text-sm 
+font-bold text-slate-700 ring-1 ring-slate-200">
+  app\shellpage\page.tsx:1105:                      {item}
+  app\shellpage\page.tsx:1106:                    </div>
+  app\shellpage\page.tsx:1107:                  ))}
+  app\shellpage\page.tsx:1108:                </div>
+  app\shellpage\page.tsx:1109:                <p className="mt-3 text-xs font-semibold leading-5 text-slate-500">
+  app\shellpage\page.tsx:1127:    }
+  app\shellpage\page.tsx:1128:    if (activeMode === "signIn") {
+  app\shellpage\page.tsx:1129:      return (
+> app\shellpage\page.tsx:1130:        <div className="grid h-full min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-3">
+> app\shellpage\page.tsx:1131:          <div className="shrink-0 rounded-[1.35rem] bg-white/8 p-3 ring-1 
+ring-white/10">
+  app\shellpage\page.tsx:1132:            <p className="text-[10px] font-black uppercase tracking-[0.22em] 
+text-emerald-300">
+  app\shellpage\page.tsx:1133:              Navaxi Access Assistant
+  app\shellpage\page.tsx:1134:            </p>
+  app\shellpage\page.tsx:1135:            <h2 className="mt-1 text-lg font-black text-white">
+  app\shellpage\page.tsx:1136:              One account. Many intentions.
+  app\shellpage\page.tsx:1140:            </p>
+  app\shellpage\page.tsx:1141:          </div>
+  app\shellpage\page.tsx:1142:
+> app\shellpage\page.tsx:1143:          <div className="min-h-0 overflow-y-auto overscroll-contain pr-1">
+> app\shellpage\page.tsx:1144:            <div className="grid gap-2">
+  app\shellpage\page.tsx:1145:              <button
+  app\shellpage\page.tsx:1146:                type="button"
+  app\shellpage\page.tsx:1147:                onClick={() => {
+  app\shellpage\page.tsx:1148:                  setAccountStep("intent");
+  app\shellpage\page.tsx:1149:                  setIsOpen(false);
+  app\shellpage\page.tsx:1150:                }}
+> app\shellpage\page.tsx:1151:                className="rounded-[1.25rem] bg-emerald-300 p-3 text-left text-slate-950 
+transition active:scale-[0.99]"
+  app\shellpage\page.tsx:1152:              >
+  app\shellpage\page.tsx:1153:                <p className="text-[10px] font-black uppercase tracking-[0.2em] 
+text-slate-700">
+  app\shellpage\page.tsx:1154:                  Start
+  app\shellpage\page.tsx:1155:                </p>
+  app\shellpage\page.tsx:1156:                <h3 className="mt-1 text-sm font-black">Create Account Journey</h3>
+  app\shellpage\page.tsx:1162:              <button
+  app\shellpage\page.tsx:1163:                type="button"
+  app\shellpage\page.tsx:1164:                onClick={() => setActiveMode("workspace")}
+> app\shellpage\page.tsx:1165:                className="rounded-[1.25rem] bg-white/8 p-3 text-left ring-1 
+ring-white/10 transition hover:bg-white/12 active:scale-[0.99]"
+  app\shellpage\page.tsx:1166:              >
+  app\shellpage\page.tsx:1167:                <p className="text-[10px] font-black uppercase tracking-[0.2em] 
+text-white/35">
+  app\shellpage\page.tsx:1168:                  Demo
+  app\shellpage\page.tsx:1169:                </p>
+  app\shellpage\page.tsx:1170:                <h3 className="mt-1 text-sm font-black text-white">Continue to 
+Workspace</h3>
+  app\shellpage\page.tsx:1173:                </p>
+  app\shellpage\page.tsx:1174:              </button>
+  app\shellpage\page.tsx:1175:
+> app\shellpage\page.tsx:1176:              <div className="rounded-[1.25rem] bg-white/8 p-3 ring-1 ring-white/10">
+  app\shellpage\page.tsx:1177:                <p className="text-[10px] font-black uppercase tracking-[0.2em] 
+text-white/35">
+  app\shellpage\page.tsx:1178:                  Principle
+  app\shellpage\page.tsx:1179:                </p>
+  app\shellpage\page.tsx:1180:                <h3 className="mt-1 text-sm font-black text-white">No role lock</h3>
+  app\shellpage\page.tsx:1181:                <p className="mt-1 text-xs font-semibold leading-5 text-white/55">
+  app\shellpage\page.tsx:1190:
+  app\shellpage\page.tsx:1191:    if (activeMode === "workspace") {
+  app\shellpage\page.tsx:1192:      return (
+> app\shellpage\page.tsx:1193:        <div className="grid h-full min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-3">
+> app\shellpage\page.tsx:1194:          <div className="shrink-0 rounded-[1.35rem] bg-white/8 p-3 ring-1 
+ring-white/10">
+  app\shellpage\page.tsx:1195:            <p className="text-[10px] font-black uppercase tracking-[0.22em] 
+text-emerald-300">
+  app\shellpage\page.tsx:1196:              Workspace Assistant
+  app\shellpage\page.tsx:1197:            </p>
+  app\shellpage\page.tsx:1198:            <h2 className="mt-1 text-lg font-black text-white">
+  app\shellpage\page.tsx:1199:              {accountProfile.name || "Demo User"}
+  app\shellpage\page.tsx:1203:            </p>
+  app\shellpage\page.tsx:1204:          </div>
+  app\shellpage\page.tsx:1205:
+> app\shellpage\page.tsx:1206:          <div className="min-h-0 overflow-y-auto overscroll-contain pr-1">
+> app\shellpage\page.tsx:1207:            <div className="grid gap-2">
+> app\shellpage\page.tsx:1208:              <div className="rounded-[1.25rem] bg-white/8 p-3 ring-1 ring-white/10">
+  app\shellpage\page.tsx:1209:                <p className="text-[10px] font-black uppercase tracking-[0.2em] 
+text-white/35">
+  app\shellpage\page.tsx:1210:                  Active intentions
+  app\shellpage\page.tsx:1211:                </p>
+> app\shellpage\page.tsx:1212:                <div className="mt-2 flex flex-wrap gap-2">
+  app\shellpage\page.tsx:1213:                  {activeIntentLabels.map((label) => (
+> app\shellpage\page.tsx:1214:                    <span key={label} className="rounded-full bg-emerald-300 px-3 py-1.5 
+text-[11px] font-black text-slate-950">
+  app\shellpage\page.tsx:1215:                      {label}
+  app\shellpage\page.tsx:1216:                    </span>
+  app\shellpage\page.tsx:1217:                  ))}
+  app\shellpage\page.tsx:1218:                </div>
+  app\shellpage\page.tsx:1219:              </div>
+  app\shellpage\page.tsx:1221:              <button
+  app\shellpage\page.tsx:1222:                type="button"
+  app\shellpage\page.tsx:1223:                onClick={() => setActiveMode("listing")}
+> app\shellpage\page.tsx:1224:                className="rounded-[1.25rem] bg-white/8 p-3 text-left ring-1 
+ring-white/10 transition hover:bg-white/12 active:scale-[0.99]"
+  app\shellpage\page.tsx:1225:              >
+  app\shellpage\page.tsx:1226:                <h3 className="text-sm font-black text-white">Post Listing</h3>
+  app\shellpage\page.tsx:1227:                <p className="mt-1 text-xs font-semibold leading-5 text-white/55">
+  app\shellpage\page.tsx:1228:                  Create a demo listing and send it to the feed.
+  app\shellpage\page.tsx:1229:                </p>
+  app\shellpage\page.tsx:1232:              <button
+  app\shellpage\page.tsx:1233:                type="button"
+  app\shellpage\page.tsx:1234:                onClick={() => setActiveMode("inbox")}
+> app\shellpage\page.tsx:1235:                className="rounded-[1.25rem] bg-white/8 p-3 text-left ring-1 
+ring-white/10 transition hover:bg-white/12 active:scale-[0.99]"
+  app\shellpage\page.tsx:1236:              >
+  app\shellpage\page.tsx:1237:                <h3 className="text-sm font-black text-white">Open Inbox</h3>
+  app\shellpage\page.tsx:1238:                <p className="mt-1 text-xs font-semibold leading-5 text-white/55">
+  app\shellpage\page.tsx:1239:                  View human, support, and AI conversation placeholders.
+  app\shellpage\page.tsx:1240:                </p>
+  app\shellpage\page.tsx:1243:              <button
+  app\shellpage\page.tsx:1244:                type="button"
+  app\shellpage\page.tsx:1245:                onClick={() => setActiveMode("maindesk")}
+> app\shellpage\page.tsx:1246:                className="rounded-[1.25rem] bg-emerald-300 p-3 text-left text-slate-950 
+transition active:scale-[0.99]"
+  app\shellpage\page.tsx:1247:              >
+  app\shellpage\page.tsx:1248:                <h3 className="text-sm font-black">Contact Maindesk</h3>
+  app\shellpage\page.tsx:1249:                <p className="mt-1 text-xs font-bold leading-5 text-slate-700">
+  app\shellpage\page.tsx:1250:                  Raise tickets, request calls, check FAQs, legal info, and escalation 
+support.
+  app\shellpage\page.tsx:1251:                </p>
+  app\shellpage\page.tsx:1259:                  );
+  app\shellpage\page.tsx:1260:                  setActiveMode("workspace");
+  app\shellpage\page.tsx:1261:                }}
+> app\shellpage\page.tsx:1262:                className="rounded-[1.25rem] bg-white/8 p-3 text-left ring-1 
+ring-white/10 transition hover:bg-white/12 active:scale-[0.99]"
+  app\shellpage\page.tsx:1263:              >
+  app\shellpage\page.tsx:1264:                <h3 className="text-sm font-black text-white">Add Service Domain</h3>
+  app\shellpage\page.tsx:1265:                <p className="mt-1 text-xs font-semibold leading-5 text-white/55">
+  app\shellpage\page.tsx:1266:                  Demonstrates how a user can grow from one activity into another.
+  app\shellpage\page.tsx:1267:                </p>
+  app\shellpage\page.tsx:1275:                  );
+  app\shellpage\page.tsx:1276:                  setActiveMode("workspace");
+  app\shellpage\page.tsx:1277:                }}
+> app\shellpage\page.tsx:1278:                className="rounded-[1.25rem] bg-white/8 p-3 text-left ring-1 
+ring-white/10 transition hover:bg-white/12 active:scale-[0.99]"
+  app\shellpage\page.tsx:1279:              >
+  app\shellpage\page.tsx:1280:                <h3 className="text-sm font-black text-white">Open Consultant Path</h3>
+  app\shellpage\page.tsx:1281:                <p className="mt-1 text-xs font-semibold leading-5 text-white/55">
+  app\shellpage\page.tsx:1282:                  Adds consultant workspace sections without exposing backend HumanAgent 
+terminology.
+  app\shellpage\page.tsx:1283:                </p>
+  app\shellpage\page.tsx:1289:    }
+  app\shellpage\page.tsx:1290:
+  app\shellpage\page.tsx:1291:    return (
+> app\shellpage\page.tsx:1292:      <div className="grid h-full min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-3">
+> app\shellpage\page.tsx:1293:        <div className="shrink-0 rounded-[1.35rem] bg-white/8 p-3 ring-1 ring-white/10">
+  app\shellpage\page.tsx:1294:          <p className="text-[10px] font-black uppercase tracking-[0.22em] 
+text-emerald-300">
+  app\shellpage\page.tsx:1295:            {config.aiTitle}
+  app\shellpage\page.tsx:1296:          </p>
+  app\shellpage\page.tsx:1297:          <h2 className="mt-1 text-lg font-black text-white">{config.label}</h2>
+  app\shellpage\page.tsx:1298:          <p className="mt-1 text-xs font-semibold leading-5 text-white/55">
+  app\shellpage\page.tsx:1300:          </p>
+  app\shellpage\page.tsx:1301:        </div>
+  app\shellpage\page.tsx:1302:
+> app\shellpage\page.tsx:1303:        <div className="min-h-0 overflow-y-auto overscroll-contain pr-1">
+> app\shellpage\page.tsx:1304:          <div className="grid gap-2">
+  app\shellpage\page.tsx:1305:            {["AI summary", "User task", "Support / next action"].map((item) => (
+> app\shellpage\page.tsx:1306:              <div key={item} className="rounded-[1.25rem] bg-white/8 p-3 ring-1 
+ring-white/10">
+  app\shellpage\page.tsx:1307:                <h3 className="text-sm font-black text-white">{item}</h3>
+  app\shellpage\page.tsx:1308:                <p className="mt-1 text-xs font-semibold leading-5 text-white/55">
+  app\shellpage\page.tsx:1309:                  Placeholder for chatbot-assisted workflow.
+  app\shellpage\page.tsx:1310:                </p>
+  app\shellpage\page.tsx:1311:              </div>
+  app\shellpage\page.tsx:1317:  }
+  app\shellpage\page.tsx:1318:
+  app\shellpage\page.tsx:1319:  function renderPayload() {
+> app\shellpage\page.tsx:1320:    if (activeMode === "browse") return renderBrowseMode();
+  app\shellpage\page.tsx:1321:    if (activeMode === "listing") return renderListingMode();
+  app\shellpage\page.tsx:1322:    if (activeMode === "detail") return renderDetailMode();
+  app\shellpage\page.tsx:1323:    if (activeMode === "regularDetail") return renderRegularDetailMode();
+  app\shellpage\page.tsx:1324:    if (activeMode === "chat") return renderChatMode();
+  app\shellpage\page.tsx:1325:    if (activeMode === "saved") return renderSavedMode();
+  app\shellpage\page.tsx:1326:    return renderUtilityShellMode();
+  app\shellpage\page.tsx:1327:  }
+  app\shellpage\page.tsx:1328:
+> app\shellpage\page.tsx:1329:  function renderPageCanvas() {
+  app\shellpage\page.tsx:1330:    const config = pageVersionConfig[activeMode];
+  app\shellpage\page.tsx:1331:
+  app\shellpage\page.tsx:1332:    const accountIntentCards = [
+  app\shellpage\page.tsx:1333:      {
+  app\shellpage\page.tsx:1334:        id: "buyFind",
+  app\shellpage\page.tsx:1421:
+  app\shellpage\page.tsx:1422:    if (activeMode === "browse") {
+  app\shellpage\page.tsx:1423:      return (
+> app\shellpage\page.tsx:1424:        <div className="grid gap-4">
+> app\shellpage\page.tsx:1425:          <div className="flex flex-wrap items-end justify-between gap-3">
+  app\shellpage\page.tsx:1426:            <div>
+  app\shellpage\page.tsx:1427:              <p className="text-[11px] font-black uppercase tracking-[0.22em] 
+text-emerald-600">
+  app\shellpage\page.tsx:1428:                Regular browse page
+  app\shellpage\page.tsx:1429:              </p>
+  app\shellpage\page.tsx:1430:              <h2 className="mt-1 text-2xl font-black tracking-tight text-slate-950">
+  app\shellpage\page.tsx:1434:                Demo listings posted from AI List appear here first.
+  app\shellpage\page.tsx:1435:              </p>
+  app\shellpage\page.tsx:1436:            </div>
+> app\shellpage\page.tsx:1437:            <span className="rounded-full bg-slate-950 px-4 py-2 text-xs font-black 
+text-white">
+  app\shellpage\page.tsx:1438:              {combinedProperties.length} listings
+  app\shellpage\page.tsx:1439:            </span>
+  app\shellpage\page.tsx:1440:          </div>
+  app\shellpage\page.tsx:1441:
+> app\shellpage\page.tsx:1442:          <div className="navaxi-mobile-edge-photo-grid grid grid-cols-3 gap-[2px] 
+sm:gap-[6px] lg:grid-cols-5 lg:gap-2">
+  app\shellpage\page.tsx:1443:            {combinedProperties.slice(0, 20).map((property) => {
+  app\shellpage\page.tsx:1444:              const isDemoListing = String(property.id).startsWith("demo-");
+  app\shellpage\page.tsx:1445:
+  app\shellpage\page.tsx:1446:              return (
+  app\shellpage\page.tsx:1447:                <button
+  app\shellpage\page.tsx:1448:                  key={String(property.id)}
+  app\shellpage\page.tsx:1449:                  type="button"
+  app\shellpage\page.tsx:1450:                  onClick={() => openProperty(property)}
+> app\shellpage\page.tsx:1451:                  className="group relative aspect-square overflow-hidden bg-slate-200 
+focus:outline-none"
+  app\shellpage\page.tsx:1452:                  title={safeText(property.title) || "Property"}
+  app\shellpage\page.tsx:1453:                >
+  app\shellpage\page.tsx:1454:                  <img
+  app\shellpage\page.tsx:1455:                    src={normalizeImageSrc(property.image)}
+  app\shellpage\page.tsx:1456:                    alt={safeText(property.title) || "Property image"}
+  app\shellpage\page.tsx:1457:                    className="h-full w-full object-cover transition duration-300 
+group-hover:scale-105 group-focus:scale-105 group-active:scale-105"
+  app\shellpage\page.tsx:1458:                  />
+  app\shellpage\page.tsx:1459:
+> app\shellpage\page.tsx:1460:                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t 
+from-slate-950/90 via-slate-950/45 to-transparent p-2 opacity-100 transition md:opacity-0 md:group-hover:opacity-100 
+md:group-focus:opacity-100">
+  app\shellpage\page.tsx:1461:                    <p className="line-clamp-1 text-[10px] font-black text-white">
+  app\shellpage\page.tsx:1462:                      {safeText(property.title) || "Property"}
+  app\shellpage\page.tsx:1463:                    </p>
+  app\shellpage\page.tsx:1464:                    <p className="mt-0.5 line-clamp-1 text-[9px] font-bold 
+text-white/70">
+  app\shellpage\page.tsx:1465:                      {safeText(property.price) || "On request"}
+  app\shellpage\page.tsx:1489:
+  app\shellpage\page.tsx:1490:    if (activeMode === "listing") {
+  app\shellpage\page.tsx:1491:      return (
+> app\shellpage\page.tsx:1492:        <div className="grid gap-4">
+  app\shellpage\page.tsx:1493:          <div>
+  app\shellpage\page.tsx:1494:            <p className="text-[11px] font-black uppercase tracking-[0.22em] 
+text-emerald-600">
+  app\shellpage\page.tsx:1495:              Regular listing page
+  app\shellpage\page.tsx:1496:            </p>
+  app\shellpage\page.tsx:1497:            <h2 className="mt-1 text-2xl font-black tracking-tight text-slate-950">
+  app\shellpage\page.tsx:1503:            </p>
+  app\shellpage\page.tsx:1504:          </div>
+  app\shellpage\page.tsx:1505:
+> app\shellpage\page.tsx:1506:          <div className="grid gap-3 md:grid-cols-2">
+  app\shellpage\page.tsx:1507:            {["Property", "Hotel", "B&B", "PG / Hostel", "Service", 
+"Commercial"].map((item) => (
+> app\shellpage\page.tsx:1508:              <div key={item} className="rounded-[1.4rem] bg-white p-4 shadow-sm ring-1 
+ring-slate-200">
+  app\shellpage\page.tsx:1509:                <p className="text-[10px] font-black uppercase tracking-[0.2em] 
+text-slate-400">
+  app\shellpage\page.tsx:1510:                  Intake module
+  app\shellpage\page.tsx:1511:                </p>
+  app\shellpage\page.tsx:1512:                <h3 className="mt-2 text-lg font-black text-slate-950">{item}</h3>
+  app\shellpage\page.tsx:1513:                <p className="mt-2 text-sm font-semibold leading-6 text-slate-500">
+  app\shellpage\page.tsx:1549:      ];
+  app\shellpage\page.tsx:1550:
+  app\shellpage\page.tsx:1551:      return (
+> app\shellpage\page.tsx:1552:        <div className="grid gap-4">
+  app\shellpage\page.tsx:1553:          <div className="rounded-[1.7rem] bg-slate-950 p-5 text-white shadow-xl">
+  app\shellpage\page.tsx:1554:            <p className="text-[11px] font-black uppercase tracking-[0.22em] 
+text-emerald-300">
+  app\shellpage\page.tsx:1555:              Navaxi Build Project
+  app\shellpage\page.tsx:1556:            </p>
+  app\shellpage\page.tsx:1557:            <h2 className="mt-2 text-3xl font-black">Assemble a project team from the 
+ground up</h2>
+  app\shellpage\page.tsx:1561:            </p>
+  app\shellpage\page.tsx:1562:          </div>
+  app\shellpage\page.tsx:1563:
+> app\shellpage\page.tsx:1564:          <section className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+  app\shellpage\page.tsx:1565:            {projectTypes.map((type) => (
+> app\shellpage\page.tsx:1566:              <div key={type} className="rounded-[1.4rem] bg-white p-4 shadow-sm ring-1 
+ring-slate-200">
+  app\shellpage\page.tsx:1567:                <p className="text-[10px] font-black uppercase tracking-[0.2em] 
+text-slate-400">
+  app\shellpage\page.tsx:1568:                  Project type
+  app\shellpage\page.tsx:1569:                </p>
+  app\shellpage\page.tsx:1570:                <h3 className="mt-2 text-lg font-black text-slate-950">{type}</h3>
+  app\shellpage\page.tsx:1571:                <p className="mt-2 text-sm font-semibold leading-6 text-slate-500">
+  app\shellpage\page.tsx:1579:            <p className="text-[11px] font-black uppercase tracking-[0.22em] 
+text-emerald-600">
+  app\shellpage\page.tsx:1580:              Journey walkthrough
+  app\shellpage\page.tsx:1581:            </p>
+> app\shellpage\page.tsx:1582:            <div className="mt-4 grid gap-3">
+  app\shellpage\page.tsx:1583:              {journeySteps.map(([num, title, body]) => (
+> app\shellpage\page.tsx:1584:                <div key={title} className="grid gap-3 rounded-[1.3rem] bg-slate-50 p-4 
+ring-1 ring-slate-200 md:grid-cols-[3rem_1fr]">
+  app\shellpage\page.tsx:1585:                  <div className="grid h-11 w-11 place-items-center rounded-2xl 
+bg-slate-950 text-sm font-black text-white">
+  app\shellpage\page.tsx:1586:                    {num}
+  app\shellpage\page.tsx:1587:                  </div>
+  app\shellpage\page.tsx:1588:                  <div>
+  app\shellpage\page.tsx:1589:                    <h3 className="text-base font-black text-slate-950">{title}</h3>
+  app\shellpage\page.tsx:1594:            </div>
+  app\shellpage\page.tsx:1595:          </section>
+  app\shellpage\page.tsx:1596:
+> app\shellpage\page.tsx:1597:          <section className="grid gap-4 lg:grid-cols-[1fr_22rem]">
+  app\shellpage\page.tsx:1598:            <div className="rounded-[1.7rem] bg-white p-5 shadow-sm ring-1 
+ring-slate-200">
+  app\shellpage\page.tsx:1599:              <p className="text-[11px] font-black uppercase tracking-[0.22em] 
+text-emerald-600">
+  app\shellpage\page.tsx:1600:                Contractor network
+  app\shellpage\page.tsx:1601:              </p>
+> app\shellpage\page.tsx:1602:              <div className="mt-4 grid gap-3 md:grid-cols-2">
+  app\shellpage\page.tsx:1603:                {contractorCategories.map(([title, body]) => (
+> app\shellpage\page.tsx:1604:                  <div key={title} className="rounded-[1.3rem] bg-slate-50 p-4 ring-1 
+ring-slate-200">
+  app\shellpage\page.tsx:1605:                    <h3 className="text-base font-black text-slate-950">{title}</h3>
+  app\shellpage\page.tsx:1606:                    <p className="mt-2 text-sm font-semibold leading-6 
+text-slate-500">{body}</p>
+  app\shellpage\page.tsx:1607:                  </div>
+  app\shellpage\page.tsx:1608:                ))}
+  app\shellpage\page.tsx:1609:              </div>
+  app\shellpage\page.tsx:1614:                India-first alternate methods
+  app\shellpage\page.tsx:1615:              </p>
+  app\shellpage\page.tsx:1616:              <h3 className="mt-2 text-xl font-black text-slate-950">Do not force 
+perfect forms</h3>
+> app\shellpage\page.tsx:1617:              <ul className="mt-3 grid gap-2 text-sm font-semibold leading-6 
+text-slate-600">
+  app\shellpage\page.tsx:1618:                <li>â€¢ User can say â€œI am not sure.â€</li>
+  app\shellpage\page.tsx:1619:                <li>â€¢ WhatsApp/photos/call-assisted entry later.</li>
+  app\shellpage\page.tsx:1620:                <li>â€¢ Consultant site visit can complete missing information.</li>
+  app\shellpage\page.tsx:1621:                <li>â€¢ Contractor capacity can be flexible and expandable.</li>
+  app\shellpage\page.tsx:1622:                <li>â€¢ Maindesk can assist when scope or trust is unclear.</li>
+  app\shellpage\page.tsx:1639:    }
+  app\shellpage\page.tsx:1640:    if ((activeMode === "detail" || activeMode === "regularDetail") && selectedProperty) 
+{
+  app\shellpage\page.tsx:1641:return (
+> app\shellpage\page.tsx:1642:        <div className="overflow-hidden rounded-[1.7rem] bg-[#f8fafc] shadow-inner 
+ring-1 ring-slate-200">
+  app\shellpage\page.tsx:1643:          <img
+  app\shellpage\page.tsx:1644:            src={normalizeImageSrc(selectedProperty.image)}
+  app\shellpage\page.tsx:1645:            alt={safeText(selectedProperty.title) || "Property detail"}
+  app\shellpage\page.tsx:1646:            className="h-64 w-full object-cover md:h-80"
+  app\shellpage\page.tsx:1647:          />
+  app\shellpage\page.tsx:1648:
+> app\shellpage\page.tsx:1649:          <div className="grid gap-5 p-4 md:grid-cols-[1fr_20rem] md:p-6">
+  app\shellpage\page.tsx:1650:            <div>
+  app\shellpage\page.tsx:1651:              <p className="text-[11px] font-black uppercase tracking-[0.22em] 
+text-emerald-600">
+  app\shellpage\page.tsx:1652:                Regular property detail
+  app\shellpage\page.tsx:1653:              </p>
+  app\shellpage\page.tsx:1654:
+  app\shellpage\page.tsx:1660:                {safeText(selectedProperty.location) || safeText(selectedProperty.city)}
+  app\shellpage\page.tsx:1661:              </p>
+  app\shellpage\page.tsx:1662:
+> app\shellpage\page.tsx:1663:              <div className="mt-4 grid grid-cols-2 gap-2 md:grid-cols-4">
+  app\shellpage\page.tsx:1664:                {[
+  app\shellpage\page.tsx:1665:                  ["Price", safeText(selectedProperty.price) || "On request"],
+  app\shellpage\page.tsx:1666:                  ["Type", safeText(selectedProperty.type) || "Property"],
+  app\shellpage\page.tsx:1667:                  ["Beds", safeText(selectedProperty.bedrooms) || "-"],
+  app\shellpage\page.tsx:1668:                  ["Area", safeText(selectedProperty.area) || "-"],
+  app\shellpage\page.tsx:1669:                ].map(([label, value]) => (
+> app\shellpage\page.tsx:1670:                  <div key={label} className="rounded-2xl bg-white p-3 ring-1 
+ring-slate-200">
+  app\shellpage\page.tsx:1671:                    <p className="text-[10px] font-black uppercase tracking-[0.14em] 
+text-slate-400">
+  app\shellpage\page.tsx:1672:                      {label}
+  app\shellpage\page.tsx:1673:                    </p>
+  app\shellpage\page.tsx:1674:                    <p className="mt-1 text-sm font-black text-slate-950">{value}</p>
+  app\shellpage\page.tsx:1675:                  </div>
+  app\shellpage\page.tsx:1682:              </p>
+  app\shellpage\page.tsx:1683:            </div>
+  app\shellpage\page.tsx:1684:
+> app\shellpage\page.tsx:1685:            <aside className="rounded-[1.5rem] bg-slate-950 p-4 text-white shadow-xl">
+  app\shellpage\page.tsx:1686:              <p className="text-[10px] font-black uppercase tracking-[0.2em] 
+text-emerald-300">
+  app\shellpage\page.tsx:1687:                Demo actions
+  app\shellpage\page.tsx:1688:              </p>
+  app\shellpage\page.tsx:1689:              <h3 className="mt-2 text-lg font-black">Listing is live</h3>
+  app\shellpage\page.tsx:1690:              <p className="mt-2 text-xs font-semibold leading-5 text-white/60">
+  app\shellpage\page.tsx:1691:                This is the feeling we want: post, see it in feed, open it, share it.
+  app\shellpage\page.tsx:1692:              </p>
+  app\shellpage\page.tsx:1693:
+> app\shellpage\page.tsx:1694:              <div className="mt-4 grid gap-2">
+> app\shellpage\page.tsx:1695:                <button type="button" className="rounded-full bg-emerald-400 px-4 py-3 
+text-sm font-black text-slate-950">
+  app\shellpage\page.tsx:1696:                  Contact Owner
+  app\shellpage\page.tsx:1697:                </button>
+  app\shellpage\page.tsx:1698:                <button
+  app\shellpage\page.tsx:1699:                  type="button"
+  app\shellpage\page.tsx:1700:                  onClick={() => copyDemoListingLink(selectedProperty)}
+> app\shellpage\page.tsx:1701:                  className="rounded-full bg-white/10 px-4 py-3 text-sm font-black 
+text-white"
+  app\shellpage\page.tsx:1702:                >
+  app\shellpage\page.tsx:1703:                  Copy share link
+  app\shellpage\page.tsx:1704:                </button>
+> app\shellpage\page.tsx:1705:                <button type="button" className="rounded-full bg-white/10 px-4 py-3 
+text-sm font-black text-white">
+  app\shellpage\page.tsx:1706:                  Contact AI
+  app\shellpage\page.tsx:1707:                </button>
+  app\shellpage\page.tsx:1708:              </div>
+  app\shellpage\page.tsx:1709:            </aside>
+  app\shellpage\page.tsx:1710:          </div>
+  app\shellpage\page.tsx:1731:      ];
+  app\shellpage\page.tsx:1732:
+  app\shellpage\page.tsx:1733:      return (
+> app\shellpage\page.tsx:1734:        <div className="grid gap-4">
+  app\shellpage\page.tsx:1735:          <div className="rounded-[1.7rem] bg-slate-950 p-5 text-white shadow-xl">
+> app\shellpage\page.tsx:1736:            <div className="flex flex-wrap items-start justify-between gap-4">
+  app\shellpage\page.tsx:1737:              <div>
+  app\shellpage\page.tsx:1738:                <p className="text-[11px] font-black uppercase tracking-[0.22em] 
+text-emerald-300">
+  app\shellpage\page.tsx:1739:                  Contact Maindesk
+  app\shellpage\page.tsx:1740:                </p>
+  app\shellpage\page.tsx:1741:                <h2 className="mt-2 text-3xl font-black">Central support for Navaxi 
+work</h2>
+  app\shellpage\page.tsx:1745:                </p>
+  app\shellpage\page.tsx:1746:              </div>
+  app\shellpage\page.tsx:1747:
+> app\shellpage\page.tsx:1748:              <div className="rounded-[1.2rem] bg-emerald-300 px-4 py-3 text-slate-950">
+  app\shellpage\page.tsx:1749:                <p className="text-[10px] font-black uppercase tracking-[0.18em] 
+text-slate-700">
+  app\shellpage\page.tsx:1750:                  Maindesk Status
+  app\shellpage\page.tsx:1751:                </p>
+  app\shellpage\page.tsx:1752:                <p className="mt-1 text-lg font-black">Available</p>
+  app\shellpage\page.tsx:1753:                <p className="text-xs font-bold text-slate-700">Requests: Normal load</p>
+  app\shellpage\page.tsx:1755:            </div>
+  app\shellpage\page.tsx:1756:          </div>
+  app\shellpage\page.tsx:1757:
+> app\shellpage\page.tsx:1758:          <div className="grid gap-4 lg:grid-cols-[1fr_22rem]">
+> app\shellpage\page.tsx:1759:            <form onSubmit={handleMaindeskTicketSubmit} className="grid gap-3 
+rounded-[1.7rem] bg-white p-5 shadow-sm ring-1 ring-slate-200">
+  app\shellpage\page.tsx:1760:              <div>
+  app\shellpage\page.tsx:1761:                <p className="text-[11px] font-black uppercase tracking-[0.22em] 
+text-emerald-600">
+  app\shellpage\page.tsx:1762:                  Create ticket
+  app\shellpage\page.tsx:1763:                </p>
+  app\shellpage\page.tsx:1764:                <h3 className="mt-1 text-2xl font-black text-slate-950">Ask Maindesk for 
+assistance</h3>
+  app\shellpage\page.tsx:1768:                name="title"
+  app\shellpage\page.tsx:1769:                required
+  app\shellpage\page.tsx:1770:                placeholder="Ticket title"
+> app\shellpage\page.tsx:1771:                className="rounded-2xl bg-slate-50 px-4 py-3 text-sm font-bold 
+outline-none ring-1 ring-slate-200"
+  app\shellpage\page.tsx:1772:              />
+  app\shellpage\page.tsx:1773:
+> app\shellpage\page.tsx:1774:              <div className="grid gap-2 md:grid-cols-2">
+> app\shellpage\page.tsx:1775:                <select name="category" className="rounded-2xl bg-slate-50 px-4 py-3 
+text-sm font-bold outline-none ring-1 ring-slate-200">
+  app\shellpage\page.tsx:1776:                  <option>Listing issue</option>
+  app\shellpage\page.tsx:1777:                  <option>Verification help</option>
+  app\shellpage\page.tsx:1778:                  <option>Client/customer issue</option>
+  app\shellpage\page.tsx:1779:                  <option>Payment or commission question</option>
+  app\shellpage\page.tsx:1780:                  <option>Legal / policy clarification</option>
+  app\shellpage\page.tsx:1783:                  <option>Other</option>
+  app\shellpage\page.tsx:1784:                </select>
+  app\shellpage\page.tsx:1785:
+> app\shellpage\page.tsx:1786:                <select name="priority" className="rounded-2xl bg-slate-50 px-4 py-3 
+text-sm font-bold outline-none ring-1 ring-slate-200">
+  app\shellpage\page.tsx:1787:                  <option>Normal</option>
+  app\shellpage\page.tsx:1788:                  <option>Urgent</option>
+  app\shellpage\page.tsx:1789:                  <option>Critical</option>
+  app\shellpage\page.tsx:1790:                </select>
+  app\shellpage\page.tsx:1791:              </div>
+  app\shellpage\page.tsx:1794:                name="body"
+  app\shellpage\page.tsx:1795:                rows={4}
+  app\shellpage\page.tsx:1796:                placeholder="Explain the issue or assistance needed"
+> app\shellpage\page.tsx:1797:                className="resize-none rounded-2xl bg-slate-50 px-4 py-3 text-sm 
+font-bold outline-none ring-1 ring-slate-200"
+  app\shellpage\page.tsx:1798:              />
+  app\shellpage\page.tsx:1799:
+  app\shellpage\page.tsx:1800:              <button type="submit" className="rounded-full bg-slate-950 px-5 py-3 
+text-sm font-black text-white">
+  app\shellpage\page.tsx:1801:                Submit Ticket
+  app\shellpage\page.tsx:1802:              </button>
+  app\shellpage\page.tsx:1803:            </form>
+  app\shellpage\page.tsx:1804:
+> app\shellpage\page.tsx:1805:            <div className="grid gap-3">
+  app\shellpage\page.tsx:1806:              <div className="rounded-[1.7rem] bg-emerald-50 p-5 ring-1 
+ring-emerald-200">
+  app\shellpage\page.tsx:1807:                <p className="text-[11px] font-black uppercase tracking-[0.22em] 
+text-emerald-700">
+  app\shellpage\page.tsx:1808:                  Request call
+  app\shellpage\page.tsx:1809:                </p>
+  app\shellpage\page.tsx:1810:                <h3 className="mt-2 text-xl font-black text-slate-950">Call Maindesk 
+directly</h3>
+  app\shellpage\page.tsx:1811:                <p className="mt-2 text-sm font-semibold leading-6 text-slate-600">
+  app\shellpage\page.tsx:1812:                  Use this when a consultant or team member needs quick guidance on a 
+live issue.
+  app\shellpage\page.tsx:1813:                </p>
+> app\shellpage\page.tsx:1814:                <button type="button" className="mt-4 rounded-full bg-emerald-400 px-4 
+py-3 text-sm font-black text-slate-950">
+  app\shellpage\page.tsx:1815:                  Request callback
+  app\shellpage\page.tsx:1816:                </button>
+  app\shellpage\page.tsx:1817:              </div>
+  app\shellpage\page.tsx:1818:
+  app\shellpage\page.tsx:1819:              <div className="rounded-[1.7rem] bg-amber-50 p-5 ring-1 ring-amber-200">
+  app\shellpage\page.tsx:1828:            </div>
+  app\shellpage\page.tsx:1829:          </div>
+  app\shellpage\page.tsx:1830:
+> app\shellpage\page.tsx:1831:          <div className="grid gap-4 lg:grid-cols-2">
+  app\shellpage\page.tsx:1832:            <section className="rounded-[1.7rem] bg-white p-5 shadow-sm ring-1 
+ring-slate-200">
+  app\shellpage\page.tsx:1833:              <p className="text-[11px] font-black uppercase tracking-[0.22em] 
+text-emerald-600">
+  app\shellpage\page.tsx:1834:                Consultant tickets
+  app\shellpage\page.tsx:1835:              </p>
+> app\shellpage\page.tsx:1836:              <div className="mt-4 grid gap-3">
+  app\shellpage\page.tsx:1837:                {maindeskTickets.map((ticket) => (
+> app\shellpage\page.tsx:1838:                  <div key={ticket.id} className="rounded-[1.25rem] bg-slate-50 p-4 
+ring-1 ring-slate-200">
+> app\shellpage\page.tsx:1839:                    <div className="flex flex-wrap items-center justify-between gap-2">
+  app\shellpage\page.tsx:1840:                      <h4 className="text-base font-black 
+text-slate-950">{ticket.title}</h4>
+> app\shellpage\page.tsx:1841:                      <span className="rounded-full bg-white px-3 py-1.5 text-[11px] 
+font-black text-slate-700 ring-1 ring-slate-200">
+  app\shellpage\page.tsx:1842:                        {ticket.status}
+  app\shellpage\page.tsx:1843:                      </span>
+  app\shellpage\page.tsx:1844:                    </div>
+  app\shellpage\page.tsx:1845:                    <p className="mt-2 text-xs font-black uppercase tracking-[0.18em] 
+text-slate-400">
+  app\shellpage\page.tsx:1846:                      {ticket.category} Â· {ticket.priority}
+  app\shellpage\page.tsx:1851:              </div>
+  app\shellpage\page.tsx:1852:            </section>
+  app\shellpage\page.tsx:1853:
+> app\shellpage\page.tsx:1854:            <section className="grid gap-4">
+  app\shellpage\page.tsx:1855:              <div className="rounded-[1.7rem] bg-white p-5 shadow-sm ring-1 
+ring-slate-200">
+  app\shellpage\page.tsx:1856:                <p className="text-[11px] font-black uppercase tracking-[0.22em] 
+text-emerald-600">
+  app\shellpage\page.tsx:1857:                  FAQ
+  app\shellpage\page.tsx:1858:                </p>
+> app\shellpage\page.tsx:1859:                <div className="mt-4 grid gap-2">
+  app\shellpage\page.tsx:1860:                  {faqItems.map((item) => (
+> app\shellpage\page.tsx:1861:                    <div key={item} className="rounded-2xl bg-slate-50 px-4 py-3 text-sm 
+font-bold text-slate-700 ring-1 ring-slate-200">
+  app\shellpage\page.tsx:1862:                      {item}
+  app\shellpage\page.tsx:1863:                    </div>
+  app\shellpage\page.tsx:1864:                  ))}
+  app\shellpage\page.tsx:1865:                </div>
+  app\shellpage\page.tsx:1866:              </div>
+  app\shellpage\page.tsx:1869:                <p className="text-[11px] font-black uppercase tracking-[0.22em] 
+text-emerald-600">
+  app\shellpage\page.tsx:1870:                  Legal / policy information
+  app\shellpage\page.tsx:1871:                </p>
+> app\shellpage\page.tsx:1872:                <div className="mt-4 grid gap-2">
+  app\shellpage\page.tsx:1873:                  {legalItems.map((item) => (
+> app\shellpage\page.tsx:1874:                    <div key={item} className="rounded-2xl bg-slate-50 px-4 py-3 text-sm 
+font-bold text-slate-700 ring-1 ring-slate-200">
+  app\shellpage\page.tsx:1875:                      {item}
+  app\shellpage\page.tsx:1876:                    </div>
+  app\shellpage\page.tsx:1877:                  ))}
+  app\shellpage\page.tsx:1878:                </div>
+  app\shellpage\page.tsx:1879:                <p className="mt-3 text-xs font-semibold leading-5 text-slate-500">
+  app\shellpage\page.tsx:1897:    }
+  app\shellpage\page.tsx:1898:    if (activeMode === "signIn") {
+  app\shellpage\page.tsx:1899:      return (
+> app\shellpage\page.tsx:1900:        <div className="grid gap-4">
+  app\shellpage\page.tsx:1901:          <div>
+  app\shellpage\page.tsx:1902:            <p className="text-[11px] font-black uppercase tracking-[0.22em] 
+text-emerald-600">
+  app\shellpage\page.tsx:1903:              Navaxi AI Access
+  app\shellpage\page.tsx:1904:            </p>
+  app\shellpage\page.tsx:1905:            <h2 className="mt-1 text-3xl font-black tracking-tight text-slate-950">
+  app\shellpage\page.tsx:1911:          </div>
+  app\shellpage\page.tsx:1912:
+  app\shellpage\page.tsx:1913:          {accountStep === "signIn" && (
+> app\shellpage\page.tsx:1914:            <div className="grid gap-4 lg:grid-cols-[1fr_24rem]">
+  app\shellpage\page.tsx:1915:              <div className="rounded-[1.7rem] bg-white p-5 shadow-sm ring-1 
+ring-slate-200">
+  app\shellpage\page.tsx:1916:                <h3 className="text-xl font-black text-slate-950">Sign in</h3>
+  app\shellpage\page.tsx:1917:                <p className="mt-2 text-sm font-semibold leading-6 text-slate-500">
+  app\shellpage\page.tsx:1918:                  Common entrance for owners, customers, consultants, contractors, 
+vendors, teams, and admins.
+  app\shellpage\page.tsx:1919:                </p>
+  app\shellpage\page.tsx:1920:
+> app\shellpage\page.tsx:1921:                <div className="mt-5 grid gap-3">
+  app\shellpage\page.tsx:1922:                  <input
+  app\shellpage\page.tsx:1923:                    placeholder="Email or phone number"
+> app\shellpage\page.tsx:1924:                    className="rounded-2xl bg-slate-50 px-4 py-3 text-sm font-bold 
+outline-none ring-1 ring-slate-200"
+  app\shellpage\page.tsx:1925:                  />
+  app\shellpage\page.tsx:1926:                  <input
+  app\shellpage\page.tsx:1927:                    type="password"
+  app\shellpage\page.tsx:1928:                    placeholder="Password"
+> app\shellpage\page.tsx:1929:                    className="rounded-2xl bg-slate-50 px-4 py-3 text-sm font-bold 
+outline-none ring-1 ring-slate-200"
+  app\shellpage\page.tsx:1930:                  />
+  app\shellpage\page.tsx:1931:
+  app\shellpage\page.tsx:1932:                  <button
+  app\shellpage\page.tsx:1933:                    type="button"
+  app\shellpage\page.tsx:1934:                    onClick={() => setActiveMode("workspace")}
+  app\shellpage\page.tsx:1963:          )}
+  app\shellpage\page.tsx:1964:
+  app\shellpage\page.tsx:1965:          {accountStep === "intent" && (
+> app\shellpage\page.tsx:1966:            <div className="grid gap-4">
+> app\shellpage\page.tsx:1967:              <div className="flex flex-wrap items-end justify-between gap-3">
+  app\shellpage\page.tsx:1968:                <div>
+  app\shellpage\page.tsx:1969:                  <h3 className="text-2xl font-black text-slate-950">What brings you to 
+Navaxi?</h3>
+  app\shellpage\page.tsx:1970:                  <p className="mt-2 text-sm font-semibold text-slate-500">
+  app\shellpage\page.tsx:1971:                    Choose one or more. You can add more intentions later from your 
+account page.
+  app\shellpage\page.tsx:1972:                  </p>
+  app\shellpage\page.tsx:1980:                </button>
+  app\shellpage\page.tsx:1981:              </div>
+  app\shellpage\page.tsx:1982:
+> app\shellpage\page.tsx:1983:              <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+  app\shellpage\page.tsx:1984:                {accountIntentCards.map((intent) => {
+  app\shellpage\page.tsx:1985:                  const active = selectedIntents.includes(intent.id);
+  app\shellpage\page.tsx:1986:
+  app\shellpage\page.tsx:1987:                  return (
+  app\shellpage\page.tsx:1988:                    <button
+  app\shellpage\page.tsx:1989:                      key={intent.id}
+  app\shellpage\page.tsx:1990:                      type="button"
+  app\shellpage\page.tsx:1991:                      onClick={() => toggleIntent(intent.id)}
+> app\shellpage\page.tsx:1992:                      className={`rounded-[1.5rem] p-4 text-left shadow-sm ring-1 
+transition ${
+  app\shellpage\page.tsx:1993:                        active
+  app\shellpage\page.tsx:1994:                          ? "bg-slate-950 text-white ring-slate-950"
+  app\shellpage\page.tsx:1995:                          : "bg-white text-slate-950 ring-slate-200 
+hover:-translate-y-0.5 hover:shadow-xl"
+  app\shellpage\page.tsx:1996:                      }`}
+  app\shellpage\page.tsx:1997:                    >
+  app\shellpage\page.tsx:2014:          )}
+  app\shellpage\page.tsx:2015:
+  app\shellpage\page.tsx:2016:          {accountStep === "details" && (
+> app\shellpage\page.tsx:2017:            <div className="grid gap-4 lg:grid-cols-[1fr_22rem]">
+  app\shellpage\page.tsx:2018:              <div className="rounded-[1.7rem] bg-white p-5 shadow-sm ring-1 
+ring-slate-200">
+  app\shellpage\page.tsx:2019:                <h3 className="text-2xl font-black text-slate-950">Tell us your basic 
+details</h3>
+  app\shellpage\page.tsx:2020:                <p className="mt-2 text-sm font-semibold leading-6 text-slate-500">
+  app\shellpage\page.tsx:2021:                  Keep it simple. Navaxi can collect deeper information only when it 
+becomes useful.
+  app\shellpage\page.tsx:2022:                </p>
+  app\shellpage\page.tsx:2023:
+> app\shellpage\page.tsx:2024:                <div className="mt-5 grid gap-3">
+  app\shellpage\page.tsx:2025:                  <input
+  app\shellpage\page.tsx:2026:                    value={accountProfile.name}
+  app\shellpage\page.tsx:2027:                    onChange={(event) =>
+  app\shellpage\page.tsx:2028:                      setAccountProfile((current) => ({ ...current, name: 
+event.target.value }))
+  app\shellpage\page.tsx:2029:                    }
+  app\shellpage\page.tsx:2030:                    placeholder="Your name"
+> app\shellpage\page.tsx:2031:                    className="rounded-2xl bg-slate-50 px-4 py-3 text-sm font-bold 
+outline-none ring-1 ring-slate-200"
+  app\shellpage\page.tsx:2032:                  />
+  app\shellpage\page.tsx:2033:                  <input
+  app\shellpage\page.tsx:2034:                    value={accountProfile.contact}
+  app\shellpage\page.tsx:2035:                    onChange={(event) =>
+  app\shellpage\page.tsx:2036:                      setAccountProfile((current) => ({ ...current, contact: 
+event.target.value }))
+  app\shellpage\page.tsx:2037:                    }
+  app\shellpage\page.tsx:2038:                    placeholder="Phone or email"
+> app\shellpage\page.tsx:2039:                    className="rounded-2xl bg-slate-50 px-4 py-3 text-sm font-bold 
+outline-none ring-1 ring-slate-200"
+  app\shellpage\page.tsx:2040:                  />
+  app\shellpage\page.tsx:2041:                  <input
+  app\shellpage\page.tsx:2042:                    value={accountProfile.city}
+  app\shellpage\page.tsx:2043:                    onChange={(event) =>
+  app\shellpage\page.tsx:2044:                      setAccountProfile((current) => ({ ...current, city: 
+event.target.value }))
+  app\shellpage\page.tsx:2045:                    }
+  app\shellpage\page.tsx:2046:                    placeholder="City / working area"
+> app\shellpage\page.tsx:2047:                    className="rounded-2xl bg-slate-50 px-4 py-3 text-sm font-bold 
+outline-none ring-1 ring-slate-200"
+  app\shellpage\page.tsx:2048:                  />
+  app\shellpage\page.tsx:2049:                </div>
+  app\shellpage\page.tsx:2050:              </div>
+  app\shellpage\page.tsx:2051:
+  app\shellpage\page.tsx:2052:              <div className="rounded-[1.7rem] bg-emerald-50 p-5 ring-1 
+ring-emerald-200">
+  app\shellpage\page.tsx:2066:          )}
+  app\shellpage\page.tsx:2067:
+  app\shellpage\page.tsx:2068:          {accountStep === "prepare" && (
+> app\shellpage\page.tsx:2069:            <div className="grid gap-4">
+  app\shellpage\page.tsx:2070:              <div>
+  app\shellpage\page.tsx:2071:                <h3 className="text-2xl font-black text-slate-950">
+  app\shellpage\page.tsx:2072:                  What should Navaxi prepare for you?
+  app\shellpage\page.tsx:2073:                </h3>
+  app\shellpage\page.tsx:2074:                <p className="mt-2 text-sm font-semibold text-slate-500">
+  app\shellpage\page.tsx:2076:                </p>
+  app\shellpage\page.tsx:2077:              </div>
+  app\shellpage\page.tsx:2078:
+> app\shellpage\page.tsx:2079:              <div className="grid gap-3 md:grid-cols-2">
+  app\shellpage\page.tsx:2080:                {workspaceCards.slice(0, 8).map(([title, body]) => (
+> app\shellpage\page.tsx:2081:                  <div key={title} className="rounded-[1.4rem] bg-white p-4 shadow-sm 
+ring-1 ring-slate-200">
+  app\shellpage\page.tsx:2082:                    <p className="text-[10px] font-black uppercase tracking-[0.2em] 
+text-slate-400">
+  app\shellpage\page.tsx:2083:                      Prepared workspace
+  app\shellpage\page.tsx:2084:                    </p>
+  app\shellpage\page.tsx:2085:                    <h4 className="mt-2 text-lg font-black text-slate-950">{title}</h4>
+  app\shellpage\page.tsx:2086:                    <p className="mt-2 text-sm font-semibold leading-6 
+text-slate-500">{body}</p>
+  app\shellpage\page.tsx:2106:
+  app\shellpage\page.tsx:2107:    if (activeMode === "workspace") {
+  app\shellpage\page.tsx:2108:      return (
+> app\shellpage\page.tsx:2109:        <div className="grid gap-4">
+  app\shellpage\page.tsx:2110:          <div className="rounded-[1.7rem] bg-slate-950 p-5 text-white">
+  app\shellpage\page.tsx:2111:            <p className="text-[11px] font-black uppercase tracking-[0.22em] 
+text-emerald-300">
+  app\shellpage\page.tsx:2112:              My Navaxi Workspace
+  app\shellpage\page.tsx:2113:            </p>
+  app\shellpage\page.tsx:2114:            <h2 className="mt-2 text-3xl font-black">
+  app\shellpage\page.tsx:2118:              One account, many intentions. This page shows only the workspaces relevant 
+to the user right now.
+  app\shellpage\page.tsx:2119:            </p>
+  app\shellpage\page.tsx:2120:
+> app\shellpage\page.tsx:2121:            <div className="mt-4 flex flex-wrap gap-2">
+  app\shellpage\page.tsx:2122:              {selectedIntents.map((intentId) => {
+  app\shellpage\page.tsx:2123:                const intent = accountIntentCards.find((item) => item.id === intentId);
+  app\shellpage\page.tsx:2124:
+  app\shellpage\page.tsx:2125:                return (
+> app\shellpage\page.tsx:2126:                  <span key={intentId} className="rounded-full bg-white/10 px-3 py-2 
+text-xs font-black text-white">
+  app\shellpage\page.tsx:2127:                    {intent?.title || intentId}
+  app\shellpage\page.tsx:2128:                  </span>
+  app\shellpage\page.tsx:2129:                );
+  app\shellpage\page.tsx:2130:              })}
+  app\shellpage\page.tsx:2131:            </div>
+  app\shellpage\page.tsx:2132:          </div>
+  app\shellpage\page.tsx:2133:
+> app\shellpage\page.tsx:2134:          <div className="grid gap-3 md:grid-cols-2">
+  app\shellpage\page.tsx:2135:            {workspaceCards.map(([title, body]) => (
+> app\shellpage\page.tsx:2136:              <div key={title} className="rounded-[1.4rem] bg-white p-4 shadow-sm ring-1 
+ring-slate-200 transition hover:-translate-y-0.5 hover:shadow-xl">
+  app\shellpage\page.tsx:2137:                <p className="text-[10px] font-black uppercase tracking-[0.2em] 
+text-slate-400">
+  app\shellpage\page.tsx:2138:                  Workspace section
+  app\shellpage\page.tsx:2139:                </p>
+  app\shellpage\page.tsx:2140:                <h3 className="mt-2 text-lg font-black text-slate-950">{title}</h3>
+  app\shellpage\page.tsx:2141:                <p className="mt-2 text-sm font-semibold leading-6 text-slate-500">
+  app\shellpage\page.tsx:2163:
+  app\shellpage\page.tsx:2164:    if (activeMode === "inbox") {
+  app\shellpage\page.tsx:2165:      return (
+> app\shellpage\page.tsx:2166:        <div className="grid gap-3">
+  app\shellpage\page.tsx:2167:          {[
+  app\shellpage\page.tsx:2168:            ["Owner inquiry", "A customer asked about price negotiation and visit 
+timing."],
+  app\shellpage\page.tsx:2169:            ["AI conversation", "AI helped prepare a listing description and missing 
+media checklist."],
+  app\shellpage\page.tsx:2170:            ["Support thread", "Human verification requested extra location proof."],
+  app\shellpage\page.tsx:2171:          ].map(([title, body]) => (
+> app\shellpage\page.tsx:2172:            <div key={title} className="rounded-[1.4rem] bg-white p-4 shadow-sm ring-1 
+ring-slate-200">
+  app\shellpage\page.tsx:2173:              <h3 className="text-lg font-black text-slate-950">{title}</h3>
+  app\shellpage\page.tsx:2174:              <p className="mt-2 text-sm font-semibold leading-6 
+text-slate-500">{body}</p>
+  app\shellpage\page.tsx:2175:            </div>
+  app\shellpage\page.tsx:2176:          ))}
+  app\shellpage\page.tsx:2177:        </div>
+  app\shellpage\page.tsx:2180:
+  app\shellpage\page.tsx:2181:    if (activeMode === "legal") {
+  app\shellpage\page.tsx:2182:      return (
+> app\shellpage\page.tsx:2183:        <div className="grid gap-3">
+  app\shellpage\page.tsx:2184:          {[
+  app\shellpage\page.tsx:2185:            ["RERA awareness", "Check whether a project or agent falls under local/state 
+real-estate registration requirements."],
+  app\shellpage\page.tsx:2186:            ["Listing responsibility", "Owners/agents should provide accurate price, 
+location, ownership, availability, and media."],
+  app\shellpage\page.tsx:2187:            ["Platform disclaimer", "This page provides general information, not legal 
+advice."],
+  app\shellpage\page.tsx:2188:            ["Privacy and data", "Chats, contacts, images, and documents need a clear 
+privacy and retention policy."],
+  app\shellpage\page.tsx:2189:          ].map(([title, body]) => (
+> app\shellpage\page.tsx:2190:            <div key={title} className="rounded-[1.4rem] bg-white p-4 shadow-sm ring-1 
+ring-slate-200">
+  app\shellpage\page.tsx:2191:              <h3 className="text-lg font-black text-slate-950">{title}</h3>
+  app\shellpage\page.tsx:2192:              <p className="mt-2 text-sm font-semibold leading-6 
+text-slate-500">{body}</p>
+  app\shellpage\page.tsx:2193:            </div>
+  app\shellpage\page.tsx:2194:          ))}
+  app\shellpage\page.tsx:2195:        </div>
+  app\shellpage\page.tsx:2198:
+  app\shellpage\page.tsx:2199:    if (activeMode === "contact") {
+  app\shellpage\page.tsx:2200:      return (
+> app\shellpage\page.tsx:2201:        <div className="grid gap-4 md:grid-cols-[1fr_22rem]">
+  app\shellpage\page.tsx:2202:          <div>
+  app\shellpage\page.tsx:2203:            <p className="text-[11px] font-black uppercase tracking-[0.22em] 
+text-emerald-600">
+  app\shellpage\page.tsx:2204:              Contact / consultation
+  app\shellpage\page.tsx:2205:            </p>
+  app\shellpage\page.tsx:2206:            <h2 className="mt-1 text-2xl font-black tracking-tight text-slate-950">
+  app\shellpage\page.tsx:2210:              A normal contact page can coexist with AI-led support.
+  app\shellpage\page.tsx:2211:            </p>
+  app\shellpage\page.tsx:2212:          </div>
+> app\shellpage\page.tsx:2213:          <div className="grid gap-2 rounded-[1.5rem] bg-white p-4 shadow-sm ring-1 
+ring-slate-200">
+> app\shellpage\page.tsx:2214:            <input placeholder="Name" className="rounded-2xl bg-slate-50 px-4 py-3 
+text-sm font-bold outline-none ring-1 ring-slate-200" />
+> app\shellpage\page.tsx:2215:            <input placeholder="Phone / email" className="rounded-2xl bg-slate-50 px-4 
+py-3 text-sm font-bold outline-none ring-1 ring-slate-200" />
+> app\shellpage\page.tsx:2216:            <textarea placeholder="Message" rows={4} className="resize-none rounded-2xl 
+bg-slate-50 px-4 py-3 text-sm font-bold outline-none ring-1 ring-slate-200" />
+> app\shellpage\page.tsx:2217:            <button className="rounded-full bg-slate-950 px-4 py-3 text-sm font-black 
+text-white">Create support request</button>
+  app\shellpage\page.tsx:2218:          </div>
+  app\shellpage\page.tsx:2219:        </div>
+  app\shellpage\page.tsx:2220:      );
+  app\shellpage\page.tsx:2221:    }
+  app\shellpage\page.tsx:2222:
+  app\shellpage\page.tsx:2265:    }
+  app\shellpage\page.tsx:2266:
+  app\shellpage\page.tsx:2267:    return (
+> app\shellpage\page.tsx:2268:      <div className="grid gap-3 md:grid-cols-3">
+  app\shellpage\page.tsx:2269:        {[
+  app\shellpage\page.tsx:2270:          ["AI shell version", "Shown inside the floating chatbot screen."],
+  app\shellpage\page.tsx:2271:          ["Regular page version", "Shown here in the normal website canvas."],
+  app\shellpage\page.tsx:2272:          ["Backend selection", "This local config can later move to admin/database 
+controls."],
+  app\shellpage\page.tsx:2273:        ].map(([title, body]) => (
+> app\shellpage\page.tsx:2274:          <div key={title} className="rounded-[1.5rem] bg-[#f8fafc] p-4 ring-1 
+ring-slate-200">
+  app\shellpage\page.tsx:2275:            <h2 className="text-lg font-black text-slate-950">{title}</h2>
+  app\shellpage\page.tsx:2276:            <p className="mt-2 text-sm font-semibold leading-6 text-slate-500">{body}</p>
+  app\shellpage\page.tsx:2277:          </div>
+  app\shellpage\page.tsx:2278:        ))}
+  app\shellpage\page.tsx:2279:      </div>
+  app\shellpage\page.tsx:2282:
+  app\shellpage\page.tsx:2283:  const composer = (
+  app\shellpage\page.tsx:2284:    <form onSubmit={handleSubmit} className="w-full">
+> app\shellpage\page.tsx:2285:      <div className="flex min-h-[3.15rem] w-full items-center gap-1.5 rounded-[1.45rem] 
+bg-slate-950 p-0 text-white shadow-2xl md:gap-2">
+  app\shellpage\page.tsx:2286:        <button
+  app\shellpage\page.tsx:2287:          type="button"
+  app\shellpage\page.tsx:2288:          onClick={() => setIsOpen((current) => !current)}
+  app\shellpage\page.tsx:2289:          className={`grid h-7 w-7 shrink-0 place-items-center rounded-full shadow-md 
+transition active:scale-95 md:h-8 md:w-8 ${
+  app\shellpage\page.tsx:2290:            isOpen
+  app\shellpage\page.tsx:2304:        <button
+  app\shellpage\page.tsx:2305:          type="button"
+  app\shellpage\page.tsx:2306:          onClick={() => setViewMode((current) => (current === "photo" ? "basic" : 
+"photo"))}
+> app\shellpage\page.tsx:2307:          className="grid h-8 shrink-0 place-items-center rounded-full bg-white/10 px-2 
+text-[10px] font-black text-white ring-1 ring-white/15 transition hover:bg-white/15 md:h-9 md:px-3 md:text-[11px]"
+  app\shellpage\page.tsx:2308:          title="Photo grid / basic view"
+  app\shellpage\page.tsx:2309:        >
+  app\shellpage\page.tsx:2310:          View
+  app\shellpage\page.tsx:2311:        </button>
+  app\shellpage\page.tsx:2312:
+  app\shellpage\page.tsx:2365:
+  app\shellpage\page.tsx:2366:  return (
+  app\shellpage\page.tsx:2367:    <main className="min-h-screen bg-[#f8fafc] text-slate-950">
+> app\shellpage\page.tsx:2368:      <section className="mx-auto min-h-screen max-w-7xl px-4 pb-28 pt-24">
+> app\shellpage\page.tsx:2369:        <div className="rounded-[2rem] bg-white/85 p-4 shadow-xl ring-1 
+ring-slate-200/80 backdrop-blur md:p-6">
+> app\shellpage\page.tsx:2370:          <div className="flex flex-wrap items-start justify-between gap-4">
+  app\shellpage\page.tsx:2371:            <div>
+  app\shellpage\page.tsx:2372:              <p className="text-[11px] font-black uppercase tracking-[0.25em] 
+text-emerald-600">
+  app\shellpage\page.tsx:2373:                Shellpage canvas
+  app\shellpage\page.tsx:2374:              </p>
+  app\shellpage\page.tsx:2375:              <h1 className="mt-2 text-3xl font-black tracking-tight text-slate-950">
+  app\shellpage\page.tsx:2381:              </p>
+  app\shellpage\page.tsx:2382:            </div>
+  app\shellpage\page.tsx:2383:
+> app\shellpage\page.tsx:2384:            <div className="rounded-full bg-slate-950 px-4 py-2 text-xs font-black 
+text-white">
+  app\shellpage\page.tsx:2385:              {activeMode === "regularDetail" ? "Regular Detail active" : "AI shell mode 
+active"}
+  app\shellpage\page.tsx:2386:            </div>
+  app\shellpage\page.tsx:2387:          </div>
+  app\shellpage\page.tsx:2388:
+  app\shellpage\page.tsx:2389:          <div className="mt-6">
+> app\shellpage\page.tsx:2390:            {renderPageCanvas()}
+  app\shellpage\page.tsx:2391:          </div>
+  app\shellpage\page.tsx:2392:        </div>
+  app\shellpage\page.tsx:2393:      </section>
+> app\shellpage\page.tsx:2394:      <section className="shellpage-chatbot-screen fixed inset-x-0 top-[104px] 
+bottom-[calc(3.45rem-18px)] z-40 mx-auto mb-[22px] w-full px-3 md:top-[54px] md:bottom-[calc(3.65rem-18px)] md:mb-0 
+lg:top-[54px] lg:bottom-[calc(5.55rem-18px)] lg:mb-0 lg:px-6">
+> app\shellpage\page.tsx:2395:        <div className="fixed inset-x-0 top-[54px] z-50 mx-auto w-full max-w-6xl px-3 
+md:top-[54px] lg:top-auto lg:bottom-4 lg:px-6">
+  app\shellpage\page.tsx:2396:          {composer}
+  app\shellpage\page.tsx:2397:        </div>
+  app\shellpage\page.tsx:2398:
+  app\shellpage\page.tsx:2399:        {isOpen && (
+> app\shellpage\page.tsx:2400:          <div className="mx-auto h-full min-h-0 w-full max-w-6xl">
+  app\shellpage\page.tsx:2401:            <div
+> app\shellpage\page.tsx:2402:              className="h-full min-h-0 w-full overflow-hidden rounded-[2rem] p-[2px] 
+shadow-2xl"
+  app\shellpage\page.tsx:2403:              style={{
+  app\shellpage\page.tsx:2404:                background:
+  app\shellpage\page.tsx:2405:                  "linear-gradient(135deg,#38bdf8 0%,#60a5fa 18%,#3b82f6 36%,#6366f1 
+54%,#8b5cf6 72%,#a855f7 88%,#38bdf8 100%)",
+  app\shellpage\page.tsx:2406:              }}
+  app\shellpage\page.tsx:2407:            >
+> app\shellpage\page.tsx:2408:              <div className="grid h-full min-h-0 grid-rows-[auto_minmax(0,1fr)] 
+overflow-hidden rounded-[1.84rem] border-t-0 bg-slate-950 lg:border-b-0">
+> app\shellpage\page.tsx:2409:                <div className="grid shrink-0 gap-2 border-b border-white/10 px-3 py-3">
+> app\shellpage\page.tsx:2410:                  <div className="flex items-center justify-between gap-3">
+  app\shellpage\page.tsx:2411:                    <div className="min-w-0">
+  app\shellpage\page.tsx:2412:                      <p className="text-[10px] font-black uppercase tracking-[0.24em] 
+text-emerald-300">
+  app\shellpage\page.tsx:2413:                        Shellpage
+  app\shellpage\page.tsx:2414:                      </p>
+  app\shellpage\page.tsx:2415:                      <h1 className="truncate text-lg font-black text-white md:text-xl">
+  app\shellpage\page.tsx:2427:                    </button>
+  app\shellpage\page.tsx:2428:                  </div>
+  app\shellpage\page.tsx:2429:
+> app\shellpage\page.tsx:2430:                  <div className="flex gap-2 overflow-x-auto">
+  app\shellpage\page.tsx:2431:                    {businessModes.map((mode) => (
+  app\shellpage\page.tsx:2432:                      <button
+  app\shellpage\page.tsx:2433:                        key={mode.id}
+  app\shellpage\page.tsx:2434:                        type="button"
+  app\shellpage\page.tsx:2435:                        onClick={() => openMode(mode.id)}
+> app\shellpage\page.tsx:2436:                        className={`shrink-0 rounded-full px-3 py-2 text-xs font-black 
+transition ${
+  app\shellpage\page.tsx:2437:                          activeMode === mode.id
+  app\shellpage\page.tsx:2438:                            ? "bg-white text-slate-950"
+  app\shellpage\page.tsx:2439:                            : "bg-white/10 text-white/75 hover:bg-white/15 
+hover:text-white"
+  app\shellpage\page.tsx:2440:                        }`}
+  app\shellpage\page.tsx:2441:                      >
+  app\shellpage\page.tsx:2446:                  </div>
+  app\shellpage\page.tsx:2447:                </div>
+  app\shellpage\page.tsx:2448:
+> app\shellpage\page.tsx:2449:                <div className="min-h-0 overflow-hidden p-2 md:p-3">
+> app\shellpage\page.tsx:2450:                  <div className="h-full min-h-0 overflow-hidden rounded-[1.55rem] 
+bg-white/5 p-2 ring-1 ring-white/10">
+  app\shellpage\page.tsx:2451:                    {renderPayload()}
+  app\shellpage\page.tsx:2452:                  </div>
+  app\shellpage\page.tsx:2453:                </div>
+  app\shellpage\page.tsx:2454:              </div>
+  app\shellpage\page.tsx:2455:            </div>
+
+

@@ -1,0 +1,203 @@
+MISSION:
+Prompt 13 — Account journey with Supabase Auth foundation and human-intent workspace model.
+
+PROJECT:
+G:\AI-WORKBENCH\03_REPOS\navaxi-demo-launch
+
+CONTEXT:
+We are now working on the account creation/sign-in journey.
+
+IMPORTANT PRODUCT RULE:
+Do not create separate account types like buyer account, seller account, agent account, service account, etc.
+
+There should be one human account.
+
+A human account can have multiple intents/actions:
+- find property
+- list/sell property
+- get work done
+- offer services
+- join as consultant
+- build a project
+- contact/support
+- admin capability if granted
+
+Same person, same login, same account.
+
+Example:
+A user may first browse property.
+Later the same user may list one property.
+Later the same user may list five properties.
+Later the same user may join as a consultant.
+This must not require a new account.
+
+Account identity should be stable.
+Intent/workspace should be flexible.
+
+ADMIN RULE:
+Admin should be a permission/capability, not a totally separate account type.
+For now, admin can still be protected simply, but the system should be structured so admin permission can later be linked to a Supabase user/profile.
+
+AUTH DECISION:
+Use Supabase Auth foundation.
+Do not create a fake localStorage-only auth system.
+
+Preferred simple release auth:
+- email
+- password
+- phone number captured in profile
+
+OTP can be added later if it creates too much friction now.
+Do not force phone OTP unless Supabase/project configuration is already ready.
+
+If Supabase credentials/env vars are missing:
+- create the auth structure
+- create .env.example
+- create schema SQL/setup notes
+- create clear TODO instructions
+- do not silently pretend localStorage auth is production-ready
+
+TARGET ROUTES/PAGES:
+Work primarily on:
+- /create-account
+- /demo-accounts
+- /consultant-workspace
+- account/sign-in related components
+- admin account management only if already present/easy
+
+CREATE ACCOUNT JOURNEY OPTIONS:
+On the create account journey, show these options:
+
+1. Find Property
+2. List / Sell
+3. Get Work Done
+4. Offer Services
+5. Join as Consultant
+6. Build a Project
+
+REMOVE:
+- Manage Business System
+
+REPLACE IT WITH:
+- Build a Project
+
+WIRE BUILD A PROJECT:
+There is already a /build-project route in the app.
+Wire the Build a Project option to:
+/build-project
+
+ACCOUNT FLOW REQUIREMENTS:
+The sign-in/account journey should support:
+- create account
+- sign in
+- sign out
+- account/profile page or account section
+- phone number field
+- email field
+- password field
+- name field
+- selected intent/action
+- workspace routing after account creation
+
+After account creation/sign-in:
+- user should land in an account/workspace area
+- selected intent should be highlighted
+- user can still choose other intents later
+- do not lock the person permanently into one role
+
+DATA MODEL REQUIREMENTS:
+Use/prepare a profile model connected to Supabase Auth user.
+
+Suggested profile fields:
+- id
+- auth_user_id
+- full_name
+- email
+- phone
+- active_intent
+- intents array/list
+- capabilities array/list
+- is_admin boolean or admin capability
+- consultant_status
+- created_at
+- updated_at
+
+Intent examples:
+- find_property
+- list_property
+- get_work_done
+- offer_services
+- join_consultant
+- build_project
+
+Capabilities examples:
+- admin
+- consultant
+- listing_manager
+- lead_reviewer
+
+Do not over-engineer.
+Keep this clean and simple.
+
+ACCOUNT BUTTON BEHAVIOR:
+Navbar Account/Sign In behavior should remain:
+- if not signed in: show “Sign In”
+- if signed in: show “Account”
+
+Avoid hydration mismatch.
+Do not read browser storage during initial server render.
+If needed, use mounted/client-ready pattern.
+
+SUPABASE FILES:
+If not already present, create:
+- .env.example with required Supabase variables
+- SQL schema/setup file or backend notes
+- README update explaining auth setup
+
+Required env names can include:
+- NEXT_PUBLIC_SUPABASE_URL
+- NEXT_PUBLIC_SUPABASE_ANON_KEY
+- SUPABASE_SERVICE_ROLE_KEY only if server/admin operations require it, and never expose it to client
+
+SECURITY:
+Do not expose service role key in client code.
+Do not hardcode private keys.
+Do not use localStorage as real auth source.
+
+SMALL UI COLOR FIX:
+If the existing promptbar/orb yellow is easy to set safely, set the approved yellow to:
+#F7F700
+
+Do not otherwise redesign the promptbar.
+
+DO NOT TOUCH:
+- approved /demo-view navbar layout
+- property card layout
+- property image sizes
+- city selector filtering
+- promptbar placement
+- business dimension icons
+- lead inbox logic unless account ownership is directly needed
+- listing UI unless account ownership is directly needed
+- sticky construction notice
+- global page spacing
+
+BUILD:
+After patching, run:
+npm run build
+
+Fix only build errors caused by this patch.
+
+SUCCESS CHECKLIST:
+- /create-account shows correct six journey options
+- Manage Business System removed
+- Build a Project added and wired to /build-project
+- one human account model is used
+- intents/actions are flexible and not permanent account types
+- sign-in/create-account flow exists
+- account button still works without hydration error
+- Supabase Auth foundation is present or clearly scaffolded
+- .env.example and setup notes exist if needed
+- no localStorage-only fake production auth
+- promptbar orb uses #F7F700 if safely patched
+- npm run build passes

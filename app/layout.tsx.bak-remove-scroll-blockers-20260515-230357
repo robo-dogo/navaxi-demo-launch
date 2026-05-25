@@ -1,0 +1,66 @@
+﻿import "./globals.css";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import FrontendJourneyUiRouteClass from "@/components/FrontendJourneyUiRouteClass";
+import ExistingPromptbarDemoMount from "@/components/ExistingPromptbarDemoMount";
+import DemoViewRouteClass from "@/components/DemoViewRouteClass";
+import DemoViewBasicActions from "@/components/DemoViewBasicActions";
+import DemoBrowsingContinuity from "@/components/DemoBrowsingContinuity";
+import PropertyBackToBrowseButton from "@/components/PropertyBackToBrowseButton";
+import DemoViewScrollRescue from "@/components/DemoViewScrollRescue";
+import DemoViewLocalPromptbar from "@/components/DemoViewLocalPromptbar";
+import DemoViewTopViewControls from "@/components/DemoViewTopViewControls";
+import DemoViewReturnMemory from "@/components/DemoViewReturnMemory";
+import DemoViewBasicDetailFix from "@/components/DemoViewBasicDetailFix";
+import DemoViewFiveSlotNavbar from "@/components/DemoViewFiveSlotNavbar";
+import DemoViewWheelTouchScrollFix from "@/components/DemoViewWheelTouchScrollFix";
+import DemoViewManualScrollBridge from "@/components/DemoViewManualScrollBridge";
+export const metadata = {
+  title: "StayFinder",
+  description: "Real estate rental website",
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en">
+      <body>
+        <DemoViewManualScrollBridge />
+        <DemoViewWheelTouchScrollFix />
+        <DemoViewFiveSlotNavbar />
+        <DemoViewBasicDetailFix />
+        <DemoViewReturnMemory />
+        <DemoViewTopViewControls />
+        <DemoViewLocalPromptbar />
+        <DemoViewScrollRescue />
+        <PropertyBackToBrowseButton />
+        <DemoBrowsingContinuity />
+        <DemoViewBasicActions />
+        <DemoViewRouteClass />
+        <ExistingPromptbarDemoMount />
+        <FrontendJourneyUiRouteClass />
+        <Navbar />
+        <div className="pt-20 min-h-screen">{children}</div>
+        <Footer />
+      </body>
+    </html>
+  );
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

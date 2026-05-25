@@ -1,0 +1,186 @@
+﻿import Link from "next/link";
+import { adminLeads, type LeadPriority, type LeadStatus } from "@/data/adminLeads";
+
+const statusClasses: Record<LeadStatus, string> = {
+  New: "bg-blue-100 text-blue-700 border-blue-200",
+  Contacted: "bg-yellow-100 text-yellow-700 border-yellow-200",
+  Assigned: "bg-purple-100 text-purple-700 border-purple-200",
+  Closed: "bg-green-100 text-green-700 border-green-200",
+  Review: "bg-red-100 text-red-700 border-red-200",
+};
+
+const priorityClasses: Record<LeadPriority, string> = {
+  High: "bg-red-100 text-red-700 border-red-200",
+  Medium: "bg-yellow-100 text-yellow-700 border-yellow-200",
+  Low: "bg-gray-100 text-gray-700 border-gray-200",
+};
+
+export default function LeadInboxPage() {
+  const highPriorityLeads = adminLeads.filter(
+    (lead) => lead.priority === "High"
+  ).length;
+
+  const assignedLeads = adminLeads.filter(
+    (lead) => lead.status === "Assigned"
+  ).length;
+
+  const reviewLeads = adminLeads.filter((lead) => lead.status === "Review")
+    .length;
+
+  return (
+    <main className="min-h-screen bg-gray-950 px-4 py-8 text-white">
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="text-sm font-semibold text-blue-300">
+              Master Control
+            </p>
+            <h1 className="text-3xl font-bold">Lead Inbox</h1>
+            <p className="mt-2 max-w-3xl text-sm text-gray-300">
+              Central mock inbox for property inquiries, service leads,
+              HumanAgent assignments, and partner-routing review.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            <Link
+              href="/admin/master-control"
+              className="rounded-xl border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold hover:bg-white/20"
+            >
+              Back to Master Control
+            </Link>
+
+            <Link
+              href="/admin/master-control/lead-routing"
+              className="rounded-xl border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold hover:bg-white/20"
+            >
+              Lead Routing
+            </Link>
+          </div>
+        </div>
+
+        <section className="mb-6 grid gap-4 md:grid-cols-4">
+          <div className="rounded-2xl border border-white/10 bg-white/10 p-5">
+            <p className="text-sm text-gray-300">Total Leads</p>
+            <p className="mt-2 text-3xl font-bold">{adminLeads.length}</p>
+          </div>
+
+          <div className="rounded-2xl border border-white/10 bg-white/10 p-5">
+            <p className="text-sm text-gray-300">High Priority</p>
+            <p className="mt-2 text-3xl font-bold">{highPriorityLeads}</p>
+          </div>
+
+          <div className="rounded-2xl border border-white/10 bg-white/10 p-5">
+            <p className="text-sm text-gray-300">Assigned</p>
+            <p className="mt-2 text-3xl font-bold">{assignedLeads}</p>
+          </div>
+
+          <div className="rounded-2xl border border-white/10 bg-white/10 p-5">
+            <p className="text-sm text-gray-300">Needs Review</p>
+            <p className="mt-2 text-3xl font-bold">{reviewLeads}</p>
+          </div>
+        </section>
+
+        <section className="mb-6 rounded-2xl border border-blue-400/30 bg-blue-400/10 p-5">
+          <h2 className="text-lg font-bold text-blue-200">
+            Lead Handling Rule
+          </h2>
+          <p className="mt-2 text-sm text-blue-100">
+            Leads can be reviewed, assigned, and routed. Real WhatsApp,
+            notification, database, and partner systems connect later after the
+            mock control flow is stable.
+          </p>
+        </section>
+
+        <section className="rounded-2xl border border-white/10 bg-white/10 shadow-sm">
+          <div className="border-b border-white/10 p-5">
+            <h2 className="text-xl font-bold">Lead Queue</h2>
+            <p className="mt-1 text-sm text-gray-300">
+              Mock operational view for incoming and assigned leads.
+            </p>
+          </div>
+
+          <div className="divide-y divide-white/10">
+            {adminLeads.map((lead) => (
+              <article key={lead.id} className="p-5">
+                <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <p className="font-mono text-xs text-gray-400">
+                        {lead.id}
+                      </p>
+
+                      <span
+                        className={`rounded-full border px-3 py-1 text-xs font-bold ${
+                          statusClasses[lead.status]
+                        }`}
+                      >
+                        {lead.status}
+                      </span>
+
+                      <span
+                        className={`rounded-full border px-3 py-1 text-xs font-bold ${
+                          priorityClasses[lead.priority]
+                        }`}
+                      >
+                        {lead.priority}
+                      </span>
+                    </div>
+
+                    <h3 className="mt-3 text-xl font-bold">
+                      {lead.customerName}
+                    </h3>
+
+                    <p className="mt-1 text-sm text-gray-400">
+                      {lead.phone} Â· {lead.city}
+                    </p>
+
+                    <p className="mt-3 text-sm text-gray-300">
+                      Interest: {lead.interest}
+                    </p>
+
+                    <p className="mt-2 max-w-3xl text-sm text-gray-300">
+                      {lead.notes}
+                    </p>
+                  </div>
+
+                  <div className="min-w-full rounded-xl bg-black/30 p-4 text-sm lg:min-w-[330px]">
+                    <p className="text-gray-400">Source</p>
+                    <p className="font-semibold">{lead.source}</p>
+
+                    <p className="mt-3 text-gray-400">Assigned To</p>
+                    <p className="font-semibold">{lead.assignedTo}</p>
+
+                    <p className="mt-3 text-gray-400">Destination</p>
+                    <p className="font-semibold">{lead.destination}</p>
+
+                    <p className="mt-3 text-gray-400">Created</p>
+                    <p className="font-semibold">{lead.createdAt}</p>
+                  </div>
+                </div>
+
+                <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                  <button className="rounded-xl bg-blue-500 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-600">
+                    Mark Contacted
+                  </button>
+
+                  <button className="rounded-xl border border-white/20 px-4 py-3 text-sm font-semibold hover:bg-white/10">
+                    Assign Agent
+                  </button>
+
+                  <button className="rounded-xl border border-white/20 px-4 py-3 text-sm font-semibold hover:bg-white/10">
+                    Open WhatsApp
+                  </button>
+
+                  <button className="rounded-xl border border-white/20 px-4 py-3 text-sm font-semibold hover:bg-white/10">
+                    Close Lead
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      </div>
+    </main>
+  );
+}

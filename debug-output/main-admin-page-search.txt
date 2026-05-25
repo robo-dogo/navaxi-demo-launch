@@ -1,0 +1,1977 @@
+﻿
+  app\admin\page.tsx:1:"use client";
+  app\admin\page.tsx:2:
+> app\admin\page.tsx:3:import Link from "next/link";
+> app\admin\page.tsx:4:import { useEffect, useMemo, useState } from 
+"react";
+> app\admin\page.tsx:5:import { properties } from "@/data/properties";
+  app\admin\page.tsx:6:
+> app\admin\page.tsx:7:type PropertySource = "starter" | "user" | 
+"stress";
+  app\admin\page.tsx:8:
+> app\admin\page.tsx:9:type Property = {
+  app\admin\page.tsx:10:  id: string | number;
+  app\admin\page.tsx:11:  title?: string;
+  app\admin\page.tsx:31:  nearbySchool?: string;
+  app\admin\page.tsx:32:  waterSupply?: string;
+> app\admin\page.tsx:33:  propertyAge?: string | number;
+  app\admin\page.tsx:34:  age?: string | number;
+  app\admin\page.tsx:35:  [key: string]: unknown;
+  app\admin\page.tsx:36:};
+  app\admin\page.tsx:37:
+> app\admin\page.tsx:38:type AdminProperty = Property & {
+> app\admin\page.tsx:39:  __source: PropertySource;
+  app\admin\page.tsx:40:};
+  app\admin\page.tsx:41:
+  app\admin\page.tsx:42:type Enquiry = {
+  app\admin\page.tsx:43:  id?: string;
+> app\admin\page.tsx:44:  propertyId?: string | number;
+> app\admin\page.tsx:45:  propertyTitle?: string;
+  app\admin\page.tsx:46:  name?: string;
+  app\admin\page.tsx:47:  phone?: string;
+  app\admin\page.tsx:52:};
+  app\admin\page.tsx:53:
+> app\admin\page.tsx:54:type FieldSetting = {
+  app\admin\page.tsx:55:  id?: string;
+  app\admin\page.tsx:56:  key: string;
+  app\admin\page.tsx:70:type BlacklistRecord = {
+  app\admin\page.tsx:71:  id: string;
+> app\admin\page.tsx:72:  propertyId: string | number;
+> app\admin\page.tsx:73:  propertyTitle: string;
+  app\admin\page.tsx:74:  reason: string;
+  app\admin\page.tsx:75:  notes: string;
+  app\admin\page.tsx:79:};
+  app\admin\page.tsx:80:
+> app\admin\page.tsx:81:type AdminMessage = {
+  app\admin\page.tsx:82:  id: string;
+> app\admin\page.tsx:83:  targetType: "property_owner" | 
+"enquiry_user" | "general_user";
+> app\admin\page.tsx:84:  propertyId?: string | number;
+> app\admin\page.tsx:85:  propertyTitle?: string;
+  app\admin\page.tsx:86:  recipientName: string;
+  app\admin\page.tsx:87:  recipientEmail: string;
+  app\admin\page.tsx:93:};
+  app\admin\page.tsx:94:
+> app\admin\page.tsx:95:type FilterOption = {
+  app\admin\page.tsx:96:  value: string;
+  app\admin\page.tsx:97:  label: string;
+  app\admin\page.tsx:100:const STORAGE_KEYS = {
+  app\admin\page.tsx:101:  savedProperties: 
+"stayfinder_saved_properties",
+> app\admin\page.tsx:102:  fieldSettings: "stayfinder_property_fields",
+> app\admin\page.tsx:103:  stressTestProperties: 
+"stayfinder_stress_test_properties",
+> app\admin\page.tsx:104:  stressBackupFields: 
+"stayfinder_backup_property_fields_before_stress",
+> app\admin\page.tsx:105:  enquiries: "stayfinder_property_enquiries",
+> app\admin\page.tsx:106:  favoriteIds: 
+"stayfinder_favorite_property_ids",
+  app\admin\page.tsx:107:  blacklist: 
+"stayfinder_blacklisted_properties",
+> app\admin\page.tsx:108:  adminMessages: "stayfinder_admin_messages",
+  app\admin\page.tsx:109:};
+  app\admin\page.tsx:110:
+  app\admin\page.tsx:112:const PRICE_MAX_LIMIT = 10000000;
+  app\admin\page.tsx:113:const ROOM_MAX_LIMIT = 27;
+> app\admin\page.tsx:114:const PROPERTY_AGE_MAX_LIMIT = 100;
+  app\admin\page.tsx:115:const FALLBACK_AREA_MAX = 50000;
+  app\admin\page.tsx:116:
+> app\admin\page.tsx:117:const defaultSelectFields: FieldSetting[] = [
+  app\admin\page.tsx:118:  { key: "houseType", label: "House Type", 
+type: "select", visible: true, isCore: false },
+  app\admin\page.tsx:119:  { key: "waterSupply", label: "Water 
+Supply", type: "select", visible: true, isCore: false },
+  app\admin\page.tsx:121:];
+  app\admin\page.tsx:122:
+> app\admin\page.tsx:123:const defaultBooleanFields: FieldSetting[] = [
+  app\admin\page.tsx:124:  { key: "wifi", label: "Wi-Fi", type: 
+"boolean", visible: true, isCore: false },
+  app\admin\page.tsx:125:  { key: "parking", label: "Parking", type: 
+"boolean", visible: true, isCore: false },
+  app\admin\page.tsx:139:];
+  app\admin\page.tsx:140:
+> app\admin\page.tsx:141:const emptyEditForm: Partial<Property> = {
+  app\admin\page.tsx:142:  title: "",
+  app\admin\page.tsx:143:  location: "",
+  app\admin\page.tsx:153:  landmark: "",
+  app\admin\page.tsx:154:  waterSupply: "",
+> app\admin\page.tsx:155:  propertyAge: "",
+  app\admin\page.tsx:156:  ownerName: "",
+  app\admin\page.tsx:157:  ownerEmail: "",
+  app\admin\page.tsx:160:};
+  app\admin\page.tsx:161:
+> app\admin\page.tsx:162:const emptyGeneralMessage: AdminMessage = {
+  app\admin\page.tsx:163:  id: "",
+  app\admin\page.tsx:164:  targetType: "general_user",
+  app\admin\page.tsx:173:
+  app\admin\page.tsx:174:function safeText(value: unknown): string {
+> app\admin\page.tsx:175:  if (value === null || value === undefined) 
+return "";
+> app\admin\page.tsx:176:  if (typeof value === "boolean") return 
+value ? "Yes" : "No";
+> app\admin\page.tsx:177:  return String(value);
+  app\admin\page.tsx:178:}
+  app\admin\page.tsx:179:
+  app\admin\page.tsx:180:function normalizeValue(value: unknown): 
+string {
+> app\admin\page.tsx:181:  return 
+safeText(value).trim().toLowerCase().replace(/\s+/g, " ");
+  app\admin\page.tsx:182:}
+  app\admin\page.tsx:183:
+  app\admin\page.tsx:184:function slugifyFieldKey(label: string): 
+string {
+> app\admin\page.tsx:185:  return label
+  app\admin\page.tsx:186:    .trim()
+  app\admin\page.tsx:187:    .toLowerCase()
+  app\admin\page.tsx:191:}
+  app\admin\page.tsx:192:
+> app\admin\page.tsx:193:function getFieldKey(field: FieldSetting): 
+string {
+> app\admin\page.tsx:194:  return safeText(field.key || field.fieldKey 
+|| field.id);
+  app\admin\page.tsx:195:}
+  app\admin\page.tsx:196:
+> app\admin\page.tsx:197:function getFieldLabel(field: FieldSetting): 
+string {
+> app\admin\page.tsx:198:  return safeText(field.label || field.name 
+|| field.key || field.fieldKey || field.id);
+  app\admin\page.tsx:199:}
+  app\admin\page.tsx:200:
+  app\admin\page.tsx:201:function parseNumber(value: unknown): number 
+| null {
+  app\admin\page.tsx:202:  const text = safeText(value).trim();
+> app\admin\page.tsx:203:  if (!text) return null;
+  app\admin\page.tsx:204:
+  app\admin\page.tsx:205:  const cleaned = text.replace(/[^\d.-]/g, 
+"");
+> app\admin\page.tsx:206:  if (!cleaned) return null;
+  app\admin\page.tsx:207:
+  app\admin\page.tsx:208:  const parsed = Number(cleaned);
+> app\admin\page.tsx:209:  return Number.isFinite(parsed) ? parsed : 
+null;
+  app\admin\page.tsx:210:}
+  app\admin\page.tsx:211:
+  app\admin\page.tsx:212:function truthyFeature(value: unknown): 
+boolean {
+  app\admin\page.tsx:213:  const normalized = normalizeValue(value);
+> app\admin\page.tsx:214:  if (!normalized) return false;
+  app\admin\page.tsx:215:
+> app\admin\page.tsx:216:  return !["no", "false", "0", "none", "not 
+available", "na", "n/a"].includes(normalized);
+  app\admin\page.tsx:217:}
+  app\admin\page.tsx:218:
+  app\admin\page.tsx:221:    const raw = localStorage.getItem(key);
+  app\admin\page.tsx:222:    const parsed = raw ? JSON.parse(raw) : [];
+> app\admin\page.tsx:223:    return Array.isArray(parsed) ? parsed : 
+[];
+  app\admin\page.tsx:224:  } catch {
+> app\admin\page.tsx:225:    return [];
+  app\admin\page.tsx:226:  }
+  app\admin\page.tsx:227:}
+  app\admin\page.tsx:232:
+  app\admin\page.tsx:233:function makeId(prefix: string) {
+> app\admin\page.tsx:234:  return 
+`${prefix}-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+  app\admin\page.tsx:235:}
+  app\admin\page.tsx:236:
+  app\admin\page.tsx:237:function formatDate(value?: string) {
+> app\admin\page.tsx:238:  if (!value) return "No date";
+  app\admin\page.tsx:239:  const date = new Date(value);
+> app\admin\page.tsx:240:  return Number.isNaN(date.getTime()) ? value 
+: date.toLocaleString();
+  app\admin\page.tsx:241:}
+  app\admin\page.tsx:242:
+  app\admin\page.tsx:243:function formatMoney(value: number) {
+> app\admin\page.tsx:244:  return `₹${value.toLocaleString("en-IN")}`;
+  app\admin\page.tsx:245:}
+  app\admin\page.tsx:246:
+  app\admin\page.tsx:258:}
+  app\admin\page.tsx:259:
+> app\admin\page.tsx:260:function buildCleanOptions(values: 
+unknown[]): FilterOption[] {
+  app\admin\page.tsx:261:  const blocked = new Set(["", "undefined", 
+"null", "nan", "yes", "no"]);
+> app\admin\page.tsx:262:  const map = new Map<string, string>();
+  app\admin\page.tsx:263:
+  app\admin\page.tsx:264:  values.forEach((value) => {
+  app\admin\page.tsx:266:    const normalized = normalizeValue(label);
+  app\admin\page.tsx:267:
+> app\admin\page.tsx:268:    if (blocked.has(normalized)) return;
+  app\admin\page.tsx:269:
+> app\admin\page.tsx:270:    if (!map.has(normalized)) {
+> app\admin\page.tsx:271:      map.set(normalized, label);
+  app\admin\page.tsx:272:    }
+  app\admin\page.tsx:273:  });
+  app\admin\page.tsx:274:
+> app\admin\page.tsx:275:  return Array.from(map.entries())
+> app\admin\page.tsx:276:    .map(([value, label]) => ({ value, label 
+}))
+  app\admin\page.tsx:277:    .sort((a, b) => 
+a.label.localeCompare(b.label));
+  app\admin\page.tsx:278:}
+  app\admin\page.tsx:279:
+> app\admin\page.tsx:280:function searchablePropertyText(property: 
+AdminProperty) {
+> app\admin\page.tsx:281:  return Object.entries(property)
+> app\admin\page.tsx:282:    .filter(([key]) => key !== "__source")
+> app\admin\page.tsx:283:    .map(([, value]) => safeText(value))
+  app\admin\page.tsx:284:    .join(" ")
+> app\admin\page.tsx:285:    .concat(` ${property.__source}`)
+  app\admin\page.tsx:286:    .toLowerCase();
+  app\admin\page.tsx:287:}
+  app\admin\page.tsx:288:
+> app\admin\page.tsx:289:function getOwnerName(property: Property) {
+> app\admin\page.tsx:290:  return safeText(property.ownerName) || 
+safeText(property.contactName) || "Property Owner";
+  app\admin\page.tsx:291:}
+  app\admin\page.tsx:292:
+> app\admin\page.tsx:293:function getOwnerEmail(property: Property) {
+> app\admin\page.tsx:294:  return safeText(property.ownerEmail) || 
+safeText(property.contactEmail);
+  app\admin\page.tsx:295:}
+  app\admin\page.tsx:296:
+> app\admin\page.tsx:297:function getOwnerPhone(property: Property) {
+> app\admin\page.tsx:298:  return safeText(property.ownerPhone) || 
+safeText(property.contactPhone);
+  app\admin\page.tsx:299:}
+  app\admin\page.tsx:300:
+> app\admin\page.tsx:301:function getLandmark(property: Property) {
+> app\admin\page.tsx:302:  return safeText(property.landmark) || 
+safeText(property.nearbySchool);
+  app\admin\page.tsx:303:}
+  app\admin\page.tsx:304:
+> app\admin\page.tsx:305:function getPropertyAge(property: Property) {
+> app\admin\page.tsx:306:  return parseNumber(property.propertyAge) ?? 
+parseNumber(property.age);
+  app\admin\page.tsx:307:}
+  app\admin\page.tsx:308:
+> app\admin\page.tsx:309:function hasCoordinates(property: Property) {
+> app\admin\page.tsx:310:  return safeText(property.lat).trim() !== "" 
+&& safeText(property.lng).trim() !== "";
+  app\admin\page.tsx:311:}
+  app\admin\page.tsx:312:
+  app\admin\page.tsx:313:function compactInputClass() {
+> app\admin\page.tsx:314:  return "h-10 rounded-lg border 
+border-slate-200 bg-white px-3 text-sm outline-none 
+focus:border-emerald-500";
+  app\admin\page.tsx:315:}
+  app\admin\page.tsx:316:
+  app\admin\page.tsx:324:  note: string;
+  app\admin\page.tsx:325:}) {
+> app\admin\page.tsx:326:  return (
+  app\admin\page.tsx:327:    <div className="rounded-2xl border 
+border-slate-200 bg-white p-4 shadow-sm">
+  app\admin\page.tsx:328:      <p className="text-xs font-semibold 
+uppercase tracking-wide text-slate-500">{title}</p>
+  app\admin\page.tsx:333:}
+  app\admin\page.tsx:334:
+> app\admin\page.tsx:335:function CompactFilterBox({
+  app\admin\page.tsx:336:  title,
+  app\admin\page.tsx:337:  children,
+  app\admin\page.tsx:340:  children: React.ReactNode;
+  app\admin\page.tsx:341:}) {
+> app\admin\page.tsx:342:  return (
+  app\admin\page.tsx:343:    <div className="rounded-xl border 
+border-slate-200 bg-slate-50 p-3">
+  app\admin\page.tsx:344:      <h3 className="mb-2 text-xs font-black 
+uppercase tracking-wide text-slate-600">
+  app\admin\page.tsx:350:}
+  app\admin\page.tsx:351:
+> app\admin\page.tsx:352:export default function AdminPage() {
+  app\admin\page.tsx:353:  const [mounted, setMounted] = 
+useState(false);
+  app\admin\page.tsx:354:
+> app\admin\page.tsx:355:  const [savedProperties, setSavedProperties] 
+= useState<Property[]>([]);
+> app\admin\page.tsx:356:  const [stressProperties, 
+setStressProperties] = useState<Property[]>([]);
+  app\admin\page.tsx:357:  const [enquiries, setEnquiries] = 
+useState<Enquiry[]>([]);
+  app\admin\page.tsx:358:  const [favoriteIds, setFavoriteIds] = 
+useState<Array<string | number>>([]);
+> app\admin\page.tsx:359:  const [fieldSettings, setFieldSettings] = 
+useState<FieldSetting[]>([]);
+  app\admin\page.tsx:360:  const [blacklist, setBlacklist] = 
+useState<BlacklistRecord[]>([]);
+> app\admin\page.tsx:361:  const [adminMessages, setAdminMessages] = 
+useState<AdminMessage[]>([]);
+> app\admin\page.tsx:362:  const [hasStressBackup, setHasStressBackup] 
+= useState(false);
+  app\admin\page.tsx:363:
+> app\admin\page.tsx:364:  const [listingQuery, setListingQuery] = 
+useState("");
+> app\admin\page.tsx:365:  const [listingCity, setListingCity] = 
+useState("all");
+> app\admin\page.tsx:366:  const [listingType, setListingType] = 
+useState("all");
+> app\admin\page.tsx:367:  const [listingStatus, setListingStatus] = 
+useState("all");
+> app\admin\page.tsx:368:  const [listingSource, setListingSource] = 
+useState<"all" | PropertySource>("all");
+> app\admin\page.tsx:369:  const [coordinateFilter, 
+setCoordinateFilter] = useState<"all" | "with" | "without">("all");
+> app\admin\page.tsx:370:  const [favoriteFilter, setFavoriteFilter] = 
+useState(false);
+> app\admin\page.tsx:371:  const [blacklistFilter, setBlacklistFilter] 
+= useState<"all" | "only" | "exclude">("all");
+  app\admin\page.tsx:372:
+  app\admin\page.tsx:373:  const [priceMin, setPriceMin] = 
+useState(PRICE_MIN_LIMIT);
+  app\admin\page.tsx:377:  const [bedroomMin, setBedroomMin] = 
+useState(0);
+  app\admin\page.tsx:378:  const [bathroomMin, setBathroomMin] = 
+useState(0);
+> app\admin\page.tsx:379:  const [propertyAgeMax, setPropertyAgeMax] = 
+useState(PROPERTY_AGE_MAX_LIMIT);
+> app\admin\page.tsx:380:  const [waterSupplyFilter, 
+setWaterSupplyFilter] = useState("all");
+> app\admin\page.tsx:381:  const [landmarkFilter, setLandmarkFilter] = 
+useState("all");
+  app\admin\page.tsx:382:
+> app\admin\page.tsx:383:  const [fieldSelectFilters, 
+setFieldSelectFilters] = useState<Record<string, string>>({});
+> app\admin\page.tsx:384:  const [activeSwitchFilters, 
+setActiveSwitchFilters] = useState<Record<string, boolean>>({});
+  app\admin\page.tsx:385:
+  app\admin\page.tsx:386:  const [enquiryQuery, setEnquiryQuery] = 
+useState("");
+  app\admin\page.tsx:388:  const [blacklistQuery, setBlacklistQuery] = 
+useState("");
+  app\admin\page.tsx:389:
+> app\admin\page.tsx:390:  const [editingProperty, setEditingProperty] 
+= useState<AdminProperty | null>(null);
+> app\admin\page.tsx:391:  const [editForm, setEditForm] = 
+useState<Partial<Property>>(emptyEditForm);
+  app\admin\page.tsx:392:
+> app\admin\page.tsx:393:  const [messageDraft, setMessageDraft] = 
+useState<Partial<AdminMessage>>({});
+  app\admin\page.tsx:394:  const [blacklistDraft, setBlacklistDraft] = 
+useState<Partial<BlacklistRecord>>({});
+> app\admin\page.tsx:395:  const [generalMessage, setGeneralMessage] = 
+useState<AdminMessage>(emptyGeneralMessage);
+  app\admin\page.tsx:396:
+  app\admin\page.tsx:397:  const [newDimensionLabel, 
+setNewDimensionLabel] = useState("");
+  app\admin\page.tsx:401:  const [newDimensionOptions, 
+setNewDimensionOptions] = useState("");
+  app\admin\page.tsx:402:
+> app\admin\page.tsx:403:  function loadAdminData() {
+> app\admin\page.tsx:404:    setSavedProperties(readArrayFromStorage<Pr
+operty>(STORAGE_KEYS.savedProperties));
+> app\admin\page.tsx:405:    setStressProperties(readArrayFromStorage<P
+roperty>(STORAGE_KEYS.stressTestProperties));
+  app\admin\page.tsx:406:    
+setEnquiries(readArrayFromStorage<Enquiry>(STORAGE_KEYS.enquiries));
+  app\admin\page.tsx:407:    
+setFavoriteIds(readArrayFromStorage<string | 
+number>(STORAGE_KEYS.favoriteIds));
+> app\admin\page.tsx:408:    setFieldSettings(readArrayFromStorage<Fiel
+dSetting>(STORAGE_KEYS.fieldSettings));
+  app\admin\page.tsx:409:    setBlacklist(readArrayFromStorage<Blacklis
+tRecord>(STORAGE_KEYS.blacklist));
+> app\admin\page.tsx:410:    setAdminMessages(readArrayFromStorage<Admi
+nMessage>(STORAGE_KEYS.adminMessages));
+> app\admin\page.tsx:411:    setHasStressBackup(Boolean(localStorage.ge
+tItem(STORAGE_KEYS.stressBackupFields)));
+  app\admin\page.tsx:412:  }
+  app\admin\page.tsx:413:
+  app\admin\page.tsx:414:  useEffect(() => {
+  app\admin\page.tsx:415:    setMounted(true);
+> app\admin\page.tsx:416:    loadAdminData();
+  app\admin\page.tsx:417:  }, []);
+  app\admin\page.tsx:418:
+> app\admin\page.tsx:419:  const allProperties = 
+useMemo<AdminProperty[]>(() => {
+> app\admin\page.tsx:420:    const starter = (properties as 
+Property[]).map((property) => ({
+> app\admin\page.tsx:421:      ...property,
+  app\admin\page.tsx:422:      __source: "starter" as const,
+  app\admin\page.tsx:423:    }));
+  app\admin\page.tsx:424:
+> app\admin\page.tsx:425:    const user = 
+savedProperties.map((property) => ({
+> app\admin\page.tsx:426:      ...property,
+  app\admin\page.tsx:427:      __source: "user" as const,
+  app\admin\page.tsx:428:    }));
+  app\admin\page.tsx:429:
+> app\admin\page.tsx:430:    const stress = 
+stressProperties.map((property) => ({
+> app\admin\page.tsx:431:      ...property,
+> app\admin\page.tsx:432:      __source: "stress" as const,
+  app\admin\page.tsx:433:    }));
+  app\admin\page.tsx:434:
+> app\admin\page.tsx:435:    return [...starter, ...user, ...stress];
+> app\admin\page.tsx:436:  }, [savedProperties, stressProperties]);
+  app\admin\page.tsx:437:
+  app\admin\page.tsx:438:  const areaBounds = useMemo(() => {
+  app\admin\page.tsx:439:    const areas = allProperties
+> app\admin\page.tsx:440:      .map((property) => 
+parseNumber(property.area))
+> app\admin\page.tsx:441:      .filter((area): area is number => area 
+!== null);
+  app\admin\page.tsx:442:
+> app\admin\page.tsx:443:    if (areas.length === 0) return { min: 0, 
+max: FALLBACK_AREA_MAX };
+  app\admin\page.tsx:444:
+> app\admin\page.tsx:445:    return {
+  app\admin\page.tsx:446:      min: 0,
+  app\admin\page.tsx:447:      max: Math.max(FALLBACK_AREA_MAX, 
+Math.ceil(Math.max(...areas))),
+  app\admin\page.tsx:454:  }, [areaBounds.min, areaBounds.max]);
+  app\admin\page.tsx:455:
+> app\admin\page.tsx:456:  const mergedFields = useMemo(() => {
+> app\admin\page.tsx:457:    const map = new Map<string, 
+FieldSetting>();
+  app\admin\page.tsx:458:
+> app\admin\page.tsx:459:    [...defaultSelectFields, 
+...defaultBooleanFields, ...fieldSettings].forEach((field) => {
+> app\admin\page.tsx:460:      if (!getFieldKey(field) || 
+!field.label) return;
+  app\admin\page.tsx:461:
+  app\admin\page.tsx:462:      const label = 
+field.label.toLowerCase().includes("nearby school")
+  app\admin\page.tsx:464:        : field.label;
+  app\admin\page.tsx:465:
+> app\admin\page.tsx:466:      map.set(getFieldKey(field), {
+  app\admin\page.tsx:467:        ...field,
+  app\admin\page.tsx:468:        label,
+  app\admin\page.tsx:471:    });
+  app\admin\page.tsx:472:
+> app\admin\page.tsx:473:    return 
+Array.from(map.values()).filter((field) => field.visible !== false);
+> app\admin\page.tsx:474:  }, [fieldSettings]);
+  app\admin\page.tsx:475:
+> app\admin\page.tsx:476:  const switchFields = useMemo(() => {
+> app\admin\page.tsx:477:    return mergedFields.filter((field) => 
+field.type === "boolean");
+> app\admin\page.tsx:478:  }, [mergedFields]);
+  app\admin\page.tsx:479:
+> app\admin\page.tsx:480:  const selectFields = useMemo(() => {
+  app\admin\page.tsx:481:    const blocked = new Set([
+  app\admin\page.tsx:482:      "title",
+  app\admin\page.tsx:502:      "nearbySchool",
+  app\admin\page.tsx:503:      "waterSupply",
+> app\admin\page.tsx:504:      "propertyAge",
+  app\admin\page.tsx:505:      "age",
+  app\admin\page.tsx:506:    ]);
+  app\admin\page.tsx:507:
+> app\admin\page.tsx:508:    return mergedFields.filter((field) => {
+  app\admin\page.tsx:509:      const fieldKey = getFieldKey(field);
+> app\admin\page.tsx:510:      if (blocked.has(fieldKey)) return false;
+> app\admin\page.tsx:511:      if (field.type === "boolean") return 
+false;
+  app\admin\page.tsx:512:
+> app\admin\page.tsx:513:      const optionsFromData = 
+buildCleanOptions(allProperties.map((property) => property[fieldKey]));
+  app\admin\page.tsx:514:      const optionsFromField = 
+Array.isArray(field.options) ? field.options : [];
+  app\admin\page.tsx:515:
+> app\admin\page.tsx:516:      return optionsFromData.length > 0 || 
+optionsFromField.length > 0;
+  app\admin\page.tsx:517:    });
+> app\admin\page.tsx:518:  }, [mergedFields, allProperties]);
+  app\admin\page.tsx:519:
+  app\admin\page.tsx:520:  const blacklistedIds = useMemo(() => {
+> app\admin\page.tsx:521:    return new Set(blacklist.map((item) => 
+String(item.propertyId)));
+  app\admin\page.tsx:522:  }, [blacklist]);
+  app\admin\page.tsx:523:
+  app\admin\page.tsx:524:  const favoriteIdSet = useMemo(() => {
+> app\admin\page.tsx:525:    return new Set(favoriteIds.map((id) => 
+String(id)));
+  app\admin\page.tsx:526:  }, [favoriteIds]);
+  app\admin\page.tsx:527:
+  app\admin\page.tsx:528:  const cityOptions = useMemo(() => {
+> app\admin\page.tsx:529:    return 
+buildCleanOptions(allProperties.map((property) => property.city));
+  app\admin\page.tsx:530:  }, [allProperties]);
+  app\admin\page.tsx:531:
+  app\admin\page.tsx:532:  const typeOptions = useMemo(() => {
+> app\admin\page.tsx:533:    return 
+buildCleanOptions(allProperties.map((property) => property.type));
+  app\admin\page.tsx:534:  }, [allProperties]);
+  app\admin\page.tsx:535:
+  app\admin\page.tsx:536:  const statusOptions = useMemo(() => {
+> app\admin\page.tsx:537:    return 
+buildCleanOptions(allProperties.map((property) => property.status));
+  app\admin\page.tsx:538:  }, [allProperties]);
+  app\admin\page.tsx:539:
+  app\admin\page.tsx:540:  const landmarkOptions = useMemo(() => {
+> app\admin\page.tsx:541:    return buildCleanOptions(
+> app\admin\page.tsx:542:      allProperties.flatMap((property) => 
+[property.landmark, property.nearbySchool])
+  app\admin\page.tsx:543:    );
+  app\admin\page.tsx:544:  }, [allProperties]);
+  app\admin\page.tsx:545:
+  app\admin\page.tsx:546:  const waterSupplyOptions = useMemo(() => {
+> app\admin\page.tsx:547:    const dataOptions = 
+buildCleanOptions(allProperties.map((property) => 
+property.waterSupply));
+  app\admin\page.tsx:548:
+> app\admin\page.tsx:549:    if (dataOptions.length > 0) return 
+dataOptions;
+  app\admin\page.tsx:550:
+> app\admin\page.tsx:551:    return buildCleanOptions(["24x7", 
+"Municipal", "Borewell", "Tanker", "Limited"]);
+  app\admin\page.tsx:552:  }, [allProperties]);
+  app\admin\page.tsx:553:
+> app\admin\page.tsx:554:  const priceFilterActive = priceMin !== 
+PRICE_MIN_LIMIT || priceMax !== PRICE_MAX_LIMIT;
+> app\admin\page.tsx:555:  const areaFilterActive = areaMin !== 
+areaBounds.min || areaMax !== areaBounds.max;
+> app\admin\page.tsx:556:  const bedroomFilterActive = bedroomMin > 0;
+> app\admin\page.tsx:557:  const bathroomFilterActive = bathroomMin > 
+0;
+> app\admin\page.tsx:558:  const propertyAgeFilterActive = 
+propertyAgeMax < PROPERTY_AGE_MAX_LIMIT;
+  app\admin\page.tsx:559:
+> app\admin\page.tsx:560:  const filteredProperties = useMemo(() => {
+> app\admin\page.tsx:561:    const query = 
+listingQuery.trim().toLowerCase();
+  app\admin\page.tsx:562:
+> app\admin\page.tsx:563:    return allProperties.filter((property) => 
+{
+> app\admin\page.tsx:564:      const propertyId = String(property.id);
+  app\admin\page.tsx:565:
+> app\admin\page.tsx:566:      const propertyCity = 
+normalizeValue(property.city);
+> app\admin\page.tsx:567:      const propertyType = 
+normalizeValue(property.type);
+> app\admin\page.tsx:568:      const propertyStatus = 
+normalizeValue(property.status);
+> app\admin\page.tsx:569:      const propertyPrice = 
+parseNumber(property.price);
+> app\admin\page.tsx:570:      const propertyArea = 
+parseNumber(property.area);
+> app\admin\page.tsx:571:      const propertyBedrooms = 
+parseNumber(property.bedrooms);
+> app\admin\page.tsx:572:      const propertyBathrooms = 
+parseNumber(property.bathrooms);
+> app\admin\page.tsx:573:      const propertyAge = 
+getPropertyAge(property);
+> app\admin\page.tsx:574:      const propertyLandmark = 
+normalizeValue(getLandmark(property));
+> app\admin\page.tsx:575:      const propertyWaterSupply = 
+normalizeValue(property.waterSupply);
+  app\admin\page.tsx:576:
+> app\admin\page.tsx:577:      const propertyHasCoordinates = 
+hasCoordinates(property);
+> app\admin\page.tsx:578:      const propertyIsFavorite = 
+favoriteIdSet.has(propertyId);
+> app\admin\page.tsx:579:      const propertyIsBlacklisted = 
+blacklistedIds.has(propertyId);
+  app\admin\page.tsx:580:
+> app\admin\page.tsx:581:      if (query && 
+!searchablePropertyText(property).includes(query)) return false;
+  app\admin\page.tsx:582:
+> app\admin\page.tsx:583:      if (listingCity !== "all" && 
+propertyCity !== listingCity) return false;
+> app\admin\page.tsx:584:      if (listingType !== "all" && 
+propertyType !== listingType) return false;
+> app\admin\page.tsx:585:      if (listingStatus !== "all" && 
+propertyStatus !== listingStatus) return false;
+> app\admin\page.tsx:586:      if (listingSource !== "all" && 
+property.__source !== listingSource) return false;
+  app\admin\page.tsx:587:
+> app\admin\page.tsx:588:      if (priceFilterActive) {
+> app\admin\page.tsx:589:        if (propertyPrice === null) return 
+false;
+> app\admin\page.tsx:590:        if (propertyPrice < priceMin || 
+propertyPrice > priceMax) return false;
+  app\admin\page.tsx:591:      }
+  app\admin\page.tsx:592:
+> app\admin\page.tsx:593:      if (areaFilterActive) {
+> app\admin\page.tsx:594:        if (propertyArea === null) return 
+false;
+> app\admin\page.tsx:595:        if (propertyArea < areaMin || 
+propertyArea > areaMax) return false;
+  app\admin\page.tsx:596:      }
+  app\admin\page.tsx:597:
+> app\admin\page.tsx:598:      if (bedroomFilterActive && 
+(propertyBedrooms === null || propertyBedrooms < bedroomMin)) {
+> app\admin\page.tsx:599:        return false;
+  app\admin\page.tsx:600:      }
+  app\admin\page.tsx:601:
+> app\admin\page.tsx:602:      if (bathroomFilterActive && 
+(propertyBathrooms === null || propertyBathrooms < bathroomMin)) {
+> app\admin\page.tsx:603:        return false;
+  app\admin\page.tsx:604:      }
+  app\admin\page.tsx:605:
+> app\admin\page.tsx:606:      if (propertyAgeFilterActive && 
+(propertyAge === null || propertyAge > propertyAgeMax)) {
+> app\admin\page.tsx:607:        return false;
+  app\admin\page.tsx:608:      }
+  app\admin\page.tsx:609:
+> app\admin\page.tsx:610:      if (landmarkFilter !== "all" && 
+propertyLandmark !== landmarkFilter) return false;
+> app\admin\page.tsx:611:      if (waterSupplyFilter !== "all" && 
+propertyWaterSupply !== waterSupplyFilter) return false;
+  app\admin\page.tsx:612:
+> app\admin\page.tsx:613:      if (coordinateFilter === "with" && 
+!propertyHasCoordinates) return false;
+> app\admin\page.tsx:614:      if (coordinateFilter === "without" && 
+propertyHasCoordinates) return false;
+  app\admin\page.tsx:615:
+> app\admin\page.tsx:616:      if (favoriteFilter && 
+!propertyIsFavorite) return false;
+  app\admin\page.tsx:617:
+> app\admin\page.tsx:618:      if (blacklistFilter === "only" && 
+!propertyIsBlacklisted) return false;
+> app\admin\page.tsx:619:      if (blacklistFilter === "exclude" && 
+propertyIsBlacklisted) return false;
+  app\admin\page.tsx:620:
+> app\admin\page.tsx:621:      for (const [fieldKey, selectedValue] of 
+Object.entries(fieldSelectFilters)) {
+  app\admin\page.tsx:622:        if (!selectedValue || selectedValue 
+=== "all") continue;
+  app\admin\page.tsx:623:
+> app\admin\page.tsx:624:        const propertyValue = 
+normalizeValue(property[fieldKey]);
+  app\admin\page.tsx:625:
+> app\admin\page.tsx:626:        if (propertyValue !== selectedValue) 
+return false;
+  app\admin\page.tsx:627:      }
+  app\admin\page.tsx:628:
+> app\admin\page.tsx:629:      for (const [fieldKey, required] of 
+Object.entries(activeSwitchFilters)) {
+  app\admin\page.tsx:630:        if (!required) continue;
+  app\admin\page.tsx:631:
+> app\admin\page.tsx:632:        if 
+(!truthyFeature(property[fieldKey])) return false;
+  app\admin\page.tsx:633:      }
+  app\admin\page.tsx:634:
+> app\admin\page.tsx:635:      return true;
+  app\admin\page.tsx:636:    });
+  app\admin\page.tsx:637:  }, [
+  app\admin\page.tsx:638:    allProperties,
+> app\admin\page.tsx:639:    listingQuery,
+> app\admin\page.tsx:640:    listingCity,
+> app\admin\page.tsx:641:    listingType,
+> app\admin\page.tsx:642:    listingStatus,
+> app\admin\page.tsx:643:    listingSource,
+> app\admin\page.tsx:644:    priceFilterActive,
+  app\admin\page.tsx:645:    priceMin,
+  app\admin\page.tsx:646:    priceMax,
+> app\admin\page.tsx:647:    areaFilterActive,
+  app\admin\page.tsx:648:    areaMin,
+  app\admin\page.tsx:649:    areaMax,
+> app\admin\page.tsx:650:    bedroomFilterActive,
+  app\admin\page.tsx:651:    bedroomMin,
+> app\admin\page.tsx:652:    bathroomFilterActive,
+  app\admin\page.tsx:653:    bathroomMin,
+> app\admin\page.tsx:654:    propertyAgeFilterActive,
+> app\admin\page.tsx:655:    propertyAgeMax,
+> app\admin\page.tsx:656:    landmarkFilter,
+> app\admin\page.tsx:657:    waterSupplyFilter,
+> app\admin\page.tsx:658:    coordinateFilter,
+> app\admin\page.tsx:659:    favoriteFilter,
+> app\admin\page.tsx:660:    blacklistFilter,
+> app\admin\page.tsx:661:    fieldSelectFilters,
+> app\admin\page.tsx:662:    activeSwitchFilters,
+  app\admin\page.tsx:663:    favoriteIdSet,
+  app\admin\page.tsx:664:    blacklistedIds,
+  app\admin\page.tsx:665:  ]);
+  app\admin\page.tsx:666:
+> app\admin\page.tsx:667:  const filteredEnquiries = useMemo(() => {
+  app\admin\page.tsx:668:    const query = 
+enquiryQuery.trim().toLowerCase();
+  app\admin\page.tsx:669:
+> app\admin\page.tsx:670:    if (!query) return enquiries;
+  app\admin\page.tsx:671:
+> app\admin\page.tsx:672:    return enquiries.filter((enquiry) =>
+> app\admin\page.tsx:673:      
+Object.values(enquiry).map(safeText).join(" 
+").toLowerCase().includes(query)
+  app\admin\page.tsx:674:    );
+  app\admin\page.tsx:675:  }, [enquiries, enquiryQuery]);
+  app\admin\page.tsx:676:
+> app\admin\page.tsx:677:  const filteredFavoriteIds = useMemo(() => {
+  app\admin\page.tsx:678:    const query = 
+favoriteQuery.trim().toLowerCase();
+  app\admin\page.tsx:679:
+> app\admin\page.tsx:680:    if (!query) return favoriteIds;
+  app\admin\page.tsx:681:
+> app\admin\page.tsx:682:    return favoriteIds.filter((id) => {
+> app\admin\page.tsx:683:      const property = 
+allProperties.find((item) => String(item.id) === String(id));
+> app\admin\page.tsx:684:      const text = property ? 
+searchablePropertyText(property) : safeText(id).toLowerCase();
+> app\admin\page.tsx:685:      return text.includes(query);
+  app\admin\page.tsx:686:    });
+  app\admin\page.tsx:687:  }, [favoriteIds, favoriteQuery, 
+allProperties]);
+  app\admin\page.tsx:688:
+> app\admin\page.tsx:689:  const filteredBlacklist = useMemo(() => {
+  app\admin\page.tsx:690:    const query = 
+blacklistQuery.trim().toLowerCase();
+  app\admin\page.tsx:691:
+> app\admin\page.tsx:692:    if (!query) return blacklist;
+  app\admin\page.tsx:693:
+> app\admin\page.tsx:694:    return blacklist.filter((item) =>
+> app\admin\page.tsx:695:      
+Object.values(item).map(safeText).join(" 
+").toLowerCase().includes(query)
+  app\admin\page.tsx:696:    );
+  app\admin\page.tsx:697:  }, [blacklist, blacklistQuery]);
+  app\admin\page.tsx:698:
+> app\admin\page.tsx:699:  function resetListingFilters() {
+> app\admin\page.tsx:700:    setListingQuery("");
+> app\admin\page.tsx:701:    setListingCity("all");
+> app\admin\page.tsx:702:    setListingType("all");
+> app\admin\page.tsx:703:    setListingStatus("all");
+> app\admin\page.tsx:704:    setListingSource("all");
+> app\admin\page.tsx:705:    setCoordinateFilter("all");
+> app\admin\page.tsx:706:    setFavoriteFilter(false);
+> app\admin\page.tsx:707:    setBlacklistFilter("all");
+  app\admin\page.tsx:708:    setPriceMin(PRICE_MIN_LIMIT);
+  app\admin\page.tsx:709:    setPriceMax(PRICE_MAX_LIMIT);
+  app\admin\page.tsx:712:    setBedroomMin(0);
+  app\admin\page.tsx:713:    setBathroomMin(0);
+> app\admin\page.tsx:714:    setPropertyAgeMax(PROPERTY_AGE_MAX_LIMIT);
+> app\admin\page.tsx:715:    setLandmarkFilter("all");
+> app\admin\page.tsx:716:    setWaterSupplyFilter("all");
+> app\admin\page.tsx:717:    setFieldSelectFilters({});
+> app\admin\page.tsx:718:    setActiveSwitchFilters({});
+  app\admin\page.tsx:719:  }
+  app\admin\page.tsx:720:
+> app\admin\page.tsx:721:  function saveFieldSettings(nextFields: 
+FieldSetting[]) {
+> app\admin\page.tsx:722:    
+writeArrayToStorage(STORAGE_KEYS.fieldSettings, nextFields);
+> app\admin\page.tsx:723:    setFieldSettings(nextFields);
+  app\admin\page.tsx:724:  }
+  app\admin\page.tsx:725:
+  app\admin\page.tsx:729:    if (!label) {
+  app\admin\page.tsx:730:      alert("Add a dimension name.");
+> app\admin\page.tsx:731:      return;
+  app\admin\page.tsx:732:    }
+  app\admin\page.tsx:733:
+  app\admin\page.tsx:736:    if (!key) {
+  app\admin\page.tsx:737:      alert("Use a clearer dimension name.");
+> app\admin\page.tsx:738:      return;
+  app\admin\page.tsx:739:    }
+  app\admin\page.tsx:740:
+> app\admin\page.tsx:741:    const alreadyExists = 
+mergedFields.some((field) => getFieldKey(field) === key);
+  app\admin\page.tsx:742:
+  app\admin\page.tsx:743:    if (alreadyExists) {
+  app\admin\page.tsx:744:      alert("This dimension already exists.");
+> app\admin\page.tsx:745:      return;
+  app\admin\page.tsx:746:    }
+  app\admin\page.tsx:747:
+  app\admin\page.tsx:750:        ? newDimensionOptions
+  app\admin\page.tsx:751:            .split(",")
+> app\admin\page.tsx:752:            .map((option) => option.trim())
+> app\admin\page.tsx:753:            .filter(Boolean)
+  app\admin\page.tsx:754:        : [];
+  app\admin\page.tsx:755:
+> app\admin\page.tsx:756:    const nextField: FieldSetting = {
+  app\admin\page.tsx:757:      id: key,
+  app\admin\page.tsx:758:      key,
+  app\admin\page.tsx:767:      isCore: false,
+  app\admin\page.tsx:768:      options,
+> app\admin\page.tsx:769:      createdBy: "admin_quick_add",
+  app\admin\page.tsx:770:      createdAt: new Date().toISOString(),
+  app\admin\page.tsx:771:    };
+  app\admin\page.tsx:772:
+> app\admin\page.tsx:773:    saveFieldSettings([...fieldSettings, 
+nextField]);
+  app\admin\page.tsx:774:
+  app\admin\page.tsx:775:    setNewDimensionLabel("");
+  app\admin\page.tsx:779:
+  app\admin\page.tsx:780:  function toggleDimensionVisibility(key: 
+string) {
+> app\admin\page.tsx:781:    const nextFields = 
+fieldSettings.map((field) => {
+  app\admin\page.tsx:782:      const fieldKey = getFieldKey(field);
+  app\admin\page.tsx:783:
+> app\admin\page.tsx:784:      if (fieldKey !== key) return field;
+  app\admin\page.tsx:785:
+  app\admin\page.tsx:786:      const nextVisible = field.visible === 
+false || field.hidden === true ? true : false;
+  app\admin\page.tsx:787:
+> app\admin\page.tsx:788:      return {
+  app\admin\page.tsx:789:        ...field,
+  app\admin\page.tsx:790:        visible: nextVisible,
+  app\admin\page.tsx:794:    });
+  app\admin\page.tsx:795:
+> app\admin\page.tsx:796:    saveFieldSettings(nextFields);
+  app\admin\page.tsx:797:  }
+  app\admin\page.tsx:798:
+  app\admin\page.tsx:800:    const confirmed = window.confirm("Delete 
+this custom dimension permanently?");
+  app\admin\page.tsx:801:
+> app\admin\page.tsx:802:    if (!confirmed) return;
+  app\admin\page.tsx:803:
+> app\admin\page.tsx:804:    const nextFields = 
+fieldSettings.filter((field) => getFieldKey(field) !== key);
+  app\admin\page.tsx:805:
+> app\admin\page.tsx:806:    saveFieldSettings(nextFields);
+  app\admin\page.tsx:807:  }
+  app\admin\page.tsx:808:
+> app\admin\page.tsx:809:  function saveAdminMessage(message: 
+Omit<AdminMessage, "id" | "createdAt" | "status">) {
+> app\admin\page.tsx:810:    const nextMessage: AdminMessage = {
+  app\admin\page.tsx:811:      ...message,
+  app\admin\page.tsx:812:      id: makeId("msg"),
+  app\admin\page.tsx:815:    };
+  app\admin\page.tsx:816:
+> app\admin\page.tsx:817:    const nextMessages = [nextMessage, 
+...adminMessages];
+  app\admin\page.tsx:818:
+> app\admin\page.tsx:819:    
+writeArrayToStorage(STORAGE_KEYS.adminMessages, nextMessages);
+> app\admin\page.tsx:820:    setAdminMessages(nextMessages);
+  app\admin\page.tsx:821:  }
+  app\admin\page.tsx:822:
+> app\admin\page.tsx:823:  function openEdit(property: AdminProperty) {
+> app\admin\page.tsx:824:    setEditingProperty(property);
+  app\admin\page.tsx:825:
+  app\admin\page.tsx:826:    setEditForm({
+> app\admin\page.tsx:827:      title: property.title || "",
+> app\admin\page.tsx:828:      location: property.location || "",
+> app\admin\page.tsx:829:      city: property.city || "",
+> app\admin\page.tsx:830:      price: property.price || "",
+> app\admin\page.tsx:831:      type: property.type || "",
+> app\admin\page.tsx:832:      status: property.status || "",
+> app\admin\page.tsx:833:      bedrooms: property.bedrooms || "",
+> app\admin\page.tsx:834:      bathrooms: property.bathrooms || "",
+> app\admin\page.tsx:835:      area: property.area || "",
+> app\admin\page.tsx:836:      lat: property.lat || "",
+> app\admin\page.tsx:837:      lng: property.lng || "",
+> app\admin\page.tsx:838:      landmark: getLandmark(property),
+> app\admin\page.tsx:839:      waterSupply: property.waterSupply || "",
+> app\admin\page.tsx:840:      propertyAge: property.propertyAge || 
+property.age || "",
+> app\admin\page.tsx:841:      ownerName: property.ownerName || 
+property.contactName || "",
+> app\admin\page.tsx:842:      ownerEmail: property.ownerEmail || 
+property.contactEmail || "",
+> app\admin\page.tsx:843:      ownerPhone: property.ownerPhone || 
+property.contactPhone || "",
+> app\admin\page.tsx:844:      description: property.description || "",
+  app\admin\page.tsx:845:    });
+  app\admin\page.tsx:846:  }
+  app\admin\page.tsx:847:
+> app\admin\page.tsx:848:  function saveEditedProperty() {
+> app\admin\page.tsx:849:    if (!editingProperty) return;
+  app\admin\page.tsx:850:
+> app\admin\page.tsx:851:    if (editingProperty.__source === 
+"starter") {
+  app\admin\page.tsx:852:      alert("Starter properties are code 
+data. Edit starter properties in data/properties.ts.");
+> app\admin\page.tsx:853:      return;
+  app\admin\page.tsx:854:    }
+  app\admin\page.tsx:855:
+> app\admin\page.tsx:856:    const updatedProperty: Property = {
+> app\admin\page.tsx:857:      ...editingProperty,
+  app\admin\page.tsx:858:      ...editForm,
+> app\admin\page.tsx:859:      id: editingProperty.id,
+  app\admin\page.tsx:860:    };
+  app\admin\page.tsx:861:
+> app\admin\page.tsx:862:    delete (updatedProperty as Record<string, 
+unknown>).__source;
+  app\admin\page.tsx:863:
+> app\admin\page.tsx:864:    if (editingProperty.__source === "user") {
+> app\admin\page.tsx:865:      const next = 
+savedProperties.map((property) =>
+> app\admin\page.tsx:866:        String(property.id) === 
+String(editingProperty.id) ? updatedProperty : property
+  app\admin\page.tsx:867:      );
+  app\admin\page.tsx:868:
+  app\admin\page.tsx:871:    }
+  app\admin\page.tsx:872:
+> app\admin\page.tsx:873:    if (editingProperty.__source === 
+"stress") {
+> app\admin\page.tsx:874:      const next = 
+stressProperties.map((property) =>
+> app\admin\page.tsx:875:        String(property.id) === 
+String(editingProperty.id) ? updatedProperty : property
+  app\admin\page.tsx:876:      );
+  app\admin\page.tsx:877:
+> app\admin\page.tsx:878:      
+writeArrayToStorage(STORAGE_KEYS.stressTestProperties, next);
+> app\admin\page.tsx:879:      setStressProperties(next);
+  app\admin\page.tsx:880:    }
+  app\admin\page.tsx:881:
+> app\admin\page.tsx:882:    saveAdminMessage({
+> app\admin\page.tsx:883:      targetType: "property_owner",
+> app\admin\page.tsx:884:      propertyId: editingProperty.id,
+> app\admin\page.tsx:885:      propertyTitle: 
+safeText(editingProperty.title),
+> app\admin\page.tsx:886:      recipientName: 
+getOwnerName(editingProperty),
+> app\admin\page.tsx:887:      recipientEmail: 
+getOwnerEmail(editingProperty),
+> app\admin\page.tsx:888:      recipientPhone: 
+getOwnerPhone(editingProperty),
+> app\admin\page.tsx:889:      subject: "Your StayFinder listing was 
+modified",
+  app\admin\page.tsx:890:      message:
+> app\admin\page.tsx:891:        "Your property listing was modified 
+by the StayFinder admin team. Please contact support if you need 
+clarification.",
+  app\admin\page.tsx:892:    });
+  app\admin\page.tsx:893:
+> app\admin\page.tsx:894:    setEditingProperty(null);
+  app\admin\page.tsx:895:    setEditForm(emptyEditForm);
+  app\admin\page.tsx:896:  }
+  app\admin\page.tsx:897:
+> app\admin\page.tsx:898:  function deleteProperty(property: 
+AdminProperty) {
+> app\admin\page.tsx:899:    if (property.__source === "starter") {
+  app\admin\page.tsx:900:      alert("Starter properties are code 
+data. Blacklist them instead of deleting.");
+> app\admin\page.tsx:901:      return;
+  app\admin\page.tsx:902:    }
+  app\admin\page.tsx:903:
+> app\admin\page.tsx:904:    const confirmed = window.confirm("Delete 
+this property from local prototype storage?");
+  app\admin\page.tsx:905:
+> app\admin\page.tsx:906:    if (!confirmed) return;
+  app\admin\page.tsx:907:
+> app\admin\page.tsx:908:    if (property.__source === "user") {
+> app\admin\page.tsx:909:      const next = 
+savedProperties.filter((item) => String(item.id) !== 
+String(property.id));
+  app\admin\page.tsx:910:      
+writeArrayToStorage(STORAGE_KEYS.savedProperties, next);
+  app\admin\page.tsx:911:      setSavedProperties(next);
+  app\admin\page.tsx:912:    }
+  app\admin\page.tsx:913:
+> app\admin\page.tsx:914:    if (property.__source === "stress") {
+> app\admin\page.tsx:915:      const next = 
+stressProperties.filter((item) => String(item.id) !== 
+String(property.id));
+> app\admin\page.tsx:916:      
+writeArrayToStorage(STORAGE_KEYS.stressTestProperties, next);
+> app\admin\page.tsx:917:      setStressProperties(next);
+  app\admin\page.tsx:918:    }
+  app\admin\page.tsx:919:
+> app\admin\page.tsx:920:    saveAdminMessage({
+> app\admin\page.tsx:921:      targetType: "property_owner",
+> app\admin\page.tsx:922:      propertyId: property.id,
+> app\admin\page.tsx:923:      propertyTitle: safeText(property.title),
+> app\admin\page.tsx:924:      recipientName: getOwnerName(property),
+> app\admin\page.tsx:925:      recipientEmail: getOwnerEmail(property),
+> app\admin\page.tsx:926:      recipientPhone: getOwnerPhone(property),
+> app\admin\page.tsx:927:      subject: "Your StayFinder listing was 
+removed",
+  app\admin\page.tsx:928:      message:
+> app\admin\page.tsx:929:        "Your property listing was removed by 
+the StayFinder admin team. This may happen if a listing is outdated, 
+incorrect, duplicated, or against community guidelines.",
+  app\admin\page.tsx:930:    });
+  app\admin\page.tsx:931:  }
+  app\admin\page.tsx:932:
+> app\admin\page.tsx:933:  function openOwnerMessage(property: 
+AdminProperty, subject = "Message from StayFinder admin") {
+  app\admin\page.tsx:934:    setMessageDraft({
+> app\admin\page.tsx:935:      targetType: "property_owner",
+> app\admin\page.tsx:936:      propertyId: property.id,
+> app\admin\page.tsx:937:      propertyTitle: safeText(property.title),
+> app\admin\page.tsx:938:      recipientName: getOwnerName(property),
+> app\admin\page.tsx:939:      recipientEmail: getOwnerEmail(property),
+> app\admin\page.tsx:940:      recipientPhone: getOwnerPhone(property),
+  app\admin\page.tsx:941:      subject,
+  app\admin\page.tsx:942:      message: "",
+  app\admin\page.tsx:947:    if (!messageDraft.recipientEmail && 
+!messageDraft.recipientPhone) {
+  app\admin\page.tsx:948:      alert("Add recipient email or phone 
+before saving message.");
+> app\admin\page.tsx:949:      return;
+  app\admin\page.tsx:950:    }
+  app\admin\page.tsx:951:
+  app\admin\page.tsx:952:    if (!messageDraft.subject || 
+!messageDraft.message) {
+  app\admin\page.tsx:953:      alert("Add subject and message.");
+> app\admin\page.tsx:954:      return;
+  app\admin\page.tsx:955:    }
+  app\admin\page.tsx:956:
+> app\admin\page.tsx:957:    saveAdminMessage({
+> app\admin\page.tsx:958:      targetType: messageDraft.targetType || 
+"property_owner",
+> app\admin\page.tsx:959:      propertyId: messageDraft.propertyId,
+> app\admin\page.tsx:960:      propertyTitle: 
+messageDraft.propertyTitle,
+  app\admin\page.tsx:961:      recipientName: 
+safeText(messageDraft.recipientName),
+  app\admin\page.tsx:962:      recipientEmail: 
+safeText(messageDraft.recipientEmail),
+  app\admin\page.tsx:969:  }
+  app\admin\page.tsx:970:
+> app\admin\page.tsx:971:  function openBlacklist(property: 
+AdminProperty) {
+  app\admin\page.tsx:972:    setBlacklistDraft({
+> app\admin\page.tsx:973:      propertyId: property.id,
+> app\admin\page.tsx:974:      propertyTitle: safeText(property.title),
+  app\admin\page.tsx:975:      reason: "",
+  app\admin\page.tsx:976:      notes: "",
+> app\admin\page.tsx:977:      lat: safeText(property.lat),
+> app\admin\page.tsx:978:      lng: safeText(property.lng),
+  app\admin\page.tsx:979:    });
+  app\admin\page.tsx:980:  }
+  app\admin\page.tsx:981:
+  app\admin\page.tsx:982:  function saveBlacklistRecord() {
+> app\admin\page.tsx:983:    if (!blacklistDraft.propertyId) return;
+  app\admin\page.tsx:984:
+  app\admin\page.tsx:985:    if (!blacklistDraft.reason) {
+  app\admin\page.tsx:986:      alert("Add blacklist reason.");
+> app\admin\page.tsx:987:      return;
+  app\admin\page.tsx:988:    }
+  app\admin\page.tsx:989:
+> app\admin\page.tsx:990:    const property = allProperties.find(
+> app\admin\page.tsx:991:      (item) => String(item.id) === 
+String(blacklistDraft.propertyId)
+  app\admin\page.tsx:992:    );
+  app\admin\page.tsx:993:
+  app\admin\page.tsx:994:    const nextRecord: BlacklistRecord = {
+  app\admin\page.tsx:995:      id: makeId("blacklist"),
+> app\admin\page.tsx:996:      propertyId: blacklistDraft.propertyId,
+> app\admin\page.tsx:997:      propertyTitle: 
+safeText(blacklistDraft.propertyTitle),
+  app\admin\page.tsx:998:      reason: safeText(blacklistDraft.reason),
+  app\admin\page.tsx:999:      notes: safeText(blacklistDraft.notes),
+  app\admin\page.tsx:1005:    const nextBlacklist = [
+  app\admin\page.tsx:1006:      nextRecord,
+> app\admin\page.tsx:1007:      ...blacklist.filter(
+> app\admin\page.tsx:1008:        (item) => String(item.propertyId) 
+!== String(blacklistDraft.propertyId)
+  app\admin\page.tsx:1009:      ),
+  app\admin\page.tsx:1010:    ];
+  app\admin\page.tsx:1013:    setBlacklist(nextBlacklist);
+  app\admin\page.tsx:1014:
+> app\admin\page.tsx:1015:    if (property) {
+> app\admin\page.tsx:1016:      saveAdminMessage({
+> app\admin\page.tsx:1017:        targetType: "property_owner",
+> app\admin\page.tsx:1018:        propertyId: property.id,
+> app\admin\page.tsx:1019:        propertyTitle: 
+safeText(property.title),
+> app\admin\page.tsx:1020:        recipientName: 
+getOwnerName(property),
+> app\admin\page.tsx:1021:        recipientEmail: 
+getOwnerEmail(property),
+> app\admin\page.tsx:1022:        recipientPhone: 
+getOwnerPhone(property),
+> app\admin\page.tsx:1023:        subject: "Your StayFinder listing 
+was flagged",
+  app\admin\page.tsx:1024:        message:
+> app\admin\page.tsx:1025:          "Your property listing was flagged 
+by the StayFinder admin team. Reason: " +
+  app\admin\page.tsx:1026:          safeText(blacklistDraft.reason),
+  app\admin\page.tsx:1027:      });
+  app\admin\page.tsx:1032:
+  app\admin\page.tsx:1033:  function removeBlacklistRecord(recordId: 
+string) {
+> app\admin\page.tsx:1034:    const confirmed = window.confirm("Remove 
+this property from blacklist?");
+  app\admin\page.tsx:1035:
+> app\admin\page.tsx:1036:    if (!confirmed) return;
+  app\admin\page.tsx:1037:
+> app\admin\page.tsx:1038:    const next = blacklist.filter((item) => 
+item.id !== recordId);
+  app\admin\page.tsx:1039:
+  app\admin\page.tsx:1040:    
+writeArrayToStorage(STORAGE_KEYS.blacklist, next);
+  app\admin\page.tsx:1045:    const confirmed = window.confirm("Delete 
+this enquiry?");
+  app\admin\page.tsx:1046:
+> app\admin\page.tsx:1047:    if (!confirmed) return;
+  app\admin\page.tsx:1048:
+> app\admin\page.tsx:1049:    const next = enquiries.filter((enquiry) 
+=> enquiry !== enquiryToDelete);
+  app\admin\page.tsx:1050:
+  app\admin\page.tsx:1051:    
+writeArrayToStorage(STORAGE_KEYS.enquiries, next);
+  app\admin\page.tsx:1056:    setMessageDraft({
+  app\admin\page.tsx:1057:      targetType: "enquiry_user",
+> app\admin\page.tsx:1058:      propertyId: enquiry.propertyId,
+> app\admin\page.tsx:1059:      propertyTitle: enquiry.propertyTitle,
+  app\admin\page.tsx:1060:      recipientName: safeText(enquiry.name),
+  app\admin\page.tsx:1061:      recipientEmail: 
+safeText(enquiry.email),
+  app\admin\page.tsx:1067:
+  app\admin\page.tsx:1068:  function removeFavorite(idToRemove: string 
+| number) {
+> app\admin\page.tsx:1069:    const next = favoriteIds.filter((id) => 
+String(id) !== String(idToRemove));
+  app\admin\page.tsx:1070:
+  app\admin\page.tsx:1071:    
+writeArrayToStorage(STORAGE_KEYS.favoriteIds, next);
+  app\admin\page.tsx:1074:
+  app\admin\page.tsx:1075:  function clearFavorites() {
+> app\admin\page.tsx:1076:    const confirmed = window.confirm("Clear 
+all favorite property IDs?");
+  app\admin\page.tsx:1077:
+> app\admin\page.tsx:1078:    if (!confirmed) return;
+  app\admin\page.tsx:1079:
+  app\admin\page.tsx:1080:    writeArrayToStorage<string | 
+number>(STORAGE_KEYS.favoriteIds, []);
+  app\admin\page.tsx:1085:    if (!generalMessage.recipientEmail && 
+!generalMessage.recipientPhone) {
+  app\admin\page.tsx:1086:      alert("Add recipient email or phone.");
+> app\admin\page.tsx:1087:      return;
+  app\admin\page.tsx:1088:    }
+  app\admin\page.tsx:1089:
+  app\admin\page.tsx:1090:    if (!generalMessage.subject || 
+!generalMessage.message) {
+  app\admin\page.tsx:1091:      alert("Add subject and message.");
+> app\admin\page.tsx:1092:      return;
+  app\admin\page.tsx:1093:    }
+  app\admin\page.tsx:1094:
+> app\admin\page.tsx:1095:    saveAdminMessage({
+  app\admin\page.tsx:1096:      targetType: "general_user",
+  app\admin\page.tsx:1097:      recipientName: 
+generalMessage.recipientName,
+  app\admin\page.tsx:1106:
+  app\admin\page.tsx:1107:  function createSampleEnquiry() {
+> app\admin\page.tsx:1108:    const firstProperty = allProperties[0];
+  app\admin\page.tsx:1109:
+> app\admin\page.tsx:1110:    if (!firstProperty) return;
+  app\admin\page.tsx:1111:
+  app\admin\page.tsx:1112:    const sample: Enquiry = {
+  app\admin\page.tsx:1113:      id: makeId("enquiry"),
+> app\admin\page.tsx:1114:      propertyId: firstProperty.id,
+> app\admin\page.tsx:1115:      propertyTitle: 
+safeText(firstProperty.title),
+  app\admin\page.tsx:1116:      name: "Sample Enquiry User",
+  app\admin\page.tsx:1117:      phone: "+91 90000 00000",
+  app\admin\page.tsx:1118:      email: "sample-user@example.com",
+> app\admin\page.tsx:1119:      message: "This is a sample enquiry for 
+admin testing.",
+  app\admin\page.tsx:1120:      createdAt: new Date().toISOString(),
+  app\admin\page.tsx:1121:    };
+  app\admin\page.tsx:1128:
+  app\admin\page.tsx:1129:  function createSampleBlacklistRecord() {
+> app\admin\page.tsx:1130:    const firstProperty = allProperties[0];
+  app\admin\page.tsx:1131:
+> app\admin\page.tsx:1132:    if (!firstProperty) return;
+  app\admin\page.tsx:1133:
+  app\admin\page.tsx:1134:    const sample: BlacklistRecord = {
+  app\admin\page.tsx:1135:      id: makeId("blacklist"),
+> app\admin\page.tsx:1136:      propertyId: firstProperty.id,
+> app\admin\page.tsx:1137:      propertyTitle: 
+safeText(firstProperty.title),
+> app\admin\page.tsx:1138:      reason: "Sample admin test flag",
+> app\admin\page.tsx:1139:      notes: "This is a sample blacklist 
+record for testing the admin UI.",
+> app\admin\page.tsx:1140:      lat: safeText(firstProperty.lat),
+> app\admin\page.tsx:1141:      lng: safeText(firstProperty.lng),
+  app\admin\page.tsx:1142:      createdAt: new Date().toISOString(),
+  app\admin\page.tsx:1143:    };
+  app\admin\page.tsx:1145:    const next = [
+  app\admin\page.tsx:1146:      sample,
+> app\admin\page.tsx:1147:      ...blacklist.filter((item) => 
+String(item.propertyId) !== String(firstProperty.id)),
+  app\admin\page.tsx:1148:    ];
+  app\admin\page.tsx:1149:
+  app\admin\page.tsx:1153:
+  app\admin\page.tsx:1154:  function exportAllPrototypeData() {
+> app\admin\page.tsx:1155:    
+downloadJson("stayfinder-admin-prototype-data.json", {
+  app\admin\page.tsx:1156:      savedProperties,
+> app\admin\page.tsx:1157:      stressProperties,
+  app\admin\page.tsx:1158:      enquiries,
+  app\admin\page.tsx:1159:      favoriteIds,
+> app\admin\page.tsx:1160:      fieldSettings,
+  app\admin\page.tsx:1161:      blacklist,
+> app\admin\page.tsx:1162:      adminMessages,
+> app\admin\page.tsx:1163:      hasStressBackup,
+  app\admin\page.tsx:1164:      exportedAt: new Date().toISOString(),
+  app\admin\page.tsx:1165:    });
+  app\admin\page.tsx:1167:
+  app\admin\page.tsx:1168:  if (!mounted) {
+> app\admin\page.tsx:1169:    return (
+  app\admin\page.tsx:1170:      <main className="min-h-screen 
+bg-slate-50 px-6 pt-28">
+  app\admin\page.tsx:1171:        <div className="mx-auto max-w-7xl 
+text-slate-600">
+> app\admin\page.tsx:1172:          Loading admin...
+  app\admin\page.tsx:1173:        </div>
+  app\admin\page.tsx:1174:      </main>
+  app\admin\page.tsx:1176:  }
+  app\admin\page.tsx:1177:
+> app\admin\page.tsx:1178:  return (
+  app\admin\page.tsx:1179:    <main className="min-h-screen 
+bg-slate-50 px-4 pb-20 pt-24 md:px-6 md:pt-28">
+  app\admin\page.tsx:1180:      <div className="mx-auto max-w-7xl 
+space-y-6">
+  app\admin\page.tsx:1181:        <div className="rounded-xl 
+bg-red-100 p-4 font-bold text-red-800">
+> app\admin\page.tsx:1182:          ADMIN PAGE RENDER TEST
+  app\admin\page.tsx:1183:        </div>
+  app\admin\page.tsx:1184:        <section className="rounded-3xl 
+bg-slate-950 p-6 text-white shadow-xl md:p-8">
+  app\admin\page.tsx:1186:            <div>
+  app\admin\page.tsx:1187:              <p className="text-xs 
+font-semibold uppercase tracking-[0.25em] text-emerald-300">
+> app\admin\page.tsx:1188:                StayFinder Admin
+  app\admin\page.tsx:1189:              </p>
+  app\admin\page.tsx:1190:
+  app\admin\page.tsx:1191:              <h1 className="mt-2 text-3xl 
+font-black tracking-tight md:text-5xl">
+> app\admin\page.tsx:1192:                Admin control room
+  app\admin\page.tsx:1193:              </h1>
+  app\admin\page.tsx:1194:
+  app\admin\page.tsx:1195:              <p className="mt-3 max-w-3xl 
+text-sm text-slate-300 md:text-base">
+> app\admin\page.tsx:1196:                Search, filter, modify, 
+blacklist, message, and manage property dimensions without opening the 
+code.
+  app\admin\page.tsx:1197:              </p>
+  app\admin\page.tsx:1198:            </div>
+  app\admin\page.tsx:1201:              <button
+  app\admin\page.tsx:1202:                type="button"
+> app\admin\page.tsx:1203:                onClick={loadAdminData}
+  app\admin\page.tsx:1204:                className="rounded-xl 
+bg-white px-4 py-2 text-sm font-bold text-slate-950 hover:bg-slate-100"
+  app\admin\page.tsx:1205:              >
+  app\admin\page.tsx:1219:        <section className="mt-8 rounded-2xl 
+border bg-white p-6 shadow-sm">
+  app\admin\page.tsx:1220:  <div className="mb-4">
+> app\admin\page.tsx:1221:    <p className="text-sm font-semibold 
+text-blue-600">Advanced Admin</p>
+  app\admin\page.tsx:1222:    <h2 className="text-2xl font-bold 
+text-gray-900">Expansion Controls</h2>
+  app\admin\page.tsx:1223:    <p className="mt-1 text-sm 
+text-gray-600">
+> app\admin\page.tsx:1224:      Separate admin rooms for modules, 
+services, homepage sections, HumanAgents,
+  app\admin\page.tsx:1225:      and business intelligence. Core 
+StayFinder branding stays protected.
+  app\admin\page.tsx:1226:    </p>
+  app\admin\page.tsx:1228:
+  app\admin\page.tsx:1229:  <div className="grid gap-4 md:grid-cols-2 
+lg:grid-cols-3">
+> app\admin\page.tsx:1230:    <Link
+> app\admin\page.tsx:1231:      href="/admin/modules"
+  app\admin\page.tsx:1232:      className="rounded-xl border p-4 
+transition hover:border-blue-400 hover:bg-blue-50"
+  app\admin\page.tsx:1233:    >
+  app\admin\page.tsx:1234:      <h3 className="font-semibold 
+text-gray-900">Module Controls</h3>
+  app\admin\page.tsx:1235:      <p className="mt-1 text-sm 
+text-gray-600">
+> app\admin\page.tsx:1236:        Enable or review business modules 
+safely.
+  app\admin\page.tsx:1237:      </p>
+> app\admin\page.tsx:1238:    </Link>
+  app\admin\page.tsx:1239:
+> app\admin\page.tsx:1240:    <Link
+> app\admin\page.tsx:1241:      href="/admin/human-agents"
+  app\admin\page.tsx:1242:      className="rounded-xl border p-4 
+transition hover:border-blue-400 hover:bg-blue-50"
+  app\admin\page.tsx:1243:    >
+> app\admin\page.tsx:1244:      <h3 className="font-semibold 
+text-gray-900">HumanAgents</h3>
+  app\admin\page.tsx:1245:      <p className="mt-1 text-sm 
+text-gray-600">
+  app\admin\page.tsx:1246:        Manage affiliate, referral, and 
+field agents.
+  app\admin\page.tsx:1247:      </p>
+> app\admin\page.tsx:1248:    </Link>
+  app\admin\page.tsx:1249:
+> app\admin\page.tsx:1250:    <Link
+> app\admin\page.tsx:1251:      href="/admin/services"
+  app\admin\page.tsx:1252:      className="rounded-xl border p-4 
+transition hover:border-blue-400 hover:bg-blue-50"
+  app\admin\page.tsx:1253:    >
+> app\admin\page.tsx:1254:      <h3 className="font-semibold 
+text-gray-900">Services</h3>
+  app\admin\page.tsx:1255:      <p className="mt-1 text-sm 
+text-gray-600">
+> app\admin\page.tsx:1256:        Manage property-related business 
+services.
+  app\admin\page.tsx:1257:      </p>
+> app\admin\page.tsx:1258:    </Link>
+  app\admin\page.tsx:1259:
+> app\admin\page.tsx:1260:    <Link
+> app\admin\page.tsx:1261:      href="/admin/homepage-sections"
+  app\admin\page.tsx:1262:      className="rounded-xl border p-4 
+transition hover:border-blue-400 hover:bg-blue-50"
+  app\admin\page.tsx:1263:    >
+> app\admin\page.tsx:1264:      <h3 className="font-semibold 
+text-gray-900">Homepage Sections</h3>
+  app\admin\page.tsx:1265:      <p className="mt-1 text-sm 
+text-gray-600">
+> app\admin\page.tsx:1266:        Show, hide, and order safe homepage 
+sections.
+  app\admin\page.tsx:1267:      </p>
+> app\admin\page.tsx:1268:    </Link>
+  app\admin\page.tsx:1269:
+> app\admin\page.tsx:1270:    <Link
+> app\admin\page.tsx:1271:      href="/admin/master-control"
+  app\admin\page.tsx:1272:      className="rounded-xl border p-4 
+transition hover:border-blue-400 hover:bg-blue-50"
+  app\admin\page.tsx:1273:    >
+> app\admin\page.tsx:1274:      <h3 className="font-semibold 
+text-gray-900">Master Control Room</h3>
+  app\admin\page.tsx:1275:      <p className="mt-1 text-sm 
+text-gray-600">
+  app\admin\page.tsx:1276:        Analytics, audit logs, AI search, 
+and operations.
+  app\admin\page.tsx:1277:      </p>
+> app\admin\page.tsx:1278:    </Link>
+  app\admin\page.tsx:1279:  </div>
+  app\admin\page.tsx:1280:</section>
+  app\admin\page.tsx:1281:
+  app\admin\page.tsx:1282:        <section className="grid gap-3 
+sm:grid-cols-2 lg:grid-cols-6">
+> app\admin\page.tsx:1283:          <StatCard title="All Listings" 
+value={allProperties.length} note="Starter + user + stress" />
+> app\admin\page.tsx:1284:          <StatCard title="User Listings" 
+value={savedProperties.length} note="Local listings" />
+> app\admin\page.tsx:1285:          <StatCard title="Enquiries" 
+value={enquiries.length} note="Property enquiries" />
+  app\admin\page.tsx:1286:          <StatCard title="Favorites" 
+value={favoriteIds.length} note="Saved IDs" />
+> app\admin\page.tsx:1287:          <StatCard title="Blacklist" 
+value={blacklist.length} note="Problematic listings" />
+> app\admin\page.tsx:1288:          <StatCard title="Messages" 
+value={adminMessages.length} note="Stored admin messages" />
+  app\admin\page.tsx:1289:        </section>
+  app\admin\page.tsx:1290:
+  app\admin\page.tsx:1291:        <section className="rounded-2xl 
+border border-emerald-200 bg-white p-4 shadow-sm md:p-5">
+  app\admin\page.tsx:1292:          <h2 className="text-xl font-black 
+text-slate-900">
+> app\admin\page.tsx:1293:            Quick Add Property Dimension
+  app\admin\page.tsx:1294:          </h2>
+  app\admin\page.tsx:1295:
+  app\admin\page.tsx:1296:          <p className="mt-1 text-sm 
+text-slate-600">
+> app\admin\page.tsx:1297:            Add modular property dimensions. 
+Switch them on/off without deleting them.
+  app\admin\page.tsx:1298:          </p>
+  app\admin\page.tsx:1299:
+  app\admin\page.tsx:1343:            </h3>
+  app\admin\page.tsx:1344:
+> app\admin\page.tsx:1345:            {fieldSettings.filter((field) => 
+field && !field.isCore && getFieldKey(field)).length > 0 ? (
+  app\admin\page.tsx:1346:              <div className="grid 
+grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 
+xl:grid-cols-6">
+> app\admin\page.tsx:1347:                {fieldSettings
+> app\admin\page.tsx:1348:                  .filter((field) => field 
+&& !field.isCore && getFieldKey(field))
+> app\admin\page.tsx:1349:                  .map((field) => {
+  app\admin\page.tsx:1350:                    const fieldKey = 
+getFieldKey(field);
+  app\admin\page.tsx:1351:                    const fieldLabel = 
+getFieldLabel(field);
+  app\admin\page.tsx:1352:                    const active = 
+field.visible !== false;
+  app\admin\page.tsx:1353:
+> app\admin\page.tsx:1354:                    return (
+  app\admin\page.tsx:1355:                      <div
+  app\admin\page.tsx:1356:                        key={fieldKey}
+  app\admin\page.tsx:1420:
+  app\admin\page.tsx:1421:        <section className="grid gap-3 
+md:grid-cols-3">
+> app\admin\page.tsx:1422:          <Link href="/admin/fields" 
+className="rounded-2xl border bg-white p-5 shadow-sm hover:shadow-lg">
+  app\admin\page.tsx:1423:            <h2 className="text-lg 
+font-black text-slate-900">Field Settings</h2>
+> app\admin\page.tsx:1424:            <p className="mt-1 text-sm 
+text-slate-600">Advanced add, hide, show, and delete listing 
+fields.</p>
+> app\admin\page.tsx:1425:            <p className="mt-3 text-sm 
+font-bold text-emerald-700">Open fields →</p>
+> app\admin\page.tsx:1426:          </Link>
+  app\admin\page.tsx:1427:
+> app\admin\page.tsx:1428:          <Link href="/admin/stress-test" 
+className="rounded-2xl border bg-white p-5 shadow-sm hover:shadow-lg">
+> app\admin\page.tsx:1429:            <h2 className="text-lg 
+font-black text-slate-900">Stress Test</h2>
+> app\admin\page.tsx:1430:            <p className="mt-1 text-sm 
+text-slate-600">Add temporary listings and field stress data.</p>
+> app\admin\page.tsx:1431:            <p className="mt-3 text-sm 
+font-bold text-emerald-700">Open stress test →</p>
+> app\admin\page.tsx:1432:          </Link>
+  app\admin\page.tsx:1433:
+> app\admin\page.tsx:1434:          <Link href="/list-property" 
+className="rounded-2xl border bg-white p-5 shadow-sm hover:shadow-lg">
+> app\admin\page.tsx:1435:            <h2 className="text-lg 
+font-black text-slate-900">Create Listing</h2>
+> app\admin\page.tsx:1436:            <p className="mt-1 text-sm 
+text-slate-600">Test public listing creation flow.</p>
+> app\admin\page.tsx:1437:            <p className="mt-3 text-sm 
+font-bold text-emerald-700">List property →</p>
+> app\admin\page.tsx:1438:          </Link>
+  app\admin\page.tsx:1439:        </section>
+  app\admin\page.tsx:1440:
+  app\admin\page.tsx:1443:    <div>
+  app\admin\page.tsx:1444:      <h2 className="text-xl font-black 
+text-slate-900">
+> app\admin\page.tsx:1445:        Listings Search & Filters
+  app\admin\page.tsx:1446:      </h2>
+  app\admin\page.tsx:1447:
+  app\admin\page.tsx:1448:      <p className="mt-1 text-sm 
+text-slate-600">
+> app\admin\page.tsx:1449:        Meeting-ready lookup. Search live, 
+filter fast, answer client questions immediately.
+  app\admin\page.tsx:1450:      </p>
+  app\admin\page.tsx:1451:    </div>
+  app\admin\page.tsx:1453:    <button
+  app\admin\page.tsx:1454:      type="button"
+> app\admin\page.tsx:1455:      onClick={resetListingFilters}
+  app\admin\page.tsx:1456:      className="h-9 w-fit rounded-lg border 
+border-slate-200 px-3 text-sm font-bold text-slate-700 
+hover:bg-slate-50"
+  app\admin\page.tsx:1457:    >
+  app\admin\page.tsx:1462:  <div className="mt-3 space-y-3">
+  app\admin\page.tsx:1463:    <input
+> app\admin\page.tsx:1464:      value={listingQuery}
+> app\admin\page.tsx:1465:      onChange={(event) => 
+setListingQuery(event.target.value)}
+  app\admin\page.tsx:1466:      placeholder="PG with Wi-Fi in Panaji, 
+solar powered house, co-working near landmark..."
+  app\admin\page.tsx:1467:      className="h-11 w-full rounded-xl 
+border border-slate-200 px-4 text-sm outline-none 
+focus:border-emerald-500"
+  app\admin\page.tsx:1507:    <div className="rounded-xl border 
+border-slate-200 bg-slate-50 p-3">
+  app\admin\page.tsx:1508:      <h3 className="mb-2 text-xs font-black 
+uppercase tracking-wide text-slate-600">
+> app\admin\page.tsx:1509:        Core + Admin Filters
+  app\admin\page.tsx:1510:      </h3>
+  app\admin\page.tsx:1511:
+  app\admin\page.tsx:1512:      <div className="grid gap-2 
+sm:grid-cols-2 lg:grid-cols-4">
+  app\admin\page.tsx:1513:        <select
+> app\admin\page.tsx:1514:          value={listingCity}
+> app\admin\page.tsx:1515:          onChange={(event) => 
+setListingCity(event.target.value)}
+  app\admin\page.tsx:1516:          className={compactInputClass()}
+  app\admin\page.tsx:1517:        >
+  app\admin\page.tsx:1518:          <option value="all">All 
+cities</option>
+> app\admin\page.tsx:1519:          {cityOptions.map((option) => (
+  app\admin\page.tsx:1520:            <option key={option.value} 
+value={option.value}>
+  app\admin\page.tsx:1521:              {option.label}
+  app\admin\page.tsx:1525:
+  app\admin\page.tsx:1526:        <select
+> app\admin\page.tsx:1527:          value={listingType}
+> app\admin\page.tsx:1528:          onChange={(event) => 
+setListingType(event.target.value)}
+  app\admin\page.tsx:1529:          className={compactInputClass()}
+  app\admin\page.tsx:1530:        >
+> app\admin\page.tsx:1531:          <option value="all">All property 
+types</option>
+> app\admin\page.tsx:1532:          {typeOptions.map((option) => (
+  app\admin\page.tsx:1533:            <option key={option.value} 
+value={option.value}>
+  app\admin\page.tsx:1534:              {option.label}
+  app\admin\page.tsx:1538:
+  app\admin\page.tsx:1539:        <select
+> app\admin\page.tsx:1540:          value={listingStatus}
+> app\admin\page.tsx:1541:          onChange={(event) => 
+setListingStatus(event.target.value)}
+  app\admin\page.tsx:1542:          className={compactInputClass()}
+  app\admin\page.tsx:1543:        >
+  app\admin\page.tsx:1544:          <option value="all">All 
+status</option>
+> app\admin\page.tsx:1545:          {statusOptions.map((option) => (
+  app\admin\page.tsx:1546:            <option key={option.value} 
+value={option.value}>
+  app\admin\page.tsx:1547:              {option.label}
+  app\admin\page.tsx:1551:
+  app\admin\page.tsx:1552:        <select
+> app\admin\page.tsx:1553:          value={listingSource}
+  app\admin\page.tsx:1554:          onChange={(event) =>
+> app\admin\page.tsx:1555:            
+setListingSource(event.target.value as "all" | PropertySource)
+  app\admin\page.tsx:1556:          }
+  app\admin\page.tsx:1557:          className={compactInputClass()}
+  app\admin\page.tsx:1560:          <option value="starter">Starter 
+data</option>
+  app\admin\page.tsx:1561:          <option 
+value="user">User-created</option>
+> app\admin\page.tsx:1562:          <option 
+value="stress">Stress-test</option>
+  app\admin\page.tsx:1563:        </select>
+  app\admin\page.tsx:1564:
+  app\admin\page.tsx:1565:        <select
+> app\admin\page.tsx:1566:          value={coordinateFilter}
+  app\admin\page.tsx:1567:          onChange={(event) =>
+> app\admin\page.tsx:1568:            
+setCoordinateFilter(event.target.value as "all" | "with" | "without")
+  app\admin\page.tsx:1569:          }
+  app\admin\page.tsx:1570:          className={compactInputClass()}
+  app\admin\page.tsx:1576:
+  app\admin\page.tsx:1577:        <select
+> app\admin\page.tsx:1578:          value={blacklistFilter}
+  app\admin\page.tsx:1579:          onChange={(event) =>
+> app\admin\page.tsx:1580:            
+setBlacklistFilter(event.target.value as "all" | "only" | "exclude")
+  app\admin\page.tsx:1581:          }
+  app\admin\page.tsx:1582:          className={compactInputClass()}
+  app\admin\page.tsx:1588:
+  app\admin\page.tsx:1589:        <select
+> app\admin\page.tsx:1590:          value={landmarkFilter}
+> app\admin\page.tsx:1591:          onChange={(event) => 
+setLandmarkFilter(event.target.value)}
+  app\admin\page.tsx:1592:          className={compactInputClass()}
+  app\admin\page.tsx:1593:        >
+  app\admin\page.tsx:1594:          <option value="all">All 
+landmarks</option>
+> app\admin\page.tsx:1595:          {landmarkOptions.map((option) => (
+  app\admin\page.tsx:1596:            <option key={option.value} 
+value={option.value}>
+  app\admin\page.tsx:1597:              {option.label}
+  app\admin\page.tsx:1601:
+  app\admin\page.tsx:1602:        <select
+> app\admin\page.tsx:1603:          value={waterSupplyFilter}
+> app\admin\page.tsx:1604:          onChange={(event) => 
+setWaterSupplyFilter(event.target.value)}
+  app\admin\page.tsx:1605:          className={compactInputClass()}
+  app\admin\page.tsx:1606:        >
+  app\admin\page.tsx:1607:          <option value="all">All water 
+supply</option>
+> app\admin\page.tsx:1608:          {waterSupplyOptions.map((option) 
+=> (
+  app\admin\page.tsx:1609:            <option key={option.value} 
+value={option.value}>
+  app\admin\page.tsx:1610:              {option.label}
+  app\admin\page.tsx:1615:        <button
+  app\admin\page.tsx:1616:          type="button"
+> app\admin\page.tsx:1617:          onClick={() => 
+setFavoriteFilter(!favoriteFilter)}
+  app\admin\page.tsx:1618:          className={`h-10 rounded-lg border 
+px-3 text-sm font-bold ${
+> app\admin\page.tsx:1619:            favoriteFilter
+  app\admin\page.tsx:1620:              ? "border-emerald-400 
+bg-emerald-100 text-emerald-900"
+  app\admin\page.tsx:1621:              : "border-slate-200 bg-white 
+text-slate-700"
+  app\admin\page.tsx:1695:        <div className="rounded-lg border 
+bg-white p-3">
+  app\admin\page.tsx:1696:          <div className="mb-1 text-xs 
+font-bold text-slate-700">
+> app\admin\page.tsx:1697:            Property age: up to 
+{propertyAgeMax} years
+  app\admin\page.tsx:1698:          </div>
+  app\admin\page.tsx:1699:
+  app\admin\page.tsx:1701:            type="range"
+  app\admin\page.tsx:1702:            min={0}
+> app\admin\page.tsx:1703:            max={PROPERTY_AGE_MAX_LIMIT}
+> app\admin\page.tsx:1704:            value={propertyAgeMax}
+> app\admin\page.tsx:1705:            onChange={(event) => 
+setPropertyAgeMax(Number(event.target.value))}
+  app\admin\page.tsx:1706:            className="w-full"
+  app\admin\page.tsx:1707:          />
+  app\admin\page.tsx:1710:    </div>
+  app\admin\page.tsx:1711:
+> app\admin\page.tsx:1712:    {selectFields.length > 0 && (
+  app\admin\page.tsx:1713:      <div className="rounded-xl border 
+border-slate-200 bg-slate-50 p-3">
+  app\admin\page.tsx:1714:        <h3 className="mb-2 text-xs 
+font-black uppercase tracking-wide text-slate-600">
+> app\admin\page.tsx:1715:          Extra Detail Filters
+  app\admin\page.tsx:1716:        </h3>
+  app\admin\page.tsx:1717:
+  app\admin\page.tsx:1718:        <div className="grid gap-2 
+sm:grid-cols-2 lg:grid-cols-4">
+> app\admin\page.tsx:1719:          {selectFields.map((field) => {
+  app\admin\page.tsx:1720:            const dataOptions = 
+buildCleanOptions(
+> app\admin\page.tsx:1721:              allProperties.map((property) 
+=> property[field.key])
+  app\admin\page.tsx:1722:            );
+  app\admin\page.tsx:1723:
+  app\admin\page.tsx:1727:                : dataOptions;
+  app\admin\page.tsx:1728:
+> app\admin\page.tsx:1729:            return (
+  app\admin\page.tsx:1730:              <select
+  app\admin\page.tsx:1731:                key={field.key}
+> app\admin\page.tsx:1732:                
+value={fieldSelectFilters[field.key] || "all"}
+  app\admin\page.tsx:1733:                onChange={(event) =>
+> app\admin\page.tsx:1734:                  setFieldSelectFilters({
+> app\admin\page.tsx:1735:                    ...fieldSelectFilters,
+  app\admin\page.tsx:1736:                    [field.key]: 
+event.target.value,
+  app\admin\page.tsx:1737:                  })
+  app\admin\page.tsx:1740:              >
+  app\admin\page.tsx:1741:                <option value="all">All 
+{field.label}</option>
+> app\admin\page.tsx:1742:                {fieldOptions.map((option) 
+=> (
+  app\admin\page.tsx:1743:                  <option key={option.value} 
+value={option.value}>
+  app\admin\page.tsx:1744:                    {option.label}
+  app\admin\page.tsx:1758:
+  app\admin\page.tsx:1759:      <div className="grid grid-cols-2 gap-2 
+sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+> app\admin\page.tsx:1760:        {switchFields.map((field) => {
+> app\admin\page.tsx:1761:          const active = 
+Boolean(activeSwitchFilters[field.key]);
+  app\admin\page.tsx:1762:
+> app\admin\page.tsx:1763:          return (
+  app\admin\page.tsx:1764:            <button
+  app\admin\page.tsx:1765:              key={field.key}
+  app\admin\page.tsx:1766:              type="button"
+  app\admin\page.tsx:1767:              onClick={() =>
+> app\admin\page.tsx:1768:                setActiveSwitchFilters({
+> app\admin\page.tsx:1769:                  ...activeSwitchFilters,
+  app\admin\page.tsx:1770:                  [field.key]: !active,
+  app\admin\page.tsx:1771:                })
+  app\admin\page.tsx:1798:
+  app\admin\page.tsx:1799:  <div className="mt-4 rounded-xl 
+bg-emerald-50 p-3 text-sm font-bold text-emerald-800">
+> app\admin\page.tsx:1800:    Admin answer: 
+{filteredProperties.length} matching listing(s) found.
+  app\admin\page.tsx:1801:  </div>
+  app\admin\page.tsx:1802:
+  app\admin\page.tsx:1805:      <thead>
+  app\admin\page.tsx:1806:        <tr className="border-b 
+text-slate-500">
+> app\admin\page.tsx:1807:          <th className="py-3 
+pr-4">Listing</th>
+  app\admin\page.tsx:1808:          <th className="py-3 
+pr-4">Source</th>
+  app\admin\page.tsx:1809:          <th className="py-3 
+pr-4">Location</th>
+  app\admin\page.tsx:1817:
+  app\admin\page.tsx:1818:      <tbody>
+> app\admin\page.tsx:1819:        {filteredProperties.map((property) 
+=> (
+> app\admin\page.tsx:1820:          <tr 
+key={`${property.__source}-${property.id}`} className="border-b">
+  app\admin\page.tsx:1821:            <td className="py-4 pr-4">
+  app\admin\page.tsx:1822:              <p className="font-black 
+text-slate-900">
+> app\admin\page.tsx:1823:                {safeText(property.title) || 
+"Untitled"}
+  app\admin\page.tsx:1824:              </p>
+  app\admin\page.tsx:1825:
+  app\admin\page.tsx:1826:              <p className="text-xs 
+text-slate-500">
+> app\admin\page.tsx:1827:                ID: {safeText(property.id)}
+  app\admin\page.tsx:1828:              </p>
+  app\admin\page.tsx:1829:
+> app\admin\page.tsx:1830:              
+{blacklistedIds.has(String(property.id)) && (
+  app\admin\page.tsx:1831:                <p className="mt-1 text-xs 
+font-bold text-red-600">
+  app\admin\page.tsx:1832:                  BLACKLISTED
+  app\admin\page.tsx:1836:
+  app\admin\page.tsx:1837:            <td className="py-4 pr-4 
+capitalize text-slate-700">
+> app\admin\page.tsx:1838:              {property.__source}
+  app\admin\page.tsx:1839:            </td>
+  app\admin\page.tsx:1840:
+  app\admin\page.tsx:1841:            <td className="py-4 pr-4 
+text-slate-700">
+> app\admin\page.tsx:1842:              {[property.location, 
+property.city].map(safeText).filter(Boolean).join(", ") ||
+  app\admin\page.tsx:1843:                "Missing"}
+  app\admin\page.tsx:1844:            </td>
+  app\admin\page.tsx:1845:
+  app\admin\page.tsx:1846:            <td className="py-4 pr-4 
+text-slate-700">
+> app\admin\page.tsx:1847:              {safeText(property.type) || 
+"Missing"}
+  app\admin\page.tsx:1848:            </td>
+  app\admin\page.tsx:1849:
+  app\admin\page.tsx:1850:            <td className="py-4 pr-4 
+font-bold text-emerald-700">
+> app\admin\page.tsx:1851:              {safeText(property.price) || 
+"Missing"}
+  app\admin\page.tsx:1852:            </td>
+  app\admin\page.tsx:1853:
+  app\admin\page.tsx:1854:            <td className="py-4 pr-4 
+text-slate-700">
+> app\admin\page.tsx:1855:              {hasCoordinates(property)
+> app\admin\page.tsx:1856:                ? 
+`${safeText(property.lat)}, ${safeText(property.lng)}`
+  app\admin\page.tsx:1857:                : "Missing"}
+  app\admin\page.tsx:1858:            </td>
+  app\admin\page.tsx:1859:
+  app\admin\page.tsx:1860:            <td className="py-4 pr-4 
+text-slate-700">
+> app\admin\page.tsx:1861:              <p>{getOwnerName(property)}</p>
+  app\admin\page.tsx:1862:              <p className="text-xs">
+> app\admin\page.tsx:1863:                {getOwnerEmail(property) || 
+getOwnerPhone(property) || "No contact"}
+  app\admin\page.tsx:1864:              </p>
+  app\admin\page.tsx:1865:            </td>
+  app\admin\page.tsx:1867:            <td className="py-4 pr-4">
+  app\admin\page.tsx:1868:              <div className="flex flex-wrap 
+gap-2">
+> app\admin\page.tsx:1869:                <Link
+> app\admin\page.tsx:1870:                  
+href={`/property/${property.id}`}
+  app\admin\page.tsx:1871:                  className="rounded-lg 
+bg-slate-900 px-3 py-2 text-xs font-bold text-white"
+  app\admin\page.tsx:1872:                >
+  app\admin\page.tsx:1873:                  View
+> app\admin\page.tsx:1874:                </Link>
+  app\admin\page.tsx:1875:
+  app\admin\page.tsx:1876:                <button
+  app\admin\page.tsx:1877:                  type="button"
+> app\admin\page.tsx:1878:                  onClick={() => 
+openEdit(property)}
+  app\admin\page.tsx:1879:                  className="rounded-lg 
+bg-blue-600 px-3 py-2 text-xs font-bold text-white"
+  app\admin\page.tsx:1880:                >
+  app\admin\page.tsx:1884:                <button
+  app\admin\page.tsx:1885:                  type="button"
+> app\admin\page.tsx:1886:                  onClick={() => 
+openOwnerMessage(property)}
+  app\admin\page.tsx:1887:                  className="rounded-lg 
+bg-emerald-600 px-3 py-2 text-xs font-bold text-white"
+  app\admin\page.tsx:1888:                >
+  app\admin\page.tsx:1892:                <button
+  app\admin\page.tsx:1893:                  type="button"
+> app\admin\page.tsx:1894:                  onClick={() => 
+openBlacklist(property)}
+  app\admin\page.tsx:1895:                  className="rounded-lg 
+bg-amber-600 px-3 py-2 text-xs font-bold text-white"
+  app\admin\page.tsx:1896:                >
+  app\admin\page.tsx:1900:                <button
+  app\admin\page.tsx:1901:                  type="button"
+> app\admin\page.tsx:1902:                  onClick={() => 
+deleteProperty(property)}
+  app\admin\page.tsx:1903:                  className="rounded-lg 
+bg-red-600 px-3 py-2 text-xs font-bold text-white"
+  app\admin\page.tsx:1904:                >
+  app\admin\page.tsx:1912:    </table>
+  app\admin\page.tsx:1913:
+> app\admin\page.tsx:1914:    {filteredProperties.length === 0 && (
+  app\admin\page.tsx:1915:      <p className="mt-4 rounded-xl 
+bg-slate-50 p-5 text-center font-semibold text-slate-600">
+> app\admin\page.tsx:1916:        No listings match these filters.
+  app\admin\page.tsx:1917:      </p>
+  app\admin\page.tsx:1918:    )}
+  app\admin\page.tsx:1920:</section>
+  app\admin\page.tsx:1921:
+> app\admin\page.tsx:1922:        {editingProperty && (
+  app\admin\page.tsx:1923:          <section className="rounded-2xl 
+border border-blue-200 bg-white p-5 shadow-sm">
+  app\admin\page.tsx:1924:            <h2 className="text-xl 
+font-black text-slate-900">
+> app\admin\page.tsx:1925:              Modify Listing: 
+{safeText(editingProperty.title)}
+  app\admin\page.tsx:1926:            </h2>
+  app\admin\page.tsx:1927:
+  app\admin\page.tsx:1928:            <div className="mt-4 grid gap-2 
+md:grid-cols-3">
+> app\admin\page.tsx:1929:              
+{Object.keys(emptyEditForm).map((key) => (
+  app\admin\page.tsx:1930:                <input
+  app\admin\page.tsx:1931:                  key={key}
+  app\admin\page.tsx:1943:              <button
+  app\admin\page.tsx:1944:                type="button"
+> app\admin\page.tsx:1945:                onClick={saveEditedProperty}
+  app\admin\page.tsx:1946:                className="rounded-xl 
+bg-blue-600 px-4 py-2 text-sm font-bold text-white"
+  app\admin\page.tsx:1947:              >
+  app\admin\page.tsx:1951:              <button
+  app\admin\page.tsx:1952:                type="button"
+> app\admin\page.tsx:1953:                onClick={() => 
+setEditingProperty(null)}
+  app\admin\page.tsx:1954:                className="rounded-xl border 
+px-4 py-2 text-sm font-bold"
+  app\admin\page.tsx:1955:              >
+  app\admin\page.tsx:1963:          <section className="rounded-2xl 
+border border-emerald-200 bg-white p-5 shadow-sm">
+  app\admin\page.tsx:1964:            <h2 className="text-xl 
+font-black text-slate-900">
+> app\admin\page.tsx:1965:              Send / Store Admin Message
+  app\admin\page.tsx:1966:            </h2>
+  app\admin\page.tsx:1967:
+  app\admin\page.tsx:2048:        )}
+  app\admin\page.tsx:2049:
+> app\admin\page.tsx:2050:        {blacklistDraft.propertyId && (
+  app\admin\page.tsx:2051:          <section className="rounded-2xl 
+border border-amber-200 bg-white p-5 shadow-sm">
+  app\admin\page.tsx:2052:            <h2 className="text-xl 
+font-black text-slate-900">
+> app\admin\page.tsx:2053:              Blacklist Property: 
+{safeText(blacklistDraft.propertyTitle)}
+  app\admin\page.tsx:2054:            </h2>
+  app\admin\page.tsx:2055:
+  app\admin\page.tsx:2099:                  })
+  app\admin\page.tsx:2100:                }
+> app\admin\page.tsx:2101:                placeholder="Admin notes"
+  app\admin\page.tsx:2102:                className="min-h-24 
+rounded-lg border px-3 py-2 text-sm"
+  app\admin\page.tsx:2103:              />
+  app\admin\page.tsx:2128:            <div>
+  app\admin\page.tsx:2129:              <h2 className="text-xl 
+font-black text-slate-900">
+> app\admin\page.tsx:2130:                Property Enquiries
+  app\admin\page.tsx:2131:              </h2>
+  app\admin\page.tsx:2132:              <p className="text-sm 
+text-slate-600">
+  app\admin\page.tsx:2147:            value={enquiryQuery}
+  app\admin\page.tsx:2148:            onChange={(event) => 
+setEnquiryQuery(event.target.value)}
+> app\admin\page.tsx:2149:            placeholder="Search enquiries by 
+name, phone, email, property, message..."
+  app\admin\page.tsx:2150:            className="mt-4 h-10 w-full 
+rounded-lg border px-3 text-sm"
+  app\admin\page.tsx:2151:          />
+  app\admin\page.tsx:2152:
+  app\admin\page.tsx:2153:          <div className="mt-4 grid gap-3">
+> app\admin\page.tsx:2154:            {filteredEnquiries.map((enquiry) 
+=> (
+  app\admin\page.tsx:2155:              <article
+  app\admin\page.tsx:2156:                key={
+  app\admin\page.tsx:2157:                  enquiry.id ||
+> app\admin\page.tsx:2158:                  
+`${safeText(enquiry.propertyId)}-${safeText(enquiry.email)}`
+  app\admin\page.tsx:2159:                }
+  app\admin\page.tsx:2160:                className="rounded-xl border 
+p-4"
+  app\admin\page.tsx:2167:
+  app\admin\page.tsx:2168:                    <p className="text-sm 
+text-slate-600">
+> app\admin\page.tsx:2169:                      Property:{" "}
+> app\admin\page.tsx:2170:                      
+{safeText(enquiry.propertyTitle) ||
+> app\admin\page.tsx:2171:                        
+safeText(enquiry.propertyId) ||
+  app\admin\page.tsx:2172:                        "Unknown"}
+  app\admin\page.tsx:2173:                    </p>
+  app\admin\page.tsx:2210:            ))}
+  app\admin\page.tsx:2211:
+> app\admin\page.tsx:2212:            {filteredEnquiries.length === 0 
+&& (
+  app\admin\page.tsx:2213:              <p className="rounded-xl 
+bg-slate-50 p-5 text-center font-semibold text-slate-600">
+  app\admin\page.tsx:2214:                No enquiries found.
+  app\admin\page.tsx:2225:              </h2>
+  app\admin\page.tsx:2226:              <p className="text-sm 
+text-slate-600">
+> app\admin\page.tsx:2227:                Search, open, or remove 
+favorite property IDs.
+  app\admin\page.tsx:2228:              </p>
+  app\admin\page.tsx:2229:            </div>
+  app\admin\page.tsx:2241:            value={favoriteQuery}
+  app\admin\page.tsx:2242:            onChange={(event) => 
+setFavoriteQuery(event.target.value)}
+> app\admin\page.tsx:2243:            placeholder="Search favorite 
+property by ID, city, title, type..."
+  app\admin\page.tsx:2244:            className="mt-4 h-10 w-full 
+rounded-lg border px-3 text-sm"
+  app\admin\page.tsx:2245:          />
+  app\admin\page.tsx:2246:
+  app\admin\page.tsx:2247:          <div className="mt-4 grid gap-3 
+md:grid-cols-2 lg:grid-cols-3">
+> app\admin\page.tsx:2248:            {filteredFavoriteIds.map((id) => 
+{
+> app\admin\page.tsx:2249:              const property = 
+allProperties.find(
+  app\admin\page.tsx:2250:                (item) => String(item.id) 
+=== String(id)
+  app\admin\page.tsx:2251:              );
+  app\admin\page.tsx:2252:
+> app\admin\page.tsx:2253:              return (
+  app\admin\page.tsx:2254:                <div key={String(id)} 
+className="rounded-xl border p-4">
+  app\admin\page.tsx:2255:                  <p className="font-black 
+text-slate-900">
+> app\admin\page.tsx:2256:                    {property ? 
+safeText(property.title) : "Unknown property"}
+  app\admin\page.tsx:2257:                  </p>
+  app\admin\page.tsx:2258:
+  app\admin\page.tsx:2262:
+  app\admin\page.tsx:2263:                  <div className="mt-3 flex 
+flex-wrap gap-2">
+> app\admin\page.tsx:2264:                    <Link
+> app\admin\page.tsx:2265:                      
+href={`/property/${id}`}
+  app\admin\page.tsx:2266:                      className="rounded-lg 
+bg-slate-900 px-3 py-2 text-xs font-bold text-white"
+  app\admin\page.tsx:2267:                    >
+  app\admin\page.tsx:2268:                      View
+> app\admin\page.tsx:2269:                    </Link>
+  app\admin\page.tsx:2270:
+  app\admin\page.tsx:2271:                    <button
+  app\admin\page.tsx:2281:            })}
+  app\admin\page.tsx:2282:
+> app\admin\page.tsx:2283:            {filteredFavoriteIds.length === 
+0 && (
+  app\admin\page.tsx:2284:              <p className="rounded-xl 
+bg-slate-50 p-5 text-center font-semibold text-slate-600 md:col-span-2 
+lg:col-span-3">
+  app\admin\page.tsx:2285:                No favorites found.
+  app\admin\page.tsx:2296:              </h2>
+  app\admin\page.tsx:2297:              <p className="text-sm 
+text-slate-600">
+> app\admin\page.tsx:2298:                Problematic listings with 
+latitude/longitude provision.
+  app\admin\page.tsx:2299:              </p>
+  app\admin\page.tsx:2300:            </div>
+  app\admin\page.tsx:2312:            value={blacklistQuery}
+  app\admin\page.tsx:2313:            onChange={(event) => 
+setBlacklistQuery(event.target.value)}
+> app\admin\page.tsx:2314:            placeholder="Search blacklist by 
+property, reason, notes, lat/lng..."
+  app\admin\page.tsx:2315:            className="mt-4 h-10 w-full 
+rounded-lg border px-3 text-sm"
+  app\admin\page.tsx:2316:          />
+  app\admin\page.tsx:2317:
+  app\admin\page.tsx:2318:          <div className="mt-4 grid gap-3">
+> app\admin\page.tsx:2319:            {filteredBlacklist.map((record) 
+=> (
+  app\admin\page.tsx:2320:              <article
+  app\admin\page.tsx:2321:                key={record.id}
+  app\admin\page.tsx:2325:                  <div>
+  app\admin\page.tsx:2326:                    <h3 
+className="font-black text-slate-900">
+> app\admin\page.tsx:2327:                      {record.propertyTitle}
+  app\admin\page.tsx:2328:                    </h3>
+  app\admin\page.tsx:2329:
+  app\admin\page.tsx:2330:                    <p className="text-sm 
+text-slate-600">
+> app\admin\page.tsx:2331:                      ID: 
+{safeText(record.propertyId)}
+  app\admin\page.tsx:2332:                    </p>
+  app\admin\page.tsx:2333:
+  app\admin\page.tsx:2353:
+  app\admin\page.tsx:2354:                  <div className="flex 
+flex-wrap gap-2">
+> app\admin\page.tsx:2355:                    <Link
+> app\admin\page.tsx:2356:                      
+href={`/property/${record.propertyId}`}
+  app\admin\page.tsx:2357:                      className="h-fit 
+rounded-lg bg-slate-900 px-3 py-2 text-xs font-bold text-white"
+  app\admin\page.tsx:2358:                    >
+  app\admin\page.tsx:2359:                      View
+> app\admin\page.tsx:2360:                    </Link>
+  app\admin\page.tsx:2361:
+  app\admin\page.tsx:2362:                    <button
+  app\admin\page.tsx:2372:            ))}
+  app\admin\page.tsx:2373:
+> app\admin\page.tsx:2374:            {filteredBlacklist.length === 0 
+&& (
+  app\admin\page.tsx:2375:              <p className="rounded-xl 
+bg-slate-50 p-5 text-center font-semibold text-slate-600">
+  app\admin\page.tsx:2376:                No blacklist records found.
+  app\admin\page.tsx:2458:        <section className="rounded-2xl 
+border bg-white p-5 shadow-sm">
+  app\admin\page.tsx:2459:          <h2 className="text-xl font-black 
+text-slate-900">
+> app\admin\page.tsx:2460:            Stored Admin Messages
+  app\admin\page.tsx:2461:          </h2>
+  app\admin\page.tsx:2462:
+  app\admin\page.tsx:2463:          <div className="mt-4 grid gap-3">
+> app\admin\page.tsx:2464:            {adminMessages.map((message) => (
+  app\admin\page.tsx:2465:              <article key={message.id} 
+className="rounded-xl border p-4">
+  app\admin\page.tsx:2466:                <h3 className="font-black 
+text-slate-900">
+  app\admin\page.tsx:2485:            ))}
+  app\admin\page.tsx:2486:
+> app\admin\page.tsx:2487:            {adminMessages.length === 0 && (
+  app\admin\page.tsx:2488:              <p className="rounded-xl 
+bg-slate-50 p-5 text-center font-semibold text-slate-600">
+> app\admin\page.tsx:2489:                No admin messages stored.
+  app\admin\page.tsx:2490:              </p>
+  app\admin\page.tsx:2491:            )}
+
+

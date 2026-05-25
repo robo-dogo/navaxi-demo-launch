@@ -1,0 +1,69 @@
+MISSION:
+Prompt 07 — UNDER_CONSTRUCTION_GAP_FIX on /demo-view only.
+
+PROJECT:
+G:\AI-WORKBENCH\03_REPOS\navaxi-demo-launch
+
+TARGET PAGE:
+/demo-view
+
+ISSUE:
+There is a large unwanted vertical gap between the top construction notice area and the Browse Grid / photo grid content.
+
+Observed structure:
+
+A:
+<main class="navaxi-demo-view-clean-root navaxi-demo-view-free-content navaxi-demo-view-free-page min-h-screen bg-[#f8fafc] text-slate-950">
+
+B:
+<section class="mx-auto min-h-screen max-w-7xl pb-28 pt-[4.35rem]">
+
+C:
+<section class="min-h-screen bg-[#f8fafc] pb-32">
+  ... Browse Grid / visible listings / photo grid content ...
+
+The B wrapper appears to be causing the large gap because of:
+- min-h-screen
+- pt-[4.35rem]
+- extra wrapper spacing
+
+REQUIRED FIX:
+Apply a surgical spacing fix so the Browse Grid / visible listings / photo grid banner starts directly under the “This website is under construction” section.
+
+Preferred fix:
+- Remove or reduce the unnecessary top padding on the B wrapper.
+- Remove min-h-screen from the B wrapper if it is causing empty vertical space.
+- Keep max-w-7xl / centering behavior if needed.
+- Keep normal bottom padding if needed for mobile bottom controls.
+
+Do NOT remove the actual Browse Grid section.
+Do NOT remove the construction notice.
+Do NOT move the navbar.
+Do NOT move business dimension icons.
+Do NOT change property cards.
+Do NOT change image sizing.
+Do NOT change city selector.
+Do NOT change view switch.
+Do NOT apply globally yet.
+
+This fix should be labeled in comments or clearly documented as:
+UNDER_CONSTRUCTION_GAP_FIX
+
+Reason:
+If successful, we will later apply the same spacing pattern page-by-page wherever the same under-construction gap appears.
+
+SUCCESS CRITERIA:
+- /demo-view has no large dead gap under the construction notice.
+- Browse Grid / photo grid banner starts close under the construction notice.
+- Mobile layout remains approved.
+- Property grid/cards/images unchanged.
+- Navbar unchanged.
+- Business dimension icons unchanged.
+- npm run build passes.
+
+BUILD:
+After patching, run:
+
+npm run build
+
+Fix only build errors caused by this patch.

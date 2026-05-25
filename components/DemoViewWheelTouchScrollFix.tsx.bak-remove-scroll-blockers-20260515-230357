@@ -1,0 +1,143 @@
+﻿"use client";
+
+import { useEffect } from "react";
+import { usePathname } from "next/navigation";
+
+function isDemoView(pathname: string) {
+  return pathname === "/demo-view" || pathname.startsWith("/demo-view/");
+}
+
+function isAllowedInteractiveShell(element: HTMLElement) {
+  return Boolean(
+    element.closest(".navaxi-demo-view-five-slot-navbar") ||
+      element.closest(".navaxi-demo-view-local-promptbar") ||
+      element.closest(".navaxi-demo-view-top-controls") ||
+      element.closest(".navaxi-demo-view-city-control") ||
+      element.closest(".navaxi-demo-city-dropdown") ||
+      element.closest("[data-allow-demo-pointer]")
+  );
+}
+
+function isLargeOverlay(element: HTMLElement) {
+  const rect = element.getBoundingClientRect();
+  const area = rect.width * rect.height;
+  const viewportArea = window.innerWidth * window.innerHeight;
+
+  const className = String(element.getAttribute("class") || "").toLowerCase();
+  const isFixedOrAbsolute =
+    className.includes("fixed") ||
+    className.includes("absolute") ||
+    getComputedStyle(element).position === "fixed" ||
+    getComputedStyle(element).position === "absolute";
+
+  const coversScreen =
+    rect.width > window.innerWidth * 0.72 &&
+    rect.height > window.innerHeight * 0.45;
+
+  return isFixedOrAbsolute && coversScreen && area > viewportArea * 0.28;
+}
+
+function unlockPageBasics() {
+  const html = document.documentElement;
+  const body = document.body;
+
+  html.style.overflowY = "auto";
+  html.style.overflowX = "hidden";
+  html.style.height = "auto";
+  html.style.touchAction = "pan-y";
+
+  body.style.overflowY = "auto";
+  body.style.overflowX = "hidden";
+  body.style.height = "auto";
+  body.style.minHeight = "100vh";
+  body.style.touchAction = "pan-y";
+  body.style.position = "static";
+
+  document.body.classList.add("navaxi-demo-view-wheel-touch-fixed");
+}
+
+function disableBlockingOverlays() {
+  unlockPageBasics();
+
+  const candidates = Array.from(
+    document.querySelectorAll<HTMLElement>(
+      "body > div, body > section, main > div, main > section, .fixed, .absolute, [class*='fixed'], [class*='absolute'], [class*='inset-0']"
+    )
+  );
+
+  for (const element of candidates) {
+    if (isAllowedInteractiveShell(element)) continue;
+
+    const className = String(element.getAttribute("class") || "").toLowerCase();
+    const text = element.textContent?.trim().toLowerCase() || "";
+
+    const looksLikeContent =
+      Boolean(element.querySelector("img")) ||
+      Boolean(element.querySelector("article")) ||
+      text.includes("navaxi ai") ||
+      text.includes("like") ||
+      text.includes("share") ||
+      text.includes("save");
+
+    const looksLikeOverlay =
+      isLargeOverlay(element) ||
+      className.includes("inset-0") ||
+      className.includes("backdrop") ||
+      className.includes("chat") ||
+      className.includes("assistant") ||
+      className.includes("modal") ||
+      className.includes("drawer") ||
+      className.includes("panel");
+
+    if (looksLikeOverlay && !looksLikeContent) {
+      element.setAttribute("data-demo-scroll-disabled-overlay", "true");
+      element.style.pointerEvents = "none";
+      element.style.touchAction = "pan-y";
+    }
+  }
+
+  const main = document.querySelector("main") as HTMLElement | null;
+  if (main) {
+    main.style.touchAction = "pan-y";
+    main.style.overflowY = "visible";
+    main.style.overscrollBehaviorY = "auto";
+  }
+}
+
+export default function DemoViewWheelTouchScrollFix() {
+  const pathname = usePathname() || "/";
+
+  useEffect(() => {
+    if (!isDemoView(pathname)) return;
+
+    disableBlockingOverlays();
+
+    const timers = [
+      window.setTimeout(disableBlockingOverlays, 100),
+      window.setTimeout(disableBlockingOverlays, 400),
+      window.setTimeout(disableBlockingOverlays, 1000),
+      window.setTimeout(disableBlockingOverlays, 1800),
+    ];
+
+    window.addEventListener("resize", disableBlockingOverlays);
+    window.addEventListener("orientationchange", disableBlockingOverlays);
+
+    return () => {
+      timers.forEach((timer) => window.clearTimeout(timer));
+      window.removeEventListener("resize", disableBlockingOverlays);
+      window.removeEventListener("orientationchange", disableBlockingOverlays);
+
+      document.body.classList.remove("navaxi-demo-view-wheel-touch-fixed");
+
+      document
+        .querySelectorAll<HTMLElement>("[data-demo-scroll-disabled-overlay='true']")
+        .forEach((element) => {
+          element.style.pointerEvents = "";
+          element.style.touchAction = "";
+          element.removeAttribute("data-demo-scroll-disabled-overlay");
+        });
+    };
+  }, [pathname]);
+
+  return null;
+}

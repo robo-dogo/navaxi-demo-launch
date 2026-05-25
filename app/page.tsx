@@ -5,16 +5,15 @@ import Link from "next/link";
 type ServiceCard = {
   label: string;
   href: string;
-  shortLabel: string;
 };
 
 const serviceCards: ServiceCard[] = [
-  { label: "Properties", href: "/demo-view", shortLabel: "P" },
-  { label: "Hotels", href: "/demo-view", shortLabel: "Ho" },
-  { label: "BNB", href: "/demo-view", shortLabel: "B" },
-  { label: "PG", href: "/demo-view", shortLabel: "PG" },
-  { label: "Services", href: "/contact#consultation", shortLabel: "S" },
-  { label: "Contact Us", href: "/contact", shortLabel: "C" },
+  { label: "Properties", href: "/demo-view" },
+  { label: "Hotels", href: "/demo-view" },
+  { label: "BNB", href: "/demo-view" },
+  { label: "PG / Hostel / Co-living", href: "/demo-view" },
+  { label: "Services", href: "/contact#consultation" },
+  { label: "Contact Us", href: "/contact" },
 ];
 
 function cardGradient(label: string) {
@@ -25,7 +24,7 @@ function cardGradient(label: string) {
       return "from-sky-400 via-blue-500 to-indigo-600";
     case "BNB":
       return "from-rose-400 via-orange-400 to-amber-400";
-    case "PG":
+    case "PG / Hostel / Co-living":
       return "from-violet-400 via-purple-500 to-fuchsia-500";
     case "Services":
       return "from-amber-300 via-orange-500 to-red-500";
@@ -35,7 +34,7 @@ function cardGradient(label: string) {
 }
 
 function ServiceIcon({ label }: { label: string }) {
-  const iconClass = "h-7 w-7";
+  const iconClass = "h-8 w-8";
 
   if (label === "Properties") {
     return (
@@ -78,7 +77,7 @@ function ServiceIcon({ label }: { label: string }) {
     );
   }
 
-  if (label === "PG") {
+  if (label === "PG / Hostel / Co-living") {
     return (
       <svg className={iconClass} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M5 10V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3" />
@@ -106,24 +105,19 @@ function ServiceIcon({ label }: { label: string }) {
 
 export default function PlatformPage() {
   return (
-    <main className="min-h-screen px-4 pb-20 pt-6 sm:px-6">
-      <section className="mx-auto max-w-5xl rounded-[2rem] bg-white/70 p-5 shadow-sm ring-1 ring-slate-200/70 backdrop-blur md:p-8">
-        <p className="text-xs font-black uppercase tracking-[0.22em] text-emerald-700">Navaxi Platform</p>
-        <h1 className="mt-2 text-3xl font-black tracking-tight text-blue-600 md:text-5xl">Choose your service</h1>
-        <p className="mt-3 text-sm font-semibold text-slate-600">Tap one option to continue.</p>
-
-        <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
+    <main className="min-h-screen px-4 pb-20 pt-12 sm:px-6 md:pt-24">
+      <section className="mx-auto max-w-5xl">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
           {serviceCards.map((card) => (
             <Link
               key={card.label}
               href={card.href}
-              className="group rounded-[1.6rem] bg-white p-4 shadow-sm ring-1 ring-slate-200/70 transition hover:-translate-y-0.5 hover:shadow-md"
+              className="group flex flex-col items-center justify-center rounded-[1.6rem] bg-transparent p-5 text-center transition hover:-translate-y-0.5 hover:bg-white/50 hover:shadow-sm hover:ring-1 hover:ring-slate-200/40"
             >
-              <div className={`grid h-14 w-14 place-items-center rounded-[1.15rem] bg-gradient-to-br ${cardGradient(card.label)} text-white shadow-[0_10px_18px_rgba(15,23,42,0.18)] ring-1 ring-white/40`}>
+              <div className={`grid h-16 w-16 place-items-center rounded-[1.25rem] bg-gradient-to-br ${cardGradient(card.label)} text-white shadow-md ring-1 ring-white/40 transition group-hover:scale-105 group-hover:shadow-lg`}>
                 <ServiceIcon label={card.label} />
               </div>
-              <p className="mt-3 text-base font-black text-slate-950">{card.label}</p>
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">{card.shortLabel}</p>
+              <p className="mt-4 text-lg font-black text-slate-950">{card.label}</p>
             </Link>
           ))}
         </div>

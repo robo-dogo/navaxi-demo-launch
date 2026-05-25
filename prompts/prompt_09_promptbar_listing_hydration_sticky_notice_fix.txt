@@ -1,0 +1,99 @@
+MISSION:
+Prompt 09 — PROMPTBAR_LISTING_HYDRATION_STICKY_NOTICE_FIX on /demo-view only.
+
+PROJECT:
+G:\AI-WORKBENCH\03_REPOS\navaxi-demo-launch
+
+TARGET PAGE:
+/demo-view
+
+CURRENT OBSERVATION:
+The promptbar appears briefly when /demo-view refreshes.
+At first, around 9 listings are visible and the promptbar is visible.
+Then the page finishes loading/merging central/demo listings and around 20 visible listings appear.
+At that moment, the promptbar vanishes.
+
+This means the promptbar exists and mounts, but something during client-side listing hydration, listing merge, route class update, layout class update, or CSS layering hides/unmounts/covers it.
+
+DO NOT rebuild the promptbar.
+DO NOT redesign the promptbar.
+DO NOT change listing cards/images.
+DO NOT change navbar.
+DO NOT change city selector.
+DO NOT change view switch.
+DO NOT change business dimension icons.
+DO NOT change listing data behavior except where directly required to prevent promptbar disappearance.
+
+PRIMARY FIX 1 — PROMPTBAR MUST SURVIVE LISTING LOAD:
+Find why the promptbar disappears after the full listing set loads.
+
+Inspect likely areas:
+- components/ExistingPromptbarDemoMount.tsx
+- app/layout.tsx
+- /demo-view page component
+- route allowlist/blocklist for promptbar visibility
+- any useEffect that hides promptbar based on route/classes/listing state
+- any CSS class that changes after listing load
+- any container z-index/positioning issue where the listing grid covers the promptbar
+- any conditional render that removes promptbar after client-side data finishes loading
+
+Required behavior:
+- Promptbar must remain visible on /demo-view after hydration.
+- Promptbar must remain visible after listings increase from initial set to full/central/demo listing set.
+- Promptbar visibility must not depend on listing count.
+- Promptbar should sit in the top UI stack, not inside a listing grid container that can be replaced/re-rendered.
+- If needed, mount it outside the dynamic listing content area.
+
+PRIMARY FIX 2 — STICKY CONSTRUCTION NOTICE:
+The “This website is under construction” notice is currently not sticky.
+
+Make it sticky/frozen while browsing, like frozen Excel rows.
+
+Desired top order on /demo-view:
+1. Navbar
+2. Promptbar
+3. Sticky construction notice
+4. Browse Grid / listing content
+
+Required behavior:
+- Construction notice remains visible while scrolling.
+- It should be compact.
+- It should not create a large dead gap.
+- It should not cover the Browse Grid banner or property cards.
+- Use correct top offset/z-index so it sits below navbar/promptbar.
+- Content should start below the sticky stack cleanly.
+
+SPACING RULE:
+Do not undo the previous UNDER_CONSTRUCTION_GAP_FIX.
+Do not bring back the large gap.
+Only adjust spacing enough to prevent overlap with the sticky promptbar/construction stack.
+
+DO NOT TOUCH:
+- approved navbar
+- city selector logic
+- view switch logic
+- business dimension icons
+- property cards
+- property image sizing
+- admin pages
+- lead inbox
+- backend schema
+- global navbar rollout
+
+BUILD:
+After patching, run:
+
+npm run build
+
+Fix only build errors caused by this patch.
+
+SUCCESS CHECKLIST:
+- /demo-view promptbar stays visible after refresh
+- promptbar stays visible after listings load from about 9 to about 20
+- promptbar does not vanish after central/demo listings merge
+- construction notice is sticky/frozen while scrolling
+- construction notice is compact
+- no large dead gap returns
+- listing grid/cards/images remain unchanged
+- navbar remains unchanged
+- npm run build passes

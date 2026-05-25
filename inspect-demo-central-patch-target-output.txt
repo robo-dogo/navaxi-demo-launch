@@ -1,0 +1,962 @@
+﻿=== Navaxi Demo Central Patch Target Inspection ===
+Root: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app
+Generated: 05/14/2026 04:53:44
+
+============================================================
+app\demo-listing\page.tsx imports and top area
+============================================================
+    1: "use client";
+    2: 
+    3: import { useMemo, useState } from "react";
+    4: import {
+    5:   addDemoListing,
+    6:   createDemoListing,
+    7:   recordDemoEvent,
+    8:   type DemoPosterType,
+    9: } from "@/lib/demoVault";
+   10: 
+   11: type ListingForm = {
+   12:   title: string;
+   13:   city: string;
+   14:   location: string;
+   15:   price: string;
+   16:   type: string;
+   17:   bedrooms: string;
+   18:   area: string;
+   19:   image: string;
+   20:   description: string;
+   21:   status: string;
+   22:   postedBy: string;
+   23:   posterType: DemoPosterType;
+   24:   notes: string;
+   25: };
+   26: 
+   27: const demoImages = [
+   28:   "/property1.jpg",
+   29:   "/property2.jpg",
+   30:   "/property3.jpg",
+   31:   "/property4.jpg",
+   32:   "/property5.jpg",
+   33:   "/property6.jpg",
+   34: ];
+   35: 
+   36: const initialForm: ListingForm = {
+   37:   title: "Demo 2BHK Apartment",
+   38:   city: "Jamshedpur",
+   39:   location: "Central Jamshedpur",
+   40:   price: "â‚¹28,000/month",
+   41:   type: "Apartment",
+   42:   bedrooms: "2",
+   43:   area: "1200 sq.ft",
+   44:   image: "/property1.jpg",
+   45:   description:
+   46:     "A demo property lead created during the Navaxi AI walkthrough. This listing is saved to the Demo Data Vault and can be exported later.",
+   47:   status: "Demo verification pending",
+   48:   postedBy: "Demo Consultant",
+   49:   posterType: "consultant",
+   50:   notes: "",
+   51: };
+   52: 
+   53: function Field({
+   54:   label,
+   55:   value,
+   56:   onChange,
+   57:   placeholder,
+   58:   multiline = false,
+   59: }: {
+   60:   label: string;
+   61:   value: string;
+   62:   onChange: (value: string) => void;
+   63:   placeholder?: string;
+   64:   multiline?: boolean;
+   65: }) {
+   66:   return (
+   67:     <label className="grid gap-1">
+   68:       <span className="text-[10px] font-black uppercase tracking-[0.16em] text-slate-400">
+   69:         {label}
+   70:       </span>
+   71: 
+   72:       {multiline ? (
+   73:         <textarea
+   74:           value={value}
+   75:           onChange={(event) => onChange(event.target.value)}
+   76:           placeholder={placeholder}
+   77:           className="min-h-28 rounded-[1rem] border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-bold leading-6 outline-none focus:border-emerald-400"
+   78:         />
+   79:       ) : (
+   80:         <input
+
+============================================================
+app\demo-listing\page.tsx saveListing function
+============================================================
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-listing\page.tsx
+LINE: 130
+MATCH: function saveListing() {
+--- before ---
+    return missing;
+  }, [form]);
+
+  function updateField<K extends keyof ListingForm>(key: K, value: ListingForm[K]) {
+    setForm((current) => ({
+      ...current,
+      [key]: value,
+    }));
+  }
+
+  function goToReview() {
+    if (missingFields.length > 0) {
+      setMessage(`Needs: ${missingFields.join(", ")}.`);
+      return;
+    }
+
+    setStage("review");
+    setMessage("Review the listing before saving it to Demo Vault.");
+  }
+
+--- match ---
+  function saveListing() {
+--- after ---
+    if (missingFields.length > 0) {
+      setStage("form");
+      setMessage(`Needs: ${missingFields.join(", ")}.`);
+      return;
+    }
+
+    const listing = createDemoListing(
+      {
+        title: form.title.trim(),
+        city: form.city.trim(),
+        location: form.location.trim(),
+        price: form.price.trim(),
+        type: form.type.trim(),
+        bedrooms: form.bedrooms.trim(),
+        area: form.area.trim(),
+        image: form.image.trim(),
+        description: form.description.trim(),
+        status: form.status.trim() || "Demo verification pending",
+        postedBy: form.postedBy.trim(),
+        posterType: form.posterType,
+        notes: form.notes.trim(),
+      },
+      "demo_form"
+    );
+
+    addDemoListing(listing);
+
+    recordDemoEvent("listing_created", {
+      listingId: listing.id,
+      actorName: listing.postedBy,
+      actorType: listing.posterType,
+      sourcePage: "demo-listing",
+      meta: {
+        title: listing.title,
+        city: listing.city,
+        route: "/demo-listing",
+      },
+    });
+
+    setSavedListingId(listing.id);
+    setStage("saved");
+    setMessage("Listing saved to Demo Vault.");
+  }
+
+  function resetForm() {
+    setForm(initialForm);
+    setSavedListingId("");
+    setStage("form");
+    setMessage("Ready for a new demo listing.");
+  }
+
+  function copyDemoShareText() {
+    const text = `Navaxi AI demo listing: ${form.title} — ${form.location}, ${form.city}. Price: ${form.price}. Open demo: ${window.location.origin}/demo-vault`;
+
+    navigator.clipboard
+      .writeText(text)
+      .then(() => {
+        recordDemoEvent("listing_shared", {
+          listingId: savedListingId || undefined,
+          actorName: form.postedBy,
+          actorType: form.posterType,
+          sourcePage: "demo-listing",
+          meta: {
+            method: "copy_demo_text",
+          },
+        });
+
+        setMessage("Demo share text copied.");
+      })
+      .catch(() => setMessage("Could not copy share text."));
+  }
+
+  return (
+    <main className="min-h-screen bg-slate-100 px-4 py-6 text-slate-950">
+      <section className="mx-auto max-w-7xl">
+        <div className="rounded-[2rem] bg-slate-950 p-5 text-white shadow-xl">
+          <p className="text-[11px] font-black uppercase tracking-[0.24em] text-emerald-300">
+            Navaxi AI Demo Listing Journey
+          </p>
+
+          <h1 className="mt-3 text-3xl font-black tracking-tight md:text-5xl">
+            Create a Demo Property Lead
+          </h1>
+
+          <p className="mt-3 max-w-3xl text-sm font-semibold leading-6 text-white/65">
+            This is the demo-safe listing journey. It saves property leads into the Demo Data Vault
+            so the team does not lose useful test/demo data.
+          </p>
+
+          <div className="mt-5 flex flex-wrap gap-2">
+
+============================================================
+app\demo-listing\page.tsx addDemoListing usage
+============================================================
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-listing\page.tsx
+LINE: 5
+MATCH: addDemoListing,
+--- before ---
+"use client";
+
+import { useMemo, useState } from "react";
+import {
+--- match ---
+  addDemoListing,
+--- after ---
+  createDemoListing,
+  recordDemoEvent,
+  type DemoPosterType,
+} from "@/lib/demoVault";
+
+type ListingForm = {
+  title: string;
+  city: string;
+  location: string;
+  price: string;
+  type: string;
+  bedrooms: string;
+  area: string;
+  image: string;
+  description: string;
+  status: string;
+  postedBy: string;
+  posterType: DemoPosterType;
+  notes: string;
+};
+
+const demoImages = [
+  "/property1.jpg",
+  "/property2.jpg",
+  "/property3.jpg",
+  "/property4.jpg",
+  "/property5.jpg",
+  "/property6.jpg",
+];
+
+const initialForm: ListingForm = {
+  title: "Demo 2BHK Apartment",
+  city: "Jamshedpur",
+  location: "Central Jamshedpur",
+  price: "₹28,000/month",
+  type: "Apartment",
+  bedrooms: "2",
+  area: "1200 sq.ft",
+  image: "/property1.jpg",
+  description:
+    "A demo property lead created during the Navaxi AI walkthrough. This listing is saved to the Demo Data Vault and can be exported later.",
+  status: "Demo verification pending",
+  postedBy: "Demo Consultant",
+  posterType: "consultant",
+  notes: "",
+};
+
+function Field({
+  label,
+  value,
+  onChange,
+  placeholder,
+  multiline = false,
+}: {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  placeholder?: string;
+  multiline?: boolean;
+}) {
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-listing\page.tsx
+LINE: 156
+MATCH: addDemoListing(listing);
+--- before ---
+
+    const listing = createDemoListing(
+      {
+        title: form.title.trim(),
+        city: form.city.trim(),
+        location: form.location.trim(),
+        price: form.price.trim(),
+        type: form.type.trim(),
+        bedrooms: form.bedrooms.trim(),
+        area: form.area.trim(),
+        image: form.image.trim(),
+        description: form.description.trim(),
+        status: form.status.trim() || "Demo verification pending",
+        postedBy: form.postedBy.trim(),
+        posterType: form.posterType,
+        notes: form.notes.trim(),
+      },
+      "demo_form"
+    );
+
+--- match ---
+    addDemoListing(listing);
+--- after ---
+
+    recordDemoEvent("listing_created", {
+      listingId: listing.id,
+      actorName: listing.postedBy,
+      actorType: listing.posterType,
+      sourcePage: "demo-listing",
+      meta: {
+        title: listing.title,
+        city: listing.city,
+        route: "/demo-listing",
+      },
+    });
+
+    setSavedListingId(listing.id);
+    setStage("saved");
+    setMessage("Listing saved to Demo Vault.");
+  }
+
+  function resetForm() {
+    setForm(initialForm);
+    setSavedListingId("");
+    setStage("form");
+    setMessage("Ready for a new demo listing.");
+  }
+
+  function copyDemoShareText() {
+    const text = `Navaxi AI demo listing: ${form.title} — ${form.location}, ${form.city}. Price: ${form.price}. Open demo: ${window.location.origin}/demo-vault`;
+
+    navigator.clipboard
+      .writeText(text)
+      .then(() => {
+        recordDemoEvent("listing_shared", {
+          listingId: savedListingId || undefined,
+          actorName: form.postedBy,
+          actorType: form.posterType,
+          sourcePage: "demo-listing",
+          meta: {
+            method: "copy_demo_text",
+          },
+        });
+
+        setMessage("Demo share text copied.");
+      })
+      .catch(() => setMessage("Could not copy share text."));
+  }
+
+  return (
+    <main className="min-h-screen bg-slate-100 px-4 py-6 text-slate-950">
+      <section className="mx-auto max-w-7xl">
+        <div className="rounded-[2rem] bg-slate-950 p-5 text-white shadow-xl">
+          <p className="text-[11px] font-black uppercase tracking-[0.24em] text-emerald-300">
+            Navaxi AI Demo Listing Journey
+          </p>
+
+          <h1 className="mt-3 text-3xl font-black tracking-tight md:text-5xl">
+            Create a Demo Property Lead
+          </h1>
+
+          <p className="mt-3 max-w-3xl text-sm font-semibold leading-6 text-white/65">
+            This is the demo-safe listing journey. It saves property leads into the Demo Data Vault
+
+============================================================
+app\demo-listing\page.tsx setSavedListingId usage
+============================================================
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-listing\page.tsx
+LINE: 93
+MATCH: const [savedListingId, setSavedListingId] = useState("");
+--- before ---
+          placeholder={placeholder}
+          className="rounded-[1rem] border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-bold outline-none focus:border-emerald-400"
+        />
+      )}
+    </label>
+  );
+}
+
+export default function DemoListingPage() {
+  const [form, setForm] = useState<ListingForm>(initialForm);
+--- match ---
+  const [savedListingId, setSavedListingId] = useState("");
+--- after ---
+  const [message, setMessage] = useState("Demo listing form ready.");
+  const [stage, setStage] = useState<"form" | "review" | "saved">("form");
+
+  const missingFields = useMemo(() => {
+    const missing: string[] = [];
+
+    if (!form.title.trim()) missing.push("title");
+    if (!form.city.trim()) missing.push("city");
+    if (!form.location.trim()) missing.push("location");
+    if (!form.price.trim()) missing.push("price");
+    if (!form.type.trim()) missing.push("property type");
+    if (!form.bedrooms.trim()) missing.push("bedrooms");
+    if (!form.area.trim()) missing.push("area");
+    if (!form.image.trim()) missing.push("image");
+    if (!form.postedBy.trim()) missing.push("posted by");
+
+    return missing;
+  }, [form]);
+
+  function updateField<K extends keyof ListingForm>(key: K, value: ListingForm[K]) {
+    setForm((current) => ({
+      ...current,
+      [key]: value,
+    }));
+  }
+
+  function goToReview() {
+    if (missingFields.length > 0) {
+      setMessage(`Needs: ${missingFields.join(", ")}.`);
+      return;
+    }
+
+    setStage("review");
+    setMessage("Review the listing before saving it to Demo Vault.");
+  }
+
+  function saveListing() {
+    if (missingFields.length > 0) {
+      setStage("form");
+      setMessage(`Needs: ${missingFields.join(", ")}.`);
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-listing\page.tsx
+LINE: 170
+MATCH: setSavedListingId(listing.id);
+--- before ---
+      actorName: listing.postedBy,
+      actorType: listing.posterType,
+      sourcePage: "demo-listing",
+      meta: {
+        title: listing.title,
+        city: listing.city,
+        route: "/demo-listing",
+      },
+    });
+
+--- match ---
+    setSavedListingId(listing.id);
+--- after ---
+    setStage("saved");
+    setMessage("Listing saved to Demo Vault.");
+  }
+
+  function resetForm() {
+    setForm(initialForm);
+    setSavedListingId("");
+    setStage("form");
+    setMessage("Ready for a new demo listing.");
+  }
+
+  function copyDemoShareText() {
+    const text = `Navaxi AI demo listing: ${form.title} — ${form.location}, ${form.city}. Price: ${form.price}. Open demo: ${window.location.origin}/demo-vault`;
+
+    navigator.clipboard
+      .writeText(text)
+      .then(() => {
+        recordDemoEvent("listing_shared", {
+          listingId: savedListingId || undefined,
+          actorName: form.postedBy,
+          actorType: form.posterType,
+          sourcePage: "demo-listing",
+          meta: {
+            method: "copy_demo_text",
+          },
+        });
+
+        setMessage("Demo share text copied.");
+      })
+      .catch(() => setMessage("Could not copy share text."));
+  }
+
+  return (
+    <main className="min-h-screen bg-slate-100 px-4 py-6 text-slate-950">
+      <section className="mx-auto max-w-7xl">
+        <div className="rounded-[2rem] bg-slate-950 p-5 text-white shadow-xl">
+          <p className="text-[11px] font-black uppercase tracking-[0.24em] text-emerald-300">
+            Navaxi AI Demo Listing Journey
+          </p>
+
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-listing\page.tsx
+LINE: 177
+MATCH: setSavedListingId("");
+--- before ---
+      },
+    });
+
+    setSavedListingId(listing.id);
+    setStage("saved");
+    setMessage("Listing saved to Demo Vault.");
+  }
+
+  function resetForm() {
+    setForm(initialForm);
+--- match ---
+    setSavedListingId("");
+--- after ---
+    setStage("form");
+    setMessage("Ready for a new demo listing.");
+  }
+
+  function copyDemoShareText() {
+    const text = `Navaxi AI demo listing: ${form.title} — ${form.location}, ${form.city}. Price: ${form.price}. Open demo: ${window.location.origin}/demo-vault`;
+
+    navigator.clipboard
+      .writeText(text)
+      .then(() => {
+        recordDemoEvent("listing_shared", {
+          listingId: savedListingId || undefined,
+          actorName: form.postedBy,
+          actorType: form.posterType,
+          sourcePage: "demo-listing",
+          meta: {
+            method: "copy_demo_text",
+          },
+        });
+
+        setMessage("Demo share text copied.");
+      })
+      .catch(() => setMessage("Could not copy share text."));
+  }
+
+  return (
+    <main className="min-h-screen bg-slate-100 px-4 py-6 text-slate-950">
+      <section className="mx-auto max-w-7xl">
+        <div className="rounded-[2rem] bg-slate-950 p-5 text-white shadow-xl">
+          <p className="text-[11px] font-black uppercase tracking-[0.24em] text-emerald-300">
+            Navaxi AI Demo Listing Journey
+          </p>
+
+          <h1 className="mt-3 text-3xl font-black tracking-tight md:text-5xl">
+            Create a Demo Property Lead
+          </h1>
+
+          <p className="mt-3 max-w-3xl text-sm font-semibold leading-6 text-white/65">
+            This is the demo-safe listing journey. It saves property leads into the Demo Data Vault
+            so the team does not lose useful test/demo data.
+
+============================================================
+lib\demoVault.ts imports/types/top
+============================================================
+    1: export const DEMO_VAULT_VERSION = "navaxi-demo-vault-v1";
+    2: 
+    3: export type DemoPosterType = "regular" | "consultant" | "admin" | "unknown";
+    4: 
+    5: export type DemoListing = {
+    6:   id: string;
+    7:   title: string;
+    8:   location: string;
+    9:   city: string;
+   10:   price: string;
+   11:   type: string;
+   12:   bedrooms: string;
+   13:   area: string;
+   14:   image: string;
+   15:   description: string;
+   16:   status: string;
+   17:   postedBy: string;
+   18:   posterType: DemoPosterType;
+   19:   createdAt: string;
+   20:   updatedAt: string;
+   21:   openCount: number;
+   22:   shareCount: number;
+   23:   source: "demo_form" | "import" | "manual_seed" | "shared_link";
+   24:   notes?: string;
+   25: };
+   26: 
+   27: export type DemoActivityType =
+   28:   | "listing_created"
+   29:   | "listing_opened"
+   30:   | "listing_shared"
+   31:   | "share_link_opened"
+   32:   | "basic_view_opened"
+   33:   | "grid_view_opened"
+   34:   | "account_created"
+   35:   | "workspace_opened"
+   36:   | "admin_preview_opened"
+   37:   | "demo_data_exported"
+   38:   | "demo_data_imported"
+   39:   | "demo_data_cleared"
+   40:   | "vault_opened";
+   41: 
+   42: export type DemoActivityEvent = {
+   43:   id: string;
+   44:   type: DemoActivityType;
+   45:   timestamp: string;
+   46:   listingId?: string;
+   47:   actorName?: string;
+   48:   actorType?: DemoPosterType;
+   49:   sourcePage?: string;
+   50:   meta?: Record<string, string | number | boolean | null>;
+   51: };
+   52: 
+   53: export type DemoVaultSnapshot = {
+   54:   version: string;
+   55:   exportedAt: string;
+   56:   listings: DemoListing[];
+   57:   events: DemoActivityEvent[];
+   58: };
+   59: 
+   60: export const DEMO_LISTINGS_KEY = "navaxi.demoVault.listings.v1";
+   61: export const DEMO_EVENTS_KEY = "navaxi.demoVault.events.v1";
+   62: 
+   63: function hasBrowserStorage() {
+   64:   return typeof window !== "undefined" && typeof window.localStorage !== "undefined";
+   65: }
+   66: 
+   67: function makeId(prefix: string) {
+   68:   if (typeof crypto !== "undefined" && "randomUUID" in crypto) {
+   69:     return `${prefix}-${crypto.randomUUID()}`;
+   70:   }
+   71: 
+   72:   return `${prefix}-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+   73: }
+   74: 
+   75: function safeParseArray<T>(raw: string | null): T[] {
+   76:   if (!raw) return [];
+   77: 
+   78:   try {
+   79:     const parsed = JSON.parse(raw);
+   80:     return Array.isArray(parsed) ? parsed : [];
+   81:   } catch {
+   82:     return [];
+   83:   }
+   84: }
+   85: 
+   86: export function loadDemoListings(): DemoListing[] {
+   87:   if (!hasBrowserStorage()) return [];
+   88:   return safeParseArray<DemoListing>(window.localStorage.getItem(DEMO_LISTINGS_KEY));
+   89: }
+   90: 
+   91: export function loadDemoEvents(): DemoActivityEvent[] {
+   92:   if (!hasBrowserStorage()) return [];
+   93:   return safeParseArray<DemoActivityEvent>(window.localStorage.getItem(DEMO_EVENTS_KEY));
+   94: }
+   95: 
+   96: export function saveDemoListings(listings: DemoListing[]) {
+   97:   if (!hasBrowserStorage()) return;
+   98:   window.localStorage.setItem(DEMO_LISTINGS_KEY, JSON.stringify(listings));
+   99: }
+  100: 
+  101: export function saveDemoEvents(events: DemoActivityEvent[]) {
+  102:   if (!hasBrowserStorage()) return;
+  103:   window.localStorage.setItem(DEMO_EVENTS_KEY, JSON.stringify(events));
+  104: }
+  105: 
+  106: export function createDemoEvent(
+  107:   type: DemoActivityType,
+  108:   input: Omit<Partial<DemoActivityEvent>, "id" | "type" | "timestamp"> = {}
+  109: ): DemoActivityEvent {
+  110:   return {
+  111:     id: makeId("event"),
+  112:     type,
+  113:     timestamp: new Date().toISOString(),
+  114:     ...input,
+  115:   };
+  116: }
+  117: 
+  118: export function recordDemoEvent(
+  119:   type: DemoActivityType,
+  120:   input: Omit<Partial<DemoActivityEvent>, "id" | "type" | "timestamp"> = {}
+  121: ) {
+  122:   const events = loadDemoEvents();
+  123:   const event = createDemoEvent(type, input);
+  124:   saveDemoEvents([event, ...events].slice(0, 500));
+  125:   return event;
+  126: }
+  127: 
+  128: export function createDemoListing(
+  129:   input: Partial<DemoListing> = {},
+  130:   source: DemoListing["source"] = "demo_form"
+
+============================================================
+lib\demoVault.ts addDemoListing function
+============================================================
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\lib\demoVault.ts
+LINE: 159
+MATCH: export function addDemoListing(listing: DemoListing) {
+--- before ---
+    price: input.price || "â‚¹28,000/month",
+    type: input.type || "Apartment",
+    bedrooms: input.bedrooms || "2",
+    area: input.area || "1200 sq.ft",
+    image: input.image || "/property1.jpg",
+    description:
+      input.description ||
+      "Demo listing saved inside the Navaxi Demo Data Vault. This record can be exported, imported, reviewed, and migrated later.",
+    status: input.status || "Demo verification pending",
+    postedBy: input.postedBy || "Demo Consultant",
+    posterType: input.posterType || "consultant",
+    createdAt: input.createdAt || now,
+    updatedAt: input.updatedAt || now,
+    openCount: Number(input.openCount || 0),
+    shareCount: Number(input.shareCount || 0),
+    source,
+    notes: input.notes || "",
+  };
+}
+
+--- match ---
+export function addDemoListing(listing: DemoListing) {
+--- after ---
+  const listings = loadDemoListings();
+  const next = [listing, ...listings.filter((item) => item.id !== listing.id)];
+  saveDemoListings(next);
+
+  recordDemoEvent("listing_created", {
+    listingId: listing.id,
+    actorName: listing.postedBy,
+    actorType: listing.posterType,
+    sourcePage: "demo-vault",
+    meta: {
+      title: listing.title,
+      city: listing.city,
+      source: listing.source,
+    },
+  });
+
+  return next;
+}
+
+export function incrementDemoListingCounter(listingId: string, counter: "openCount" | "shareCount") {
+  const listings = loadDemoListings();
+  const next = listings.map((listing) =>
+    listing.id === listingId
+      ? {
+          ...listing,
+          [counter]: Number(listing[counter] || 0) + 1,
+          updatedAt: new Date().toISOString(),
+        }
+      : listing
+  );
+
+  saveDemoListings(next);
+  return next;
+}
+
+export function getDemoVaultSnapshot(): DemoVaultSnapshot {
+  return {
+    version: DEMO_VAULT_VERSION,
+    exportedAt: new Date().toISOString(),
+    listings: loadDemoListings(),
+    events: loadDemoEvents(),
+  };
+}
+
+export function saveDemoVaultSnapshot(snapshot: DemoVaultSnapshot) {
+  if (!snapshot || !Array.isArray(snapshot.listings) || !Array.isArray(snapshot.events)) {
+    throw new Error("Invalid demo vault snapshot.");
+  }
+
+  const normalizedListings = snapshot.listings.map((listing) =>
+    createDemoListing(
+      {
+        ...listing,
+        updatedAt: listing.updatedAt || new Date().toISOString(),
+      },
+      listing.source || "import"
+    )
+  );
+
+  saveDemoListings(normalizedListings);
+  saveDemoEvents(snapshot.events);
+
+  recordDemoEvent("demo_data_imported", {
+    sourcePage: "demo-vault",
+    meta: {
+      listingCount: normalizedListings.length,
+      eventCount: snapshot.events.length,
+    },
+  });
+}
+
+export function importDemoVaultText(text: string) {
+  const parsed = JSON.parse(text) as DemoVaultSnapshot;
+  saveDemoVaultSnapshot(parsed);
+  return parsed;
+}
+
+export function clearDemoVault() {
+  if (!hasBrowserStorage()) return;
+
+  window.localStorage.removeItem(DEMO_LISTINGS_KEY);
+  window.localStorage.removeItem(DEMO_EVENTS_KEY);
+
+  recordDemoEvent("demo_data_cleared", {
+    sourcePage: "demo-vault",
+  });
+}
+
+export function downloadDemoVaultSnapshot(filename = "navaxi-demo-vault.json") {
+  const snapshot = getDemoVaultSnapshot();
+
+============================================================
+lib\demoCentralStore.ts exports check
+============================================================
+    1: import { createClient } from "@supabase/supabase-js";
+    2: 
+    3: export type CentralDemoListing = {
+    4:   id: string;
+    5:   created_at: string;
+    6:   updated_at: string | null;
+    7:   title: string | null;
+    8:   city: string | null;
+    9:   submitted_by: string | null;
+   10:   status: string;
+   11:   source: string;
+   12:   payload: Record<string, unknown>;
+   13: };
+   14: 
+   15: function getSupabaseEnv() {
+   16:   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+   17:   const publishableKey =
+   18:     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+   19:     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+   20: 
+   21:   if (!url || !publishableKey) {
+   22:     throw new Error(
+   23:       "Missing Supabase environment variables. Check .env.local for NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, then restart npm run dev."
+   24:     );
+   25:   }
+   26: 
+   27:   return { url, publishableKey };
+   28: }
+   29: 
+   30: export function getSupabaseBrowserClient() {
+   31:   const { url, publishableKey } = getSupabaseEnv();
+   32: 
+   33:   return createClient(url, publishableKey);
+   34: }
+   35: 
+   36: function readStringField(payload: Record<string, unknown>, keys: string[]) {
+   37:   for (const key of keys) {
+   38:     const value = payload[key];
+   39: 
+   40:     if (typeof value === "string" && value.trim().length > 0) {
+   41:       return value.trim();
+   42:     }
+   43:   }
+   44: 
+   45:   return null;
+   46: }
+   47: 
+   48: export async function fetchCentralDemoListings(limit = 200) {
+   49:   const supabase = getSupabaseBrowserClient();
+   50: 
+   51:   const { data, error } = await supabase
+   52:     .from("demo_listings")
+   53:     .select("*")
+   54:     .order("created_at", { ascending: false })
+   55:     .limit(limit);
+   56: 
+   57:   if (error) {
+   58:     throw new Error(error.message);
+   59:   }
+   60: 
+   61:   return (data || []) as CentralDemoListing[];
+   62: }
+   63: 
+   64: export async function saveCentralDemoListing(
+   65:   payload: Record<string, unknown>,
+   66:   submittedBy = "Demo Team Member"
+   67: ) {
+   68:   const supabase = getSupabaseBrowserClient();
+   69: 
+   70:   const title = readStringField(payload, ["title", "propertyTitle", "name"]);
+   71:   const city = readStringField(payload, ["city", "locationCity", "propertyCity"]);
+   72: 
+   73:   const row = {
+   74:     title,
+   75:     city,
+   76:     submitted_by: submittedBy,
+   77:     status: "demo_visible",
+   78:     source: "demo",
+   79:     payload,
+   80:   };
+   81: 
+   82:   const { data, error } = await supabase
+   83:     .from("demo_listings")
+   84:     .insert(row)
+   85:     .select("*")
+   86:     .single();
+   87: 
+   88:   if (error) {
+   89:     throw new Error(error.message);
+   90:   }
+   91: 
+   92:   return data as CentralDemoListing;
+   93: }
+   94: 
+   95: export function normalizeImportedListings(input: unknown) {
+   96:   if (Array.isArray(input)) {
+   97:     return input;
+   98:   }
+   99: 
+  100:   if (input && typeof input === "object") {
+  101:     const objectInput = input as Record<string, unknown>;
+  102: 
+  103:     if (Array.isArray(objectInput.listings)) return objectInput.listings;
+  104:     if (Array.isArray(objectInput.data)) return objectInput.data;
+  105:     if (Array.isArray(objectInput.items)) return objectInput.items;
+  106:   }
+  107: 
+  108:   return [];
+  109: }
+  110: 
+  111: export async function importCentralDemoListings(input: unknown) {
+  112:   const supabase = getSupabaseBrowserClient();
+  113:   const items = normalizeImportedListings(input);
+  114: 
+  115:   if (items.length === 0) {
+  116:     throw new Error("No listing array found in imported JSON.");
+  117:   }
+  118: 
+  119:   const rows = items.map((item, index) => {
+  120:     const payload =
+  121:       item && typeof item === "object"
+  122:         ? (item as Record<string, unknown>)
+  123:         : { value: item };
+  124: 
+  125:     const title =
+  126:       readStringField(payload, ["title", "propertyTitle", "name"]) ||
+  127:       `Imported Listing ${index + 1}`;
+  128: 
+  129:     const city = readStringField(payload, ["city", "locationCity", "propertyCity"]);
+  130: 
+  131:     return {
+  132:       title,
+  133:       city,
+  134:       submitted_by: "Bulk Import",
+  135:       status: "demo_visible",
+  136:       source: "bulk_import",
+  137:       payload,
+  138:     };
+  139:   });
+  140: 
+  141:   const { data, error } = await supabase
+  142:     .from("demo_listings")
+  143:     .insert(rows)
+  144:     .select("*");
+  145: 
+  146:   if (error) {
+  147:     throw new Error(error.message);
+  148:   }
+  149: 
+  150:   return (data || []) as CentralDemoListing[];
+  151: }

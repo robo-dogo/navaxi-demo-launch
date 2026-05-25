@@ -1,0 +1,374 @@
+"use client";
+
+import Link from "next/link";
+import { FormEvent, useEffect, useMemo, useState } from "react";
+import { properties } from "@/data/properties";
+
+type Property = {
+  id: string | number;
+  title?: string;
+  location?: string;
+  city?: string;
+  price?: string | number;
+  type?: string;
+  bedrooms?: string | number;
+  bathrooms?: string | number;
+  livingRoom?: string | number | boolean;
+  balcony?: string | number | boolean;
+  gardenArea?: string | number | boolean;
+  terraceArea?: string | number | boolean;
+  area?: string | number;
+  status?: string;
+  description?: string;
+  image?: string;
+  [key: string]: unknown;
+};
+
+const SAVED_PROPERTIES_KEY = "stayfinder_saved_properties";
+
+const suggestionChips = [
+  "2BHK in Panaji",
+  "PG with Wi-Fi",
+  "office space in Vasco",
+  "land in Mapusa",
+  "pet friendly flat",
+  "list my property",
+];
+
+function safeText(value: unknown): string {
+  if (value === null || value === undefined) return "";
+  if (typeof value === "boolean") return value ? "Yes" : "No";
+  return String(value);
+}
+
+function normalizeImageSrc(image?: string): string {
+  if (!image) return "/property1.jpg";
+  if (image.startsWith("/")) return image;
+  return `/${image}`;
+}
+
+function isListingIntent(query: string): boolean {
+  const q = query.toLowerCase();
+
+  return [
+    "list my property",
+    "add property",
+    "post property",
+    "create listing",
+    "make listing",
+    "rent out",
+    "sell my property",
+    "list property",
+  ].some((phrase) => q.includes(phrase));
+}
+
+function propertySearchText(property: Property): string {
+  const values = Object.values(property).map(safeText).join(" ");
+
+  const bedrooms = safeText(property.bedrooms);
+  const bhkText = bedrooms ? `${bedrooms}bhk ${bedrooms} bedroom ${bedrooms} bedrooms` : "";
+
+  const featureText = [
+    property.balcony ? "balcony" : "",
+    property.gardenArea ? "garden garden area" : "",
+    property.terraceArea ? "terrace" : "",
+    property.livingRoom ? "living room hall" : "",
+  ].join(" ");
+
+  return `${values} ${bhkText} ${featureText}`.toLowerCase();
+}
+
+function propertyMatchesQuery(property: Property, query: string): boolean {
+  const q = query.trim().toLowerCase();
+
+  if (!q) return true;
+
+  const searchable = propertySearchText(property);
+
+  const normalizedQuery = q
+    .replace(/\s+/g, " ")
+    .replace("wi-fi", "wifi")
+    .replace("wi fi", "wifi");
+
+  const normalizedSearchable = searchable
+    .replace(/\s+/g, " ")
+    .replace("wi-fi", "wifi")
+    .replace("wi fi", "wifi");
+
+  const tokens = normalizedQuery
+    .split(" ")
+    .map((token) => token.trim())
+    .filter(Boolean)
+    .filter((token) => !["in", "with", "near", "for", "a", "an", "the"].includes(token));
+
+  if (normalizedSearchable.includes(normalizedQuery)) return true;
+
+  return tokens.every((token) => normalizedSearchable.includes(token));
+}
+
+function PropertyCard({ property }: { property: Property }) {
+  return (
+    <Link
+      href={`/property/${property.id}`}
+      className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+    >
+      <div className="h-52 overflow-hidden bg-slate-100">
+        <img
+          src={normalizeImageSrc(property.image)}
+          alt={safeText(property.title) || "Property image"}
+          className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+        />
+      </div>
+
+      <div className="space-y-3 p-5">
+        <div>
+          <h3 className="text-lg font-bold text-slate-900">
+            {safeText(property.title) || "Untitled Property"}
+          </h3>
+
+          <p className="mt-1 text-sm text-slate-600">
+            {[property.location, property.city].map(safeText).filter(Boolean).join(", ") ||
+              "Location not added"}
+          </p>
+        </div>
+
+        <div className="flex flex-wrap gap-2 text-xs text-slate-700">
+          {property.type && (
+            <span className="rounded-full bg-slate-100 px-3 py-1">
+              {safeText(property.type)}
+            </span>
+          )}
+
+          {property.bedrooms && (
+            <span className="rounded-full bg-slate-100 px-3 py-1">
+              🛏️ {safeText(property.bedrooms)}
+            </span>
+          )}
+
+          {property.area && (
+            <span className="rounded-full bg-slate-100 px-3 py-1">
+              📐 {safeText(property.area)}
+            </span>
+          )}
+
+          {property.status && (
+            <span className="rounded-full bg-slate-100 px-3 py-1">
+              ✅ {safeText(property.status)}
+            </span>
+          )}
+        </div>
+
+        <div className="flex items-center justify-between border-t border-slate-100 pt-3">
+          <p className="font-bold text-emerald-700">
+            {safeText(property.price) || "Price on request"}
+          </p>
+
+          <span className="text-sm font-semibold text-slate-900 group-hover:text-emerald-700">
+            View →
+          </span>
+        </div>
+      </div>
+    </Link>
+  );
+}
+
+export default function HomePage() {
+  const [savedProperties, setSavedProperties] = useState<Property[]>([]);
+  const [query, setQuery] = useState("");
+  const [activeQuery, setActiveQuery] = useState("");
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(SAVED_PROPERTIES_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+
+      if (Array.isArray(parsed)) {
+        setSavedProperties(parsed);
+      }
+    } catch {
+      setSavedProperties([]);
+    }
+  }, []);
+
+  const allProperties = useMemo<Property[]>(() => {
+    return [...(properties as unknown as Property[]), ...savedProperties];
+  }, [savedProperties]);
+
+  const listingIntent = isListingIntent(activeQuery);
+
+  const visibleProperties = useMemo(() => {
+    if (!activeQuery.trim()) return allProperties;
+    if (listingIntent) return allProperties;
+
+    return allProperties.filter((property) => propertyMatchesQuery(property, activeQuery));
+  }, [allProperties, activeQuery, listingIntent]);
+
+  function handleSearch(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setActiveQuery(query.trim());
+  }
+
+  function handleChipClick(chip: string) {
+    setQuery(chip);
+    setActiveQuery(chip);
+  }
+
+  function clearSearch() {
+    setQuery("");
+    setActiveQuery("");
+  }
+
+  return (
+    <main className="min-h-screen bg-slate-50">
+      <section className="mx-auto max-w-7xl px-6 pb-12 pt-28">
+        <div className="rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 px-6 py-14 text-white shadow-xl md:px-12">
+          <div className="max-w-3xl">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-emerald-300">
+              StayFinder
+            </p>
+
+            <h1 className="text-4xl font-black tracking-tight md:text-6xl">
+              Find your next property with less noise.
+            </h1>
+
+            <p className="mt-5 max-w-2xl text-base leading-7 text-slate-200 md:text-lg">
+              Search flats, rentals, land, offices, PG stays, and owner-listed spaces from one
+              clean prototype.
+            </p>
+          </div>
+
+          <form
+            onSubmit={handleSearch}
+            className="mt-8 flex flex-col gap-3 rounded-2xl bg-white p-3 shadow-lg md:flex-row"
+          >
+            <input
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Try: 2BHK in Panaji, office space in Vasco, list my property..."
+              className="min-h-12 flex-1 rounded-xl border border-slate-200 px-4 text-slate-900 outline-none focus:border-emerald-500"
+            />
+
+            <button
+              type="submit"
+              className="rounded-xl bg-emerald-600 px-6 py-3 font-bold text-white transition hover:bg-emerald-700"
+            >
+              Search
+            </button>
+
+            {activeQuery && (
+              <button
+                type="button"
+                onClick={clearSearch}
+                className="rounded-xl border border-slate-200 px-6 py-3 font-bold text-slate-700 transition hover:bg-slate-100"
+              >
+                Clear
+              </button>
+            )}
+          </form>
+
+          <div className="mt-4 flex flex-wrap gap-2">
+            {suggestionChips.map((chip) => (
+              <button
+                key={chip}
+                type="button"
+                onClick={() => handleChipClick(chip)}
+                className="rounded-full bg-white/10 px-4 py-2 text-sm font-medium text-white ring-1 ring-white/20 transition hover:bg-white/20"
+              >
+                {chip}
+              </button>
+            ))}
+          </div>
+
+          {activeQuery && (
+            <p className="mt-5 text-sm text-slate-200">
+              {listingIntent
+                ? "Looks like you want to create a listing."
+                : visibleProperties.length > 0
+                  ? `Showing ${visibleProperties.length} result${
+                      visibleProperties.length === 1 ? "" : "s"
+                    } for "${activeQuery}".`
+                  : `No properties found for "${activeQuery}".`}
+            </p>
+          )}
+        </div>
+      </section>
+
+      {listingIntent && (
+        <section className="mx-auto max-w-7xl px-6 pb-10">
+          <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-6 shadow-sm">
+            <h2 className="text-2xl font-bold text-slate-900">Create your property listing</h2>
+
+            <p className="mt-2 max-w-2xl text-slate-700">
+              Add your property details, save the listing, and it will appear on the homepage.
+            </p>
+
+            <Link
+              href="/list-property"
+              className="mt-5 inline-flex rounded-xl bg-emerald-600 px-5 py-3 font-bold text-white transition hover:bg-emerald-700"
+            >
+              Go to List Property →
+            </Link>
+          </div>
+        </section>
+      )}
+
+      <section className="mx-auto max-w-7xl px-6 pb-16">
+        <div className="mb-6 flex flex-col justify-between gap-3 md:flex-row md:items-end">
+          <div>
+            <h2 className="text-3xl font-black text-slate-900">Available Properties</h2>
+            <p className="mt-2 text-slate-600">
+              Browse starter listings and newly created local prototype listings.
+            </p>
+          </div>
+
+          <Link
+            href="/list-property"
+            className="inline-flex w-fit rounded-xl bg-emerald-600 px-5 py-3 font-bold text-white transition hover:bg-emerald-700"
+          >
+            + List Property
+          </Link>
+        </div>
+
+        {visibleProperties.length > 0 ? (
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {visibleProperties.map((property) => (
+              <PropertyCard key={String(property.id)} property={property} />
+            ))}
+          </div>
+        ) : (
+          <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
+            <h3 className="text-xl font-bold text-slate-900">No properties found</h3>
+            <p className="mt-2 text-slate-600">
+              Try a city, property type, feature, or a simpler search like “2BHK” or “land”.
+            </p>
+          </div>
+        )}
+      </section>
+
+      <section className="mx-auto max-w-7xl px-6 pb-20">
+        <div className="rounded-2xl bg-white p-8 shadow-sm">
+          <h2 className="text-2xl font-black text-slate-900">Contact StayFinder</h2>
+
+          <p className="mt-3 max-w-3xl text-slate-700">
+            For property listings, owner support, buyer enquiries, rental help, partnerships, or
+            service questions, contact the StayFinder team.
+          </p>
+
+          <div className="mt-5 grid gap-3 text-slate-700 md:grid-cols-3">
+            <p>
+              <span className="font-bold text-slate-900">Phone:</span> +91 00000 00000
+            </p>
+
+            <p>
+              <span className="font-bold text-slate-900">Email:</span> hello@stayfinder.in
+            </p>
+
+            <p>
+              <span className="font-bold text-slate-900">Location:</span> Goa, India
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}

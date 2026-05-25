@@ -1,0 +1,170 @@
+﻿import { createClient } from "@supabase/supabase-js";
+
+export type CentralDemoLead = {
+  id: string;
+  created_at: string;
+  updated_at: string | null;
+  customer_name: string | null;
+  phone: string | null;
+  requirement: string | null;
+  budget: string | null;
+  preferred_location: string | null;
+  assigned_to: string | null;
+  status: string;
+  source: string;
+  notes: string | null;
+  payload: Record<string, unknown>;
+};
+
+export type DemoLeadInput = {
+  customer_name?: string;
+  phone?: string;
+  requirement?: string;
+  budget?: string;
+  preferred_location?: string;
+  assigned_to?: string;
+  status?: string;
+  source?: string;
+  notes?: string;
+  payload?: Record<string, unknown>;
+};
+
+function getSupabaseEnv() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const publishableKey =
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+  if (!url || !publishableKey) {
+    throw new Error(
+      "Missing Supabase environment variables. Check .env.local, then restart npm run dev."
+    );
+  }
+
+  return { url, publishableKey };
+}
+
+function getSupabaseBrowserClient() {
+  const { url, publishableKey } = getSupabaseEnv();
+  return createClient(url, publishableKey);
+}
+
+function cleanString(value: unknown) {
+  if (typeof value !== "string") return null;
+  const trimmed = value.trim();
+  return trimmed.length > 0 ? trimmed : null;
+}
+
+function leadInputToRow(input: DemoLeadInput) {
+  const payload = input.payload || {};
+
+  return {
+    customer_name: cleanString(input.customer_name),
+    phone: cleanString(input.phone),
+    requirement: cleanString(input.requirement),
+    budget: cleanString(input.budget),
+    preferred_location: cleanString(input.preferred_location),
+    assigned_to: cleanString(input.assigned_to),
+    status: cleanString(input.status) || "new",
+    source: cleanString(input.source) || "admin_input",
+    notes: cleanString(input.notes),
+    payload: {
+      ...payload,
+      importedAt: new Date().toISOString(),
+    },
+  };
+}
+
+export async function fetchCentralDemoLeads(limit = 300) {
+  const supabase = getSupabaseBrowserClient();
+
+  const { data, error } = await supabase
+    .from("demo_leads")
+    .select("*")
+    .order("created_at", { ascending: false })
+    .limit(limit);
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  return (data || []) as CentralDemoLead[];
+}
+
+export async function saveCentralDemoLead(input: DemoLeadInput) {
+  const supabase = getSupabaseBrowserClient();
+
+  const { data, error } = await supabase
+    .from("demo_leads")
+    .insert(leadInputToRow(input))
+    .select("*")
+    .single();
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  return data as CentralDemoLead;
+}
+
+export function normalizeImportedLeads(input: unknown) {
+  if (Array.isArray(input)) return input;
+
+  if (input && typeof input === "object") {
+    const objectInput = input as Record<string, unknown>;
+
+    if (Array.isArray(objectInput.leads)) return objectInput.leads;
+    if (Array.isArray(objectInput.data)) return objectInput.data;
+    if (Array.isArray(objectInput.items)) return objectInput.items;
+  }
+
+  return [];
+}
+
+export async function importCentralDemoLeads(input: unknown) {
+  const supabase = getSupabaseBrowserClient();
+  const items = normalizeImportedLeads(input);
+
+  if (items.length === 0) {
+    throw new Error("No lead array found in imported JSON.");
+  }
+
+  const rows = items.map((item) => {
+    const payload =
+      item && typeof item === "object"
+        ? (item as Record<string, unknown>)
+        : { value: item };
+
+    return leadInputToRow({
+      customer_name: cleanString(payload.customer_name) || cleanString(payload.name) || "",
+      phone: cleanString(payload.phone) || cleanString(payload.contact) || "",
+      requirement: cleanString(payload.requirement) || cleanString(payload.need) || "",
+      budget: cleanString(payload.budget) || "",
+      preferred_location:
+        cleanString(payload.preferred_location) ||
+        cleanString(payload.location) ||
+        cleanString(payload.area) ||
+        "",
+      assigned_to:
+        cleanString(payload.assigned_to) ||
+        cleanString(payload.assignedConsultant) ||
+        cleanString(payload.agent) ||
+        "",
+      status: cleanString(payload.status) || "new",
+      source: cleanString(payload.source) || "bulk_import",
+      notes: cleanString(payload.notes) || "",
+      payload,
+    });
+  });
+
+  const { data, error } = await supabase
+    .from("demo_leads")
+    .insert(rows)
+    .select("*");
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  return (data || []) as CentralDemoLead[];
+}

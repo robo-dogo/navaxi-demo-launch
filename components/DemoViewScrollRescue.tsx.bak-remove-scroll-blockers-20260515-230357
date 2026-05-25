@@ -1,0 +1,124 @@
+﻿"use client";
+
+import { useEffect } from "react";
+import { usePathname } from "next/navigation";
+
+function isDemoView(pathname: string) {
+  return pathname === "/demo-view" || pathname.startsWith("/demo-view/");
+}
+
+function classText(element: Element) {
+  const raw = element.getAttribute("class") || "";
+  return String(raw);
+}
+
+function looksLikePromptOrNav(element: Element) {
+  const text = element.textContent?.toLowerCase() || "";
+  const cls = classText(element).toLowerCase();
+
+  return (
+    cls.includes("navbar") ||
+    cls.includes("prompt") ||
+    cls.includes("composer") ||
+    text.includes("search listings") ||
+    text.includes("choose city")
+  );
+}
+
+function rescueScrolling() {
+  const html = document.documentElement;
+  const body = document.body;
+
+  html.style.overflowY = "auto";
+  html.style.overflowX = "hidden";
+  html.style.height = "auto";
+  html.style.touchAction = "pan-y";
+
+  body.style.overflowY = "auto";
+  body.style.overflowX = "hidden";
+  body.style.height = "auto";
+  body.style.minHeight = "100vh";
+  body.style.touchAction = "pan-y";
+
+  document.body.classList.add("navaxi-demo-view-scroll-rescued");
+
+  const candidates = Array.from(
+    document.querySelectorAll<HTMLElement>(
+      "main, main section, main div, main article"
+    )
+  );
+
+  for (const element of candidates) {
+    if (looksLikePromptOrNav(element)) continue;
+
+    const cls = classText(element);
+    const hasScrollLockClass =
+      cls.includes("overflow-hidden") ||
+      cls.includes("overflow-y-hidden") ||
+      cls.includes("overflow-y-auto") ||
+      cls.includes("overflow-y-scroll") ||
+      cls.includes("snap-y") ||
+      cls.includes("snap-mandatory") ||
+      cls.includes("h-screen") ||
+      cls.includes("h-dvh") ||
+      cls.includes("max-h-screen") ||
+      cls.includes("max-h-dvh") ||
+      cls.includes("h-[calc") ||
+      cls.includes("max-h-[calc");
+
+    const actuallyOverflows = element.scrollHeight > element.clientHeight + 16;
+
+    if (hasScrollLockClass || actuallyOverflows) {
+      element.style.overflowY = "auto";
+      element.style.overflowX = "hidden";
+      element.style.WebkitOverflowScrolling = "touch";
+      element.style.touchAction = "pan-y";
+      element.style.scrollSnapType = "none";
+      element.style.overscrollBehaviorY = "contain";
+
+      if (element.clientHeight < 120 && element.scrollHeight > 300) {
+        element.style.minHeight = "70vh";
+      }
+
+      if (cls.includes("max-h-") || cls.includes("max-h-[calc")) {
+        element.style.maxHeight = "none";
+      }
+    }
+  }
+}
+
+export default function DemoViewScrollRescue() {
+  const pathname = usePathname() || "/";
+
+  useEffect(() => {
+    if (!isDemoView(pathname)) return;
+
+    let raf = 0;
+
+    function run() {
+      rescueScrolling();
+    }
+
+    run();
+    raf = window.requestAnimationFrame(run);
+
+    const timers = [
+      window.setTimeout(run, 250),
+      window.setTimeout(run, 750),
+      window.setTimeout(run, 1500),
+    ];
+
+    window.addEventListener("resize", run);
+    window.addEventListener("orientationchange", run);
+
+    return () => {
+      if (raf) window.cancelAnimationFrame(raf);
+      timers.forEach((timer) => window.clearTimeout(timer));
+      window.removeEventListener("resize", run);
+      window.removeEventListener("orientationchange", run);
+      document.body.classList.remove("navaxi-demo-view-scroll-rescued");
+    };
+  }, [pathname]);
+
+  return null;
+}

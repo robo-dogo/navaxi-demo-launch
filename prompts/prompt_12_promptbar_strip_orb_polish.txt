@@ -1,0 +1,85 @@
+MISSION:
+Prompt 12 — Promptbar strip polish on /demo-view only.
+
+PROJECT:
+G:\AI-WORKBENCH\03_REPOS\navaxi-demo-launch
+
+TARGET PAGE:
+/demo-view
+
+CONTEXT:
+The promptbar now looks good overall.
+Position is approved.
+Internal icon cleanup is approved.
+Do not move the promptbar.
+Do not change its structure.
+
+CURRENT ISSUE:
+The promptbar still looks like it has a separate text input casing inside it:
+- light blue outer promptbar
+- white / lighter text input box inside
+- visible inner casing around the text section
+
+This should be cleaned up.
+
+REQUIRED FIX 1 — MAKE PROMPTBAR FEEL LIKE ONE STRIP:
+Make the promptbar look like one continuous strip.
+
+The text input area should visually blend into the promptbar background.
+Do not show a separate white/light inner text box casing.
+Remove or soften inner input border/background so the whole promptbar feels like one unified sky-blue strip.
+
+The input must remain readable and usable.
+
+REQUIRED FIX 2 — ORB COLOR:
+The orb is currently too light/pale.
+
+Change the orb back toward the earlier flower-yellow / mustard-flower yellow color.
+
+Desired feeling:
+- yellow should pop
+- warm mustard-flower yellow
+- not pale cream
+- not neon
+- slightly soft is okay, but it should clearly read as yellow
+
+This orb may later become important for a minimize/collapse promptbar action, so it should stand out.
+
+DO NOT TOUCH:
+- promptbar position
+- promptbar size unless absolutely required
+- navbar
+- city selector
+- view switch
+- property cards
+- property images
+- listing filter logic
+- business dimension icons
+- admin pages
+- lead inbox
+- backend
+- sticky construction notice
+
+DO NOT:
+- add new buttons
+- remove existing approved plus/mic/send icons
+- redesign the promptbar
+- move page content
+
+BUILD:
+After patching, run:
+
+npm run build
+
+Fix only build errors caused by this patch.
+
+SUCCESS CHECKLIST:
+- promptbar looks like one unified strip
+- no obvious separate white input casing
+- text input remains readable
+- orb is mustard-flower yellow and more visible
+- plus/mic/send remain approved
+- promptbar position unchanged
+- navbar unchanged
+- cards/images unchanged
+- npm run build passes

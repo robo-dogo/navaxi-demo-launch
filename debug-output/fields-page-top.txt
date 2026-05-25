@@ -1,0 +1,340 @@
+﻿"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+
+type FieldType = "text" | "number" | "boolean" | "select" | "textarea";
+
+type PropertyField = {
+  key: string;
+  label: string;
+  icon: string;
+  type: FieldType;
+  visible: boolean;
+  core: boolean;
+};
+
+const STORAGE_KEY = "stayfinder_property_fields";
+
+const defaultFields: PropertyField[] = [
+  {
+    key: "bedrooms",
+    label: "Bedrooms",
+    icon: "ðŸ›ï¸",
+    type: "number",
+    visible: true,
+    core: true,
+  },
+  {
+    key: "bathrooms",
+    label: "Bathrooms",
+    icon: "ðŸ›",
+    type: "number",
+    visible: true,
+    core: true,
+  },
+  {
+    key: "area",
+    label: "Area",
+    icon: "ðŸ“",
+    type: "text",
+    visible: true,
+    core: true,
+  },
+  {
+    key: "type",
+    label: "Type",
+    icon: "ðŸ·ï¸",
+    type: "text",
+    visible: true,
+    core: true,
+  },
+  {
+    key: "livingRoom",
+    label: "Living Room",
+    icon: "ðŸ›‹ï¸",
+    type: "number",
+    visible: true,
+    core: true,
+  },
+  {
+    key: "balcony",
+    label: "Balcony",
+    icon: "ðŸŒ…",
+    type: "number",
+    visible: true,
+    core: true,
+  },
+  {
+    key: "gardenArea",
+    label: "Garden",
+    icon: "ðŸŒ¹",
+    type: "number",
+    visible: true,
+    core: true,
+  },
+  {
+    key: "terraceArea",
+    label: "Terrace",
+    icon: "ðŸ ",
+    type: "number",
+    visible: true,
+    core: true,
+  },
+  {
+    key: "status",
+    label: "Status",
+    icon: "âœ…",
+    type: "text",
+    visible: true,
+    core: true,
+  },
+  {
+    key: "parking",
+    label: "Parking",
+    icon: "ðŸš—",
+    type: "text",
+    visible: true,
+    core: false,
+  },
+  {
+    key: "furnishing",
+    label: "Furnishing",
+    icon: "ðŸª‘",
+    type: "text",
+    visible: true,
+    core: false,
+  },
+  {
+    key: "floor",
+    label: "Floor",
+    icon: "ðŸ¢",
+    type: "text",
+    visible: true,
+    core: false,
+  },
+  {
+    key: "facing",
+    label: "Facing",
+    icon: "ðŸ§­",
+    type: "text",
+    visible: true,
+    core: false,
+  },
+  {
+    key: "propertyAge",
+    label: "Property Age",
+    icon: "ðŸ•°ï¸",
+    type: "text",
+    visible: true,
+    core: false,
+  },
+  {
+    key: "petFriendly",
+    label: "Pet Friendly",
+    icon: "ðŸ¾",
+    type: "boolean",
+    visible: true,
+    core: false,
+  },
+  {
+    key: "waterSupply",
+    label: "Water Supply",
+    icon: "ðŸ’§",
+    type: "text",
+    visible: true,
+    core: false,
+  },
+  {
+    key: "powerBackup",
+    label: "Power Backup",
+    icon: "âš¡",
+    type: "boolean",
+    visible: true,
+    core: false,
+  },
+  {
+    key: "wifi",
+    label: "Wi-Fi",
+    icon: "ðŸ“¶",
+    type: "boolean",
+    visible: true,
+    core: false,
+  },
+  {
+    key: "security",
+    label: "Security",
+    icon: "ðŸ›¡ï¸",
+    type: "text",
+    visible: true,
+    core: false,
+  },
+  {
+    key: "lift",
+    label: "Lift",
+    icon: "ðŸ›—",
+    type: "boolean",
+    visible: true,
+    core: false,
+  },
+  {
+    key: "kitchen",
+    label: "Kitchen",
+    icon: "ðŸ³",
+    type: "text",
+    visible: true,
+    core: false,
+  },
+  {
+    key: "deposit",
+    label: "Deposit",
+    icon: "ðŸ’°",
+    type: "text",
+    visible: true,
+    core: false,
+  },
+  {
+    key: "nearbySchool",
+    label: "Nearby School",
+    icon: "ðŸ«",
+    type: "text",
+    visible: true,
+    core: false,
+  },
+  {
+    key: "nearbyHospital",
+    label: "Nearby Hospital",
+    icon: "ðŸ¥",
+    type: "text",
+    visible: true,
+    core: false,
+  },
+  {
+    key: "nearbyMarket",
+    label: "Nearby Market",
+    icon: "ðŸ›’",
+    type: "text",
+    visible: true,
+    core: false,
+  },
+  {
+    key: "publicTransport",
+    label: "Public Transport",
+    icon: "ðŸšŒ",
+    type: "text",
+    visible: true,
+    core: false,
+  },
+  {
+    key: "gym",
+    label: "Gym",
+    icon: "ðŸ‹ï¸",
+    type: "boolean",
+    visible: true,
+    core: false,
+  },
+  {
+    key: "pool",
+    label: "Pool",
+    icon: "ðŸŠ",
+    type: "boolean",
+    visible: true,
+    core: false,
+  },
+  {
+    key: "airConditioning",
+    label: "Air Conditioning",
+    icon: "â„ï¸",
+    type: "boolean",
+    visible: true,
+    core: false,
+  },
+];
+
+const emptyField: PropertyField = {
+  key: "",
+  label: "",
+  icon: "âœ¨",
+  type: "text",
+  visible: true,
+  core: false,
+};
+
+function makeKey(label: string) {
+  return label
+    .trim()
+    .replace(/[^a-zA-Z0-9\s]/g, "")
+    .replace(/\s+(.)/g, (_, char) => char.toUpperCase())
+    .replace(/^\w/, (char) => char.toLowerCase());
+}
+
+function loadFieldsFromStorage(): PropertyField[] {
+  const saved = localStorage.getItem(STORAGE_KEY);
+
+  if (!saved) {
+    return defaultFields;
+  }
+
+  try {
+    const parsed = JSON.parse(saved);
+
+    if (!Array.isArray(parsed)) {
+      return defaultFields;
+    }
+
+    const savedMap = new Map<string, PropertyField>();
+
+    parsed.forEach((field: PropertyField) => {
+      if (field?.key) {
+        savedMap.set(field.key, field);
+      }
+    });
+
+    const mergedDefaults = defaultFields.map((field) => {
+      const savedField = savedMap.get(field.key);
+
+      return savedField
+        ? {
+            ...field,
+            ...savedField,
+            core: field.core,
+          }
+        : field;
+    });
+
+    const customFields = parsed.filter(
+      (field: PropertyField) =>
+        field?.key && !defaultFields.some((defaultField) => defaultField.key === field.key)
+    );
+
+    return [...mergedDefaults, ...customFields];
+  } catch {
+    return defaultFields;
+  }
+}
+
+export default function AdminFieldSettingsPage() {
+  const [fields, setFields] = useState<PropertyField[]>(defaultFields);
+  const [draftField, setDraftField] = useState<PropertyField>(emptyField);
+  const [search, setSearch] = useState("");
+
+  useEffect(() => {
+    setFields(loadFieldsFromStorage());
+  }, []);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(fields));
+  }, [fields]);
+
+  const filteredFields = useMemo(() => {
+    const query = search.trim().toLowerCase();
+
+    if (!query) return fields;
+
+    return fields.filter((field) => {
+      return (
+        field.label.toLowerCase().includes(query) ||
+        field.key.toLowerCase().includes(query) ||
+        field.type.toLowerCase().includes(query)
+      );
+    });

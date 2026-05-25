@@ -1,0 +1,96 @@
+﻿
+> app\admin\modules\page.tsx:1:import Link from "next/link";
+> app\admin\modules\page.tsx:2:import { adminModules } from 
+"@/data/adminExpansion";
+  app\admin\modules\page.tsx:3:
+> app\admin\modules\page.tsx:4:const statusClasses = {
+  app\admin\modules\page.tsx:5:  Active: "bg-green-100 text-green-700 
+border-green-200",
+  app\admin\modules\page.tsx:6:  Planned: "bg-yellow-100 
+text-yellow-700 border-yellow-200",
+  app\admin\modules\page.tsx:7:};
+  app\admin\modules\page.tsx:8:
+> app\admin\modules\page.tsx:9:export default function 
+AdminModulesPage() {
+> app\admin\modules\page.tsx:10:  return (
+  app\admin\modules\page.tsx:11:    <main className="min-h-screen 
+bg-gray-50 px-4 py-8 text-gray-900">
+  app\admin\modules\page.tsx:12:      <div className="mx-auto 
+max-w-6xl">
+  app\admin\modules\page.tsx:14:          <div>
+  app\admin\modules\page.tsx:15:            <p className="text-sm 
+font-semibold text-blue-600">Admin</p>
+> app\admin\modules\page.tsx:16:            <h1 className="text-3xl 
+font-bold">Module Controls</h1>
+  app\admin\modules\page.tsx:17:            <p className="mt-2 
+max-w-3xl text-sm text-gray-600">
+> app\admin\modules\page.tsx:18:              Control StayFinder 
+business modules without touching the stable
+  app\admin\modules\page.tsx:19:              property, listing, and 
+admin foundation.
+  app\admin\modules\page.tsx:20:            </p>
+  app\admin\modules\page.tsx:21:          </div>
+  app\admin\modules\page.tsx:22:
+> app\admin\modules\page.tsx:23:          <Link
+  app\admin\modules\page.tsx:24:            href="/admin"
+  app\admin\modules\page.tsx:25:            className="rounded-xl 
+border bg-white px-4 py-2 text-sm font-semibold shadow-sm 
+hover:bg-gray-100"
+  app\admin\modules\page.tsx:26:          >
+  app\admin\modules\page.tsx:27:            Back to Admin
+> app\admin\modules\page.tsx:28:          </Link>
+  app\admin\modules\page.tsx:29:        </div>
+  app\admin\modules\page.tsx:30:
+  app\admin\modules\page.tsx:32:          <h2 className="text-lg 
+font-bold">Protected Boundary</h2>
+  app\admin\modules\page.tsx:33:          <p className="mt-2 text-sm 
+text-gray-600">
+> app\admin\modules\page.tsx:34:            Business-owner controls 
+can expand services, leads, homepage service
+  app\admin\modules\page.tsx:35:            sections, and operations. 
+They cannot rebrand StayFinder, change the
+  app\admin\modules\page.tsx:36:            visual identity, or 
+transform the site into another marketplace.
+  app\admin\modules\page.tsx:39:
+  app\admin\modules\page.tsx:40:        <section className="grid gap-4 
+md:grid-cols-2">
+> app\admin\modules\page.tsx:41:          {adminModules.map((module) 
+=> (
+  app\admin\modules\page.tsx:42:            <article
+> app\admin\modules\page.tsx:43:              key={module.name}
+  app\admin\modules\page.tsx:44:              className="rounded-2xl 
+border bg-white p-5 shadow-sm"
+  app\admin\modules\page.tsx:45:            >
+  app\admin\modules\page.tsx:46:              <div className="flex 
+items-start justify-between gap-4">
+  app\admin\modules\page.tsx:47:                <div>
+> app\admin\modules\page.tsx:48:                  <h2 
+className="text-xl font-bold">{module.name}</h2>
+  app\admin\modules\page.tsx:49:                  <p className="mt-2 
+text-sm text-gray-600">
+> app\admin\modules\page.tsx:50:                    {module.purpose}
+  app\admin\modules\page.tsx:51:                  </p>
+  app\admin\modules\page.tsx:52:                </div>
+  app\admin\modules\page.tsx:54:                <span
+  app\admin\modules\page.tsx:55:                  
+className={`rounded-full border px-3 py-1 text-xs font-bold ${
+> app\admin\modules\page.tsx:56:                    
+statusClasses[module.status]
+  app\admin\modules\page.tsx:57:                  }`}
+  app\admin\modules\page.tsx:58:                >
+> app\admin\modules\page.tsx:59:                  {module.status}
+  app\admin\modules\page.tsx:60:                </span>
+  app\admin\modules\page.tsx:61:              </div>
+  app\admin\modules\page.tsx:62:
+> app\admin\modules\page.tsx:63:              <Link
+> app\admin\modules\page.tsx:64:                href={module.route}
+  app\admin\modules\page.tsx:65:                className="mt-5 
+inline-flex rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold 
+text-white hover:bg-blue-700"
+  app\admin\modules\page.tsx:66:              >
+  app\admin\modules\page.tsx:67:                Open
+> app\admin\modules\page.tsx:68:              </Link>
+  app\admin\modules\page.tsx:69:            </article>
+  app\admin\modules\page.tsx:70:          ))}
+
+

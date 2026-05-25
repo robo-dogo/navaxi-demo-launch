@@ -1,0 +1,1181 @@
+﻿=== Demo Admin Central Patch Target Inspection ===
+Root: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app
+Generated: 05/14/2026 05:40:28
+
+============================================================
+app\demo-admin\page.tsx top imports/state
+============================================================
+    1: "use client";
+    2: 
+    3: import { useEffect, useMemo, useState } from "react";
+    4: import {
+    5:   formatDemoDate,
+    6:   loadDemoEvents,
+    7:   loadDemoListings,
+    8:   recordDemoEvent,
+    9:   type DemoActivityEvent,
+   10:   type DemoListing,
+   11: } from "@/lib/demoVault";
+   12: 
+   13: function AdminCard({
+   14:   title,
+   15:   value,
+   16:   helper,
+   17: }: {
+   18:   title: string;
+   19:   value: string | number;
+   20:   helper: string;
+   21: }) {
+   22:   return (
+   23:     <article className="rounded-[1.5rem] bg-white p-4 shadow-sm ring-1 ring-slate-200">
+   24:       <p className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-600">
+   25:         {title}
+   26:       </p>
+   27:       <p className="mt-2 text-3xl font-black text-slate-950">{value}</p>
+   28:       <p className="mt-1 text-sm font-semibold text-slate-500">{helper}</p>
+   29:     </article>
+   30:   );
+   31: }
+   32: 
+   33: function ControlPanel({
+   34:   title,
+   35:   helper,
+   36:   items,
+   37: }: {
+   38:   title: string;
+   39:   helper: string;
+   40:   items: string[];
+   41: }) {
+   42:   return (
+   43:     <section className="rounded-[1.75rem] bg-white p-4 shadow-sm ring-1 ring-slate-200">
+   44:       <p className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-600">
+   45:         {title}
+   46:       </p>
+   47:       <p className="mt-2 text-sm font-semibold leading-6 text-slate-500">{helper}</p>
+   48: 
+   49:       <div className="mt-4 grid gap-2">
+   50:         {items.map((item) => (
+   51:           <div
+   52:             key={item}
+   53:             className="rounded-[1rem] bg-slate-50 px-3 py-2 text-sm font-bold text-slate-700 ring-1 ring-slate-100"
+   54:           >
+   55:             {item}
+   56:           </div>
+   57:         ))}
+   58:       </div>
+   59:     </section>
+   60:   );
+   61: }
+   62: 
+   63: export default function DemoAdminPage() {
+   64:   const [listings, setListings] = useState<DemoListing[]>([]);
+   65:   const [events, setEvents] = useState<DemoActivityEvent[]>([]);
+   66:   const [message, setMessage] = useState("Admin preview ready.");
+   67: 
+   68:   function refreshAdmin() {
+   69:     setListings(loadDemoListings());
+   70:     setEvents(loadDemoEvents());
+   71:   }
+   72: 
+   73:   useEffect(() => {
+   74:     recordDemoEvent("admin_preview_opened", {
+   75:       actorName: "Business Owner Demo",
+   76:       actorType: "admin",
+   77:       sourcePage: "demo-admin",
+   78:     });
+   79: 
+   80:     refreshAdmin();
+   81:   }, []);
+   82: 
+   83:   const stats = useMemo(() => {
+   84:     const totalOpens = listings.reduce((sum, listing) => sum + Number(listing.openCount || 0), 0);
+   85:     const totalShares = listings.reduce((sum, listing) => sum + Number(listing.shareCount || 0), 0);
+   86:     const consultantListings = listings.filter((listing) => listing.posterType === "consultant").length;
+   87:     const pending = listings.filter((listing) =>
+   88:       String(listing.status || "").toLowerCase().includes("pending")
+   89:     ).length;
+   90: 
+   91:     return {
+   92:       totalListings: listings.length,
+   93:       totalOpens,
+   94:       totalShares,
+   95:       consultantListings,
+   96:       pending,
+   97:       activityCount: events.length,
+   98:     };
+   99:   }, [events.length, listings]);
+  100: 
+  101:   function logAdminAction(action: string) {
+  102:     recordDemoEvent("admin_preview_opened", {
+  103:       actorName: "Business Owner Demo",
+  104:       actorType: "admin",
+  105:       sourcePage: "demo-admin",
+  106:       meta: {
+  107:         action,
+  108:       },
+  109:     });
+  110: 
+  111:     refreshAdmin();
+  112:     setMessage(`Admin action logged: ${action}`);
+  113:   }
+  114: 
+  115:   const topListings = [...listings]
+  116:     .sort((a, b) => Number(b.openCount || 0) + Number(b.shareCount || 0) - (Number(a.openCount || 0) + Number(a.shareCount || 0)))
+  117:     .slice(0, 5);
+  118: 
+  119:   return (
+  120:     <main className="min-h-screen bg-slate-100 px-4 py-6 text-slate-950">
+  121:       <section className="mx-auto max-w-7xl">
+  122:         <div className="rounded-[2rem] bg-slate-950 p-5 text-white shadow-xl">
+  123:           <p className="text-[11px] font-black uppercase tracking-[0.24em] text-emerald-300">
+  124:             Navaxi AI Admin Preview
+  125:           </p>
+  126: 
+  127:           <h1 className="mt-3 text-3xl font-black tracking-tight md:text-5xl">
+  128:             Business Owner Control Deck
+  129:           </h1>
+  130: 
+  131:           <p className="mt-3 max-w-3xl text-sm font-semibold leading-6 text-white/65">
+  132:             A basic backend preview for the demo. This shows that the platform has a control side:
+  133:             listings, leads, activity, verification, consultants, Maindesk, and data preservation.
+  134:           </p>
+  135: 
+  136:           <div className="mt-5 flex flex-wrap gap-2">
+  137:             <a
+  138:               href="/demo-vault"
+  139:               className="rounded-full bg-emerald-400 px-4 py-2 text-xs font-black text-slate-950 shadow-sm"
+  140:             >
+
+============================================================
+app\demo-admin\page.tsx load/refresh listings
+============================================================
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin\page.tsx
+LINE: 7
+MATCH: loadDemoListings,
+--- before ---
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import {
+  formatDemoDate,
+  loadDemoEvents,
+--- match ---
+  loadDemoListings,
+--- after ---
+  recordDemoEvent,
+  type DemoActivityEvent,
+  type DemoListing,
+} from "@/lib/demoVault";
+
+function AdminCard({
+  title,
+  value,
+  helper,
+}: {
+  title: string;
+  value: string | number;
+  helper: string;
+}) {
+  return (
+    <article className="rounded-[1.5rem] bg-white p-4 shadow-sm ring-1 ring-slate-200">
+      <p className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-600">
+        {title}
+      </p>
+      <p className="mt-2 text-3xl font-black text-slate-950">{value}</p>
+      <p className="mt-1 text-sm font-semibold text-slate-500">{helper}</p>
+    </article>
+  );
+}
+
+function ControlPanel({
+  title,
+  helper,
+  items,
+}: {
+  title: string;
+  helper: string;
+  items: string[];
+}) {
+  return (
+    <section className="rounded-[1.75rem] bg-white p-4 shadow-sm ring-1 ring-slate-200">
+      <p className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-600">
+        {title}
+      </p>
+      <p className="mt-2 text-sm font-semibold leading-6 text-slate-500">{helper}</p>
+
+      <div className="mt-4 grid gap-2">
+        {items.map((item) => (
+          <div
+            key={item}
+            className="rounded-[1rem] bg-slate-50 px-3 py-2 text-sm font-bold text-slate-700 ring-1 ring-slate-100"
+          >
+            {item}
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export default function DemoAdminPage() {
+  const [listings, setListings] = useState<DemoListing[]>([]);
+  const [events, setEvents] = useState<DemoActivityEvent[]>([]);
+  const [message, setMessage] = useState("Admin preview ready.");
+
+  function refreshAdmin() {
+    setListings(loadDemoListings());
+    setEvents(loadDemoEvents());
+  }
+
+  useEffect(() => {
+    recordDemoEvent("admin_preview_opened", {
+      actorName: "Business Owner Demo",
+      actorType: "admin",
+      sourcePage: "demo-admin",
+    });
+
+    refreshAdmin();
+  }, []);
+
+  const stats = useMemo(() => {
+    const totalOpens = listings.reduce((sum, listing) => sum + Number(listing.openCount || 0), 0);
+    const totalShares = listings.reduce((sum, listing) => sum + Number(listing.shareCount || 0), 0);
+    const consultantListings = listings.filter((listing) => listing.posterType === "consultant").length;
+    const pending = listings.filter((listing) =>
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin\page.tsx
+LINE: 69
+MATCH: setListings(loadDemoListings());
+--- before ---
+      <p className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-600">
+        {title}
+      </p>
+      <p className="mt-2 text-sm font-semibold leading-6 text-slate-500">{helper}</p>
+
+      <div className="mt-4 grid gap-2">
+        {items.map((item) => (
+          <div
+            key={item}
+            className="rounded-[1rem] bg-slate-50 px-3 py-2 text-sm font-bold text-slate-700 ring-1 ring-slate-100"
+          >
+            {item}
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export default function DemoAdminPage() {
+  const [listings, setListings] = useState<DemoListing[]>([]);
+  const [events, setEvents] = useState<DemoActivityEvent[]>([]);
+  const [message, setMessage] = useState("Admin preview ready.");
+
+  function refreshAdmin() {
+--- match ---
+    setListings(loadDemoListings());
+--- after ---
+    setEvents(loadDemoEvents());
+  }
+
+  useEffect(() => {
+    recordDemoEvent("admin_preview_opened", {
+      actorName: "Business Owner Demo",
+      actorType: "admin",
+      sourcePage: "demo-admin",
+    });
+
+    refreshAdmin();
+  }, []);
+
+  const stats = useMemo(() => {
+    const totalOpens = listings.reduce((sum, listing) => sum + Number(listing.openCount || 0), 0);
+    const totalShares = listings.reduce((sum, listing) => sum + Number(listing.shareCount || 0), 0);
+    const consultantListings = listings.filter((listing) => listing.posterType === "consultant").length;
+    const pending = listings.filter((listing) =>
+      String(listing.status || "").toLowerCase().includes("pending")
+    ).length;
+
+    return {
+      totalListings: listings.length,
+      totalOpens,
+      totalShares,
+      consultantListings,
+      pending,
+      activityCount: events.length,
+    };
+  }, [events.length, listings]);
+
+  function logAdminAction(action: string) {
+    recordDemoEvent("admin_preview_opened", {
+      actorName: "Business Owner Demo",
+      actorType: "admin",
+      sourcePage: "demo-admin",
+      meta: {
+        action,
+      },
+    });
+
+    refreshAdmin();
+    setMessage(`Admin action logged: ${action}`);
+  }
+
+  const topListings = [...listings]
+    .sort((a, b) => Number(b.openCount || 0) + Number(b.shareCount || 0) - (Number(a.openCount || 0) + Number(a.shareCount || 0)))
+    .slice(0, 5);
+
+  return (
+    <main className="min-h-screen bg-slate-100 px-4 py-6 text-slate-950">
+      <section className="mx-auto max-w-7xl">
+        <div className="rounded-[2rem] bg-slate-950 p-5 text-white shadow-xl">
+          <p className="text-[11px] font-black uppercase tracking-[0.24em] text-emerald-300">
+            Navaxi AI Admin Preview
+          </p>
+
+          <h1 className="mt-3 text-3xl font-black tracking-tight md:text-5xl">
+            Business Owner Control Deck
+          </h1>
+
+          <p className="mt-3 max-w-3xl text-sm font-semibold leading-6 text-white/65">
+            A basic backend preview for the demo. This shows that the platform has a control side:
+            listings, leads, activity, verification, consultants, Maindesk, and data preservation.
+          </p>
+
+          <div className="mt-5 flex flex-wrap gap-2">
+            <a
+              href="/demo-vault"
+              className="rounded-full bg-emerald-400 px-4 py-2 text-xs font-black text-slate-950 shadow-sm"
+            >
+              Open Demo Vault
+            </a>
+            <a
+              href="/demo-accounts"
+              className="rounded-full bg-white px-4 py-2 text-xs font-black text-slate-950 shadow-sm"
+            >
+              Open Accounts
+            </a>
+            <a
+
+============================================================
+app\demo-admin\page.tsx useEffect
+============================================================
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin\page.tsx
+LINE: 3
+MATCH: import { useEffect, useMemo, useState } from "react";
+--- before ---
+"use client";
+
+--- match ---
+import { useEffect, useMemo, useState } from "react";
+--- after ---
+import {
+  formatDemoDate,
+  loadDemoEvents,
+  loadDemoListings,
+  recordDemoEvent,
+  type DemoActivityEvent,
+  type DemoListing,
+} from "@/lib/demoVault";
+
+function AdminCard({
+  title,
+  value,
+  helper,
+}: {
+  title: string;
+  value: string | number;
+  helper: string;
+}) {
+  return (
+    <article className="rounded-[1.5rem] bg-white p-4 shadow-sm ring-1 ring-slate-200">
+      <p className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-600">
+        {title}
+      </p>
+      <p className="mt-2 text-3xl font-black text-slate-950">{value}</p>
+      <p className="mt-1 text-sm font-semibold text-slate-500">{helper}</p>
+    </article>
+  );
+}
+
+function ControlPanel({
+  title,
+  helper,
+  items,
+}: {
+  title: string;
+  helper: string;
+  items: string[];
+}) {
+  return (
+    <section className="rounded-[1.75rem] bg-white p-4 shadow-sm ring-1 ring-slate-200">
+      <p className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-600">
+        {title}
+      </p>
+      <p className="mt-2 text-sm font-semibold leading-6 text-slate-500">{helper}</p>
+
+      <div className="mt-4 grid gap-2">
+        {items.map((item) => (
+          <div
+            key={item}
+            className="rounded-[1rem] bg-slate-50 px-3 py-2 text-sm font-bold text-slate-700 ring-1 ring-slate-100"
+          >
+            {item}
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export default function DemoAdminPage() {
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin\page.tsx
+LINE: 73
+MATCH: useEffect(() => {
+--- before ---
+            className="rounded-[1rem] bg-slate-50 px-3 py-2 text-sm font-bold text-slate-700 ring-1 ring-slate-100"
+          >
+            {item}
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export default function DemoAdminPage() {
+  const [listings, setListings] = useState<DemoListing[]>([]);
+  const [events, setEvents] = useState<DemoActivityEvent[]>([]);
+  const [message, setMessage] = useState("Admin preview ready.");
+
+  function refreshAdmin() {
+    setListings(loadDemoListings());
+    setEvents(loadDemoEvents());
+  }
+
+--- match ---
+  useEffect(() => {
+--- after ---
+    recordDemoEvent("admin_preview_opened", {
+      actorName: "Business Owner Demo",
+      actorType: "admin",
+      sourcePage: "demo-admin",
+    });
+
+    refreshAdmin();
+  }, []);
+
+  const stats = useMemo(() => {
+    const totalOpens = listings.reduce((sum, listing) => sum + Number(listing.openCount || 0), 0);
+    const totalShares = listings.reduce((sum, listing) => sum + Number(listing.shareCount || 0), 0);
+    const consultantListings = listings.filter((listing) => listing.posterType === "consultant").length;
+    const pending = listings.filter((listing) =>
+      String(listing.status || "").toLowerCase().includes("pending")
+    ).length;
+
+    return {
+      totalListings: listings.length,
+      totalOpens,
+      totalShares,
+      consultantListings,
+      pending,
+      activityCount: events.length,
+    };
+  }, [events.length, listings]);
+
+  function logAdminAction(action: string) {
+    recordDemoEvent("admin_preview_opened", {
+      actorName: "Business Owner Demo",
+      actorType: "admin",
+      sourcePage: "demo-admin",
+      meta: {
+        action,
+      },
+    });
+
+    refreshAdmin();
+    setMessage(`Admin action logged: ${action}`);
+  }
+
+  const topListings = [...listings]
+    .sort((a, b) => Number(b.openCount || 0) + Number(b.shareCount || 0) - (Number(a.openCount || 0) + Number(a.shareCount || 0)))
+    .slice(0, 5);
+
+  return (
+    <main className="min-h-screen bg-slate-100 px-4 py-6 text-slate-950">
+      <section className="mx-auto max-w-7xl">
+        <div className="rounded-[2rem] bg-slate-950 p-5 text-white shadow-xl">
+          <p className="text-[11px] font-black uppercase tracking-[0.24em] text-emerald-300">
+            Navaxi AI Admin Preview
+          </p>
+
+          <h1 className="mt-3 text-3xl font-black tracking-tight md:text-5xl">
+            Business Owner Control Deck
+          </h1>
+
+          <p className="mt-3 max-w-3xl text-sm font-semibold leading-6 text-white/65">
+            A basic backend preview for the demo. This shows that the platform has a control side:
+            listings, leads, activity, verification, consultants, Maindesk, and data preservation.
+
+============================================================
+app\demo-admin\page.tsx listings render
+============================================================
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin\page.tsx
+LINE: 327
+MATCH: topListings.map((listing, index) => (
+--- before ---
+                {[
+                  "Review listings",
+                  "Check activity log",
+                  "Check consultant activity",
+                  "Check Maindesk load",
+                  "Prepare export backup",
+                ].map((action) => (
+                  <button
+                    key={action}
+                    type="button"
+                    onClick={() => logAdminAction(action)}
+                    className="rounded-[1rem] bg-slate-50 px-3 py-2 text-left text-sm font-black text-slate-700 ring-1 ring-slate-100 transition hover:bg-white"
+                  >
+                    {action}
+                  </button>
+                ))}
+              </div>
+            </section>
+
+            <section className="rounded-[2rem] bg-white p-4 shadow-sm ring-1 ring-slate-200">
+              <p className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-600">
+                Top Listings
+              </p>
+
+              <div className="mt-3 grid gap-2">
+                {topListings.length === 0 ? (
+                  <p className="rounded-[1.25rem] bg-slate-50 p-3 text-sm font-semibold text-slate-500">
+                    No listing activity yet.
+                  </p>
+                ) : (
+--- match ---
+                  topListings.map((listing, index) => (
+--- after ---
+                    <div
+                      key={listing.id}
+                      className="rounded-[1.25rem] bg-slate-50 p-3 ring-1 ring-slate-100"
+                    >
+                      <p className="text-xs font-black uppercase tracking-[0.12em] text-slate-400">
+                        #{index + 1}
+                      </p>
+                      <p className="mt-1 text-sm font-black text-slate-800">{listing.title}</p>
+                      <p className="mt-1 text-xs font-semibold text-slate-500">
+                        Opens {listing.openCount} · Shares {listing.shareCount}
+                      </p>
+                    </div>
+                  ))
+                )}
+              </div>
+            </section>
+
+            <section className="rounded-[2rem] bg-white p-4 shadow-sm ring-1 ring-slate-200">
+              <p className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-600">
+                Recent Activity
+              </p>
+
+              <div className="mt-3 grid gap-2">
+                {events.length === 0 ? (
+                  <p className="rounded-[1.25rem] bg-slate-50 p-3 text-sm font-semibold text-slate-500">
+                    No events recorded yet.
+                  </p>
+                ) : (
+                  events.slice(0, 10).map((event) => (
+                    <div
+                      key={event.id}
+                      className="rounded-[1.25rem] bg-slate-50 p-3 ring-1 ring-slate-100"
+                    >
+                      <p className="text-xs font-black uppercase tracking-[0.12em] text-slate-700">
+                        {event.type.replaceAll("_", " ")}
+                      </p>
+                      <p className="mt-1 text-xs font-semibold text-slate-500">
+                        {formatDemoDate(event.timestamp)}
+                      </p>
+                      {event.actorName && (
+                        <p className="mt-1 text-xs font-semibold text-slate-500">
+                          Actor: {event.actorName}
+                        </p>
+                      )}
+                    </div>
+                  ))
+                )}
+              </div>
+            </section>
+          </aside>
+        </section>
+      </section>
+    </main>
+  );
+}
+
+============================================================
+app\demo-admin\page.tsx empty state
+============================================================
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin\page.tsx
+LINE: 200
+MATCH: No demo listings yet. Add seed listings in Demo Vault, then return here.
+--- before ---
+          <AdminCard title="Activity" value={stats.activityCount} helper="Tracked demo events" />
+        </section>
+
+        <section className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(22rem,0.85fr)]">
+          <div className="grid gap-5">
+            <section className="rounded-[2rem] bg-white p-4 shadow-sm ring-1 ring-slate-200">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-600">
+                    Listings Overview
+                  </p>
+                  <h2 className="mt-1 text-xl font-black">Admin listing desk</h2>
+                </div>
+
+                <a
+                  href="/demo-vault"
+                  className="rounded-full bg-slate-950 px-4 py-2 text-xs font-black text-white"
+                >
+                  Manage in Vault
+                </a>
+              </div>
+
+              <div className="mt-4 grid gap-3">
+                {listings.length === 0 ? (
+                  <div className="rounded-[1.5rem] bg-slate-50 p-5 text-sm font-semibold text-slate-500">
+--- match ---
+                    No demo listings yet. Add seed listings in Demo Vault, then return here.
+--- after ---
+                  </div>
+                ) : (
+                  listings.slice(0, 6).map((listing) => (
+                    <article
+                      key={listing.id}
+                      className="grid gap-3 rounded-[1.5rem] bg-slate-50 p-3 ring-1 ring-slate-200 md:grid-cols-[7rem_1fr]"
+                    >
+                      <img
+                        src={listing.image}
+                        alt={listing.title}
+                        className="h-28 w-full rounded-[1rem] object-cover md:h-full"
+                      />
+
+                      <div>
+                        <div className="flex flex-wrap items-start justify-between gap-2">
+                          <div>
+                            <h3 className="text-base font-black text-slate-950">{listing.title}</h3>
+                            <p className="mt-1 text-sm font-semibold text-slate-500">
+                              {listing.area} · {listing.location}, {listing.city}
+                            </p>
+                          </div>
+
+                          <p className="rounded-full bg-blue-50 px-3 py-1 text-xs font-black text-blue-700">
+                            {listing.price}
+                          </p>
+                        </div>
+
+                        <div className="mt-3 grid gap-2 text-xs font-bold text-slate-500 sm:grid-cols-3">
+                          <p>Posted by: {listing.postedBy}</p>
+                          <p>Poster type: {listing.posterType}</p>
+                          <p>Status: {listing.status}</p>
+                          <p>Opens: {listing.openCount}</p>
+                          <p>Shares: {listing.shareCount}</p>
+                          <p>Created: {formatDemoDate(listing.createdAt)}</p>
+                        </div>
+                      </div>
+                    </article>
+                  ))
+                )}
+              </div>
+            </section>
+
+            <section className="grid gap-5 md:grid-cols-2">
+              <ControlPanel
+                title="Verification Queue"
+                helper="Placeholder for the future listing quality and human verification workflow."
+                items={[
+                  `${stats.pending} listings waiting for review`,
+                  "Check title, location, price, photos, and minimum required fields",
+                  "Future: AI Listing Quality Gate",
+                  "Future: approve, reject, request missing information",
+                ]}
+              />
+
+              <ControlPanel
+                title="Consultant / Team Preview"
+                helper="Shows the owner how consultant activity will become visible."
+                items={[
+                  "Consultant Demo: active",
+                  `${stats.consultantListings} consultant-posted listings`,
+                  "Pending field verification tasks",
+                  "Future: commission/status tracking",
+                ]}
+              />
+
+              <ControlPanel
+                title="Maindesk + Tickets"
+                helper="Support desk placeholder for consultants and users."
+                items={[
+                  "New support ticket placeholder",
+                  "Request call from Maindesk",
+                  "FAQ/legal/support links",
+                  "Future: ticket status and assignment",
+                ]}
+              />
+
+              <ControlPanel
+                title="Data Safety"
+                helper="Demo work should not be disposable."
+                items={[
+
+============================================================
+app\demo-admin\page.tsx stats
+============================================================
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin\page.tsx
+LINE: 92
+MATCH: totalListings: listings.length,
+--- before ---
+
+  function refreshAdmin() {
+    setListings(loadDemoListings());
+    setEvents(loadDemoEvents());
+  }
+
+  useEffect(() => {
+    recordDemoEvent("admin_preview_opened", {
+      actorName: "Business Owner Demo",
+      actorType: "admin",
+      sourcePage: "demo-admin",
+    });
+
+    refreshAdmin();
+  }, []);
+
+  const stats = useMemo(() => {
+    const totalOpens = listings.reduce((sum, listing) => sum + Number(listing.openCount || 0), 0);
+    const totalShares = listings.reduce((sum, listing) => sum + Number(listing.shareCount || 0), 0);
+    const consultantListings = listings.filter((listing) => listing.posterType === "consultant").length;
+    const pending = listings.filter((listing) =>
+      String(listing.status || "").toLowerCase().includes("pending")
+    ).length;
+
+    return {
+--- match ---
+      totalListings: listings.length,
+--- after ---
+      totalOpens,
+      totalShares,
+      consultantListings,
+      pending,
+      activityCount: events.length,
+    };
+  }, [events.length, listings]);
+
+  function logAdminAction(action: string) {
+    recordDemoEvent("admin_preview_opened", {
+      actorName: "Business Owner Demo",
+      actorType: "admin",
+      sourcePage: "demo-admin",
+      meta: {
+        action,
+      },
+    });
+
+    refreshAdmin();
+    setMessage(`Admin action logged: ${action}`);
+  }
+
+  const topListings = [...listings]
+    .sort((a, b) => Number(b.openCount || 0) + Number(b.shareCount || 0) - (Number(a.openCount || 0) + Number(a.shareCount || 0)))
+    .slice(0, 5);
+
+  return (
+    <main className="min-h-screen bg-slate-100 px-4 py-6 text-slate-950">
+      <section className="mx-auto max-w-7xl">
+        <div className="rounded-[2rem] bg-slate-950 p-5 text-white shadow-xl">
+          <p className="text-[11px] font-black uppercase tracking-[0.24em] text-emerald-300">
+            Navaxi AI Admin Preview
+          </p>
+
+          <h1 className="mt-3 text-3xl font-black tracking-tight md:text-5xl">
+            Business Owner Control Deck
+          </h1>
+
+          <p className="mt-3 max-w-3xl text-sm font-semibold leading-6 text-white/65">
+            A basic backend preview for the demo. This shows that the platform has a control side:
+            listings, leads, activity, verification, consultants, Maindesk, and data preservation.
+          </p>
+
+          <div className="mt-5 flex flex-wrap gap-2">
+            <a
+              href="/demo-vault"
+              className="rounded-full bg-emerald-400 px-4 py-2 text-xs font-black text-slate-950 shadow-sm"
+            >
+              Open Demo Vault
+            </a>
+            <a
+              href="/demo-accounts"
+              className="rounded-full bg-white px-4 py-2 text-xs font-black text-slate-950 shadow-sm"
+            >
+              Open Accounts
+            </a>
+            <a
+              href="/shellpage"
+              className="rounded-full bg-white/10 px-4 py-2 text-xs font-black text-white ring-1 ring-white/15"
+            >
+              Open Shellpage
+            </a>
+            <button
+              type="button"
+              onClick={refreshAdmin}
+              className="rounded-full bg-white/10 px-4 py-2 text-xs font-black text-white ring-1 ring-white/15"
+            >
+              Refresh Admin Data
+            </button>
+          </div>
+
+          <p className="mt-4 rounded-2xl bg-white/8 px-4 py-3 text-sm font-semibold text-white/75 ring-1 ring-white/10">
+            {message}
+          </p>
+        </div>
+
+        <section className="mt-5 grid gap-3 md:grid-cols-3 lg:grid-cols-6">
+          <AdminCard title="Listings" value={stats.totalListings} helper="Saved demo leads" />
+          <AdminCard title="Opens" value={stats.totalOpens} helper="Listing/detail attention" />
+          <AdminCard title="Shares" value={stats.totalShares} helper="WhatsApp/share behavior" />
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\demo-admin\page.tsx
+LINE: 170
+MATCH: <AdminCard title="Listings" value={stats.totalListings} helper="Saved demo leads" />
+--- before ---
+              className="rounded-full bg-white px-4 py-2 text-xs font-black text-slate-950 shadow-sm"
+            >
+              Open Accounts
+            </a>
+            <a
+              href="/shellpage"
+              className="rounded-full bg-white/10 px-4 py-2 text-xs font-black text-white ring-1 ring-white/15"
+            >
+              Open Shellpage
+            </a>
+            <button
+              type="button"
+              onClick={refreshAdmin}
+              className="rounded-full bg-white/10 px-4 py-2 text-xs font-black text-white ring-1 ring-white/15"
+            >
+              Refresh Admin Data
+            </button>
+          </div>
+
+          <p className="mt-4 rounded-2xl bg-white/8 px-4 py-3 text-sm font-semibold text-white/75 ring-1 ring-white/10">
+            {message}
+          </p>
+        </div>
+
+        <section className="mt-5 grid gap-3 md:grid-cols-3 lg:grid-cols-6">
+--- match ---
+          <AdminCard title="Listings" value={stats.totalListings} helper="Saved demo leads" />
+--- after ---
+          <AdminCard title="Opens" value={stats.totalOpens} helper="Listing/detail attention" />
+          <AdminCard title="Shares" value={stats.totalShares} helper="WhatsApp/share behavior" />
+          <AdminCard title="Consultant Posts" value={stats.consultantListings} helper="Team adoption signal" />
+          <AdminCard title="Pending" value={stats.pending} helper="Verification queue" />
+          <AdminCard title="Activity" value={stats.activityCount} helper="Tracked demo events" />
+        </section>
+
+        <section className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(22rem,0.85fr)]">
+          <div className="grid gap-5">
+            <section className="rounded-[2rem] bg-white p-4 shadow-sm ring-1 ring-slate-200">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-600">
+                    Listings Overview
+                  </p>
+                  <h2 className="mt-1 text-xl font-black">Admin listing desk</h2>
+                </div>
+
+                <a
+                  href="/demo-vault"
+                  className="rounded-full bg-slate-950 px-4 py-2 text-xs font-black text-white"
+                >
+                  Manage in Vault
+                </a>
+              </div>
+
+              <div className="mt-4 grid gap-3">
+                {listings.length === 0 ? (
+                  <div className="rounded-[1.5rem] bg-slate-50 p-5 text-sm font-semibold text-slate-500">
+                    No demo listings yet. Add seed listings in Demo Vault, then return here.
+                  </div>
+                ) : (
+                  listings.slice(0, 6).map((listing) => (
+                    <article
+                      key={listing.id}
+                      className="grid gap-3 rounded-[1.5rem] bg-slate-50 p-3 ring-1 ring-slate-200 md:grid-cols-[7rem_1fr]"
+                    >
+                      <img
+                        src={listing.image}
+                        alt={listing.title}
+                        className="h-28 w-full rounded-[1rem] object-cover md:h-full"
+                      />
+
+                      <div>
+                        <div className="flex flex-wrap items-start justify-between gap-2">
+                          <div>
+                            <h3 className="text-base font-black text-slate-950">{listing.title}</h3>
+                            <p className="mt-1 text-sm font-semibold text-slate-500">
+                              {listing.area} · {listing.location}, {listing.city}
+                            </p>
+                          </div>
+
+                          <p className="rounded-full bg-blue-50 px-3 py-1 text-xs font-black text-blue-700">
+                            {listing.price}
+                          </p>
+                        </div>
+
+                        <div className="mt-3 grid gap-2 text-xs font-bold text-slate-500 sm:grid-cols-3">
+                          <p>Posted by: {listing.postedBy}</p>
+                          <p>Poster type: {listing.posterType}</p>
+                          <p>Status: {listing.status}</p>
+                          <p>Opens: {listing.openCount}</p>
+                          <p>Shares: {listing.shareCount}</p>
+                          <p>Created: {formatDemoDate(listing.createdAt)}</p>
+                        </div>
+                      </div>
+                    </article>
+                  ))
+                )}
+              </div>
+            </section>
+
+            <section className="grid gap-5 md:grid-cols-2">
+              <ControlPanel
+                title="Verification Queue"
+                helper="Placeholder for the future listing quality and human verification workflow."
+                items={[
+                  `${stats.pending} listings waiting for review`,
+                  "Check title, location, price, photos, and minimum required fields",
+                  "Future: AI Listing Quality Gate",
+
+============================================================
+lib\demoVault.ts DemoListing type
+============================================================
+
+FILE: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\lib\demoVault.ts
+LINE: 5
+MATCH: export type DemoListing = {
+--- before ---
+--- match ---
+export type DemoListing = {
+--- after ---
+  id: string;
+  title: string;
+  location: string;
+  city: string;
+  price: string;
+  type: string;
+  bedrooms: string;
+  area: string;
+  image: string;
+  description: string;
+  status: string;
+  postedBy: string;
+  posterType: DemoPosterType;
+  createdAt: string;
+  updatedAt: string;
+  openCount: number;
+  shareCount: number;
+  source: "demo_form" | "import" | "manual_seed" | "shared_link";
+  notes?: string;
+};
+
+export type DemoActivityType =
+  | "listing_created"
+  | "listing_opened"
+  | "listing_shared"
+  | "share_link_opened"
+  | "basic_view_opened"
+  | "grid_view_opened"
+  | "account_created"
+  | "workspace_opened"
+  | "admin_preview_opened"
+  | "demo_data_exported"
+  | "demo_data_imported"
+  | "demo_data_cleared"
+  | "vault_opened";
+
+export type DemoActivityEvent = {
+  id: string;
+  type: DemoActivityType;
+  timestamp: string;
+  listingId?: string;
+  actorName?: string;
+  actorType?: DemoPosterType;
+  sourcePage?: string;
+  meta?: Record<string, string | number | boolean | null>;
+};
+
+export type DemoVaultSnapshot = {
+  version: string;
+  exportedAt: string;
+
+============================================================
+lib\demoCentralStore.ts exports
+============================================================
+    1: import { createClient } from "@supabase/supabase-js";
+    2: 
+    3: export type CentralDemoListing = {
+    4:   id: string;
+    5:   created_at: string;
+    6:   updated_at: string | null;
+    7:   title: string | null;
+    8:   city: string | null;
+    9:   submitted_by: string | null;
+   10:   status: string;
+   11:   source: string;
+   12:   payload: Record<string, unknown>;
+   13: };
+   14: 
+   15: function getSupabaseEnv() {
+   16:   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+   17:   const publishableKey =
+   18:     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+   19:     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+   20: 
+   21:   if (!url || !publishableKey) {
+   22:     throw new Error(
+   23:       "Missing Supabase environment variables. Check .env.local for NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, then restart npm run dev."
+   24:     );
+   25:   }
+   26: 
+   27:   return { url, publishableKey };
+   28: }
+   29: 
+   30: export function getSupabaseBrowserClient() {
+   31:   const { url, publishableKey } = getSupabaseEnv();
+   32: 
+   33:   return createClient(url, publishableKey);
+   34: }
+   35: 
+   36: function readStringField(payload: Record<string, unknown>, keys: string[]) {
+   37:   for (const key of keys) {
+   38:     const value = payload[key];
+   39: 
+   40:     if (typeof value === "string" && value.trim().length > 0) {
+   41:       return value.trim();
+   42:     }
+   43:   }
+   44: 
+   45:   return null;
+   46: }
+   47: 
+   48: export async function fetchCentralDemoListings(limit = 200) {
+   49:   const supabase = getSupabaseBrowserClient();
+   50: 
+   51:   const { data, error } = await supabase
+   52:     .from("demo_listings")
+   53:     .select("*")
+   54:     .order("created_at", { ascending: false })
+   55:     .limit(limit);
+   56: 
+   57:   if (error) {
+   58:     throw new Error(error.message);
+   59:   }
+   60: 
+   61:   return (data || []) as CentralDemoListing[];
+   62: }
+   63: 
+   64: export async function saveCentralDemoListing(
+   65:   payload: Record<string, unknown>,
+   66:   submittedBy = "Demo Team Member"
+   67: ) {
+   68:   const supabase = getSupabaseBrowserClient();
+   69: 
+   70:   const title = readStringField(payload, ["title", "propertyTitle", "name"]);
+   71:   const city = readStringField(payload, ["city", "locationCity", "propertyCity"]);
+   72: 
+   73:   const row = {
+   74:     title,
+   75:     city,
+   76:     submitted_by: submittedBy,
+   77:     status: "demo_visible",
+   78:     source: "demo",
+   79:     payload,
+   80:   };
+   81: 
+   82:   const { data, error } = await supabase
+   83:     .from("demo_listings")
+   84:     .insert(row)
+   85:     .select("*")
+   86:     .single();
+   87: 
+   88:   if (error) {
+   89:     throw new Error(error.message);
+   90:   }
+   91: 
+   92:   return data as CentralDemoListing;
+   93: }
+   94: 
+   95: export function normalizeImportedListings(input: unknown) {
+   96:   if (Array.isArray(input)) {
+   97:     return input;
+   98:   }
+   99: 
+  100:   if (input && typeof input === "object") {
+  101:     const objectInput = input as Record<string, unknown>;
+  102: 
+  103:     if (Array.isArray(objectInput.listings)) return objectInput.listings;
+  104:     if (Array.isArray(objectInput.data)) return objectInput.data;
+  105:     if (Array.isArray(objectInput.items)) return objectInput.items;
+  106:   }
+  107: 
+  108:   return [];
+  109: }
+  110: 
+  111: export async function importCentralDemoListings(input: unknown) {
+  112:   const supabase = getSupabaseBrowserClient();
+  113:   const items = normalizeImportedListings(input);
+  114: 
+  115:   if (items.length === 0) {
+  116:     throw new Error("No listing array found in imported JSON.");
+  117:   }
+  118: 
+  119:   const rows = items.map((item, index) => {
+  120:     const payload =
+  121:       item && typeof item === "object"
+  122:         ? (item as Record<string, unknown>)
+  123:         : { value: item };
+  124: 
+  125:     const title =
+  126:       readStringField(payload, ["title", "propertyTitle", "name"]) ||
+  127:       `Imported Listing ${index + 1}`;
+  128: 
+  129:     const city = readStringField(payload, ["city", "locationCity", "propertyCity"]);
+  130: 
+  131:     return {
+  132:       title,
+  133:       city,
+  134:       submitted_by: "Bulk Import",
+  135:       status: "demo_visible",
+  136:       source: "bulk_import",
+  137:       payload,
+  138:     };
+  139:   });
+  140: 
+  141:   const { data, error } = await supabase
+  142:     .from("demo_listings")
+  143:     .insert(rows)
+  144:     .select("*");
+  145: 
+  146:   if (error) {
+  147:     throw new Error(error.message);
+  148:   }
+  149: 
+  150:   return (data || []) as CentralDemoListing[];
+  151: }

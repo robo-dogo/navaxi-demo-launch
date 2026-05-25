@@ -1,0 +1,98 @@
+﻿=== RUPEE / ENCODING SEARCH ===
+
+  data\adminExpansion.ts:63:    leads: 18,
+  data\adminExpansion.ts:64:    conversionRate: "31%",
+> data\adminExpansion.ts:65:    commission: "â‚¹12,400",
+  data\adminExpansion.ts:66:    payoutStatus: "Pending payout",
+  data\adminExpansion.ts:67:    bankStatus: "Bank details pending 
+verification",
+  data\adminExpansion.ts:72:      "Assign services",
+  data\adminExpansion.ts:73:      "Review generated leads",
+> data\adminExpansion.ts:74:      "Track commission",
+  data\adminExpansion.ts:75:      "Record payout status",
+  data\adminExpansion.ts:76:      "Restrict city or area coverage",
+  data\adminExpansion.ts:110:    leads: 6,
+  data\adminExpansion.ts:111:    conversionRate: "18%",
+> data\adminExpansion.ts:112:    commission: "â‚¹3,100",
+  data\adminExpansion.ts:113:    payoutStatus: "On hold",
+  data\adminExpansion.ts:114:    bankStatus: "Not verified",
+  data\adminExpansion.ts:157:    leads: 9,
+  data\adminExpansion.ts:158:    conversionRate: "24%",
+> data\adminExpansion.ts:159:    commission: "â‚¹5,850",
+  data\adminExpansion.ts:160:    payoutStatus: "Review required",
+  data\adminExpansion.ts:161:    bankStatus: "Submitted",
+
+
+
+=== HUMAN AGENTS PAGE SEARCH ===
+
+  app\admin\human-agents\page.tsx:28:  const totalLeads = 
+humanAgents.reduce((sum, agent) => sum + agent.leads, 0);
+  app\admin\human-agents\page.tsx:29:
+> app\admin\human-agents\page.tsx:30:  const totalCommission = 
+humanAgents.reduce((sum, agent) => {
+> app\admin\human-agents\page.tsx:31:    return sum + 
+parseMoney(agent.commission);
+  app\admin\human-agents\page.tsx:32:  }, 0);
+  app\admin\human-agents\page.tsx:33:
+  app\admin\human-agents\page.tsx:105:
+  app\admin\human-agents\page.tsx:106:          <div 
+className="rounded-2xl border bg-white p-5 shadow-sm">
+> app\admin\human-agents\page.tsx:107:            <p 
+className="text-sm text-gray-500">Tracked Commission</p>
+  app\admin\human-agents\page.tsx:108:            <p className="mt-2 
+text-2xl font-bold">
+> app\admin\human-agents\page.tsx:109:              
+{formatInr(totalCommission)}
+  app\admin\human-agents\page.tsx:110:            </p>
+  app\admin\human-agents\page.tsx:111:          </div>
+  app\admin\human-agents\page.tsx:127:          <p className="mt-2 
+max-w-4xl text-sm leading-6 text-gray-600">
+  app\admin\human-agents\page.tsx:128:            HumanAgents should 
+eventually support signup, approval, profiles,
+> app\admin\human-agents\page.tsx:129:            assigned services, 
+referral tracking, lead tracking, commission
+  app\admin\human-agents\page.tsx:130:            rules, payout 
+tracking, AI mentor support, performance analytics,
+  app\admin\human-agents\page.tsx:131:            and audit logging.
+  app\admin\human-agents\page.tsx:160:            <p className="mt-1 
+text-sm text-gray-600">
+  app\admin\human-agents\page.tsx:161:              Agent profiles, 
+approval status, assigned services, leads,
+> app\admin\human-agents\page.tsx:162:              commission, payout 
+state, and control boundaries.
+  app\admin\human-agents\page.tsx:163:            </p>
+  app\admin\human-agents\page.tsx:164:          </div>
+  app\admin\human-agents\page.tsx:173:                  <th 
+className="px-5 py-3">Status</th>
+  app\admin\human-agents\page.tsx:174:                  <th 
+className="px-5 py-3">Leads</th>
+> app\admin\human-agents\page.tsx:175:                  <th 
+className="px-5 py-3">Commission</th>
+  app\admin\human-agents\page.tsx:176:                  <th 
+className="px-5 py-3">Payout</th>
+  app\admin\human-agents\page.tsx:177:                  <th 
+className="px-5 py-3">Action</th>
+  app\admin\human-agents\page.tsx:218:
+  app\admin\human-agents\page.tsx:219:                    <td 
+className="px-5 py-4 font-semibold">
+> app\admin\human-agents\page.tsx:220:                      
+{agent.commission}
+  app\admin\human-agents\page.tsx:221:                    </td>
+  app\admin\human-agents\page.tsx:222:
+
+
+
+=== HUMAN AGENTS SLUG PAGE SEARCH ===
+
+  app\admin\human-agents\[slug]\page.tsx:106:
+  app\admin\human-agents\[slug]\page.tsx:107:          <div 
+className="rounded-2xl border bg-white p-5 shadow-sm">
+> app\admin\human-agents\[slug]\page.tsx:108:            <p 
+className="text-sm text-gray-500">Commission</p>
+> app\admin\human-agents\[slug]\page.tsx:109:            <p 
+className="mt-2 text-2xl font-bold">{agent.commission}</p>
+  app\admin\human-agents\[slug]\page.tsx:110:          </div>
+  app\admin\human-agents\[slug]\page.tsx:111:        </section>
+
+

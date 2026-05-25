@@ -1,0 +1,110 @@
+
+MISSION:
+Prompt 03A — Fix demo-view navbar and city logic only.
+
+PROJECT:
+G:\AI-WORKBENCH\03_REPOS\navaxi-demo-launch
+
+CONTEXT:
+The previous navbar/platform patch changed too much.
+Now fix only the current visible problems.
+Do not do a global navbar rollout in this patch.
+Do not redesign the UI.
+
+TARGET PAGE:
+Main target is:
+
+/demo-view
+
+Also touch listing creation city field only if required.
+
+FIX 1 — DEMO VIEW NAVBAR TEXT COLOR:
+On /demo-view, the navbar is now transparent/white background but the navbar text is white, so it is hard to see.
+
+Change navbar text/buttons/icons on /demo-view to dark blue.
+
+Use a dark blue text color for:
+- Navaxi label
+- city button text
+- Account / Sign In text
+- List text
+- Menu text
+- any navbar text that became invisible on white/transparent background
+
+Do not move navbar objects.
+Do not resize navbar objects unless absolutely necessary.
+Do not change the approved mobile layout.
+Do not change property images/cards.
+
+FIX 2 — CITY SELECTOR LOGIC:
+The city selector is currently wrong.
+It is showing areas like Mapusa, Porvorim, Margao, Dona Paula instead of proper city/market values.
+
+Correct behavior:
+- City selector should use listing.city when available.
+- Do not treat area/locality as city.
+- If old demo listings only have a combined location like "Mapusa, Goa", do not read "Mapusa" as the city.
+- If fallback parsing is needed from a comma-separated location, use the last useful part after the comma, for example:
+  "Mapusa, Goa" -> "Goa"
+- If city is blank or missing, either ignore it or show "City not provided"; do not convert area into city.
+
+City selector should show unique city values from listings.
+If easy, show listing count next to each city, for example:
+- Jamshedpur (4)
+- Bangalore (2)
+- Bengaluru (1)
+- Goa (5)
+
+Do not normalize spellings yet.
+For now, if users type Bangalore and Bengaluru, show both separately.
+If users type Jamshedpur and Jamshedpur Puth, show both separately.
+This is acceptable for now.
+
+FIX 3 — LISTING CREATION CITY FIELD:
+In listing creation/editing, remove the forced dropdown city selector if it was added.
+
+City should be a normal text input for now.
+The user should be able to type any city.
+
+Keep area/locality as a separate field if it exists.
+
+Do not block users from entering a new city.
+Do not restrict the city list to Goa areas.
+Do not install a full India city database now.
+Do not add pincode logic now.
+
+FIX 4 — VIEW SWITCH:
+If the Basic/Grid view switch is broken on /demo-view, fix only its selected-state behavior.
+
+Correct behavior:
+- Basic selected = green highlight stays behind Basic side.
+- Grid selected = green highlight stays behind Grid side.
+- Highlight should reflect actual selected view.
+- Do not redesign the switch.
+
+DO NOT TOUCH:
+- property card image layout
+- mobile browsing layout
+- listing image sizing
+- approved demo-view mobile UI
+- admin pages
+- lead inbox
+- backend schema unless absolutely required for city field
+- global navbar rollout across all pages
+
+BUILD:
+After patching, run:
+
+npm run build
+
+Fix only build errors caused by this patch.
+
+SUCCESS CHECKLIST:
+- /demo-view navbar text is readable dark blue
+- navbar objects did not move
+- city selector no longer shows only Goa areas
+- city selector uses listing.city values where available
+- combined "Mapusa, Goa" does not become city "Mapusa"
+- listing creation city field allows free typing
+- view switch selected highlight works correctly
+- npm run build passes

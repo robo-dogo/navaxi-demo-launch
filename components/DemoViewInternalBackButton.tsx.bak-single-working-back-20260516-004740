@@ -1,0 +1,231 @@
+﻿"use client";
+
+import { useEffect } from "react";
+import { usePathname } from "next/navigation";
+
+const STORAGE_KEY = "navaxi.demoView.internalReturn.v1";
+
+type ReturnState = {
+  mode: "grid" | "basic";
+  scrollY: number;
+  savedAt: number;
+};
+
+function isDemoView(pathname: string) {
+  return pathname === "/demo-view" || pathname.startsWith("/demo-view/");
+}
+
+function textOf(element: Element | null) {
+  return element?.textContent?.trim().toLowerCase() || "";
+}
+
+function detectMode(target?: HTMLElement | null): "grid" | "basic" {
+  if (target?.closest(".navaxi-demo-basic-card")) return "basic";
+
+  const basicCards = document.querySelectorAll(".navaxi-demo-basic-card");
+  if (basicCards.length > 0) return "basic";
+
+  const buttons = Array.from(document.querySelectorAll("button,a")) as HTMLElement[];
+
+  const activeBasic = buttons.find((button) => {
+    const text = textOf(button);
+    const cls = String(button.getAttribute("class") || "").toLowerCase();
+
+    return (
+      text.includes("basic") &&
+      (cls.includes("emerald") ||
+        cls.includes("active") ||
+        button.getAttribute("aria-pressed") === "true")
+    );
+  });
+
+  return activeBasic ? "basic" : "grid";
+}
+
+function saveReturnState(target?: HTMLElement | null) {
+  try {
+    const state: ReturnState = {
+      mode: detectMode(target),
+      scrollY: window.scrollY || document.documentElement.scrollTop || 0,
+      savedAt: Date.now(),
+    };
+
+    window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch {
+    // Demo only.
+  }
+}
+
+function readReturnState(): ReturnState {
+  try {
+    const raw = window.sessionStorage.getItem(STORAGE_KEY);
+    if (!raw) {
+      return { mode: "grid", scrollY: 0, savedAt: Date.now() };
+    }
+
+    const parsed = JSON.parse(raw) as Partial<ReturnState>;
+
+    return {
+      mode: parsed.mode === "basic" ? "basic" : "grid",
+      scrollY: typeof parsed.scrollY === "number" ? parsed.scrollY : 0,
+      savedAt: typeof parsed.savedAt === "number" ? parsed.savedAt : Date.now(),
+    };
+  } catch {
+    return { mode: "grid", scrollY: 0, savedAt: Date.now() };
+  }
+}
+
+function clickMode(mode: "grid" | "basic") {
+  const navbarButton =
+    mode === "basic"
+      ? (document.querySelector(".navaxi-demo-view-five-slot-navbar button[aria-label='List view']") as HTMLButtonElement | null)
+      : (document.querySelector(".navaxi-demo-view-five-slot-navbar button[aria-label='Grid view']") as HTMLButtonElement | null);
+
+  if (navbarButton) {
+    navbarButton.click();
+    return;
+  }
+
+  const buttons = Array.from(document.querySelectorAll("button,a")) as HTMLElement[];
+
+  const fallback = buttons.find((button) => {
+    const text = textOf(button);
+
+    if (mode === "basic") {
+      return text.includes("basic");
+    }
+
+    return text.includes("grid") || text.includes("browse") || text.includes("photo");
+  });
+
+  fallback?.click();
+}
+
+function looksLikeInternalDetail() {
+  if (!isDemoView(window.location.pathname)) return false;
+
+  const pageText = document.body.textContent?.toLowerCase() || "";
+
+  const hasDetailWords =
+    pageText.includes("description") &&
+    pageText.includes("details") &&
+    (pageText.includes("contact owner") || pageText.includes("report listing"));
+
+  const hasHero =
+    Boolean(document.querySelector("section.relative img")) ||
+    Boolean(document.querySelector("section img"));
+
+  return hasDetailWords && hasHero;
+}
+
+function findHeroSection() {
+  const sections = Array.from(document.querySelectorAll<HTMLElement>("section"));
+
+  return sections.find((section) => {
+    const hasImage = Boolean(section.querySelector("img"));
+    const cls = String(section.getAttribute("class") || "");
+
+    return hasImage && (cls.includes("relative") || cls.includes("h-[56svh]"));
+  }) || null;
+}
+
+function removeExistingButton() {
+  document
+    .querySelectorAll(".navaxi-demo-internal-back-slot")
+    .forEach((element) => element.remove());
+}
+
+function injectButton() {
+  if (!looksLikeInternalDetail()) {
+    removeExistingButton();
+    return;
+  }
+
+  if (document.querySelector(".navaxi-demo-internal-back-slot")) return;
+
+  const hero = findHeroSection();
+  if (!hero || !hero.parentElement) return;
+
+  const slot = document.createElement("div");
+  slot.className = "navaxi-demo-internal-back-slot";
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "navaxi-demo-internal-back-button";
+  button.textContent = "â† Back to Listings";
+
+  button.addEventListener("click", () => {
+    const state = readReturnState();
+
+    clickMode(state.mode);
+
+    window.setTimeout(() => {
+      window.scrollTo({
+        top: state.scrollY,
+        behavior: "auto",
+      });
+    }, 180);
+  });
+
+  slot.appendChild(button);
+  hero.parentElement.insertBefore(slot, hero);
+}
+
+export default function DemoViewInternalBackButton() {
+  const pathname = usePathname() || "/";
+
+  useEffect(() => {
+    if (!isDemoView(pathname)) return;
+
+    function handleClick(event: MouseEvent) {
+      const target = event.target as HTMLElement | null;
+      if (!target) return;
+
+      const button = target.closest("button,a") as HTMLElement | null;
+      const label = textOf(button);
+      const article = target.closest("article");
+
+      const action =
+        label.includes("like") ||
+        label.includes("save") ||
+        label.includes("share") ||
+        label.includes("contact") ||
+        label.includes("report") ||
+        label.includes("map") ||
+        label.includes("use ai");
+
+      const opensDetail =
+        label.includes("detail") ||
+        label.includes("details") ||
+        label.includes("open") ||
+        Boolean(article);
+
+      if (opensDetail && !action) {
+        saveReturnState(target);
+      }
+    }
+
+    function run() {
+      injectButton();
+    }
+
+    run();
+
+    const timers = [
+      window.setTimeout(run, 120),
+      window.setTimeout(run, 400),
+      window.setTimeout(run, 900),
+      window.setTimeout(run, 1500),
+    ];
+
+    document.addEventListener("click", handleClick, true);
+
+    return () => {
+      timers.forEach((timer) => window.clearTimeout(timer));
+      document.removeEventListener("click", handleClick, true);
+      removeExistingButton();
+    };
+  }, [pathname]);
+
+  return null;
+}

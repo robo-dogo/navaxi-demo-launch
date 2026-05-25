@@ -1,0 +1,677 @@
+﻿"use client";
+
+import DemoWorkspaceNav from "@/components/DemoWorkspaceNav";
+
+import { useEffect, useMemo, useState } from "react";
+import { recordDemoEvent, type DemoPosterType } from "@/lib/demoVault";
+
+type WorkspaceKind = "regular" | "consultant" | "admin";
+type Intent = "find" | "list" | "get_work_done" | "offer_work" | "consultant" | "admin";
+
+type Profile = {
+  id: string;
+  name: string;
+  phoneOrEmail: string;
+  city: string;
+  workspace: WorkspaceKind;
+  intents: Intent[];
+  createdAt: string;
+};
+
+const PROFILE_KEY = "navaxi.demoAccount.profile.v2";
+
+const intentCards: Array<{
+  id: Intent;
+  title: string;
+  helper: string;
+}> = [
+  { id: "find", title: "Find / buy / rent", helper: "Browse, save, review, and request help." },
+  { id: "list", title: "List / sell property", helper: "Post property leads and keep them organized." },
+  { id: "get_work_done", title: "Get work done", helper: "Request property-related services later." },
+  { id: "offer_work", title: "Offer work / services", helper: "Prepare future service-provider participation." },
+  { id: "consultant", title: "Join as Consultant", helper: "Consultant workspace for leads, posting, field tasks, and Maindesk." },
+  { id: "admin", title: "Manage business / system", helper: "Admin workspace for vault, activity, listings, and backend control." },
+];
+
+function makeId(prefix: string) {
+  if (typeof crypto !== "undefined" && "randomUUID" in crypto) {
+    return `${prefix}-${crypto.randomUUID()}`;
+  }
+
+  return `${prefix}-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+}
+
+function decideWorkspace(intents: Intent[]): WorkspaceKind {
+  if (intents.includes("admin")) return "admin";
+  if (intents.includes("consultant")) return "consultant";
+  return "regular";
+}
+
+function actorType(workspace: WorkspaceKind): DemoPosterType {
+  if (workspace === "admin") return "admin";
+  if (workspace === "consultant") return "consultant";
+  return "regular";
+}
+
+function saveProfile(profile: Profile) {
+  window.localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+}
+
+function loadProfile(): Profile | null {
+  try {
+    const raw = window.localStorage.getItem(PROFILE_KEY);
+    return raw ? (JSON.parse(raw) as Profile) : null;
+  } catch {
+    return null;
+  }
+}
+
+function clearProfile() {
+  window.localStorage.removeItem(PROFILE_KEY);
+}
+
+function InfoCard({
+  title,
+  helper,
+  items,
+}: {
+  title: string;
+  helper: string;
+  items: string[];
+}) {
+  return (
+    <section className="rounded-[1.5rem] bg-white p-4 shadow-sm ring-1 ring-slate-200">
+      <p className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-600">
+        {title}
+      </p>
+      <p className="mt-2 text-sm font-semibold leading-6 text-slate-500">{helper}</p>
+      <div className="mt-4 grid gap-2">
+        {items.map((item) => (
+          <div
+            key={item}
+            className="rounded-[1rem] bg-slate-50 px-3 py-2 text-sm font-bold text-slate-700 ring-1 ring-slate-100"
+          >
+            {item}
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export default function DemoAccountsPage() {
+  const [step, setStep] = useState<"signin" | "intent" | "details" | "workspace">("signin");
+  const [phoneOrEmail, setPhoneOrEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [name, setName] = useState("");
+  const [city, setCity] = useState("Jamshedpur");
+  const [intents, setIntents] = useState<Intent[]>([]);
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [message, setMessage] = useState("Common sign-in portal ready.");
+
+  useEffect(() => {
+    const stored = loadProfile();
+
+    if (stored) {
+      setProfile(stored);
+      setStep("workspace");
+      setMessage(`${stored.name} workspace restored.`);
+
+      recordDemoEvent("workspace_opened", {
+        actorName: stored.name,
+        actorType: actorType(stored.workspace),
+        sourcePage: "demo-accounts",
+        meta: {
+          restored: true,
+          workspace: stored.workspace,
+        },
+      });
+    }
+  }, []);
+
+  const intentLabel = useMemo(() => {
+    return intents
+      .map((intent) => intentCards.find((card) => card.id === intent)?.title)
+      .filter(Boolean)
+      .join(", ");
+  }, [intents]);
+
+  function logWorkspace(profileToLog: Profile, restored = false) {
+    recordDemoEvent("workspace_opened", {
+      actorName: profileToLog.name,
+      actorType: actorType(profileToLog.workspace),
+      sourcePage: "demo-accounts",
+      meta: {
+        restored,
+        workspace: profileToLog.workspace,
+        intents: profileToLog.intents.join(","),
+      },
+    });
+  }
+
+  function openWorkspace(nextProfile: Profile, note: string) {
+    saveProfile(nextProfile);
+    setProfile(nextProfile);
+    setStep("workspace");
+    setMessage(note);
+    logWorkspace(nextProfile);
+  }
+
+  function quickLogin(workspace: WorkspaceKind) {
+    const nextProfile: Profile = {
+      id: makeId("account"),
+      name:
+        workspace === "admin"
+          ? "Business Owner Demo"
+          : workspace === "consultant"
+            ? "Consultant Demo"
+            : "Regular User Demo",
+      phoneOrEmail:
+        workspace === "admin"
+          ? "admin@navaxi.demo"
+          : workspace === "consultant"
+            ? "consultant@navaxi.demo"
+            : "user@navaxi.demo",
+      city: "Jamshedpur",
+      workspace,
+      intents:
+        workspace === "admin"
+          ? ["admin", "list"]
+          : workspace === "consultant"
+            ? ["consultant", "list"]
+            : ["find", "get_work_done"],
+      createdAt: new Date().toISOString(),
+    };
+
+    openWorkspace(nextProfile, `${nextProfile.name} workspace opened.`);
+  }
+
+  function startCreateAccount() {
+    setStep("intent");
+    setMessage("Create account journey opened.");
+
+    recordDemoEvent("account_created", {
+      actorName: "Demo visitor",
+      actorType: "unknown",
+      sourcePage: "demo-accounts",
+      meta: {
+        stage: "started",
+      },
+    });
+  }
+
+  function signInDemo() {
+    if (!phoneOrEmail.trim()) {
+      setMessage("Enter an email or phone number for demo sign-in.");
+      return;
+    }
+
+    const nextProfile: Profile = {
+      id: makeId("account"),
+      name: "Demo User",
+      phoneOrEmail: phoneOrEmail.trim(),
+      city: "Jamshedpur",
+      workspace: "regular",
+      intents: ["find"],
+      createdAt: new Date().toISOString(),
+    };
+
+    openWorkspace(nextProfile, "Signed in to regular demo workspace.");
+  }
+
+  function toggleIntent(intent: Intent) {
+    setIntents((current) =>
+      current.includes(intent) ? current.filter((item) => item !== intent) : [...current, intent]
+    );
+  }
+
+  function continueToDetails() {
+    if (intents.length === 0) {
+      setMessage("Choose at least one intent first.");
+      return;
+    }
+
+    setStep("details");
+    setMessage("Intent selected. Add basic details.");
+  }
+
+  function finishCreateAccount() {
+    if (intents.length === 0) {
+      setStep("intent");
+      setMessage("Choose at least one intent first.");
+      return;
+    }
+
+    if (!name.trim()) {
+      setMessage("Add a display name.");
+      return;
+    }
+
+    const workspace = decideWorkspace(intents);
+
+    const nextProfile: Profile = {
+      id: makeId("account"),
+      name: name.trim(),
+      phoneOrEmail: phoneOrEmail.trim() || "demo@navaxi.local",
+      city: city.trim() || "Jamshedpur",
+      workspace,
+      intents,
+      createdAt: new Date().toISOString(),
+    };
+
+    recordDemoEvent("account_created", {
+      actorName: nextProfile.name,
+      actorType: actorType(workspace),
+      sourcePage: "demo-accounts",
+      meta: {
+        stage: "completed",
+        workspace,
+        intents: intents.join(","),
+      },
+    });
+
+    openWorkspace(nextProfile, `${workspace} workspace prepared.`);
+  }
+
+  function resetAccount() {
+    clearProfile();
+    setStep("signin");
+    setProfile(null);
+    setPhoneOrEmail("");
+    setPassword("");
+    setName("");
+    setCity("Jamshedpur");
+    setIntents([]);
+    setMessage("Demo account reset. Sign in or create a new account.");
+  }
+
+  return (
+    <main className="min-h-screen bg-slate-100 px-4 py-6 text-slate-950">
+      <DemoWorkspaceNav />
+      <section className="mx-auto max-w-7xl">
+        <div className="rounded-[2rem] bg-slate-950 p-5 text-white shadow-xl">
+          <p className="text-[11px] font-black uppercase tracking-[0.24em] text-emerald-300">
+            Navaxi AI Demo Foundation
+          </p>
+
+          <h1 className="mt-3 text-3xl font-black tracking-tight md:text-5xl">
+            Common Sign-in + Workspace Demo
+          </h1>
+
+          <p className="mt-3 max-w-3xl text-sm font-semibold leading-6 text-white/65">
+            One common entry point. Navaxi identifies intent, then prepares a relevant workspace for
+            a regular user, consultant, or admin/business owner.
+          </p>
+
+          <div className="mt-5 flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => quickLogin("regular")}
+              className="rounded-full bg-white px-4 py-2 text-xs font-black text-slate-950 shadow-sm"
+            >
+              Demo Regular User
+            </button>
+
+            <button
+              type="button"
+              onClick={() => quickLogin("consultant")}
+              className="rounded-full bg-emerald-400 px-4 py-2 text-xs font-black text-slate-950 shadow-sm"
+            >
+              Demo Consultant
+            </button>
+
+            <button
+              type="button"
+              onClick={() => quickLogin("admin")}
+              className="rounded-full bg-yellow-300 px-4 py-2 text-xs font-black text-slate-950 shadow-sm"
+            >
+              Demo Admin
+            </button>
+
+            <button
+              type="button"
+              onClick={startCreateAccount}
+              className="rounded-full bg-white/10 px-4 py-2 text-xs font-black text-white ring-1 ring-white/15"
+            >
+              Create Account Journey
+            </button>
+
+            <a
+              href="/demo-vault"
+              className="rounded-full bg-white/10 px-4 py-2 text-xs font-black text-white ring-1 ring-white/15"
+            >
+              Open Demo Vault
+            </a>
+
+            <a
+              href="/shellpage"
+              className="rounded-full bg-white/10 px-4 py-2 text-xs font-black text-white ring-1 ring-white/15"
+            >
+              Open Shellpage
+            </a>
+
+            <button
+              type="button"
+              onClick={resetAccount}
+              className="rounded-full bg-red-400 px-4 py-2 text-xs font-black text-slate-950 shadow-sm"
+            >
+              Reset Account
+            </button>
+          </div>
+
+          <p className="mt-4 rounded-2xl bg-white/8 px-4 py-3 text-sm font-semibold text-white/75 ring-1 ring-white/10">
+            {message}
+          </p>
+        </div>
+
+        {step === "signin" && (
+          <section className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+            <div className="rounded-[2rem] bg-white p-5 shadow-sm ring-1 ring-slate-200">
+              <p className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-600">
+                Sign in
+              </p>
+
+              <h2 className="mt-2 text-2xl font-black">One common portal</h2>
+
+              <p className="mt-2 text-sm font-semibold leading-6 text-slate-500">
+                No public role split at entry. User type is understood after sign-in or account
+                creation.
+              </p>
+
+              <div className="mt-5 grid gap-3">
+                <input
+                  value={phoneOrEmail}
+                  onChange={(event) => setPhoneOrEmail(event.target.value)}
+                  placeholder="Email or phone number"
+                  className="rounded-[1rem] border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-bold outline-none focus:border-emerald-400"
+                />
+
+                <input
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
+                  placeholder="Password"
+                  type="password"
+                  className="rounded-[1rem] border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-bold outline-none focus:border-emerald-400"
+                />
+
+                <button
+                  type="button"
+                  onClick={signInDemo}
+                  className="rounded-full bg-slate-950 px-5 py-3 text-sm font-black text-white"
+                >
+                  Sign in
+                </button>
+
+                <button
+                  type="button"
+                  onClick={startCreateAccount}
+                  className="rounded-full bg-emerald-400 px-5 py-3 text-sm font-black text-slate-950"
+                >
+                  Create account
+                </button>
+              </div>
+            </div>
+
+            <InfoCard
+              title="Demo explanation"
+              helper="The demo is an office walkthrough before the full office is staffed."
+              items={[
+                "Regular user: browse, save, request, review.",
+                "Consultant: handle leads, posting, field tasks, Maindesk.",
+                "Admin: see backend responsibility, vault, listings, activity.",
+              ]}
+            />
+          </section>
+        )}
+
+        {step === "intent" && (
+          <section className="mt-5 rounded-[2rem] bg-white p-5 shadow-sm ring-1 ring-slate-200">
+            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-600">
+              Create account
+            </p>
+
+            <h2 className="mt-2 text-2xl font-black">What brings you to Navaxi?</h2>
+
+            <p className="mt-2 text-sm font-semibold leading-6 text-slate-500">
+              Choose one or more intentions. The account can grow later.
+            </p>
+
+            <div className="mt-5 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+              {intentCards.map((card) => {
+                const active = intents.includes(card.id);
+
+                return (
+                  <button
+                    key={card.id}
+                    type="button"
+                    onClick={() => toggleIntent(card.id)}
+                    className={`rounded-[1.5rem] p-4 text-left ring-1 transition ${
+                      active
+                        ? "bg-slate-950 text-white ring-slate-950"
+                        : "bg-slate-50 text-slate-950 ring-slate-200 hover:bg-white"
+                    }`}
+                  >
+                    <p className="text-base font-black">{card.title}</p>
+                    <p
+                      className={`mt-2 text-sm font-semibold leading-6 ${
+                        active ? "text-white/65" : "text-slate-500"
+                      }`}
+                    >
+                      {card.helper}
+                    </p>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="mt-5 flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={continueToDetails}
+                className="rounded-full bg-emerald-400 px-5 py-3 text-sm font-black text-slate-950"
+              >
+                Continue
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setStep("signin");
+                  setMessage("Returned to sign-in.");
+                }}
+                className="rounded-full bg-white px-5 py-3 text-sm font-black text-slate-950 ring-1 ring-slate-200"
+              >
+                Back
+              </button>
+            </div>
+          </section>
+        )}
+
+        {step === "details" && (
+          <section className="mt-5 rounded-[2rem] bg-white p-5 shadow-sm ring-1 ring-slate-200">
+            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-600">
+              Basic details
+            </p>
+
+            <h2 className="mt-2 text-2xl font-black">Tell us who is entering the workspace</h2>
+
+            <p className="mt-2 text-sm font-semibold leading-6 text-slate-500">
+              Selected intent: {intentLabel || "No intent selected yet"}.
+            </p>
+
+            <div className="mt-5 grid gap-3 md:grid-cols-2">
+              <input
+                value={name}
+                onChange={(event) => setName(event.target.value)}
+                placeholder="Display name"
+                className="rounded-[1rem] border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-bold outline-none focus:border-emerald-400"
+              />
+
+              <input
+                value={phoneOrEmail}
+                onChange={(event) => setPhoneOrEmail(event.target.value)}
+                placeholder="Email or phone number"
+                className="rounded-[1rem] border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-bold outline-none focus:border-emerald-400"
+              />
+
+              <input
+                value={city}
+                onChange={(event) => setCity(event.target.value)}
+                placeholder="City / operating area"
+                className="rounded-[1rem] border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-bold outline-none focus:border-emerald-400 md:col-span-2"
+              />
+            </div>
+
+            <div className="mt-5 flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={finishCreateAccount}
+                className="rounded-full bg-slate-950 px-5 py-3 text-sm font-black text-white"
+              >
+                Open workspace
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setStep("intent");
+                  setMessage("Returned to intent selection.");
+                }}
+                className="rounded-full bg-white px-5 py-3 text-sm font-black text-slate-950 ring-1 ring-slate-200"
+              >
+                Back
+              </button>
+            </div>
+          </section>
+        )}
+
+        {step === "workspace" && profile && (
+          <section className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)]">
+            <aside className="rounded-[2rem] bg-white p-5 shadow-sm ring-1 ring-slate-200">
+              <p className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-600">
+                Workspace identity
+              </p>
+
+              <h2 className="mt-2 text-2xl font-black">{profile.name}</h2>
+
+              <p className="mt-2 text-sm font-semibold text-slate-500">
+                {profile.phoneOrEmail}
+              </p>
+
+              <div className="mt-4 grid gap-2 text-sm font-bold text-slate-600">
+                <p>Workspace: {profile.workspace}</p>
+                <p>City: {profile.city}</p>
+                <p>Intent: {profile.intents.join(", ")}</p>
+              </div>
+
+              <div className="mt-5 grid gap-2">
+                <a
+                  href="/shellpage"
+                  className="rounded-full bg-slate-950 px-4 py-3 text-center text-xs font-black text-white"
+                >
+                  Open Shellpage
+                </a>
+
+                <a
+                  href="/demo-vault"
+                  className="rounded-full bg-emerald-400 px-4 py-3 text-center text-xs font-black text-slate-950"
+                >
+                  Open Demo Vault
+                </a>
+
+                <button
+                  type="button"
+                  onClick={resetAccount}
+                  className="rounded-full bg-white px-4 py-3 text-center text-xs font-black text-slate-950 ring-1 ring-slate-200"
+                >
+                  Start Over
+                </button>
+              </div>
+            </aside>
+
+            <div className="grid gap-5">
+              {profile.workspace === "regular" && (
+                <>
+                  <InfoCard
+                    title="Regular User Workspace"
+                    helper="Basic user workspace for search, saved leads, and requests."
+                    items={[
+                      "Saved properties and reviewed leads",
+                      "Recent property opens",
+                      "Requests for help / service support",
+                      "Maindesk contact area",
+                    ]}
+                  />
+
+                  <InfoCard
+                    title="Next actions"
+                    helper="Simple walkthrough items for a regular visitor."
+                    items={[
+                      "Browse property grid",
+                      "Try Basic View",
+                      "Open a property detail page",
+                      "Save or share a listing",
+                    ]}
+                  />
+                </>
+              )}
+
+              {profile.workspace === "consultant" && (
+                <>
+                  <InfoCard
+                    title="Consultant Workspace"
+                    helper="Professional workspace for field/lead handling."
+                    items={[
+                      "Assigned leads and listings",
+                      "Pending verification tasks",
+                      "Listings posted by this consultant",
+                      "Commission/status placeholder for later",
+                      "Contact Maindesk for support",
+                    ]}
+                  />
+
+                  <InfoCard
+                    title="Consultant activity"
+                    helper="Shows the team how their work can be organized."
+                    items={[
+                      "Post a property lead",
+                      "Share a listing with a customer",
+                      "Review lead status",
+                      "Ask Maindesk for help",
+                    ]}
+                  />
+                </>
+              )}
+
+              {profile.workspace === "admin" && (
+                <>
+                  <InfoCard
+                    title="Admin / Business Owner Workspace"
+                    helper="Backend preview showing that the owner is in charge of the deck."
+                    items={[
+                      "Demo Data Vault",
+                      "Listings and lead overview",
+                      "Consultant/team activity preview",
+                      "Verification queue placeholder",
+                      "Maindesk tickets placeholder",
+                    ]}
+                  />
+
+                  <InfoCard
+                    title="Admin demo actions"
+                    helper="Basic control-room links for the demo walkthrough."
+                    items={[
+                      "Open Data Vault to see saved listings",
+                      "Open Shellpage to review public experience",
+                      "Review activity log from account and listing actions",
+                    ]}
+                  />
+                </>
+              )}
+            </div>
+          </section>
+        )}
+      </section>
+    </main>
+  );
+}

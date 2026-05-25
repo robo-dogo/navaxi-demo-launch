@@ -1,0 +1,107 @@
+MISSION:
+Prompt 10 — Clean up /demo-view promptbar internal UI only.
+
+PROJECT:
+G:\AI-WORKBENCH\03_REPOS\navaxi-demo-launch
+
+TARGET PAGE:
+/demo-view
+
+CONTEXT:
+The promptbar is now visible and its position is acceptable.
+Do not move the promptbar.
+Do not change its placement.
+Do not work on sticky construction notice now.
+The construction sticky issue can be handled later.
+
+This patch is only for cleaning the promptbar internal buttons/icons/style.
+
+PRIMARY TASK:
+Make the promptbar look clean, modern, and closer to a ChatGPT-style promptbar without copying it exactly.
+
+PROMPTBAR STRUCTURE:
+The promptbar should contain only:
+
+1. Soft yellow orb
+2. Plus / attachment icon
+3. Text input area
+4. Mic icon
+5. Green send button with arrow icon
+
+REMOVE:
+- View button
+- any extra text buttons
+- any button that says “Mic”
+- weird send glyph / A-looking symbol
+- any strange non-English/Hindi-looking send symbol
+- heavy casing around attachment button
+- extra clutter inside the promptbar
+
+ORB:
+Keep the orb.
+Make it soft/light yellow.
+Do not make it too bright or aggressive.
+
+ATTACHMENT:
+Use a simple plus icon.
+No heavy casing.
+No label text.
+
+MIC:
+Use a mic icon.
+Do not show the text “Mic”.
+A simple line icon or clean emoji-style mic is acceptable.
+No color-heavy design.
+
+SEND BUTTON:
+Make the send button green.
+Use a clean arrow icon.
+Do not use the current weird “A”/glyph symbol.
+Button should be visually clear as Send.
+
+PROMPTBAR STYLE:
+Promptbar background should be very light blue.
+Add a thin illuminated border/glow.
+Glow should feel blue/violet.
+Keep it elegant and subtle.
+Do not make it bulky.
+
+INPUT:
+Keep text input clear and readable.
+No unnecessary text labels inside buttons.
+Placeholder can remain simple, like:
+“Ask Navaxi…”
+
+DO NOT TOUCH:
+- promptbar position
+- navbar
+- city selector
+- view switch
+- business dimension icons
+- property cards
+- property images
+- listing data
+- admin pages
+- lead inbox
+- backend
+- sticky construction notice
+
+BUILD:
+After patching, run:
+
+npm run build
+
+Fix only build errors caused by this patch.
+
+SUCCESS CHECKLIST:
+- promptbar remains in the same approved position
+- View button removed
+- only orb, plus, input, mic icon, send button remain
+- mic is an icon, not text
+- send button is green with arrow
+- weird A/glyph send symbol is gone
+- promptbar has very light blue background
+- promptbar has subtle blue/violet illuminated border/glow
+- property grid/cards/images unchanged
+- navbar unchanged
+- npm run build passes

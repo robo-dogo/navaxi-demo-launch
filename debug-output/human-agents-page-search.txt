@@ -1,0 +1,180 @@
+﻿
+> app\admin\human-agents\page.tsx:1:import Link from "next/link";
+> app\admin\human-agents\page.tsx:2:import { humanAgents } from 
+"@/data/adminExpansion";
+  app\admin\human-agents\page.tsx:3:
+> app\admin\human-agents\page.tsx:4:const statusClasses = {
+  app\admin\human-agents\page.tsx:5:  Approved: "bg-green-100 
+text-green-700 border-green-200",
+  app\admin\human-agents\page.tsx:6:  Pending: "bg-yellow-100 
+text-yellow-700 border-yellow-200",
+  app\admin\human-agents\page.tsx:8:};
+  app\admin\human-agents\page.tsx:9:
+> app\admin\human-agents\page.tsx:10:export default function 
+HumanAgentsPage() {
+> app\admin\human-agents\page.tsx:11:  const totalLeads = 
+humanAgents.reduce((sum, agent) => sum + agent.leads, 0);
+> app\admin\human-agents\page.tsx:12:  const totalCommission = 
+humanAgents.reduce((sum, agent) => {
+> app\admin\human-agents\page.tsx:13:    const numericValue = 
+Number(agent.commission.replace(/[₹,]/g, ""));
+> app\admin\human-agents\page.tsx:14:    return sum + numericValue;
+  app\admin\human-agents\page.tsx:15:  }, 0);
+  app\admin\human-agents\page.tsx:16:
+> app\admin\human-agents\page.tsx:17:  return (
+  app\admin\human-agents\page.tsx:18:    <main className="min-h-screen 
+bg-gray-50 px-4 py-8 text-gray-900">
+  app\admin\human-agents\page.tsx:19:      <div className="mx-auto 
+max-w-6xl">
+  app\admin\human-agents\page.tsx:21:          <div>
+  app\admin\human-agents\page.tsx:22:            <p className="text-sm 
+font-semibold text-blue-600">Admin Module</p>
+> app\admin\human-agents\page.tsx:23:            <h1 
+className="text-3xl font-bold">HumanAgents</h1>
+  app\admin\human-agents\page.tsx:24:            <p className="mt-2 
+max-w-3xl text-sm text-gray-600">
+> app\admin\human-agents\page.tsx:25:              Manage affiliate, 
+referral, and field agents who can promote
+  app\admin\human-agents\page.tsx:26:              StayFinder services 
+and generate verified leads.
+  app\admin\human-agents\page.tsx:27:            </p>
+  app\admin\human-agents\page.tsx:28:          </div>
+  app\admin\human-agents\page.tsx:29:
+> app\admin\human-agents\page.tsx:30:          <Link
+  app\admin\human-agents\page.tsx:31:            href="/admin/modules"
+  app\admin\human-agents\page.tsx:32:            className="rounded-xl 
+border bg-white px-4 py-2 text-sm font-semibold shadow-sm 
+hover:bg-gray-100"
+  app\admin\human-agents\page.tsx:33:          >
+  app\admin\human-agents\page.tsx:34:            Back to Modules
+> app\admin\human-agents\page.tsx:35:          </Link>
+  app\admin\human-agents\page.tsx:36:        </div>
+  app\admin\human-agents\page.tsx:37:
+  app\admin\human-agents\page.tsx:38:        <section className="mb-6 
+grid gap-4 md:grid-cols-3">
+  app\admin\human-agents\page.tsx:39:          <div 
+className="rounded-2xl border bg-white p-5 shadow-sm">
+> app\admin\human-agents\page.tsx:40:            <p className="text-sm 
+text-gray-500">Total Agents</p>
+> app\admin\human-agents\page.tsx:41:            <p className="mt-2 
+text-3xl font-bold">{humanAgents.length}</p>
+  app\admin\human-agents\page.tsx:42:          </div>
+  app\admin\human-agents\page.tsx:43:
+  app\admin\human-agents\page.tsx:48:
+  app\admin\human-agents\page.tsx:49:          <div 
+className="rounded-2xl border bg-white p-5 shadow-sm">
+> app\admin\human-agents\page.tsx:50:            <p className="text-sm 
+text-gray-500">Tracked Commission</p>
+  app\admin\human-agents\page.tsx:51:            <p className="mt-2 
+text-3xl font-bold">
+> app\admin\human-agents\page.tsx:52:              
+₹{totalCommission.toLocaleString("en-IN")}
+  app\admin\human-agents\page.tsx:53:            </p>
+  app\admin\human-agents\page.tsx:54:          </div>
+  app\admin\human-agents\page.tsx:57:        <section 
+className="rounded-2xl border bg-white shadow-sm">
+  app\admin\human-agents\page.tsx:58:          <div 
+className="border-b p-5">
+> app\admin\human-agents\page.tsx:59:            <h2 
+className="text-xl font-bold">Agent Registry</h2>
+  app\admin\human-agents\page.tsx:60:            <p className="mt-1 
+text-sm text-gray-600">
+> app\admin\human-agents\page.tsx:61:              Agent profiles, 
+approval status, assigned services, leads,
+> app\admin\human-agents\page.tsx:62:              commission, payout 
+state, and control boundaries.
+  app\admin\human-agents\page.tsx:63:            </p>
+  app\admin\human-agents\page.tsx:64:          </div>
+  app\admin\human-agents\page.tsx:68:              <thead 
+className="bg-gray-100 text-gray-600">
+  app\admin\human-agents\page.tsx:69:                <tr>
+> app\admin\human-agents\page.tsx:70:                  <th 
+className="px-5 py-3">Agent</th>
+  app\admin\human-agents\page.tsx:71:                  <th 
+className="px-5 py-3">Location</th>
+  app\admin\human-agents\page.tsx:72:                  <th 
+className="px-5 py-3">Assigned Services</th>
+> app\admin\human-agents\page.tsx:73:                  <th 
+className="px-5 py-3">Status</th>
+  app\admin\human-agents\page.tsx:74:                  <th 
+className="px-5 py-3">Leads</th>
+> app\admin\human-agents\page.tsx:75:                  <th 
+className="px-5 py-3">Commission</th>
+> app\admin\human-agents\page.tsx:76:                  <th 
+className="px-5 py-3">Payout</th>
+  app\admin\human-agents\page.tsx:77:                  <th 
+className="px-5 py-3">Action</th>
+  app\admin\human-agents\page.tsx:78:                </tr>
+  app\admin\human-agents\page.tsx:80:
+  app\admin\human-agents\page.tsx:81:              <tbody>
+> app\admin\human-agents\page.tsx:82:                
+{humanAgents.map((agent) => (
+> app\admin\human-agents\page.tsx:83:                  <tr 
+key={agent.name} className="border-t">
+  app\admin\human-agents\page.tsx:84:                    <td 
+className="px-5 py-4">
+> app\admin\human-agents\page.tsx:85:                      <div 
+className="font-semibold">{agent.name}</div>
+> app\admin\human-agents\page.tsx:86:                      <div 
+className="text-xs text-gray-500">{agent.role}</div>
+  app\admin\human-agents\page.tsx:87:                    </td>
+  app\admin\human-agents\page.tsx:88:
+  app\admin\human-agents\page.tsx:89:                    <td 
+className="px-5 py-4">
+> app\admin\human-agents\page.tsx:90:                      
+<div>{agent.city}</div>
+> app\admin\human-agents\page.tsx:91:                      <div 
+className="text-xs text-gray-500">{agent.area}</div>
+  app\admin\human-agents\page.tsx:92:                    </td>
+  app\admin\human-agents\page.tsx:93:
+  app\admin\human-agents\page.tsx:94:                    <td 
+className="px-5 py-4">
+  app\admin\human-agents\page.tsx:95:                      <div 
+className="flex flex-wrap gap-2">
+> app\admin\human-agents\page.tsx:96:                        
+{agent.services.map((service) => (
+  app\admin\human-agents\page.tsx:97:                          <span
+  app\admin\human-agents\page.tsx:98:                            
+key={service}
+  app\admin\human-agents\page.tsx:108:                      <span
+  app\admin\human-agents\page.tsx:109:                        
+className={`rounded-full border px-3 py-1 text-xs font-bold ${
+> app\admin\human-agents\page.tsx:110:                          
+statusClasses[agent.status]
+  app\admin\human-agents\page.tsx:111:                        }`}
+  app\admin\human-agents\page.tsx:112:                      >
+> app\admin\human-agents\page.tsx:113:                        
+{agent.status}
+  app\admin\human-agents\page.tsx:114:                      </span>
+  app\admin\human-agents\page.tsx:115:                    </td>
+  app\admin\human-agents\page.tsx:116:
+> app\admin\human-agents\page.tsx:117:                    <td 
+className="px-5 py-4 font-semibold">{agent.leads}</td>
+  app\admin\human-agents\page.tsx:118:
+  app\admin\human-agents\page.tsx:119:                    <td 
+className="px-5 py-4 font-semibold">
+> app\admin\human-agents\page.tsx:120:                      
+{agent.commission}
+  app\admin\human-agents\page.tsx:121:                    </td>
+  app\admin\human-agents\page.tsx:122:
+  app\admin\human-agents\page.tsx:123:                    <td 
+className="px-5 py-4 text-xs text-gray-600">
+> app\admin\human-agents\page.tsx:124:                      
+{agent.payoutStatus}
+  app\admin\human-agents\page.tsx:125:                    </td>
+  app\admin\human-agents\page.tsx:126:
+  app\admin\human-agents\page.tsx:127:                    <td 
+className="px-5 py-4">
+> app\admin\human-agents\page.tsx:128:                      <Link
+> app\admin\human-agents\page.tsx:129:                        
+href={agent.route}
+  app\admin\human-agents\page.tsx:130:                        
+className="rounded-lg bg-blue-600 px-3 py-2 text-xs font-semibold 
+text-white hover:bg-blue-700"
+  app\admin\human-agents\page.tsx:131:                      >
+  app\admin\human-agents\page.tsx:132:                        Manage
+> app\admin\human-agents\page.tsx:133:                      </Link>
+  app\admin\human-agents\page.tsx:134:                    </td>
+  app\admin\human-agents\page.tsx:135:                  </tr>
+
+

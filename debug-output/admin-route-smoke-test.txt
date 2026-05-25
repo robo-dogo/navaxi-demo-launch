@@ -1,0 +1,23 @@
+﻿ADMIN ROUTE SMOKE TEST
+Base URL: http://localhost:3000
+Timestamp: 05/05/2026 14:49:15
+
+OK    200    /admin
+OK    200    /admin/fields
+OK    200    /admin/stress-test
+OK    200    /admin/modules
+OK    200    /admin/master-control
+OK    200    /admin/master-control/listing-intelligence
+OK    200    /admin/master-control/audit-log
+OK    200    /admin/master-control/lead-routing
+OK    200    /admin/master-control/lead-inbox
+OK    200    /admin/services
+OK    200    /admin/services/rental-agreement-help
+OK    200    /admin/services/furniture-rental
+OK    200    /admin/human-agents
+OK    200    /admin/human-agents/amit-sharma
+OK    200    /admin/human-agents/riya-verma
+OK    200    /admin/human-agents/farhan-khan
+OK    200    /admin/homepage-sections
+OK    200    /admin/homepage-sections/featured-properties
+OK    200    /admin/homepage-sections/rental-agreement-help

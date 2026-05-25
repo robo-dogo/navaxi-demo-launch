@@ -1,0 +1,267 @@
+﻿
+> app\admin\master-control\lead-inbox\page.tsx:1:import Link from 
+"next/link";
+> app\admin\master-control\lead-inbox\page.tsx:2:import { adminLeads, 
+type LeadPriority, type LeadStatus } from "@/data/adminLeads";
+  app\admin\master-control\lead-inbox\page.tsx:3:
+> app\admin\master-control\lead-inbox\page.tsx:4:const statusClasses: 
+Record<LeadStatus, string> = {
+  app\admin\master-control\lead-inbox\page.tsx:5:  New: "bg-blue-100 
+text-blue-700 border-blue-200",
+  app\admin\master-control\lead-inbox\page.tsx:6:  Contacted: 
+"bg-yellow-100 text-yellow-700 border-yellow-200",
+  app\admin\master-control\lead-inbox\page.tsx:10:};
+  app\admin\master-control\lead-inbox\page.tsx:11:
+> app\admin\master-control\lead-inbox\page.tsx:12:const 
+priorityClasses: Record<LeadPriority, string> = {
+  app\admin\master-control\lead-inbox\page.tsx:13:  High: "bg-red-100 
+text-red-700 border-red-200",
+  app\admin\master-control\lead-inbox\page.tsx:14:  Medium: 
+"bg-yellow-100 text-yellow-700 border-yellow-200",
+  app\admin\master-control\lead-inbox\page.tsx:16:};
+  app\admin\master-control\lead-inbox\page.tsx:17:
+> app\admin\master-control\lead-inbox\page.tsx:18:export default 
+function LeadInboxPage() {
+> app\admin\master-control\lead-inbox\page.tsx:19:  const 
+highPriorityLeads = adminLeads.filter(
+> app\admin\master-control\lead-inbox\page.tsx:20:    (lead) => 
+lead.priority === "High"
+  app\admin\master-control\lead-inbox\page.tsx:21:  ).length;
+  app\admin\master-control\lead-inbox\page.tsx:22:
+> app\admin\master-control\lead-inbox\page.tsx:23:  const 
+assignedLeads = adminLeads.filter(
+> app\admin\master-control\lead-inbox\page.tsx:24:    (lead) => 
+lead.status === "Assigned"
+  app\admin\master-control\lead-inbox\page.tsx:25:  ).length;
+  app\admin\master-control\lead-inbox\page.tsx:26:
+> app\admin\master-control\lead-inbox\page.tsx:27:  const reviewLeads 
+= adminLeads.filter((lead) => lead.status === "Review")
+  app\admin\master-control\lead-inbox\page.tsx:28:    .length;
+  app\admin\master-control\lead-inbox\page.tsx:29:
+> app\admin\master-control\lead-inbox\page.tsx:30:  return (
+  app\admin\master-control\lead-inbox\page.tsx:31:    <main 
+className="min-h-screen bg-gray-950 px-4 py-8 text-white">
+  app\admin\master-control\lead-inbox\page.tsx:32:      <div 
+className="mx-auto max-w-6xl">
+  app\admin\master-control\lead-inbox\page.tsx:36:              Master 
+Control
+  app\admin\master-control\lead-inbox\page.tsx:37:            </p>
+> app\admin\master-control\lead-inbox\page.tsx:38:            <h1 
+className="text-3xl font-bold">Lead Inbox</h1>
+  app\admin\master-control\lead-inbox\page.tsx:39:            <p 
+className="mt-2 max-w-3xl text-sm text-gray-300">
+> app\admin\master-control\lead-inbox\page.tsx:40:              
+Central mock inbox for property inquiries, service leads,
+> app\admin\master-control\lead-inbox\page.tsx:41:              
+HumanAgent assignments, and partner-routing review.
+  app\admin\master-control\lead-inbox\page.tsx:42:            </p>
+  app\admin\master-control\lead-inbox\page.tsx:43:          </div>
+  app\admin\master-control\lead-inbox\page.tsx:44:
+  app\admin\master-control\lead-inbox\page.tsx:45:          <div 
+className="flex flex-wrap gap-2">
+> app\admin\master-control\lead-inbox\page.tsx:46:            <Link
+  app\admin\master-control\lead-inbox\page.tsx:47:              
+href="/admin/master-control"
+  app\admin\master-control\lead-inbox\page.tsx:48:              
+className="rounded-xl border border-white/20 bg-white/10 px-4 py-2 
+text-sm font-semibold hover:bg-white/20"
+  app\admin\master-control\lead-inbox\page.tsx:49:            >
+  app\admin\master-control\lead-inbox\page.tsx:50:              Back 
+to Master Control
+> app\admin\master-control\lead-inbox\page.tsx:51:            </Link>
+  app\admin\master-control\lead-inbox\page.tsx:52:
+> app\admin\master-control\lead-inbox\page.tsx:53:            <Link
+> app\admin\master-control\lead-inbox\page.tsx:54:              
+href="/admin/master-control/lead-routing"
+  app\admin\master-control\lead-inbox\page.tsx:55:              
+className="rounded-xl border border-white/20 bg-white/10 px-4 py-2 
+text-sm font-semibold hover:bg-white/20"
+  app\admin\master-control\lead-inbox\page.tsx:56:            >
+> app\admin\master-control\lead-inbox\page.tsx:57:              Lead 
+Routing
+> app\admin\master-control\lead-inbox\page.tsx:58:            </Link>
+  app\admin\master-control\lead-inbox\page.tsx:59:          </div>
+  app\admin\master-control\lead-inbox\page.tsx:60:        </div>
+  app\admin\master-control\lead-inbox\page.tsx:62:        <section 
+className="mb-6 grid gap-4 md:grid-cols-4">
+  app\admin\master-control\lead-inbox\page.tsx:63:          <div 
+className="rounded-2xl border border-white/10 bg-white/10 p-5">
+> app\admin\master-control\lead-inbox\page.tsx:64:            <p 
+className="text-sm text-gray-300">Total Leads</p>
+> app\admin\master-control\lead-inbox\page.tsx:65:            <p 
+className="mt-2 text-3xl font-bold">{adminLeads.length}</p>
+  app\admin\master-control\lead-inbox\page.tsx:66:          </div>
+  app\admin\master-control\lead-inbox\page.tsx:67:
+  app\admin\master-control\lead-inbox\page.tsx:68:          <div 
+className="rounded-2xl border border-white/10 bg-white/10 p-5">
+  app\admin\master-control\lead-inbox\page.tsx:69:            <p 
+className="text-sm text-gray-300">High Priority</p>
+> app\admin\master-control\lead-inbox\page.tsx:70:            <p 
+className="mt-2 text-3xl font-bold">{highPriorityLeads}</p>
+  app\admin\master-control\lead-inbox\page.tsx:71:          </div>
+  app\admin\master-control\lead-inbox\page.tsx:72:
+  app\admin\master-control\lead-inbox\page.tsx:73:          <div 
+className="rounded-2xl border border-white/10 bg-white/10 p-5">
+  app\admin\master-control\lead-inbox\page.tsx:74:            <p 
+className="text-sm text-gray-300">Assigned</p>
+> app\admin\master-control\lead-inbox\page.tsx:75:            <p 
+className="mt-2 text-3xl font-bold">{assignedLeads}</p>
+  app\admin\master-control\lead-inbox\page.tsx:76:          </div>
+  app\admin\master-control\lead-inbox\page.tsx:77:
+  app\admin\master-control\lead-inbox\page.tsx:78:          <div 
+className="rounded-2xl border border-white/10 bg-white/10 p-5">
+  app\admin\master-control\lead-inbox\page.tsx:79:            <p 
+className="text-sm text-gray-300">Needs Review</p>
+> app\admin\master-control\lead-inbox\page.tsx:80:            <p 
+className="mt-2 text-3xl font-bold">{reviewLeads}</p>
+  app\admin\master-control\lead-inbox\page.tsx:81:          </div>
+  app\admin\master-control\lead-inbox\page.tsx:82:        </section>
+  app\admin\master-control\lead-inbox\page.tsx:84:        <section 
+className="mb-6 rounded-2xl border border-blue-400/30 bg-blue-400/10 
+p-5">
+  app\admin\master-control\lead-inbox\page.tsx:85:          <h2 
+className="text-lg font-bold text-blue-200">
+> app\admin\master-control\lead-inbox\page.tsx:86:            Lead 
+Handling Rule
+  app\admin\master-control\lead-inbox\page.tsx:87:          </h2>
+  app\admin\master-control\lead-inbox\page.tsx:88:          <p 
+className="mt-2 text-sm text-blue-100">
+> app\admin\master-control\lead-inbox\page.tsx:89:            Leads 
+can be reviewed, assigned, and routed. Real WhatsApp,
+  app\admin\master-control\lead-inbox\page.tsx:90:            
+notification, database, and partner systems connect later after the
+  app\admin\master-control\lead-inbox\page.tsx:91:            mock 
+control flow is stable.
+  app\admin\master-control\lead-inbox\page.tsx:95:        <section 
+className="rounded-2xl border border-white/10 bg-white/10 shadow-sm">
+  app\admin\master-control\lead-inbox\page.tsx:96:          <div 
+className="border-b border-white/10 p-5">
+> app\admin\master-control\lead-inbox\page.tsx:97:            <h2 
+className="text-xl font-bold">Lead Queue</h2>
+  app\admin\master-control\lead-inbox\page.tsx:98:            <p 
+className="mt-1 text-sm text-gray-300">
+> app\admin\master-control\lead-inbox\page.tsx:99:              Mock 
+operational view for incoming and assigned leads.
+  app\admin\master-control\lead-inbox\page.tsx:100:            </p>
+  app\admin\master-control\lead-inbox\page.tsx:101:          </div>
+  app\admin\master-control\lead-inbox\page.tsx:102:
+  app\admin\master-control\lead-inbox\page.tsx:103:          <div 
+className="divide-y divide-white/10">
+> app\admin\master-control\lead-inbox\page.tsx:104:            
+{adminLeads.map((lead) => (
+> app\admin\master-control\lead-inbox\page.tsx:105:              
+<article key={lead.id} className="p-5">
+  app\admin\master-control\lead-inbox\page.tsx:106:                
+<div className="flex flex-col gap-4 lg:flex-row lg:items-start 
+lg:justify-between">
+  app\admin\master-control\lead-inbox\page.tsx:107:                  
+<div>
+  app\admin\master-control\lead-inbox\page.tsx:108:                    
+<div className="flex flex-wrap items-center gap-2">
+  app\admin\master-control\lead-inbox\page.tsx:109:                    
+  <p className="font-mono text-xs text-gray-400">
+> app\admin\master-control\lead-inbox\page.tsx:110:                    
+    {lead.id}
+  app\admin\master-control\lead-inbox\page.tsx:111:                    
+  </p>
+  app\admin\master-control\lead-inbox\page.tsx:112:
+  app\admin\master-control\lead-inbox\page.tsx:113:                    
+  <span
+  app\admin\master-control\lead-inbox\page.tsx:114:                    
+    className={`rounded-full border px-3 py-1 text-xs font-bold ${
+> app\admin\master-control\lead-inbox\page.tsx:115:                    
+      statusClasses[lead.status]
+  app\admin\master-control\lead-inbox\page.tsx:116:                    
+    }`}
+  app\admin\master-control\lead-inbox\page.tsx:117:                    
+  >
+> app\admin\master-control\lead-inbox\page.tsx:118:                    
+    {lead.status}
+  app\admin\master-control\lead-inbox\page.tsx:119:                    
+  </span>
+  app\admin\master-control\lead-inbox\page.tsx:120:
+  app\admin\master-control\lead-inbox\page.tsx:121:                    
+  <span
+  app\admin\master-control\lead-inbox\page.tsx:122:                    
+    className={`rounded-full border px-3 py-1 text-xs font-bold ${
+> app\admin\master-control\lead-inbox\page.tsx:123:                    
+      priorityClasses[lead.priority]
+  app\admin\master-control\lead-inbox\page.tsx:124:                    
+    }`}
+  app\admin\master-control\lead-inbox\page.tsx:125:                    
+  >
+> app\admin\master-control\lead-inbox\page.tsx:126:                    
+    {lead.priority}
+  app\admin\master-control\lead-inbox\page.tsx:127:                    
+  </span>
+  app\admin\master-control\lead-inbox\page.tsx:128:                    
+</div>
+  app\admin\master-control\lead-inbox\page.tsx:129:
+  app\admin\master-control\lead-inbox\page.tsx:130:                    
+<h3 className="mt-3 text-xl font-bold">
+> app\admin\master-control\lead-inbox\page.tsx:131:                    
+  {lead.customerName}
+  app\admin\master-control\lead-inbox\page.tsx:132:                    
+</h3>
+  app\admin\master-control\lead-inbox\page.tsx:133:
+  app\admin\master-control\lead-inbox\page.tsx:134:                    
+<p className="mt-1 text-sm text-gray-400">
+> app\admin\master-control\lead-inbox\page.tsx:135:                    
+  {lead.phone} · {lead.city}
+  app\admin\master-control\lead-inbox\page.tsx:136:                    
+</p>
+  app\admin\master-control\lead-inbox\page.tsx:137:
+  app\admin\master-control\lead-inbox\page.tsx:138:                    
+<p className="mt-3 text-sm text-gray-300">
+> app\admin\master-control\lead-inbox\page.tsx:139:                    
+  Interest: {lead.interest}
+  app\admin\master-control\lead-inbox\page.tsx:140:                    
+</p>
+  app\admin\master-control\lead-inbox\page.tsx:141:
+  app\admin\master-control\lead-inbox\page.tsx:142:                    
+<p className="mt-2 max-w-3xl text-sm text-gray-300">
+> app\admin\master-control\lead-inbox\page.tsx:143:                    
+  {lead.notes}
+  app\admin\master-control\lead-inbox\page.tsx:144:                    
+</p>
+  app\admin\master-control\lead-inbox\page.tsx:145:                  
+</div>
+  app\admin\master-control\lead-inbox\page.tsx:146:
+  app\admin\master-control\lead-inbox\page.tsx:147:                  
+<div className="min-w-full rounded-xl bg-black/30 p-4 text-sm 
+lg:min-w-[330px]">
+> app\admin\master-control\lead-inbox\page.tsx:148:                    
+<p className="text-gray-400">Source</p>
+> app\admin\master-control\lead-inbox\page.tsx:149:                    
+<p className="font-semibold">{lead.source}</p>
+  app\admin\master-control\lead-inbox\page.tsx:150:
+  app\admin\master-control\lead-inbox\page.tsx:151:                    
+<p className="mt-3 text-gray-400">Assigned To</p>
+> app\admin\master-control\lead-inbox\page.tsx:152:                    
+<p className="font-semibold">{lead.assignedTo}</p>
+  app\admin\master-control\lead-inbox\page.tsx:153:
+  app\admin\master-control\lead-inbox\page.tsx:154:                    
+<p className="mt-3 text-gray-400">Destination</p>
+> app\admin\master-control\lead-inbox\page.tsx:155:                    
+<p className="font-semibold">{lead.destination}</p>
+  app\admin\master-control\lead-inbox\page.tsx:156:
+  app\admin\master-control\lead-inbox\page.tsx:157:                    
+<p className="mt-3 text-gray-400">Created</p>
+> app\admin\master-control\lead-inbox\page.tsx:158:                    
+<p className="font-semibold">{lead.createdAt}</p>
+  app\admin\master-control\lead-inbox\page.tsx:159:                  
+</div>
+  app\admin\master-control\lead-inbox\page.tsx:160:                
+</div>
+  app\admin\master-control\lead-inbox\page.tsx:174:
+  app\admin\master-control\lead-inbox\page.tsx:175:                  
+<button className="rounded-xl border border-white/20 px-4 py-3 text-sm 
+font-semibold hover:bg-white/10">
+> app\admin\master-control\lead-inbox\page.tsx:176:                    
+Close Lead
+  app\admin\master-control\lead-inbox\page.tsx:177:                  
+</button>
+  app\admin\master-control\lead-inbox\page.tsx:178:                
+</div>
+
+

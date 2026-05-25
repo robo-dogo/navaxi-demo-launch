@@ -1,0 +1,1245 @@
+﻿@import "tailwindcss";
+
+/* Reset basics */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+/* Optional smooth font */
+html {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+
+/* Shellpage compact tablet exceptions.
+   Keep locked shell behavior untouched everywhere else. */
+@media (min-width: 768px) and (max-width: 820px) and (orientation: portrait) {
+  .shellpage-chatbot-screen {
+    top: 104px !important;
+    bottom: 40px !important;
+    margin-bottom: 24px !important;
+  }
+}
+
+@media (min-width: 1000px) and (max-width: 1080px) and (orientation: landscape) {
+  .shellpage-chatbot-screen {
+    top: 104px !important;
+    bottom: 70px !important;
+    margin-bottom: 9px !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+}
+
+/* Shellpage tablet-to-desktop transition band.
+   Keeps chatbot screen stable around the breakpoint danger zone. */
+@media (min-width: 758px) and (max-width: 999px) {
+  .shellpage-chatbot-screen {
+    top: 104px !important;
+    margin-bottom: 24px !important;
+  }
+}
+
+/* Shellpage desktop + iPad Pro landscape correction.
+   Keep top aligned to 104px and outer bottom aligned to 23px. */
+@media (min-width: 1081px) {
+  .shellpage-chatbot-screen {
+    top: 54px !important;
+    bottom: 23px !important;
+  }
+}
+
+/* Shellpage true desktop final override.
+   Do not affect mobile, tablet, or iPad Mini bands. */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  .shellpage-chatbot-screen {
+    top: 54px !important;
+    margin-bottom: 44px !important;
+  }
+}
+
+/* Shellpage iPad Pro landscape only.
+   Only adjust chatbot screen margin-bottom. */
+@media (min-width: 1081px) and (max-width: 1366px) and (orientation: landscape) and (hover: none) and (pointer: coarse) {
+  .shellpage-chatbot-screen {
+    margin-bottom: 44px !important;
+  }
+}
+
+/* StayFinder floating transparent navbar.
+   Removes hard navbar lines/slabs while keeping icons readable. */
+.stayfinder-floating-navbar {
+  background: transparent !important;
+  border-bottom-width: 0 !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.stayfinder-floating-navbar::before,
+.stayfinder-floating-navbar::after {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.stayfinder-floating-navbar > * {
+  border-color: transparent !important;
+}
+
+.stayfinder-floating-navbar [class*="border-b"],
+.stayfinder-floating-navbar [class*="border-t"] {
+  border-color: transparent !important;
+}
+
+.stayfinder-floating-navbar [class*="bg-white"],
+.stayfinder-floating-navbar [class*="bg-slate"],
+.stayfinder-floating-navbar [class*="bg-black"] {
+  background-color: transparent !important;
+}
+
+.stayfinder-business-icon-badge {
+  will-change: transform, box-shadow;
+}
+
+/* Keep business icons CTA-like on desktop while allowing responsive flow elsewhere. */
+@media (min-width: 1024px) {
+  .stayfinder-business-icon-badge {
+    transform-origin: center;
+  }
+}
+
+/* Navaxi shellpage Browse photo grid:
+   mobile/tablet edge-to-edge photo feed.
+   Desktop resets to normal contained layout. */
+@media (max-width: 1023px) {
+  .navaxi-mobile-edge-photo-grid {
+    position: relative;
+    left: 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+  }
+}
+
+@media (min-width: 1024px) {
+  .navaxi-mobile-edge-photo-grid {
+    left: auto;
+    width: auto;
+    transform: none;
+  }
+}
+
+
+/* =========================================================
+   Navaxi Targeted Frontend Journey UI Layer
+   Mobile/tablet-first compact polish.
+   Applies only to allowlisted journey/form/info pages via:
+   body.navaxi-frontend-journey-ui
+
+   Protected:
+   - Browse
+   - Property details
+   - Basic View
+   - Shellpage/chatbot
+   - Admin/backend
+   - Fullscreen
+   - Navbar/header/shell controls
+   ========================================================= */
+
+@layer components {
+  body.navaxi-frontend-journey-ui {
+    background: #ffffff;
+    color: rgb(15 23 42);
+  }
+
+  body.navaxi-frontend-journey-ui main {
+    background: #ffffff;
+  }
+
+  body.navaxi-frontend-journey-ui main :where(.min-h-screen, .min-h-dvh) {
+    background-color: #ffffff;
+  }
+
+  body.navaxi-frontend-journey-ui main :where(
+    .bg-sky-50,
+    .bg-blue-50,
+    .bg-cyan-50,
+    .bg-indigo-50,
+    .bg-slate-50
+  ) {
+    background-color: #ffffff;
+  }
+
+  body.navaxi-frontend-journey-ui main :where(
+    .from-sky-50,
+    .from-blue-50,
+    .from-cyan-50,
+    .from-indigo-50,
+    .from-slate-50
+  ) {
+    --tw-gradient-from: #ffffff var(--tw-gradient-from-position);
+    --tw-gradient-to: rgb(255 255 255 / 0) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+  }
+
+  body.navaxi-frontend-journey-ui main :where(
+    .via-sky-50,
+    .via-blue-50,
+    .via-cyan-50,
+    .via-indigo-50,
+    .via-slate-50
+  ) {
+    --tw-gradient-to: rgb(255 255 255 / 0) var(--tw-gradient-to-position);
+    --tw-gradient-stops:
+      var(--tw-gradient-from),
+      #ffffff var(--tw-gradient-via-position),
+      var(--tw-gradient-to);
+  }
+
+  body.navaxi-frontend-journey-ui main :where(
+    .to-sky-50,
+    .to-blue-50,
+    .to-cyan-50,
+    .to-indigo-50,
+    .to-slate-50
+  ) {
+    --tw-gradient-to: #ffffff var(--tw-gradient-to-position);
+  }
+
+  body.navaxi-frontend-journey-ui main :where(details) {
+    border-radius: 1rem;
+  }
+
+  body.navaxi-frontend-journey-ui main :where(summary) {
+    cursor: pointer;
+    list-style: none;
+  }
+
+  body.navaxi-frontend-journey-ui main :where(summary::-webkit-details-marker) {
+    display: none;
+  }
+
+  body.navaxi-frontend-journey-ui main :where(summary)::after {
+    content: "+";
+    float: right;
+    font-weight: 900;
+    opacity: 0.65;
+  }
+
+  body.navaxi-frontend-journey-ui main :where(details[open] > summary)::after {
+    content: "â€“";
+  }
+
+  body.navaxi-frontend-journey-ui main :where(input, select, textarea) {
+    font-size: 16px;
+  }
+
+  @media (max-width: 1024px) {
+    body.navaxi-frontend-journey-ui main {
+      padding-left: 0.75rem;
+      padding-right: 0.75rem;
+    }
+
+    body.navaxi-frontend-journey-ui main :where(section, article) {
+      scroll-margin-top: 5rem;
+    }
+
+    body.navaxi-frontend-journey-ui main :where(
+      .p-10,
+      .p-12,
+      .px-10,
+      .px-12,
+      .py-10,
+      .py-12
+    ) {
+      padding: 1rem;
+    }
+
+    body.navaxi-frontend-journey-ui main :where(
+      .p-8,
+      .px-8,
+      .py-8
+    ) {
+      padding: 0.875rem;
+    }
+
+    body.navaxi-frontend-journey-ui main :where(
+      .gap-8,
+      .gap-10,
+      .gap-12
+    ) {
+      gap: 0.875rem;
+    }
+
+    body.navaxi-frontend-journey-ui main :where(
+      .space-y-8 > :not([hidden]) ~ :not([hidden]),
+      .space-y-10 > :not([hidden]) ~ :not([hidden]),
+      .space-y-12 > :not([hidden]) ~ :not([hidden])
+    ) {
+      margin-top: 0.875rem;
+    }
+
+    body.navaxi-frontend-journey-ui main :where(
+      button,
+      a[role="button"],
+      input[type="button"],
+      input[type="submit"]
+    ) {
+      min-height: 2rem;
+      border-radius: 0.75rem;
+      padding: 0.45rem 0.65rem;
+      font-size: 0.72rem;
+      line-height: 1rem;
+      touch-action: manipulation;
+    }
+
+    body.navaxi-frontend-journey-ui main :where(
+      .rounded-3xl,
+      .rounded-\[2rem\],
+      .rounded-\[32px\]
+    ) {
+      border-radius: 1.15rem;
+    }
+
+    body.navaxi-frontend-journey-ui main :where(
+      .shadow-2xl,
+      .shadow-xl
+    ) {
+      box-shadow:
+        0 10px 25px -15px rgb(15 23 42 / 0.28),
+        0 4px 12px -10px rgb(15 23 42 / 0.18);
+    }
+
+    body.navaxi-frontend-journey-ui main :where(
+      h1,
+      .text-5xl,
+      .text-6xl,
+      .text-7xl
+    ) {
+      font-size: clamp(1.55rem, 7vw, 2.35rem);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+    }
+
+    body.navaxi-frontend-journey-ui main :where(
+      h2,
+      .text-3xl,
+      .text-4xl
+    ) {
+      font-size: clamp(1.2rem, 5vw, 1.75rem);
+      line-height: 1.1;
+      letter-spacing: -0.035em;
+    }
+
+    body.navaxi-frontend-journey-ui main :where(
+      p,
+      li,
+      .text-base,
+      .text-lg
+    ) {
+      font-size: 0.86rem;
+      line-height: 1.45;
+    }
+
+    body.navaxi-frontend-journey-ui main :where(.text-sm) {
+      font-size: 0.78rem;
+      line-height: 1.35;
+    }
+
+    body.navaxi-frontend-journey-ui main :where(.text-xs) {
+      font-size: 0.68rem;
+      line-height: 1.2;
+    }
+
+    body.navaxi-frontend-journey-ui main :where(.grid) {
+      gap: 0.625rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    body.navaxi-frontend-journey-ui main {
+      padding-left: 0.5rem;
+      padding-right: 0.5rem;
+    }
+
+    body.navaxi-frontend-journey-ui main :where(
+      .max-w-7xl,
+      .max-w-6xl,
+      .max-w-5xl,
+      .max-w-4xl
+    ) {
+      max-width: 100%;
+    }
+
+    body.navaxi-frontend-journey-ui main :where(
+      .p-6,
+      .p-7,
+      .p-8,
+      .px-6,
+      .px-7,
+      .px-8,
+      .py-6,
+      .py-7,
+      .py-8
+    ) {
+      padding: 0.75rem;
+    }
+
+    body.navaxi-frontend-journey-ui main :where(
+      .gap-6,
+      .gap-7,
+      .gap-8
+    ) {
+      gap: 0.625rem;
+    }
+
+    body.navaxi-frontend-journey-ui main :where(
+      .space-y-6 > :not([hidden]) ~ :not([hidden]),
+      .space-y-7 > :not([hidden]) ~ :not([hidden]),
+      .space-y-8 > :not([hidden]) ~ :not([hidden])
+    ) {
+      margin-top: 0.625rem;
+    }
+
+    body.navaxi-frontend-journey-ui main :where(
+      article,
+      details,
+      form,
+      fieldset
+    ) {
+      max-width: 100%;
+    }
+
+    body.navaxi-frontend-journey-ui main :where(
+      input,
+      select,
+      textarea
+    ) {
+      min-height: 2.35rem;
+      border-radius: 0.75rem;
+    }
+
+    body.navaxi-frontend-journey-ui main :where(textarea) {
+      min-height: 5.5rem;
+    }
+
+    body.navaxi-frontend-journey-ui main :where(
+      button,
+      a[role="button"],
+      input[type="button"],
+      input[type="submit"]
+    ) {
+      min-height: 1.9rem;
+      padding: 0.4rem 0.55rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.03em;
+    }
+
+    body.navaxi-frontend-journey-ui main :where(
+      .rounded-2xl,
+      .rounded-3xl,
+      .rounded-\[1\.5rem\],
+      .rounded-\[2rem\],
+      .rounded-\[32px\]
+    ) {
+      border-radius: 0.95rem;
+    }
+
+    body.navaxi-frontend-journey-ui main :where(.overflow-x-auto) {
+      scrollbar-width: thin;
+    }
+  }
+}
+
+/* =========================================================
+   Navaxi Existing Promptbar Demo Position
+   Mobile/tablet: keep old promptbar, but place it at top,
+   snug under navbar like shellpage composer.
+   No body padding. No scroll changes. No navbar changes.
+   ========================================================= */
+@media (max-width: 1024px) {
+  .navaxi-existing-promptbar-demo-mount :where(.fixed):has(form) {
+    top: 54px !important;
+    bottom: auto !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .navaxi-existing-promptbar-demo-mount :where(.fixed):has(form) {
+    top: 54px !important;
+    bottom: auto !important;
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+  }
+}
+
+/* =========================================================
+   Navaxi Demo Chatbot Hard Disable
+   Scoped only to ExistingPromptbarDemoMount.
+   Search form stays visible. Chatbot/open panels stay hidden.
+   ========================================================= */
+.navaxi-existing-promptbar-demo-mount :where(.fixed):not(:has(form)) {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+.navaxi-existing-promptbar-demo-mount :where(
+  [data-chatbot-panel],
+  [data-ai-panel],
+  [class*="chatbot-panel"],
+  [class*="ChatbotPanel"],
+  [class*="assistant-panel"],
+  [class*="AssistantPanel"]
+) {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+/* =========================================================
+   Navaxi Demo Chatbot Screen Off
+   Demo mode keeps the promptbar/search input alive but hides
+   obvious chatbot screen/panel containers if an old render path
+   survives. Scoped to common panel naming only.
+   ========================================================= */
+body :where(
+  [data-chatbot-screen],
+  [data-chatbot-panel],
+  [data-ai-chat-screen],
+  [data-ai-panel],
+  .chatbot-screen,
+  .chatbot-panel,
+  .ai-chat-screen,
+  .ai-chat-panel,
+  .assistant-screen,
+  .assistant-panel
+) {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+/* =========================================================
+   Navaxi Demo View Shell Copy Safety
+   /demo-view should show the accepted shellpage Browse/Basic/Detail
+   visuals without chatbot screen/maximize interference.
+   This is route-scoped and does not affect /shellpage.
+   ========================================================= */
+body.navaxi-demo-view-route :where(
+  [data-chatbot-screen],
+  [data-chatbot-panel],
+  [data-ai-chat-screen],
+  [data-ai-panel],
+  .chatbot-screen,
+  .chatbot-panel,
+  .ai-chat-screen,
+  .ai-chat-panel,
+  .assistant-screen,
+  .assistant-panel,
+  [class*="chatbot-screen"],
+  [class*="chatbot-panel"],
+  [class*="assistant-panel"]
+) {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+/* Keep prompt/composer form alive; hide fixed non-form panels only on demo-view. */
+body.navaxi-demo-view-route :where(.fixed):not(:has(form)):has([class*="chat"], [class*="Chat"], [class*="assistant"], [class*="Assistant"]) {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+/* =========================================================
+   Navaxi Demo View Basic Actions
+   Route-scoped: /demo-view only.
+   Keeps copied shellpage style, but fixes Basic View sharp media top
+   and visible Like/Save active state.
+   ========================================================= */
+body.navaxi-demo-view-route .navaxi-demo-basic-card {
+  border-top-left-radius: 0 !important;
+  border-top-right-radius: 0 !important;
+}
+
+body.navaxi-demo-view-route .navaxi-demo-basic-card .navaxi-demo-basic-media,
+body.navaxi-demo-view-route .navaxi-demo-basic-card .navaxi-demo-basic-image {
+  border-top-left-radius: 0 !important;
+  border-top-right-radius: 0 !important;
+}
+
+body.navaxi-demo-view-route .navaxi-demo-basic-card .navaxi-demo-basic-image {
+  object-fit: cover;
+}
+
+body.navaxi-demo-view-route .navaxi-demo-action-active {
+  background: rgb(110 231 183) !important;
+  color: rgb(15 23 42) !important;
+  border-color: rgb(110 231 183) !important;
+}
+
+/* =========================================================
+   Navaxi Demo Browsing Continuity
+   Fixes scroll freeze on /demo-view and /property detail
+   without changing shellpage or global layout.
+   ========================================================= */
+body.navaxi-demo-normal-scroll {
+  overflow-y: auto !important;
+  overflow-x: hidden;
+  height: auto !important;
+  min-height: 100vh;
+  position: static !important;
+  touch-action: pan-y;
+  overscroll-behavior-y: auto;
+}
+
+body.navaxi-demo-normal-scroll main {
+  overflow: visible;
+}
+
+
+/* =========================================================
+   Navaxi Demo View Final Free Scroll
+   Applies only when DemoBrowsingContinuity marks /demo-view
+   or /property detail. Removes copied shell scroll locks without
+   touching original /shellpage.
+   ========================================================= */
+
+body.navaxi-demo-view-free-scroll-page,
+body.navaxi-property-detail-free-scroll-page {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  height: auto !important;
+  min-height: 100vh !important;
+  position: static !important;
+  touch-action: pan-y !important;
+  overscroll-behavior-y: auto !important;
+}
+
+body.navaxi-demo-view-free-scroll-page main,
+body.navaxi-property-detail-free-scroll-page main {
+  overflow: visible !important;
+  overflow-y: visible !important;
+  height: auto !important;
+  min-height: 100vh !important;
+  max-height: none !important;
+  scroll-snap-type: none !important;
+}
+
+/* Kill internal copied shell scroll traps only in demo-view/property-detail route state. */
+body.navaxi-demo-view-free-scroll-page main :where(
+  .overflow-hidden,
+  .overflow-y-hidden,
+  .overflow-y-auto,
+  .overflow-y-scroll,
+  .snap-y,
+  .snap-mandatory,
+  .snap-start,
+  .snap-center,
+  .snap-end,
+  .h-screen,
+  .h-dvh,
+  .max-h-screen,
+  .max-h-dvh
+),
+body.navaxi-property-detail-free-scroll-page main :where(
+  .overflow-hidden,
+  .overflow-y-hidden,
+  .overflow-y-auto,
+  .overflow-y-scroll,
+  .snap-y,
+  .snap-mandatory,
+  .snap-start,
+  .snap-center,
+  .snap-end,
+  .h-screen,
+  .h-dvh,
+  .max-h-screen,
+  .max-h-dvh
+) {
+  overflow: visible !important;
+  overflow-y: visible !important;
+  height: auto !important;
+  max-height: none !important;
+  scroll-snap-type: none !important;
+  scroll-snap-align: none !important;
+}
+
+/* Also catch arbitrary Tailwind calc height classes from copied shell. */
+body.navaxi-demo-view-free-scroll-page main [class*="h-[calc"],
+body.navaxi-demo-view-free-scroll-page main [class*="max-h-[calc"],
+body.navaxi-property-detail-free-scroll-page main [class*="h-[calc"],
+body.navaxi-property-detail-free-scroll-page main [class*="max-h-[calc"] {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  overflow-y: visible !important;
+}
+
+/* =========================================================
+   Navaxi Final Demo View Normal Page Scroll
+   Applies only to /demo-view route body class.
+   Does not affect original /shellpage.
+   ========================================================= */
+
+body.navaxi-demo-view-route,
+body.navaxi-demo-view-route html {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  height: auto !important;
+  min-height: 100vh !important;
+  position: static !important;
+  touch-action: pan-y !important;
+  overscroll-behavior-y: auto !important;
+}
+
+body.navaxi-demo-view-route .navaxi-demo-view-free-page,
+body.navaxi-demo-view-route .navaxi-demo-view-shell-copy,
+body.navaxi-demo-view-route main {
+  overflow: visible !important;
+  overflow-y: visible !important;
+  height: auto !important;
+  min-height: 100vh !important;
+  max-height: none !important;
+  scroll-snap-type: none !important;
+}
+
+/* Kill copied shell scroll-lock classes on demo-view only. */
+body.navaxi-demo-view-route .navaxi-demo-view-shell-copy :where(
+  .overflow-hidden,
+  .overflow-y-hidden,
+  .overflow-y-auto,
+  .overflow-y-scroll,
+  .snap-y,
+  .snap-mandatory,
+  .snap-start,
+  .snap-center,
+  .snap-end,
+  .h-screen,
+  .h-dvh,
+  .max-h-screen,
+  .max-h-dvh
+),
+body.navaxi-demo-view-route .navaxi-demo-view-free-page :where(
+  .overflow-hidden,
+  .overflow-y-hidden,
+  .overflow-y-auto,
+  .overflow-y-scroll,
+  .snap-y,
+  .snap-mandatory,
+  .snap-start,
+  .snap-center,
+  .snap-end,
+  .h-screen,
+  .h-dvh,
+  .max-h-screen,
+  .max-h-dvh
+) {
+  overflow: visible !important;
+  overflow-y: visible !important;
+  height: auto !important;
+  max-height: none !important;
+  scroll-snap-type: none !important;
+  scroll-snap-align: none !important;
+}
+
+/* Catch arbitrary calc height classes from copied shell. */
+body.navaxi-demo-view-route .navaxi-demo-view-shell-copy [class*="h-[calc"],
+body.navaxi-demo-view-route .navaxi-demo-view-shell-copy [class*="max-h-[calc"],
+body.navaxi-demo-view-route .navaxi-demo-view-free-page [class*="h-[calc"],
+body.navaxi-demo-view-route .navaxi-demo-view-free-page [class*="max-h-[calc"] {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  overflow-y: visible !important;
+}
+
+/* =========================================================
+   Navaxi Demo View Scroll Rescue + Promptbar De-Dupe
+   /demo-view uses copied shellpage promptbar, not global mount.
+   ========================================================= */
+body.navaxi-demo-view-route .navaxi-existing-promptbar-demo-mount {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+body.navaxi-demo-view-scroll-rescued {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  height: auto !important;
+  min-height: 100vh !important;
+  touch-action: pan-y !important;
+}
+
+body.navaxi-demo-view-scroll-rescued main {
+  touch-action: pan-y !important;
+  overscroll-behavior-y: auto !important;
+}
+
+/* =========================================================
+   Navaxi Demo View Promptbar + Navbar Icons
+   Route-scoped. Keeps /shellpage untouched.
+   ========================================================= */
+
+body.navaxi-demo-view-route .navaxi-existing-promptbar-demo-mount {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+body.navaxi-demo-view-route .navaxi-demo-view-local-promptbar {
+  pointer-events: auto !important;
+}
+
+body.navaxi-demo-view-route .navaxi-demo-view-top-controls {
+  pointer-events: auto !important;
+}
+
+body.navaxi-demo-view-route {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  touch-action: pan-y !important;
+}
+
+/* =========================================================
+   Navaxi Demo View Navbar Switch + Basic Detail Fix
+   Route-scoped to /demo-view and /property. /shellpage untouched.
+   ========================================================= */
+
+body.navaxi-demo-view-route .navaxi-demo-view-hidden-logo-mark,
+body.navaxi-demo-view-route .navaxi-demo-view-hide-old-view-button {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+body.navaxi-demo-view-route .navaxi-demo-view-top-controls {
+  pointer-events: auto !important;
+}
+
+body.navaxi-demo-view-route .navaxi-demo-basic-card {
+  cursor: pointer;
+}
+
+body.navaxi-demo-view-route .navaxi-demo-basic-card .navaxi-demo-basic-media,
+body.navaxi-demo-view-route .navaxi-demo-basic-card .navaxi-demo-basic-image {
+  border-top-left-radius: 0 !important;
+  border-top-right-radius: 0 !important;
+}
+
+body.navaxi-demo-view-route {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  height: auto !important;
+  min-height: 100vh !important;
+  touch-action: pan-y !important;
+}
+
+body.navaxi-demo-view-route main {
+  overflow: visible !important;
+  overflow-y: visible !important;
+  height: auto !important;
+  max-height: none !important;
+}
+
+/* =========================================================
+   Navaxi Demo View Navbar Brand / Switch / City
+   Route-scoped to /demo-view. Original /shellpage untouched.
+   ========================================================= */
+
+body.navaxi-demo-view-route .navaxi-demo-view-hidden-logo-mark,
+body.navaxi-demo-view-route .navaxi-demo-view-hide-old-view-button {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+body.navaxi-demo-view-route .navaxi-demo-view-hidden-city-source {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+body.navaxi-demo-view-route .navaxi-demo-view-top-controls,
+body.navaxi-demo-view-route .navaxi-demo-view-city-control {
+  pointer-events: auto !important;
+}
+
+body.navaxi-demo-view-route {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  touch-action: pan-y !important;
+}
+
+/* =========================================================
+   Navaxi Demo View Five-Slot Navbar
+   Independent /demo-view navbar. Hides copied topbar only on
+   /demo-view so controls do not overlap.
+   ========================================================= */
+
+body.navaxi-demo-view-five-slot-active .navaxi-demo-view-hide-copied-topbar {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+body.navaxi-demo-view-five-slot-active .navaxi-demo-view-five-slot-navbar {
+  display: block !important;
+  pointer-events: auto !important;
+}
+
+body.navaxi-demo-view-five-slot-active .navaxi-demo-view-top-controls,
+body.navaxi-demo-view-five-slot-active .navaxi-demo-view-city-control {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+body.navaxi-demo-view-five-slot-active {
+  overflow-x: hidden !important;
+}
+
+/* =========================================================
+   Navaxi Demo View Wheel/Touch Scroll Fix
+   Route-scoped. Lets mouse wheel and mobile touch pass through
+   copied shell overlays while preserving visible controls.
+   ========================================================= */
+
+html:has(body.navaxi-demo-view-wheel-touch-fixed),
+body.navaxi-demo-view-wheel-touch-fixed {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  height: auto !important;
+  min-height: 100vh !important;
+  position: static !important;
+  touch-action: pan-y !important;
+  overscroll-behavior-y: auto !important;
+}
+
+body.navaxi-demo-view-wheel-touch-fixed main {
+  overflow: visible !important;
+  overflow-y: visible !important;
+  height: auto !important;
+  max-height: none !important;
+  touch-action: pan-y !important;
+  overscroll-behavior-y: auto !important;
+}
+
+body.navaxi-demo-view-wheel-touch-fixed [data-demo-scroll-disabled-overlay="true"] {
+  pointer-events: none !important;
+  touch-action: pan-y !important;
+}
+
+/* Keep actual demo controls clickable. */
+body.navaxi-demo-view-wheel-touch-fixed .navaxi-demo-view-five-slot-navbar,
+body.navaxi-demo-view-wheel-touch-fixed .navaxi-demo-view-five-slot-navbar *,
+body.navaxi-demo-view-wheel-touch-fixed .navaxi-demo-view-local-promptbar,
+body.navaxi-demo-view-wheel-touch-fixed .navaxi-demo-view-local-promptbar *,
+body.navaxi-demo-view-wheel-touch-fixed .navaxi-demo-view-city-control,
+body.navaxi-demo-view-wheel-touch-fixed .navaxi-demo-view-city-control *,
+body.navaxi-demo-view-wheel-touch-fixed .navaxi-demo-city-dropdown,
+body.navaxi-demo-view-wheel-touch-fixed .navaxi-demo-city-dropdown * {
+  pointer-events: auto !important;
+}
+
+/* =========================================================
+   Navaxi Demo View Manual Scroll Bridge
+   Route-scoped helper forces wheel/touch/key scrolling on /demo-view
+   when copied shell overlays intercept normal scroll.
+   ========================================================= */
+
+body.navaxi-demo-view-manual-scroll-active {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  height: auto !important;
+  min-height: 100vh !important;
+  position: static !important;
+  touch-action: pan-y !important;
+}
+
+body.navaxi-demo-view-manual-scroll-active main {
+  touch-action: pan-y !important;
+}
+
+/* =========================================================
+   Navaxi Demo View Scroll Blocker Removal
+   Final route-scoped override: /demo-view content/feed uses normal
+   browser scroll. Locked navbar/promptbar stay fixed.
+   Original /shellpage untouched.
+   ========================================================= */
+
+html:has(body.navaxi-demo-view-route),
+body.navaxi-demo-view-route {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  height: auto !important;
+  min-height: 100vh !important;
+  position: static !important;
+  touch-action: pan-y !important;
+  overscroll-behavior-y: auto !important;
+}
+
+body.navaxi-demo-view-route main,
+body.navaxi-demo-view-route .navaxi-demo-view-free-content {
+  overflow: visible !important;
+  overflow-y: visible !important;
+  height: auto !important;
+  min-height: 100vh !important;
+  max-height: none !important;
+  touch-action: pan-y !important;
+  overscroll-behavior-y: auto !important;
+  scroll-snap-type: none !important;
+}
+
+/* Feed/content only: remove scroll traps from copied shell containers. */
+body.navaxi-demo-view-route main :where(
+  .overflow-hidden,
+  .overflow-y-hidden,
+  .overflow-y-auto,
+  .overflow-y-scroll,
+  .touch-none,
+  .overscroll-none,
+  .snap-y,
+  .snap-x,
+  .snap-mandatory,
+  .snap-proximity,
+  .snap-start,
+  .snap-center,
+  .snap-end,
+  .h-screen,
+  .h-dvh,
+  .max-h-screen,
+  .max-h-dvh
+) {
+  overflow: visible !important;
+  overflow-y: visible !important;
+  height: auto !important;
+  max-height: none !important;
+  touch-action: pan-y !important;
+  overscroll-behavior-y: auto !important;
+  scroll-snap-type: none !important;
+  scroll-snap-align: none !important;
+}
+
+/* Catch arbitrary Tailwind calc-height classes inside feed/content. */
+body.navaxi-demo-view-route main [class*="h-[calc"],
+body.navaxi-demo-view-route main [class*="max-h-[calc"],
+body.navaxi-demo-view-route main [class*="min-h-[calc"] {
+  height: auto !important;
+  max-height: none !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+  overflow-y: visible !important;
+}
+
+/* Keep locked demo controls alive. */
+body.navaxi-demo-view-route .navaxi-demo-view-five-slot-navbar,
+body.navaxi-demo-view-route .navaxi-demo-view-five-slot-navbar *,
+body.navaxi-demo-view-route .navaxi-demo-view-local-promptbar,
+body.navaxi-demo-view-route .navaxi-demo-view-local-promptbar *,
+body.navaxi-demo-view-route .navaxi-demo-city-dropdown,
+body.navaxi-demo-view-route .navaxi-demo-city-dropdown * {
+  pointer-events: auto !important;
+  touch-action: manipulation !important;
+}
+
+/* =========================================================
+   Navaxi Property Back To Listings Button
+   Force visible above property image/detail pages.
+   ========================================================= */
+.navaxi-property-back-to-listings {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  pointer-events: auto !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: fixed !important;
+  z-index: 2147483647 !important;
+}
+
+/* =========================================================
+   Navaxi Direct Property Back Button
+   Force visible fixed button on property detail pages.
+   ========================================================= */
+.navaxi-direct-property-back-button {
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  position: fixed !important;
+  z-index: 2147483647 !important;
+}
+
+/* =========================================================
+   Navaxi Demo View Internal Detail Back Button
+   This button appears inside /demo-view's internal property detail,
+   directly above the image hero section.
+   ========================================================= */
+.navaxi-demo-internal-back-slot {
+  position: sticky;
+  top: 3.25rem;
+  z-index: 2147483646;
+  display: flex;
+  justify-content: flex-start;
+  padding: 0.55rem 0.75rem;
+  background: rgba(248, 250, 252, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.navaxi-demo-internal-back-button {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgb(15, 23, 42);
+  color: white;
+  padding: 0.65rem 0.9rem;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow: 0 14px 35px rgba(15, 23, 42, 0.22);
+  pointer-events: auto !important;
+}
+
+/* =========================================================
+   Navaxi Demo View Internal Back Overlay
+   Live React overlay for /demo-view internal detail panels.
+   ========================================================= */
+.navaxi-demo-internal-back-overlay {
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  position: fixed !important;
+  z-index: 2147483647 !important;
+}
+
+/* =========================================================
+   Navaxi Single Internal Back Button
+   Hide obsolete duplicate injected button. Keep one React overlay.
+   ========================================================= */
+.navaxi-demo-internal-back-slot,
+.navaxi-demo-internal-back-button {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+.navaxi-demo-internal-back-overlay {
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  position: fixed !important;
+  z-index: 2147483647 !important;
+}
+
+/* =========================================================
+   Navaxi Demo View Source-Level Back Button
+   This is inserted directly into app/demo-view/page.tsx internal
+   detail markup, before the hero image section.
+   ========================================================= */
+.navaxi-demo-detail-source-back-slot {
+  position: sticky;
+  top: 3.35rem;
+  z-index: 2147483646;
+  display: flex !important;
+  justify-content: flex-start;
+  padding: 0.55rem 0.75rem;
+  background: rgba(248, 250, 252, 0.96);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+  backdrop-filter: blur(10px);
+  pointer-events: auto !important;
+}
+
+.navaxi-demo-detail-source-back-button {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgb(15, 23, 42);
+  color: white;
+  padding: 0.65rem 0.9rem;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow: 0 14px 35px rgba(15, 23, 42, 0.22);
+  pointer-events: auto !important;
+}
+
+/* =========================================================
+   Navaxi Demo Browse Journey Stabilizer
+   Purpose:
+   - Let /demo-view browse feed own scrolling/touch.
+   - Keep promptbar/composer clickable.
+   - Stop old fixed shell/chatbot screen from blocking cards.
+   ========================================================= */
+body.navaxi-demo-view-route .shellpage-chatbot-screen {
+  pointer-events: none !important;
+}
+
+body.navaxi-demo-view-route .shellpage-chatbot-screen > div:first-child,
+body.navaxi-demo-view-route .shellpage-chatbot-screen form,
+body.navaxi-demo-view-route .shellpage-chatbot-screen textarea,
+body.navaxi-demo-view-route .shellpage-chatbot-screen button {
+  pointer-events: auto !important;
+}
+
+body.navaxi-demo-view-route .navaxi-demo-view-free-content,
+body.navaxi-demo-view-route .navaxi-demo-view-free-page {
+  overflow: visible !important;
+  touch-action: pan-y !important;
+}
+
+body.navaxi-demo-view-route .navaxi-mobile-edge-photo-grid,
+body.navaxi-demo-view-route .navaxi-mobile-edge-photo-grid * {
+  touch-action: manipulation;
+}
+
+body.navaxi-demo-view-route .navaxi-demo-detail-source-back-slot {
+  pointer-events: auto !important;
+}
+
+body.navaxi-demo-view-route .navaxi-demo-detail-source-back-button {
+  pointer-events: auto !important;
+}
+
+/* =========================================================
+   Navaxi Demo View Card Interaction Override
+   Purpose:
+   Some copied shell/demo helper code can apply inline preview styles:
+   opacity: 0.28; filter: grayscale(...); pointer-events: none.
+   For the customer-facing /demo-view browse journey, property cards
+   must always remain visible and clickable.
+   ========================================================= */
+
+body.navaxi-demo-view-route .navaxi-demo-view-free-content button[aria-label^="Open"],
+body.navaxi-demo-view-route .navaxi-demo-view-free-page button[aria-label^="Open"],
+body.navaxi-demo-view-route .navaxi-demo-view-free-content article,
+body.navaxi-demo-view-route .navaxi-demo-view-free-page article {
+  opacity: 1 !important;
+  filter: none !important;
+  pointer-events: auto !important;
+}
+
+body.navaxi-demo-view-route .navaxi-demo-view-free-content button[aria-label^="Open"] *,
+body.navaxi-demo-view-route .navaxi-demo-view-free-page button[aria-label^="Open"] *,
+body.navaxi-demo-view-route .navaxi-demo-view-free-content article *,
+body.navaxi-demo-view-route .navaxi-demo-view-free-page article * {
+  pointer-events: auto !important;
+}
+
+body.navaxi-demo-view-route .navaxi-demo-view-free-content [style*="pointer-events: none"],
+body.navaxi-demo-view-route .navaxi-demo-view-free-page [style*="pointer-events: none"] {
+  opacity: 1 !important;
+  filter: none !important;
+  pointer-events: auto !important;
+}
+
+body.navaxi-demo-view-route .navaxi-demo-view-free-content [style*="grayscale"],
+body.navaxi-demo-view-route .navaxi-demo-view-free-page [style*="grayscale"] {
+  opacity: 1 !important;
+  filter: none !important;
+  pointer-events: auto !important;
+}

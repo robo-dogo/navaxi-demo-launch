@@ -1,0 +1,144 @@
+﻿import Link from "next/link";
+import { auditLogs } from "@/data/adminExpansion";
+
+type AuditLog = {
+  id: string;
+  time: string;
+  timestamp: string;
+  actor: string;
+  area: string;
+  action: string;
+  severity: "Info" | "Tracked";
+  status: string;
+  immutable: boolean;
+  details: string;
+};
+
+const typedAuditLogs = auditLogs as readonly AuditLog[];
+
+const severityClasses: Record<AuditLog["severity"], string> = {
+  Info: "bg-blue-100 text-blue-700 border-blue-200",
+  Tracked: "bg-green-100 text-green-700 border-green-200",
+};
+
+export default function AuditLogPage() {
+  return (
+    <main className="min-h-screen bg-gray-950 px-4 py-8 text-white">
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="text-sm font-semibold text-blue-300">
+              Master Control
+            </p>
+            <h1 className="text-3xl font-bold">Immutable Admin Activity Log</h1>
+            <p className="mt-2 max-w-3xl text-sm text-gray-300">
+              Records important admin behavior: sessions, edits, module changes,
+              service changes, homepage section changes, property/listing
+              updates, HumanAgent actions, and Master Control access.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            <Link
+              href="/admin/master-control"
+              className="rounded-xl border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold hover:bg-white/20"
+            >
+              Back to Master Control
+            </Link>
+
+            <Link
+              href="/admin/modules"
+              className="rounded-xl border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold hover:bg-white/20"
+            >
+              Modules
+            </Link>
+          </div>
+        </div>
+
+        <section className="mb-6 grid gap-4 md:grid-cols-3">
+          <div className="rounded-2xl border border-white/10 bg-white/10 p-5">
+            <p className="text-sm text-gray-300">Total Records</p>
+            <p className="mt-2 text-3xl font-bold">{typedAuditLogs.length}</p>
+          </div>
+
+          <div className="rounded-2xl border border-white/10 bg-white/10 p-5">
+            <p className="text-sm text-gray-300">Edit Permission</p>
+            <p className="mt-2 text-2xl font-bold">Blocked</p>
+          </div>
+
+          <div className="rounded-2xl border border-white/10 bg-white/10 p-5">
+            <p className="text-sm text-gray-300">Storage Rule</p>
+            <p className="mt-2 text-2xl font-bold">Append-only</p>
+          </div>
+        </section>
+
+        <section className="mb-6 rounded-2xl border border-yellow-400/30 bg-yellow-400/10 p-5">
+          <h2 className="text-lg font-bold text-yellow-200">
+            Immutable Log Rule
+          </h2>
+          <p className="mt-2 text-sm text-yellow-100">
+            This UI should only display audit records. Later, real database
+            records should be written server-side and protected from normal
+            admin editing or deletion.
+          </p>
+        </section>
+
+        <section className="rounded-2xl border border-white/10 bg-white/10 shadow-sm">
+          <div className="border-b border-white/10 p-5">
+            <h2 className="text-xl font-bold">Activity Records</h2>
+          </div>
+
+          <div className="divide-y divide-white/10">
+            {typedAuditLogs.map((log) => (
+              <article key={log.id} className="p-5">
+                <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <p className="font-mono text-xs text-gray-400">
+                        {log.id}
+                      </p>
+
+                      <span
+                        className={`rounded-full border px-3 py-1 text-xs font-bold ${
+                          severityClasses[log.severity]
+                        }`}
+                      >
+                        {log.severity}
+                      </span>
+
+                      {log.immutable && (
+                        <span className="rounded-full border border-red-300 bg-red-100 px-3 py-1 text-xs font-bold text-red-700">
+                          Immutable
+                        </span>
+                      )}
+                    </div>
+
+                    <h3 className="mt-3 text-xl font-bold">{log.action}</h3>
+
+                    <p className="mt-2 max-w-3xl text-sm text-gray-300">
+                      {log.details}
+                    </p>
+                  </div>
+
+                  <div className="rounded-xl bg-black/30 p-4 text-sm">
+                    <p className="text-gray-400">Timestamp</p>
+                    <p className="font-semibold">{log.timestamp}</p>
+
+                    <p className="mt-3 text-gray-400">Actor</p>
+                    <p className="font-semibold">{log.actor}</p>
+
+                    <p className="mt-3 text-gray-400">Area</p>
+                    <p className="font-semibold">{log.area}</p>
+
+                    <p className="mt-3 text-gray-400">Status</p>
+                    <p className="font-semibold">{log.status}</p>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      </div>
+    </main>
+  );
+}

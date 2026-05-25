@@ -1,0 +1,117 @@
+﻿"use client";
+
+import { useEffect } from "react";
+import { usePathname } from "next/navigation";
+
+const STORAGE_KEY = "navaxi.demoView.returnState.simple.v1";
+
+function isDemoView(pathname: string) {
+  return pathname === "/demo-view" || pathname.startsWith("/demo-view/");
+}
+
+function textOf(element: Element | null) {
+  return element?.textContent?.trim().toLowerCase() || "";
+}
+
+function detectMode(target: HTMLElement | null) {
+  if (target?.closest(".navaxi-demo-basic-card")) return "basic";
+
+  const buttons = Array.from(document.querySelectorAll("button,a")) as HTMLElement[];
+  const activeBasic = buttons.find((button) => {
+    const text = textOf(button);
+    const cls = String(button.getAttribute("class") || "").toLowerCase();
+    return text.includes("basic") && (cls.includes("emerald") || cls.includes("active"));
+  });
+
+  return activeBasic ? "basic" : "grid";
+}
+
+function saveReturnState(target: HTMLElement | null) {
+  try {
+    window.sessionStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        route: "/demo-view",
+        mode: detectMode(target),
+        scrollY: window.scrollY || document.documentElement.scrollTop || 0,
+        savedAt: Date.now(),
+      })
+    );
+  } catch {
+    // Demo only.
+  }
+}
+
+function restoreReturnState() {
+  try {
+    const raw = window.sessionStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+
+    const parsed = JSON.parse(raw) as {
+      mode?: string;
+      scrollY?: number;
+      savedAt?: number;
+    };
+
+    if (!parsed.savedAt || Date.now() - parsed.savedAt > 1000 * 60 * 60 * 8) return;
+
+    window.setTimeout(() => {
+      if (parsed.mode === "basic") {
+        const basicButton = Array.from(document.querySelectorAll("button,a")).find((item) =>
+          textOf(item).includes("basic")
+        ) as HTMLElement | undefined;
+
+        basicButton?.click();
+      }
+
+      window.setTimeout(() => {
+        window.scrollTo({
+          top: typeof parsed.scrollY === "number" ? parsed.scrollY : 0,
+          behavior: "auto",
+        });
+      }, 120);
+    }, 160);
+  } catch {
+    // Demo only.
+  }
+}
+
+export default function DemoViewReturnMemory() {
+  const pathname = usePathname() || "/";
+
+  useEffect(() => {
+    if (!isDemoView(pathname)) return;
+
+    restoreReturnState();
+
+    function handleClick(event: MouseEvent) {
+      const target = event.target as HTMLElement | null;
+      if (!target) return;
+
+      const link = target.closest('a[href*="/property/"]');
+      const button = target.closest("button,a") as HTMLElement | null;
+      const label = textOf(button);
+
+      const opensProperty =
+        Boolean(link) ||
+        label.includes("detail") ||
+        label.includes("details") ||
+        (Boolean(target.closest("article")) &&
+          !label.includes("like") &&
+          !label.includes("save") &&
+          !label.includes("share"));
+
+      if (opensProperty) {
+        saveReturnState(target);
+      }
+    }
+
+    document.addEventListener("click", handleClick, true);
+
+    return () => {
+      document.removeEventListener("click", handleClick, true);
+    };
+  }, [pathname]);
+
+  return null;
+}

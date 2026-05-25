@@ -1,0 +1,176 @@
+MISSION:
+Patch the Navaxi demo app navbar globally and create the new Platform landing page.
+
+PROJECT FOLDER:
+G:\AI-WORKBENCH\03_REPOS\navaxi-demo-launch
+
+REFERENCE TEMPLATE:
+Use /demo-view as the visual/function template for the frontend navbar and business dimension icons.
+
+IMPORTANT:
+This is a surgical navbar/platform patch only.
+Do not redesign the approved mobile UI.
+Do not change property card image layout.
+Do not change the business dimension icons visually.
+Do not break the existing browsing/listing/admin/lead flows.
+
+PATCH TARGETS:
+
+1. GLOBAL NAVBAR STYLE
+The navbar should be transparent.
+Remove the blue border.
+Remove the blue background.
+Keep it clean and light.
+Preserve mobile spacing as much as possible.
+
+2. NAVBAR CONSISTENCY
+Install the same navbar behavior across all frontend pages where a public/user navbar is needed.
+
+The frontend navbar should contain:
+- Navaxi label on the left
+- view switch next to Navaxi label only where browsing view switch is relevant
+- city selector
+- Account / Sign In button
+- List button
+- Menu button
+
+On non-browse pages, hide the view switch.
+Do not show a broken or useless view switch on pages where Basic/Grid view does not apply.
+
+3. NAVAXI LABEL ROUTING
+Clicking the Navaxi label should take the user to the new Platform page.
+
+The website root should open on the Platform page.
+
+Preferred route:
+- / should be the Platform page
+
+If a separate route is cleaner, create:
+- /platform
+
+But the root homepage must show the Platform page experience.
+
+4. CREATE PLATFORM PAGE
+Create a Platform page with six large clear service icons/cards:
+
+- Properties
+- Hotels
+- BNB
+- PG
+- Services
+- Contact Us
+
+This page is the entry point of the website.
+Keep it mobile-first and clean.
+Do not overdesign.
+Each icon/card should be tappable.
+Wire each card to the best existing page if available.
+If a route does not exist yet, route to /contact or create a simple placeholder route/page only if necessary.
+
+5. VIEW SWITCH FIX
+The Basic View / Photo Grid View switch currently has a bad highlight animation.
+
+Fix behavior:
+- If user selects Photo Grid View, the green highlight should stay behind the Photo Grid icon/side.
+- If user selects Basic View, the green highlight should move and stay behind the Basic View icon/side.
+- The green highlight must reflect the actual selected view.
+- It must not jump back to Photo Grid when Basic View is selected.
+- It must persist correctly while the user remains on the browse page.
+
+Only fix the switch behavior.
+Do not redesign the switch.
+
+6. CITY SELECTOR FIX
+The city selector currently shows GOA or incorrect/default text.
+
+Fix behavior:
+- It should display the user’s selected city.
+- It should show cities listed on the platform.
+- It should not confuse area/locality with city.
+- If listings contain area values, do not treat those as cities.
+- City selector options should be based on valid city fields only.
+
+7. STRICT CITY FIELD IN LISTING CREATION
+In the create/listing flow, the city field should accept/select only valid cities.
+The user should be prompted to choose the correct city, not enter area/locality as city.
+Area/locality should remain separate from city.
+
+Do not make this heavy.
+A clean dropdown or validation is enough.
+
+8. ACCOUNT BUTTON
+Add an Account button next to List.
+
+Conditional behavior:
+- If user is not registered/signed in, button label should be “Sign In”.
+- If user has created/signed into an account, button label should be “Account”.
+- Clicking it should take the user to the account/workspace journey.
+- If not signed in, continue the sign-in/create-account flow.
+- For now, simple demo account behavior is acceptable.
+- Keep admin ability to delete/manage accounts if already present or easy to preserve.
+
+Use existing routes where possible:
+- /create-account
+- /demo-accounts
+- /consultant-workspace
+
+Pick the cleanest existing route for the button.
+Do not create a complex auth system now.
+
+9. LIST / MENU WIRING
+Make sure List and Menu routes actually work.
+
+List should take the user toward listing creation/management.
+Use best existing route:
+- /demo-listing
+or
+- /list-property
+
+Menu should include useful navigation links and be expandable later.
+
+For now include:
+- Platform/Home
+- Browse Properties
+- Create Listing
+- Account/Workspace
+- Consultant Workspace
+- Admin
+- Contact
+
+Admin link may be visible for now because this is a demo/internal deployment.
+
+10. BUSINESS DIMENSION ICONS
+Business dimension icons are already acceptable on /demo-view.
+Do not redesign them.
+Preserve their current appearance.
+Make sure they show up on frontend pages the same way they do on /demo-view where appropriate.
+
+11. UNDER CONSTRUCTION NOTICE
+Preserve the small construction notice:
+“This website is under construction.”
+
+If missing from the new Platform page, add it there in small text.
+
+12. BUILD SAFETY
+After patching, run:
+
+npm run build
+
+Fix build errors if any.
+Do not leave the app in a broken state.
+
+SUCCESS CHECKLIST:
+- / opens Platform page
+- Navaxi label routes to Platform page
+- Platform page has six service icons/cards, same icons as business dimensions 
+- Navbar is transparent, no blue border/background
+- View switch highlight stays on actual selected view
+- View switch hidden on pages where not relevant
+- City selector shows selected valid city
+- Create listing city field separates city from area/locality
+- Account/Sign In button appears next to List
+- List/Menu links work
+- Admin link exists in menu/list for now
+- Business dimension icons preserved
+- Mobile UI remains approved
+- npm run build passes

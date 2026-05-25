@@ -1,0 +1,742 @@
+===== app/demo-view/page.tsx lines 730-900 =====
+730:   return (
+731:     <div className="flex flex-col gap-4">
+732:       <h3 className="text-lg font-black tracking-tight text-slate-950">Message System Architect</h3>
+733:       <p className="text-sm font-semibold text-slate-500">Send a note, issue, request, or voice message.</p>
+734:       <input type="text" value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="Subject (optional)" className="w-full rounded-xl border border-slate-200 p-3 text-sm font-semibold outline-none" />
+735:       <textarea value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Message (required)" rows={3} className="w-full rounded-xl border border-slate-200 p-3 text-sm font-semibold outline-none" />
+736:       <div className="flex gap-2">
+737:         <button onClick={isRecording ? stopRecording : startRecording} className={`rounded-xl px-4 py-2 text-xs font-black transition ${isRecording ? "bg-red-500 text-white" : "bg-slate-100 text-slate-600"}`}>
+738:           {isRecording ? "Stop recording" : "Record voice note"}
+739:         </button>
+740:         {audioBlob && <span className="text-xs text-emerald-600 font-bold self-center">Voice note attached</span>}
+741:       </div>
+742:       {status && <p className="text-xs font-bold text-slate-600">{status}</p>}
+743:       <div className="flex gap-2 mt-2">
+744:         <button onClick={onClose} className="flex-1 rounded-xl bg-slate-100 py-3 text-sm font-black text-slate-600">Cancel</button>
+745:         <button onClick={send} disabled={isBusy} className="flex-1 rounded-xl bg-slate-950 py-3 text-sm font-black text-white">Send message</button>
+746:       </div>
+747:     </div>
+748:   );
+749: }
+750: 
+751: function DemoViewContent() {
+752:   const [viewMode, setViewMode] = useState<ViewMode>("grid");
+753:   const [pageMode, setPageMode] = useState<PageMode>("browse");
+754:   const [selectedPropertyId, setSelectedPropertyId] = useState<string>("");
+755:   const [dbProperties, setDbProperties] = useState<DemoProperty[]>([]);
+756:   const [expandedBasicId, setExpandedBasicId] = useState<string | null>(null);
+757:   const [likedIds, setLikedIds] = useState<Set<string>>(() => new Set());
+758:   const [savedIds, setSavedIds] = useState<Set<string>>(() => new Set());
+759:   const [basicMediaIndexById, setBasicMediaIndexById] = useState<Record<string, number>>({});
+760:   const [detailMediaIndexById, setDetailMediaIndexById] = useState<Record<string, number>>({});
+761:   const [selectedCity, setSelectedCity] = useState("All Cities");
+762:   const [isCityOpen, setIsCityOpen] = useState(false);
+763:   const [isMenuOpen, setIsMenuOpen] = useState(false);
+764:   const [status, setStatus] = useState("");
+765:   const [isLoading, setIsLoading] = useState(true);
+766:   const [currentUser, setCurrentUser] = useState<any>(null);
+767:   const [constructionPopup, setConstructionPopup] = useState<{
+768:     show: boolean;
+769:     type: "admin" | "account" | "message";
+770:   }>({ show: false, type: "admin" });
+771: 
+772:   const [promptBarContainer, setPromptBarContainer] = useState<Element | null>(null);
+773: 
+774:   useEffect(() => {
+775:     const findAndInject = () => {
+776:       const mount = document.querySelector(".navaxi-existing-promptbar-demo-mount");
+777:       if (!mount) return;
+778: 
+779:       const sendBtn = mount.querySelector("button[aria-label='Send']");
+780:       if (!sendBtn) return;
+781: 
+782:       let portalDiv = document.getElementById("navaxi-search-clear-portal-target");
+783:       if (!portalDiv) {
+784:         portalDiv = document.createElement("div");
+785:         portalDiv.id = "navaxi-search-clear-portal-target";
+786:         portalDiv.className = "flex items-center px-1";
+787:         sendBtn.insertAdjacentElement("beforebegin", portalDiv);
+788:       }
+789:       setPromptBarContainer(portalDiv);
+790:     };
+791: 
+792:     findAndInject();
+793:     const timer = setTimeout(findAndInject, 1000);
+794:     const timer2 = setTimeout(findAndInject, 3000); // Robust retry
+795:     return () => {
+796:       clearTimeout(timer);
+797:       clearTimeout(timer2);
+798:     };
+799:   }, []);
+800: 
+801:   useEffect(() => {
+802:     const handleOpenMessage = () => {
+803:       setConstructionPopup({ show: true, type: "message" });
+804:     };
+805: 
+806:     window.addEventListener("navaxi-open-message-architect", handleOpenMessage);
+807:     return () => window.removeEventListener("navaxi-open-message-architect", handleOpenMessage);
+808:   }, []);
+809: 
+810:   const searchParams = useSearchParams();
+811:   const queryListingId = searchParams.get("listingId");
+812: 
+813:   const [searchQuery, setSearchQuery] = useState(searchParams.get("q") || "");
+814: 
+815:   const returnStateRef = useRef<ReturnState>({
+816:     viewMode: "grid",
+817:     scrollY: 0,
+818:     propertyId: "",
+819:   });
+820: 
+821:   useEffect(() => {
+822:     const handleSearchQuery = (event: Event) => {
+823:       const customEvent = event as CustomEvent;
+824:       if (customEvent.detail && typeof customEvent.detail.query === "string") {
+825:         setSearchQuery(customEvent.detail.query);
+826:       }
+827:     };
+828: 
+829:     window.addEventListener("navaxi-search-query", handleSearchQuery);
+830:     return () => window.removeEventListener("navaxi-search-query", handleSearchQuery);
+831:   }, []);
+832: 
+833:   const listings = useMemo(
+834:     () =>
+835:       uniqueProperties([
+836:         ...dbProperties,
+837:       ]).slice(0, 100),
+838:     [dbProperties]
+839:   );
+840: 
+841:   const cityOptions = useMemo(() => {
+842:     const stats: Record<string, number> = {};
+843:     const publicListings = listings.filter(p => (p.raw as any)?.public_demo_visible === true);
+844:     
+845:     publicListings.forEach((p) => {
+846:       const c = p.city?.trim();
+847:       if (c && c.toLowerCase() !== "city not provided") {
+848:         stats[c] = (stats[c] || 0) + 1;
+849:       }
+850:     });
+851:     
+852:     const entries = Object.entries(stats).sort((a, b) => b[1] - a[1]);
+853:     return [["All Cities", publicListings.length], ...entries] as Array<[string, number]>;
+854:   }, [listings]);
+855: 
+856:   const cityOptionsSignature = useMemo(() => JSON.stringify(cityOptions), [cityOptions]);
+857: 
+858:   // Navbar control bridge
+859:   useEffect(() => {
+860:     (window as any).navaxiCityController = {
+861:         cityOptions,
+862:         selectedCity,
+863:         onCityChange: selectCity
+864:     };
+865:     (window as any).navaxiShowCitySwitch = false; // Disable Navbar internal switch
+866:     return () => {
+867:         delete (window as any).navaxiCityController;
+868:         (window as any).navaxiShowCitySwitch = true;
+869:     };
+870:   }, [cityOptionsSignature, selectedCity, selectCity]);
+871: 
+872:   // Native city dropdown - place it in header area
+873:   const renderNativeCityDropdown = () => (
+874:     <div className="relative w-28 sm:w-40 z-[500]">
+875:         <button
+876:             type="button"
+877:             onClick={() => setIsCityOpen(!isCityOpen)}
+878:             className="h-9 w-full rounded-full border border-blue-900/15 bg-white/70 px-3 text-[10px] font-black uppercase tracking-[0.06em] text-blue-950 active:scale-95 sm:text-[11px]"
+879:             title={selectedCity}
+880:         >
+881:             <span className="block overflow-hidden text-ellipsis whitespace-nowrap">
+882:             {selectedCity}
+883:             </span>
+884:         </button>
+885: 
+886:         {isCityOpen && (
+887:             <div className="absolute right-0 mt-2 w-48 overflow-hidden rounded-2xl border border-blue-900/15 bg-white/95 p-1 shadow-2xl shadow-slate-900/20 z-[999]">
+888:             <button
+889:                 type="button"
+890:                 onClick={() => selectCity("All Cities")}
+891:                 className={`block w-full rounded-xl px-3 py-2 text-left text-[11px] font-black uppercase tracking-[0.1em] ${
+892:                 selectedCity === "All Cities" ? "bg-emerald-300 text-slate-950" : "text-blue-950 hover:bg-blue-50"
+893:                 }`}
+894:             >
+895:                 All Cities
+896:             </button>
+897:             {cityOptions.map(([city, count]) => (
+898:                 <button
+899:                 key={city}
+900:                 type="button"
+
+===== app/demo-view/page.tsx lines 940-1060 =====
+940:         const pBhkMatch = String(property.bedrooms || "").match(/\d+/);
+941:         const pBhkNum = pBhkMatch ? parseInt(pBhkMatch[0], 10) : 0;
+942:         
+943:         // Support multiple labels in counts
+944:         const bedsValue = property.counts?.Bedrooms ?? 
+945:                           property.counts?.Bedroom ?? 
+946:                           property.counts?.["Bed Rooms"] ?? 
+947:                           property.counts?.["Bed Room"] ?? 
+948:                           property.counts?.["Bedrooms / Setup"];
+949:                           
+950:         const beds = typeof bedsValue === "number" ? bedsValue : pBhkNum;
+951:         
+952:         if (beds !== targetBhk) {
+953:           return false;
+954:         }
+955:       }
+956: 
+957:       // 2. Purpose Check
+958:       const pPurpose = (property.purpose || "").toLowerCase();
+959:       if (isRent && !pPurpose.includes("rent")) return false;
+960:       if (isSale && !pPurpose.includes("sale")) return false;
+961:       if (isLease && !pPurpose.includes("lease")) return false;
+962:       if (isShortStay && !["short", "bnb", "homestay"].some((w) => pPurpose.includes(w))) return false;
+963: 
+964:       // 3. Text Check
+965:       const searchableText = [
+966:         property.title,
+967:         property.city,
+968:         property.locality,
+969:         property.location,
+970:         property.price,
+971:         property.type,
+972:         property.subcategory,
+973:         property.area?.toString(),
+974:         property.areaUnit,
+975:         property.description,
+976:         ...(Object.keys(property.features || {})),
+977:         ...(Object.keys(property.counts || {})),
+978:       ]
+979:         .filter(Boolean)
+980:         .join(" ")
+981:         .toLowerCase();
+982: 
+983:       // Normalize query synonyms
+984:       // Split by space and hyphen to handle "2-bedroom"
+985:       const words = query.replace("-", " ").split(/\s+/).filter(w => !["in", "for", "with", "a", "an", "the"].includes(w));
+986:       const nonIntentWords = words.filter(w => {
+987:         // If BHK intent was found, exclude those specific number/tokens from general text match
+988:         if (targetBhk !== null) {
+989:           if (w === String(targetBhk)) return false;
+990:           if (["bhk", "bed", "bedroom", "bedrooms"].includes(w)) return false;
+991:         }
+992:         return !w.match(/\dbhk/i) && !["rent", "sale", "buy", "lease", "bhk"].includes(w);
+993:       });
+994:       
+995:       if (nonIntentWords.length > 0) {
+996:         const hasTextMatch = nonIntentWords.every(w => {
+997:             // Expand synonym matching for flat/flats
+998:             const terms = (w === "flat" || w === "flats") ? ["apartment", "flat", "flats"] : [w];
+999:             return terms.some(t => searchableText.includes(t));
+1000:         });
+1001:         if (!hasTextMatch) return false;
+1002:       }
+1003:       
+1004:       return true;
+1005:     });
+1006:   }, [listings, selectedCity, searchQuery]);
+1007: 
+1008:   useEffect(() => {
+1009:     document.body.classList.add("navaxi-demo-view-five-slot-active");
+1010:     return () => {
+1011:       document.body.classList.remove("navaxi-demo-view-five-slot-active");
+1012:     };
+1013:   }, []);
+1014: 
+1015:   function selectCity(city: string) {
+1016:     const next = city || "All Cities";
+1017:     setSelectedCity(next);
+1018:     window.localStorage.setItem(SELECTED_CITY_KEY, next);
+1019:     window.dispatchEvent(new CustomEvent("navaxi-selected-city-change", { detail: { city: next } }));
+1020:     setIsCityOpen(false);
+1021:   }
+1022: 
+1023:   function clearSearch() {
+1024:     setSearchQuery("");
+1025:     window.dispatchEvent(new CustomEvent("navaxi-search-query", { detail: { query: "" } }));
+1026:     
+1027:     // Attempt to clear the global prompt bar's text directly
+1028:     const textarea = document.querySelector(".navaxi-existing-promptbar-demo-mount textarea") as HTMLTextAreaElement;
+1029:     if (textarea) {
+1030:       textarea.value = "";
+1031:       textarea.dispatchEvent(new Event("input", { bubbles: true }));
+1032:     }
+1033:   }
+1034: 
+1035:   // Handle query param listingId
+1036:   useEffect(() => {
+1037:     if (queryListingId && listings.length > 0) {
+1038:       const found = listings.find((p) => p.id === queryListingId);
+1039:       if (found) {
+1040:         setSelectedPropertyId(found.id);
+1041:         setPageMode("detail");
+1042:         
+1043:         // Scroll to top
+1044:         window.setTimeout(() => {
+1045:           unlockDemoCards();
+1046:           window.scrollTo({ top: 0, behavior: "auto" });
+1047:         }, 0);
+1048:       }
+1049:     }
+1050:   }, [queryListingId, listings]);
+1051: 
+1052:   // Side effect to hide global construction notice when in detail mode
+1053:   useEffect(() => {
+1054:     if (pageMode === "detail") {
+1055:       const allP = document.querySelectorAll("p");
+1056:       const globalNotice = Array.from(allP).find(
+1057:         (p) =>
+1058:           p.textContent?.trim() === "This website is under construction." &&
+1059:           !p.closest("[data-demo-detail-card]")
+1060:       );
+
+===== app/demo-view/page.tsx Navbar render search =====
+53: const SELECTED_CITY_KEY = "navaxi.selectedCity.v1";
+761: const [selectedCity, setSelectedCity] = useState("All Cities");
+841: const cityOptions = useMemo(() => {
+856: const cityOptionsSignature = useMemo(() => JSON.stringify(cityOptions), [cityOptions]);
+858: // Navbar control bridge
+861: cityOptions,
+862: selectedCity,
+863: onCityChange: selectCity
+865: (window as any).navaxiShowCitySwitch = false; // Disable Navbar internal switch
+868: (window as any).navaxiShowCitySwitch = true;
+870: }, [cityOptionsSignature, selectedCity, selectCity]);
+879: title={selectedCity}
+882: {selectedCity}
+890: onClick={() => selectCity("All Cities")}
+892: selectedCity === "All Cities" ? "bg-emerald-300 text-slate-950" : "text-blue-950 hover:bg-blue-50"
+897: {cityOptions.map(([city, count]) => (
+901: onClick={() => selectCity(city)}
+903: normalizeCityValue(selectedCity) === normalizeCityValue(city) ? "bg-emerald-300 text-slate-950" : "text-blue-950 hover:bg-blue-50"
+917: if (!isAllCitiesSelection(selectedCity)) {
+918: const selectedCityKey = normalizeCityValue(selectedCity);
+919: filtered = filtered.filter((property) => normalizeCityValue(property.city) === selectedCityKey);
+1006: }, [listings, selectedCity, searchQuery]);
+1015: function selectCity(city: string) {
+1017: setSelectedCity(next);
+1079: const syncSelectedCity = () => {
+1081: const available = cityOptions.map(([c]) => normalizeCityValue(c));
+1084: setSelectedCity("All Cities");
+1086: setSelectedCity(saved || "All Cities");
+1090: const syncSelectedCityFromEvent = (event: Event) => {
+1093: setSelectedCity(nextCity || "All Cities");
+1096: syncSelectedCity();
+1097: window.addEventListener("storage", syncSelectedCity);
+1098: window.addEventListener("focus", syncSelectedCity);
+1099: window.addEventListener("navaxi-selected-city-change", syncSelectedCityFromEvent as EventListener);
+1138: window.removeEventListener("storage", syncSelectedCity);
+1139: window.removeEventListener("focus", syncSelectedCity);
+1142: syncSelectedCityFromEvent as EventListener
+
+===== components/Navbar.tsx full file =====
+1: "use client";
+2: 
+3: import Link from "next/link";
+4: import { usePathname, useRouter } from "next/navigation";
+5: import { useEffect, useMemo, useState } from "react";
+6: import { getCurrentSessionUser } from "@/lib/accountProfileStore";
+7: 
+8: function GridIcon() {
+9:   return (
+10:     <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
+11:       <path fill="currentColor" d="M4 4h7v7H4V4Zm9 0h7v7h-7V4ZM4 13h7v7H4v-7Zm9 0h7v7h-7v-7Z" />
+12:     </svg>
+13:   );
+14: }
+15: 
+16: function ListIcon() {
+17:   return (
+18:     <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
+19:       <path fill="currentColor" d="M4 6.3C4 5.6 4.6 5 5.3 5h13.4a1.3 1.3 0 0 1 0 2.6H5.3C4.6 7.6 4 7 4 6.3Zm0 5.7c0-.7.6-1.3 1.3-1.3h13.4a1.3 1.3 0 0 1 0 2.6H5.3C4.6 13.3 4 12.7 4 12Zm0 5.7c0-.7.6-1.3 1.3-1.3h13.4a1.3 1.3 0 0 1 0 2.6H5.3C4.6 19 4 18.4 4 17.7Z" />
+20:     </svg>
+21:   );
+22: }
+23: 
+24: function MenuIcon() {
+25:   return (
+26:     <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
+27:       <path fill="currentColor" d="M4 7h16v2.4H4V7Zm0 4h16v2.4H4V11Zm0 4h16v2.4H4V15Z" />
+28:     </svg>
+29:   );
+30: }
+31: 
+32: function normalizeCity(value: string) {
+33:   return value.trim().toLowerCase().replace(/\s+/g, " ");
+34: }
+35: 
+36: function MessageSystemArchitectForm({ onClose }: { onClose: () => void }) {
+37:   const [subject, setSubject] = useState("");
+38:   const [message, setMessage] = useState("");
+39:   const [status, setStatus] = useState("");
+40:   const [isRecording, setIsRecording] = useState(false);
+41:   const [mediaRecorder, setMediaRecorder] = useState<MediaRecorder | null>(null);
+42:   const [audioBlob, setAudioBlob] = useState<Blob | null>(null);
+43:   const [isBusy, setIsBusy] = useState(false);
+44: 
+45:   async function startRecording() {
+46:     try {
+47:       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+48:       const recorder = new MediaRecorder(stream);
+49:       const chunks: Blob[] = [];
+50:       recorder.ondataavailable = (e) => chunks.push(e.data);
+51:       recorder.onstop = () => setAudioBlob(new Blob(chunks, { type: "audio/webm" }));
+52:       recorder.start();
+53:       setMediaRecorder(recorder);
+54:       setIsRecording(true);
+55:     } catch (e) {
+56:       setStatus("Voice note not supported on this browser.");
+57:     }
+58:   }
+59: 
+60:   function stopRecording() {
+61:     mediaRecorder?.stop();
+62:     mediaRecorder?.stream.getTracks().forEach((t) => t.stop());
+63:     setIsRecording(false);
+64:   }
+65: 
+66:   async function send() {
+67:     if (!message.trim()) {
+68:       setStatus("Message required.");
+69:       return;
+70:     }
+71:     setIsBusy(true);
+72:     setStatus("Sending...");
+73:     try {
+74:       const user = await getCurrentSessionUser();
+75:       if (!user) {
+76:         setStatus("Please sign in to send a message.");
+77:         setIsBusy(false);
+78:         return;
+79:       }
+80:       
+81:       const supabase = (await import("@/lib/demoCentralStore")).getSupabaseBrowserClient();
+82:       let audioPath = null;
+83:       if (audioBlob) {
+84:         const timestamp = Date.now();
+85:         const path = `support-messages/${user.id}/${timestamp}.webm`;
+86:         const { data, error: uploadErr } = await supabase.storage.from("support-media").upload(path, audioBlob);
+87:         
+88:         if (uploadErr) {
+89:           console.error("Storage upload failed:", uploadErr);
+90:           setStatus("Voice note upload failed. Please try again.");
+91:           setIsBusy(false);
+92:           return;
+93:         }
+94:         audioPath = path;
+95:       }
+96: 
+97:       const { error: insertErr } = await supabase.from("support_messages").insert({
+98:         user_id: user.id,
+99:         user_email: user.email,
+100:         display_name: user.user_metadata?.display_name || user.user_metadata?.first_name || user.email?.split('@')[0] || "Navaxi user",
+101:         phone: user.user_metadata?.phone,
+102:         provider_type: user.user_metadata?.provider_type,
+103:         subject,
+104:         message,
+105:         status: "new",
+106:         audio_storage_path: audioPath,
+107:         audio_mime_type: audioBlob ? "audio/webm" : null,
+108:         audio_size_bytes: audioBlob?.size || 0,
+109:         has_audio: !!audioPath
+110:       });
+111: 
+112:       if (insertErr) {
+113:         console.error("Database insert failed:", insertErr);
+114:         setStatus("Message could not be sent. Please try again.");
+115:         setIsBusy(false);
+116:         return;
+117:       }
+118:       
+119:       setStatus("Message sent.");
+120:       window.setTimeout(onClose, 1500);
+121:     } catch (e: any) {
+122:       console.error("System Architect messaging error:", e);
+123:       setStatus("Message could not be sent. Please try again.");
+124:       setIsBusy(false);
+125:     }
+126:   }
+127: 
+128:   return (
+129:     <div className="flex flex-col gap-4">
+130:       <h3 className="text-lg font-black tracking-tight text-slate-950">Message System Architect</h3>
+131:       <p className="text-sm font-semibold text-slate-500">Send a note, issue, request, or voice message.</p>
+132:       <input type="text" value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="Subject (optional)" className="w-full rounded-xl border border-slate-200 p-3 text-sm font-semibold outline-none" />
+133:       <textarea value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Message (required)" rows={3} className="w-full rounded-xl border border-slate-200 p-3 text-sm font-semibold outline-none" />
+134:       <div className="flex gap-2">
+135:         <button onClick={isRecording ? stopRecording : startRecording} className={`rounded-xl px-4 py-2 text-xs font-black transition ${isRecording ? "bg-red-500 text-white" : "bg-slate-100 text-slate-600"}`}>
+136:           {isRecording ? "Stop recording" : "Record voice note"}
+137:         </button>
+138:         {audioBlob && <span className="text-xs text-emerald-600 font-bold self-center">Voice note attached</span>}
+139:       </div>
+140:       {status && <p className="text-xs font-bold text-slate-600">{status}</p>}
+141:       <div className="flex gap-2 mt-2">
+142:         <button onClick={onClose} className="flex-1 rounded-xl bg-slate-100 py-3 text-sm font-black text-slate-600">Cancel</button>
+143:         <button onClick={send} disabled={isBusy} className="flex-1 rounded-xl bg-slate-950 py-3 text-sm font-black text-white">Send message</button>
+144:       </div>
+145:     </div>
+146:   );
+147: }
+148: 
+149: export default function Navbar({
+150:   cityOptions: externalCityOptions,
+151:   selectedCity: externalSelectedCity,
+152:   onCityChange,
+153:   showCitySwitch = true,
+154: }: {
+155:   cityOptions?: Array<[string, number]>;
+156:   selectedCity?: string;
+157:   onCityChange?: (city: string) => void;
+158:   showCitySwitch?: boolean;
+159: }) {
+160:   const pathname = usePathname() || "/";
+161:   const router = useRouter();
+162:   const [menuOpen, setMenuOpen] = useState(false);
+163:   const [isSignedIn, setIsSignedIn] = useState(false);
+164:   const [internalSelectedCity, setInternalSelectedCity] = useState("All Cities");
+165:   const [cityOpen, setCityOpen] = useState(false);
+166:   const [viewMode, setViewMode] = useState<"grid" | "basic">("grid");
+167:   const [constructionPopup, setConstructionPopup] = useState<{
+168:     show: boolean;
+169:     type: "admin" | "account" | "message";
+170:   }>({ show: false, type: "admin" });
+171: 
+172:   const isBrowsePage = pathname === "/demo-view";
+173:   
+174:   const [showSwitch, setShowSwitch] = useState(showCitySwitch);
+175: 
+176:   const renderedCityOptions = externalCityOptions || [];
+177:   const renderedSelectedCity = externalSelectedCity ?? internalSelectedCity;
+178: 
+179:   useEffect(() => {
+180:     // Check for global override
+181:     const checkOverride = () => {
+182:         const globalOverride = (window as any).navaxiShowCitySwitch;
+183:         if (globalOverride !== undefined) {
+184:             setShowSwitch(globalOverride);
+185:         }
+186:     };
+187:     
+188:     checkOverride();
+189:     const timer = setInterval(checkOverride, 200);
+190:     
+191:     getCurrentSessionUser()
+192:       .then((user) => setIsSignedIn(Boolean(user)))
+193:       .catch(() => setIsSignedIn(false));
+194: 
+195:     if (externalSelectedCity === undefined) {
+196:         const savedCity = window.localStorage.getItem("navaxi.selectedCity.v1");
+197:         if (savedCity) setInternalSelectedCity(savedCity);
+198:     }
+199: 
+200:     const savedMode = window.sessionStorage.getItem("navaxi.demoView.selectedMode.v1");
+201:     if (savedMode === "basic" || savedMode === "grid") setViewMode(savedMode);
+202:     
+203:     return () => clearInterval(timer);
+204:   }, [showCitySwitch, externalSelectedCity]);
+205: 
+206:   useEffect(() => {
+207:     const syncSelectedCity = () => {
+208:       const saved = window.localStorage.getItem("navaxi.selectedCity.v1");
+209:       if (externalSelectedCity === undefined) setInternalSelectedCity(saved || "All Cities");
+210:     };
+211:     window.addEventListener("storage", syncSelectedCity);
+212:     window.addEventListener("navaxi-selected-city-change", syncSelectedCity as EventListener);
+213:     return () => {
+214:       window.removeEventListener("storage", syncSelectedCity);
+215:       window.removeEventListener("navaxi-selected-city-change", syncSelectedCity as EventListener);
+216:     };
+217:   }, [externalSelectedCity]);
+218: 
+219:   const menuLinks = [
+220:     { label: "Account", href: "/demo-accounts" },
+221:     { label: "List Property", href: "/list-property" },
+222:     { label: "Message System Architect", href: "#", type: "message" },
+223:     { label: "Admin", href: "/admin", type: "admin" },
+224:   ];
+225: 
+226:   function selectCity(city: string) {
+227:     const next = city || "All Cities";
+228:     if (onCityChange) {
+229:       onCityChange(next);
+230:     } else {
+231:       setInternalSelectedCity(next);
+232:       window.localStorage.setItem("navaxi.selectedCity.v1", next);
+233:       window.dispatchEvent(new CustomEvent("navaxi-selected-city-change", { detail: { city: next } }));
+234:     }
+235:     setCityOpen(false);
+236:   }
+237: 
+238:   function switchMode(mode: "grid" | "basic") {
+239:     setViewMode(mode);
+240:     window.sessionStorage.setItem("navaxi.demoView.selectedMode.v1", mode);
+241:     window.dispatchEvent(new CustomEvent("navaxi-demo-view-mode-change", { detail: { mode } }));
+242:   }
+243: 
+244:   return (
+245:     <>
+246:     <header className="fixed left-0 top-0 z-[500] w-full border-0 bg-transparent px-2 py-2 shadow-none outline-none">
+247:       <nav className="mx-auto flex max-w-7xl items-center justify-between rounded-full border-0 bg-transparent px-2 py-1.5 backdrop-blur-0">
+248:         {/* Left Side: Brand */}
+249:         <Link
+250:           href="/"
+251:           className="truncate pl-2 text-left text-[14px] font-black tracking-tight text-blue-950 sm:text-base"
+252:         >
+253:           Navaxi
+254:         </Link>
+255: 
+256:         {/* Right Side: Controls Group */}
+257:         <div className="flex items-center gap-1 sm:gap-1.5">
+258:           {isBrowsePage && (
+259:             <>
+260:               {/* View Switch */}
+261:               <div className="flex h-9 w-[68px] items-center justify-center overflow-hidden rounded-full border border-blue-900/15 bg-white/70 p-1 sm:w-[74px]">
+262:                 <button
+263:                   type="button"
+264:                   onClick={() => switchMode("grid")}
+265:                   className={`grid h-7 w-7 place-items-center rounded-full transition active:scale-95 ${
+266:                     viewMode === "grid" ? "bg-emerald-300 text-slate-950" : "text-blue-950"
+267:                   }`}
+268:                   aria-label="Grid view"
+269:                 >
+270:                   <GridIcon />
+271:                 </button>
+272:                 <button
+273:                   type="button"
+274:                   onClick={() => switchMode("basic")}
+275:                   className={`grid h-7 w-7 place-items-center rounded-full transition active:scale-95 ${
+276:                     viewMode === "basic" ? "bg-emerald-300 text-slate-950" : "text-blue-950"
+277:                   }`}
+278:                   aria-label="List view"
+279:                 >
+280:                   <ListIcon />
+281:                 </button>
+282:               </div>
+283: 
+284:               {/* City Switch */}
+285:               {showCitySwitch && (
+286:                 <div className="relative w-28 sm:w-40">
+287:                     <button
+288:                       type="button"
+289:                       onClick={() => setCityOpen(!cityOpen)}
+290:                       className="h-9 w-full rounded-full border border-blue-900/15 bg-white/70 px-3 text-[10px] font-black uppercase tracking-[0.06em] text-blue-950 active:scale-95 sm:text-[11px]"
+291:                       title={renderedSelectedCity}
+292:                     >
+293:                       <span className="block overflow-hidden text-ellipsis whitespace-nowrap">
+294:                         {renderedSelectedCity}
+295:                       </span>
+296:                     </button>
+297: 
+298:                     {cityOpen && (
+299:                       <div className="absolute right-0 mt-2 w-48 overflow-hidden rounded-2xl border border-blue-900/15 bg-white/95 p-1 shadow-2xl shadow-slate-900/20 z-[999]">
+300:                         <button
+301:                           type="button"
+302:                           onClick={() => selectCity("All Cities")}
+303:                           className={`block w-full rounded-xl px-3 py-2 text-left text-[11px] font-black uppercase tracking-[0.1em] ${
+304:                             renderedSelectedCity === "All Cities" ? "bg-emerald-300 text-slate-950" : "text-blue-950 hover:bg-blue-50"
+305:                           }`}
+306:                         >
+307:                           All Cities
+308:                         </button>
+309:                         { renderedCityOptions.map(([city, count]) => (
+310:                         <button
+311:                           key={city}
+312:                           type="button"
+313:                           onClick={() => selectCity(city)}
+314:                           className={`block w-full rounded-xl px-3 py-2 text-left text-[11px] font-black uppercase tracking-[0.1em] ${
+315:                             normalizeCity(renderedSelectedCity) === normalizeCity(city) ? "bg-emerald-300 text-slate-950" : "text-blue-950 hover:bg-blue-50"
+316:                           }`}
+317:                         >
+318:                           {city} ({count})
+319:                         </button>
+320:                         ))}
+321:                       </div>
+322:                     )}
+323:                   </div>
+324:               )}
+325:             </>
+326:           )}
+327: 
+328:           {/* Desktop Links */}
+329:           <Link
+330:             href="/demo-accounts"
+331:             className="hidden h-9 items-center justify-center rounded-full border border-blue-900/15 bg-white/70 px-4 text-[10px] font-black uppercase tracking-[0.1em] text-blue-950 active:scale-95 sm:flex sm:text-[11px]"
+332:           >
+333:             Account
+334:           </Link>
+335:           <Link
+336:             href="/list-property"
+337:             className="hidden h-9 items-center justify-center rounded-full border border-blue-900/15 bg-white/70 px-4 text-[10px] font-black uppercase tracking-[0.1em] text-blue-950 active:scale-95 sm:flex sm:text-[11px]"
+338:           >
+339:             List Property
+340:           </Link>
+341: 
+342:           {/* Menu */}
+343:           <div className="relative">
+344:             <button
+345:               type="button"
+346:               onClick={() => setMenuOpen(!menuOpen)}
+347:               className="grid h-9 w-9 place-items-center rounded-full border border-blue-900/15 bg-white/70 text-blue-950 active:scale-95"
+348:               aria-label="Menu"
+349:             >
+350:               <MenuIcon />
+351:             </button>
+352: 
+353:             {menuOpen && (
+354:               <div className="absolute right-0 mt-2 w-44 overflow-hidden rounded-2xl border border-blue-900/15 bg-white p-1 text-blue-950 shadow-2xl shadow-slate-900/20 z-[999]">
+355:                 {menuLinks.map((link) => (
+356:                   <Link
+357:                     key={link.href}
+358:                     href={link.href}
+359:                     className="block rounded-xl px-3 py-2 text-[11px] font-black uppercase tracking-[0.1em] hover:bg-blue-50"
+360:                     onClick={(e) => {
+361:                       e.preventDefault();
+362:                       setMenuOpen(false);
+363:                       if ((link as any).type === "admin") {
+364:                         setConstructionPopup({ show: true, type: "admin" });
+365:                       } else if ((link as any).type === "message") {
+366:                         setConstructionPopup({ show: true, type: "message" });
+367:                       } else {
+368:                         router.push(link.href);
+369:                       }
+370:                     }}                  >
+371:                     {link.label}
+372:                   </Link>
+373:                 ))}
+374:               </div>
+375:             )}
+376:           </div>
+377:         </div>
+378:       </nav>
+379:     </header>
+380: 
+381:     {/* Under Construction Popup */}
+382:     {constructionPopup.show && (
+383:       <div className="fixed inset-0 z-[2000] flex items-center justify-center bg-slate-900/20 backdrop-blur-sm px-4">
+384:         <div className="w-full max-w-sm rounded-[1.5rem] bg-white p-6 shadow-2xl ring-1 ring-slate-200 animate-in fade-in zoom-in-95 duration-200">
+385:           {constructionPopup.type === "message" ? (
+386:             <MessageSystemArchitectForm onClose={() => setConstructionPopup({ ...constructionPopup, show: false })} />
+387:           ) : (
+388:             <>
+389:               <h3 className="text-lg font-black tracking-tight text-slate-950">This page is under construction.</h3>
+390:               <p className="mt-2 text-sm font-semibold text-slate-500">
+391:                 {constructionPopup.type === "admin" ? "Admin access will be enabled soon." : "Account creation will be enabled soon."}
+392:               </p>
+393:               <button
+394:                 onClick={() => setConstructionPopup({ ...constructionPopup, show: false })}
+395:                 className="mt-6 w-full rounded-xl bg-slate-950 py-3 text-sm font-black text-white transition active:scale-95 shadow-lg shadow-slate-900/10"
+396:               >
+397:                 Understood
+398:               </button>
+399:             </>
+400:           )}
+401:         </div>
+402:       </div>
+403:     )}
+404:     </>
+405:   );
+406: }

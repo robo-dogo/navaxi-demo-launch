@@ -1,0 +1,69 @@
+MISSION:
+Prompt 11 — Make city selector filter listings on /demo-view only.
+
+PROJECT:
+G:\AI-WORKBENCH\03_REPOS\navaxi-demo-launch
+
+TARGET PAGE:
+/demo-view
+
+PROBLEM:
+The city selector button changes the selected city, but the visible listings do not change according to the selected city.
+
+REQUIRED FIX:
+When the user selects a city from the city selector, the visible property listings on /demo-view must filter to that selected city.
+
+EXPECTED BEHAVIOR:
+- If user selects Jamshedpur, show only Jamshedpur listings.
+- If user selects Bangalore, show only Bangalore listings.
+- If user selects Bengaluru, show only Bengaluru listings.
+- If user selects Goa, show only Goa listings.
+- If there is an All Cities / All option, show all listings.
+
+CITY MATCHING RULE:
+Use listing.city as the primary city value.
+
+If listing.city is missing but there is a combined location like "Mapusa, Goa", fallback may use the last useful comma-separated part:
+"Mapusa, Goa" -> "Goa"
+
+Do not treat area/locality as city when listing.city exists.
+
+Do not normalize spellings yet.
+For now:
+- Bangalore and Bengaluru are separate.
+- Jamshedpur and Jamshedpur Puth are separate.
+
+IMPORTANT:
+Do not change the visual design.
+Do not move navbar.
+Do not move promptbar.
+Do not change city button styling.
+Do not change property cards/images.
+Do not change listing creation form.
+Do not change backend schema.
+Do not change admin pages.
+Do not change lead inbox.
+Do not touch sticky construction notice.
+
+ONLY FIX:
+Selected city state should control the filtered visible listings.
+
+If the UI shows listing count, update the count according to the selected city if already easy.
+If count update is risky, skip count and only filter listings.
+
+BUILD:
+After patching, run:
+
+npm run build
+
+Fix only build errors caused by this patch.
+
+SUCCESS CHECKLIST:
+- selecting city changes visible listings
+- All Cities / All shows all listings if available
+- selected city button still displays selected city
+- city options still come from real city logic
+- promptbar unchanged
+- navbar unchanged
+- cards/images unchanged
+- npm run build passes

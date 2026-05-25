@@ -1,0 +1,267 @@
+﻿"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+
+type DemoViewMode = "grid" | "basic" | "detail";
+
+type DemoBrowseState = {
+  route: "/demo-view";
+  mode: DemoViewMode;
+  scrollY: number;
+  propertyId?: string;
+  savedAt: number;
+};
+
+const STORAGE_KEY = "navaxi.demoView.returnState.v1";
+
+function isDemoView(pathname: string) {
+  return pathname === "/demo-view" || pathname.startsWith("/demo-view/");
+}
+
+function isPropertyDetail(pathname: string) {
+  return pathname === "/property" || pathname.startsWith("/property/");
+}
+
+function safeReadState(): DemoBrowseState | null {
+  if (typeof window === "undefined") return null;
+
+  try {
+    const raw = window.sessionStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+
+    const parsed = JSON.parse(raw) as Partial<DemoBrowseState>;
+    if (parsed.route !== "/demo-view") return null;
+
+    return {
+      route: "/demo-view",
+      mode: parsed.mode === "basic" || parsed.mode === "detail" ? parsed.mode : "grid",
+      scrollY: typeof parsed.scrollY === "number" ? parsed.scrollY : 0,
+      propertyId: typeof parsed.propertyId === "string" ? parsed.propertyId : undefined,
+      savedAt: typeof parsed.savedAt === "number" ? parsed.savedAt : Date.now(),
+    };
+  } catch {
+    return null;
+  }
+}
+
+function safeWriteState(state: DemoBrowseState) {
+  try {
+    window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch {
+    // Ignore storage failures in demo mode.
+  }
+}
+
+function getText(node: Element | null) {
+  return node?.textContent?.trim().toLowerCase() || "";
+}
+
+function findCurrentMode(clickedTarget?: HTMLElement | null): DemoViewMode {
+  if (clickedTarget?.closest(".navaxi-demo-basic-card")) return "basic";
+
+  const clickedText = getText(clickedTarget?.closest("button,a") || null);
+  if (clickedText.includes("basic")) return "basic";
+  if (clickedText.includes("detail")) return "detail";
+  if (clickedText.includes("grid") || clickedText.includes("browse") || clickedText.includes("photo")) {
+    return "grid";
+  }
+
+  const buttons = Array.from(document.querySelectorAll("button,a")) as HTMLElement[];
+
+  const basicButton = buttons.find((button) => getText(button).includes("basic"));
+  if (basicButton) {
+    const className = String(basicButton.getAttribute("class") || "").toLowerCase();
+    const ariaPressed = basicButton.getAttribute("aria-pressed");
+    if (
+      ariaPressed === "true" ||
+      className.includes("emerald") ||
+      className.includes("active") ||
+      className.includes("bg-white")
+    ) {
+      return "basic";
+    }
+  }
+
+  const visibleBasicCard = document.querySelector(".navaxi-demo-basic-card");
+  if (visibleBasicCard) return "basic";
+
+  return "grid";
+}
+
+function findPropertyId(target: HTMLElement | null) {
+  if (!target) return undefined;
+
+  const link = target.closest('a[href*="/property/"]') as HTMLAnchorElement | null;
+  const href = link?.getAttribute("href") || "";
+  const hrefMatch = href.match(/\/property\/([^/?#]+)/);
+  if (hrefMatch?.[1]) return decodeURIComponent(hrefMatch[1]);
+
+  const carrier = target.closest("[data-property-id], [data-id], [id]") as HTMLElement | null;
+  const dataId =
+    carrier?.getAttribute("data-property-id") ||
+    carrier?.getAttribute("data-id") ||
+    carrier?.id;
+
+  return dataId || undefined;
+}
+
+function storeCurrentDemoViewState(target?: HTMLElement | null) {
+  if (typeof window === "undefined") return;
+
+  safeWriteState({
+    route: "/demo-view",
+    mode: findCurrentMode(target),
+    scrollY: window.scrollY || document.documentElement.scrollTop || 0,
+    propertyId: findPropertyId(target ?? null),
+    savedAt: Date.now(),
+  });
+}
+
+function clickModeButton(mode: DemoViewMode) {
+  if (mode === "detail") return;
+
+  const buttons = Array.from(document.querySelectorAll("button,a")) as HTMLElement[];
+  const wanted = buttons.find((button) => {
+    const text = getText(button);
+    return mode === "basic"
+      ? text === "basic" || text.includes("basic")
+      : text === "grid" || text.includes("grid") || text.includes("photo");
+  });
+
+  wanted?.click();
+}
+
+function restoreDemoViewState() {
+  const state = safeReadState();
+  if (!state) return;
+
+  const ageMs = Date.now() - state.savedAt;
+  if (ageMs > 1000 * 60 * 60 * 6) return;
+
+  window.setTimeout(() => {
+    clickModeButton(state.mode);
+
+    window.setTimeout(() => {
+      window.scrollTo({
+        top: state.scrollY,
+        behavior: "auto",
+      });
+    }, 120);
+  }, 120);
+}
+
+function forceNormalScroll() {
+  const html = document.documentElement;
+  const body = document.body;
+
+  const previous = {
+    htmlOverflow: html.style.overflow,
+    htmlOverflowY: html.style.overflowY,
+    htmlHeight: html.style.height,
+    bodyOverflow: body.style.overflow,
+    bodyOverflowY: body.style.overflowY,
+    bodyHeight: body.style.height,
+    bodyPosition: body.style.position,
+  };
+
+  html.style.overflow = "auto";
+  html.style.overflowY = "auto";
+  html.style.height = "auto";
+  body.style.overflow = "auto";
+  body.style.overflowY = "auto";
+  body.style.height = "auto";
+
+  if (body.style.position === "fixed") {
+    body.style.position = "";
+  }
+
+  return () => {
+    html.style.overflow = previous.htmlOverflow;
+    html.style.overflowY = previous.htmlOverflowY;
+    html.style.height = previous.htmlHeight;
+    body.style.overflow = previous.bodyOverflow;
+    body.style.overflowY = previous.bodyOverflowY;
+    body.style.height = previous.bodyHeight;
+    body.style.position = previous.bodyPosition;
+  };
+}
+
+export default function DemoBrowsingContinuity() {
+  const pathname = usePathname() || "/";
+  const router = useRouter();
+  const [state, setState] = useState<DemoBrowseState | null>(null);
+
+  const onDemoView = useMemo(() => isDemoView(pathname), [pathname]);
+  const onPropertyDetail = useMemo(() => isPropertyDetail(pathname), [pathname]);
+
+  useEffect(() => {
+    if (!onDemoView && !onPropertyDetail) return;
+
+    document.body.classList.toggle("navaxi-demo-normal-scroll", true);
+    const restoreScrollStyles = forceNormalScroll();
+
+    return () => {
+      restoreScrollStyles();
+      document.body.classList.remove("navaxi-demo-normal-scroll");
+    };
+  }, [onDemoView, onPropertyDetail]);
+
+  useEffect(() => {
+    if (!onDemoView) return;
+
+    restoreDemoViewState();
+
+    function handleClick(event: MouseEvent) {
+      const target = event.target as HTMLElement | null;
+      if (!target) return;
+
+      const link = target.closest('a[href*="/property/"]');
+      const clickable = target.closest("button,a") as HTMLElement | null;
+      const text = getText(clickable);
+
+      const looksLikePropertyCard =
+        Boolean(target.closest("article")) &&
+        !text.includes("like") &&
+        !text.includes("save") &&
+        !text.includes("share") &&
+        !text.includes("build") &&
+        !text.includes("workspace");
+
+      const opensDetail =
+        Boolean(link) ||
+        text.includes("detail") ||
+        text.includes("details") ||
+        looksLikePropertyCard;
+
+      if (opensDetail) {
+        storeCurrentDemoViewState(target);
+      }
+    }
+
+    window.addEventListener("scroll", () => storeCurrentDemoViewState(null), { passive: true });
+    document.addEventListener("click", handleClick, true);
+
+    return () => {
+      document.removeEventListener("click", handleClick, true);
+    };
+  }, [onDemoView]);
+
+  useEffect(() => {
+    if (!onPropertyDetail) return;
+    setState(safeReadState());
+  }, [onPropertyDetail, pathname]);
+
+  if (!onPropertyDetail || !state) return null;
+
+  return (
+    <button
+      type="button"
+      onClick={() => router.push("/demo-view")}
+      className="fixed left-3 top-[4.15rem] z-[95] rounded-2xl border border-white/20 bg-slate-950/90 px-3 py-2 text-[11px] font-black uppercase tracking-[0.12em] text-white shadow-2xl shadow-slate-950/30 backdrop-blur active:scale-95 md:left-4 md:top-[4.4rem]"
+    >
+      Back to {state.mode === "basic" ? "Basic View" : "Demo View"}
+    </button>
+  );
+}
+

@@ -1,0 +1,22 @@
+
+> real-estate-app@0.1.0 build
+> next build
+
+▲ Next.js 16.2.4 (Turbopack)
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 6.4s
+  Running TypeScript ...
+Failed to type check.
+
+./app/shellpage/page.tsx:1403:85
+Type error: This comparison appears to be unintentional because the types '"maindesk"' and '"browse"' have no overlap.
+
+  [90m1401 |[0m ...
+  [90m1402 |[0m ...[32m bg-slate-950 p-5 text-white shadow-xl"[0m>
+[31m[1m>[0m [90m1403 |[0m ...[32m"regularDetail"[0m].includes(activeMode) || (activeMode === [32m"browse"[0m && viewMode === [32m"ba...[0m
+  [90m     |[0m                                              [31m[1m^[0m
+  [90m1404 |[0m ...
+  [90m1405 |[0m ...[32mfont-black uppercase tracking-[0.22em] text-emerald-300"[0m>
+  [90m1406 |[0m ...
+Next.js build worker exited with code: 1 and signal: null

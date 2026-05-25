@@ -1,0 +1,91 @@
+PATCH: remove visible Minimize + Choose City controls above photo grid
+Started: 2026-05-15 14:12:54.481370
+Root: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app
+
+==========================================================================================
+FOUND: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\app\shellpage\page.tsx
+Contains Minimize: True
+Contains Choose City: True
+
+--- Context: Minimize ---
+   3446:                 <div className="grid shrink-0 gap-2 border-b border-white/10 px-3 py-3">
+   3447:                   <div className="flex items-center justify-between gap-3">
+   3448:                     <div className="min-w-0">
+   3449:                 <button
+   3450:                   type="button"
+   3451:                   onClick={() => setIsOpen(false)}
+   3452:                   className="rounded-lg bg-sky-200 px-3 py-2 text-[10px] font-black uppercase tracking-[0.14em] text-slate-950 shadow-sm"
+   3453:                 >
+>> 3454:                   Minimize
+   3455:                 </button>
+   3456:               </div>
+   3457: 
+   3458:                     <button
+   3459:                       type="button"
+   3460:                       onClick={() => setIsOpen(false)}
+   3461:                       className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/10 text-xs font-black text-white transition hover:bg-white/15"
+   3462:                       aria-label="Minimize shell"
+
+   3454:                   Minimize
+   3455:                 </button>
+   3456:               </div>
+   3457: 
+   3458:                     <button
+   3459:                       type="button"
+   3460:                       onClick={() => setIsOpen(false)}
+   3461:                       className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/10 text-xs font-black text-white transition hover:bg-white/15"
+>> 3462:                       aria-label="Minimize shell"
+   3463:                     >
+   3464:                       -
+   3465:                     </button>
+   3466:                   </div>
+   3467: 
+   3468:                   <div className="flex gap-2 overflow-x-auto">
+   3469:                     {businessModes.map((mode) => (
+   3470:                       <button
+
+--- Context: Choose City ---
+   707:     if (shellMode) {
+   708:       return (
+   709:         <div className="relative flex justify-end gap-1.5">
+   710:           <button
+   711:             type="button"
+   712:             onClick={() => setIsCitySelectorOpen((current) => !current)}
+   713:             className="rounded-lg bg-emerald-300 px-2.5 py-1.5 text-[10px] font-black text-slate-950 transition active:scale-95"
+   714:           >
+>> 715:             Choose City
+   716:           </button>
+   717: 
+   718:           {selectedCity !== "All Cities" && areaOptions.length > 0 && (
+   719:             <button
+   720:               type="button"
+   721:               onClick={() => setIsAreaSelectorOpen((current) => !current)}
+   722:               className="rounded-lg bg-amber-300 px-2.5 py-1.5 text-[10px] font-black text-slate-950 transition active:scale-95"
+   723:             >
+
+   825:             </p>
+   826:           </div>
+   827: 
+   828:           <button
+   829:             type="button"
+   830:             onClick={() => setIsCitySelectorOpen((current) => !current)}
+   831:             className="rounded-lg bg-slate-950 px-2.5 py-1.5 text-[10px] font-black text-white transition active:scale-95"
+   832:           >
+>> 833:             {isCitySelectorOpen ? "Hide Cities" : "Choose City"}
+   834:           </button>
+   835:         </div>
+   836: 
+   837:         {isCitySelectorOpen && (
+   838:           <div className="mt-3 flex max-h-44 flex-wrap gap-2 overflow-y-auto pr-1">
+   839:             {cityOptions.map((city) => {
+   840:               const active = selectedCity === city;
+   841:               const count = cityListingCount(city);
+
+CHANGED: NO
+Reason: Text was found, but exact button/wrapper shape did not match safe patterns.
+Send this report if the buttons still remain.
+
+
+SUMMARY
+Files containing Minimize or Choose City: 1
+Files changed: 0

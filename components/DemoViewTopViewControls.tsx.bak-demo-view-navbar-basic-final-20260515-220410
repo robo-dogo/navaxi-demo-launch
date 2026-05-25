@@ -1,0 +1,155 @@
+﻿"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { usePathname } from "next/navigation";
+
+type DemoMode = "grid" | "basic";
+
+function isDemoView(pathname: string) {
+  return pathname === "/demo-view" || pathname.startsWith("/demo-view/");
+}
+
+function textOf(element: Element | null) {
+  return element?.textContent?.trim().toLowerCase() || "";
+}
+
+function clickExistingModeButton(mode: DemoMode) {
+  const buttons = Array.from(document.querySelectorAll("button,a")) as HTMLElement[];
+
+  const match = buttons.find((button) => {
+    if (button.closest(".navaxi-demo-view-top-controls")) return false;
+    const text = textOf(button);
+
+    if (mode === "basic") {
+      return text === "basic" || text.includes("basic view") || text.includes("basic");
+    }
+
+    return (
+      text === "grid" ||
+      text.includes("grid view") ||
+      text.includes("photo grid") ||
+      text.includes("browse")
+    );
+  });
+
+  if (match) {
+    match.click();
+    return true;
+  }
+
+  return false;
+}
+
+function hideOldPromptViewButtons() {
+  const promptSections = Array.from(
+    document.querySelectorAll<HTMLElement>("section.fixed, div.fixed")
+  );
+
+  for (const section of promptSections) {
+    const text = textOf(section);
+    const hasForm = Boolean(section.querySelector("form,input"));
+    if (!hasForm) continue;
+
+    const buttons = Array.from(section.querySelectorAll<HTMLElement>("button,a"));
+
+    for (const button of buttons) {
+      const label = textOf(button);
+
+      if (
+        label === "view" ||
+        label === "grid" ||
+        label === "basic" ||
+        label.includes("basic view") ||
+        label.includes("grid view") ||
+        label.includes("photo grid")
+      ) {
+        button.style.display = "none";
+        button.style.pointerEvents = "none";
+      }
+    }
+  }
+}
+
+function detectMode(): DemoMode {
+  const basicCards = document.querySelectorAll(".navaxi-demo-basic-card");
+  if (basicCards.length > 0) return "basic";
+
+  const buttons = Array.from(document.querySelectorAll("button,a")) as HTMLElement[];
+  const activeBasic = buttons.find((button) => {
+    if (button.closest(".navaxi-demo-view-top-controls")) return false;
+    const text = textOf(button);
+    const cls = String(button.getAttribute("class") || "").toLowerCase();
+
+    return (
+      text.includes("basic") &&
+      (cls.includes("emerald") ||
+        cls.includes("active") ||
+        button.getAttribute("aria-pressed") === "true")
+    );
+  });
+
+  return activeBasic ? "basic" : "grid";
+}
+
+export default function DemoViewTopViewControls() {
+  const pathname = usePathname() || "/";
+  const [mode, setMode] = useState<DemoMode>("grid");
+
+  const visible = useMemo(() => isDemoView(pathname), [pathname]);
+
+  useEffect(() => {
+    if (!visible) return;
+
+    hideOldPromptViewButtons();
+    const timer = window.setTimeout(() => {
+      hideOldPromptViewButtons();
+      setMode(detectMode());
+    }, 300);
+
+    return () => window.clearTimeout(timer);
+  }, [visible]);
+
+  if (!visible) return null;
+
+  function switchMode(nextMode: DemoMode) {
+    setMode(nextMode);
+    clickExistingModeButton(nextMode);
+
+    window.setTimeout(() => {
+      hideOldPromptViewButtons();
+      setMode(detectMode());
+    }, 150);
+  }
+
+  return (
+    <div className="navaxi-demo-view-top-controls fixed right-3 top-3 z-[96] flex items-center gap-1.5 md:right-4 md:top-3">
+      <button
+        type="button"
+        onClick={() => switchMode("grid")}
+        className={`grid h-9 w-9 place-items-center rounded-full border text-base font-black shadow-xl backdrop-blur active:scale-95 ${
+          mode === "grid"
+            ? "border-emerald-300 bg-emerald-300 text-slate-950"
+            : "border-white/20 bg-slate-950/80 text-white"
+        }`}
+        aria-label="Photo grid view"
+        title="Photo grid"
+      >
+        â–¦
+      </button>
+
+      <button
+        type="button"
+        onClick={() => switchMode("basic")}
+        className={`grid h-9 w-9 place-items-center rounded-full border text-base font-black shadow-xl backdrop-blur active:scale-95 ${
+          mode === "basic"
+            ? "border-emerald-300 bg-emerald-300 text-slate-950"
+            : "border-white/20 bg-slate-950/80 text-white"
+        }`}
+        aria-label="Basic view"
+        title="Basic view"
+      >
+        â–¤
+      </button>
+    </div>
+  );
+}

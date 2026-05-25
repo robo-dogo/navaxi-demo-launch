@@ -1,0 +1,241 @@
+﻿
+> app\admin\human-agents\[slug]\page.tsx:1:import Link from 
+"next/link";
+> app\admin\human-agents\[slug]\page.tsx:2:import { notFound } from 
+"next/navigation";
+> app\admin\human-agents\[slug]\page.tsx:3:import { humanAgents } from 
+"@/data/adminExpansion";
+  app\admin\human-agents\[slug]\page.tsx:4:
+> app\admin\human-agents\[slug]\page.tsx:5:type 
+HumanAgentManagePageProps = {
+> app\admin\human-agents\[slug]\page.tsx:6:  params: Promise<{
+> app\admin\human-agents\[slug]\page.tsx:7:    slug: string;
+  app\admin\human-agents\[slug]\page.tsx:8:  }>;
+  app\admin\human-agents\[slug]\page.tsx:9:};
+  app\admin\human-agents\[slug]\page.tsx:15:};
+  app\admin\human-agents\[slug]\page.tsx:16:
+> app\admin\human-agents\[slug]\page.tsx:17:export default async 
+function HumanAgentManagePage({
+> app\admin\human-agents\[slug]\page.tsx:18:  params,
+> app\admin\human-agents\[slug]\page.tsx:19:}: 
+HumanAgentManagePageProps) {
+> app\admin\human-agents\[slug]\page.tsx:20:  const { slug } = await 
+params;
+> app\admin\human-agents\[slug]\page.tsx:21:  const agent = 
+humanAgents.find((item) => item.slug === slug);
+  app\admin\human-agents\[slug]\page.tsx:22:
+> app\admin\human-agents\[slug]\page.tsx:23:  if (!agent) {
+  app\admin\human-agents\[slug]\page.tsx:24:    notFound();
+  app\admin\human-agents\[slug]\page.tsx:25:  }
+  app\admin\human-agents\[slug]\page.tsx:26:
+> app\admin\human-agents\[slug]\page.tsx:27:  return (
+  app\admin\human-agents\[slug]\page.tsx:28:    <main 
+className="min-h-screen bg-gray-50 px-4 py-8 text-gray-900">
+  app\admin\human-agents\[slug]\page.tsx:29:      <div 
+className="mx-auto max-w-6xl">
+  app\admin\human-agents\[slug]\page.tsx:31:          <div>
+  app\admin\human-agents\[slug]\page.tsx:32:            <p 
+className="text-sm font-semibold text-blue-600">
+> app\admin\human-agents\[slug]\page.tsx:33:              HumanAgent 
+Management
+  app\admin\human-agents\[slug]\page.tsx:34:            </p>
+> app\admin\human-agents\[slug]\page.tsx:35:            <h1 
+className="text-3xl font-bold">{agent.name}</h1>
+  app\admin\human-agents\[slug]\page.tsx:36:            <p 
+className="mt-2 max-w-3xl text-sm text-gray-600">
+> app\admin\human-agents\[slug]\page.tsx:37:              
+{agent.profileNotes}
+  app\admin\human-agents\[slug]\page.tsx:38:            </p>
+  app\admin\human-agents\[slug]\page.tsx:39:          </div>
+  app\admin\human-agents\[slug]\page.tsx:40:
+  app\admin\human-agents\[slug]\page.tsx:41:          <div 
+className="flex flex-wrap gap-2">
+> app\admin\human-agents\[slug]\page.tsx:42:            <Link
+> app\admin\human-agents\[slug]\page.tsx:43:              
+href="/admin/human-agents"
+  app\admin\human-agents\[slug]\page.tsx:44:              
+className="rounded-xl border bg-white px-4 py-2 text-sm font-semibold 
+shadow-sm hover:bg-gray-100"
+  app\admin\human-agents\[slug]\page.tsx:45:            >
+> app\admin\human-agents\[slug]\page.tsx:46:              Back to 
+HumanAgents
+> app\admin\human-agents\[slug]\page.tsx:47:            </Link>
+  app\admin\human-agents\[slug]\page.tsx:48:
+> app\admin\human-agents\[slug]\page.tsx:49:            <Link
+  app\admin\human-agents\[slug]\page.tsx:50:              
+href="/admin/modules"
+  app\admin\human-agents\[slug]\page.tsx:51:              
+className="rounded-xl border bg-white px-4 py-2 text-sm font-semibold 
+shadow-sm hover:bg-gray-100"
+  app\admin\human-agents\[slug]\page.tsx:52:            >
+  app\admin\human-agents\[slug]\page.tsx:53:              Modules
+> app\admin\human-agents\[slug]\page.tsx:54:            </Link>
+  app\admin\human-agents\[slug]\page.tsx:55:          </div>
+  app\admin\human-agents\[slug]\page.tsx:56:        </div>
+  app\admin\human-agents\[slug]\page.tsx:61:            <span
+  app\admin\human-agents\[slug]\page.tsx:62:              
+className={`mt-3 inline-flex rounded-full border px-3 py-1 text-xs 
+font-bold ${
+> app\admin\human-agents\[slug]\page.tsx:63:                
+statusClasses[agent.status]
+  app\admin\human-agents\[slug]\page.tsx:64:              }`}
+  app\admin\human-agents\[slug]\page.tsx:65:            >
+> app\admin\human-agents\[slug]\page.tsx:66:              
+{agent.status}
+  app\admin\human-agents\[slug]\page.tsx:67:            </span>
+  app\admin\human-agents\[slug]\page.tsx:68:          </div>
+  app\admin\human-agents\[slug]\page.tsx:70:          <div 
+className="rounded-2xl border bg-white p-5 shadow-sm">
+  app\admin\human-agents\[slug]\page.tsx:71:            <p 
+className="text-sm text-gray-500">Role</p>
+> app\admin\human-agents\[slug]\page.tsx:72:            <p 
+className="mt-2 text-xl font-bold">{agent.role}</p>
+  app\admin\human-agents\[slug]\page.tsx:73:          </div>
+  app\admin\human-agents\[slug]\page.tsx:74:
+  app\admin\human-agents\[slug]\page.tsx:75:          <div 
+className="rounded-2xl border bg-white p-5 shadow-sm">
+  app\admin\human-agents\[slug]\page.tsx:76:            <p 
+className="text-sm text-gray-500">Leads</p>
+> app\admin\human-agents\[slug]\page.tsx:77:            <p 
+className="mt-2 text-3xl font-bold">{agent.leads}</p>
+  app\admin\human-agents\[slug]\page.tsx:78:          </div>
+  app\admin\human-agents\[slug]\page.tsx:79:
+  app\admin\human-agents\[slug]\page.tsx:80:          <div 
+className="rounded-2xl border bg-white p-5 shadow-sm">
+> app\admin\human-agents\[slug]\page.tsx:81:            <p 
+className="text-sm text-gray-500">Commission</p>
+> app\admin\human-agents\[slug]\page.tsx:82:            <p 
+className="mt-2 text-2xl font-bold">{agent.commission}</p>
+  app\admin\human-agents\[slug]\page.tsx:83:          </div>
+  app\admin\human-agents\[slug]\page.tsx:84:        </section>
+  app\admin\human-agents\[slug]\page.tsx:86:        <section 
+className="mb-6 grid gap-4 lg:grid-cols-2">
+  app\admin\human-agents\[slug]\page.tsx:87:          <article 
+className="rounded-2xl border bg-white p-5 shadow-sm">
+> app\admin\human-agents\[slug]\page.tsx:88:            <h2 
+className="text-xl font-bold">Agent Profile</h2>
+  app\admin\human-agents\[slug]\page.tsx:89:
+  app\admin\human-agents\[slug]\page.tsx:90:            <div 
+className="mt-5 space-y-4">
+  app\admin\human-agents\[slug]\page.tsx:91:              <div 
+className="rounded-xl bg-gray-50 p-4">
+  app\admin\human-agents\[slug]\page.tsx:92:                <p 
+className="text-sm font-semibold">Phone</p>
+> app\admin\human-agents\[slug]\page.tsx:93:                <p 
+className="mt-1 text-sm text-gray-600">{agent.phone}</p>
+  app\admin\human-agents\[slug]\page.tsx:94:              </div>
+  app\admin\human-agents\[slug]\page.tsx:95:
+  app\admin\human-agents\[slug]\page.tsx:97:                <p 
+className="text-sm font-semibold">Location</p>
+  app\admin\human-agents\[slug]\page.tsx:98:                <p 
+className="mt-1 text-sm text-gray-600">
+> app\admin\human-agents\[slug]\page.tsx:99:                  
+{agent.area}, {agent.city}
+  app\admin\human-agents\[slug]\page.tsx:100:                </p>
+  app\admin\human-agents\[slug]\page.tsx:101:              </div>
+  app\admin\human-agents\[slug]\page.tsx:104:                <p 
+className="text-sm font-semibold">Verification</p>
+  app\admin\human-agents\[slug]\page.tsx:105:                <p 
+className="mt-1 text-sm text-gray-600">
+> app\admin\human-agents\[slug]\page.tsx:106:                  
+{agent.verification}
+  app\admin\human-agents\[slug]\page.tsx:107:                </p>
+  app\admin\human-agents\[slug]\page.tsx:108:              </div>
+  app\admin\human-agents\[slug]\page.tsx:110:              <div 
+className="rounded-xl bg-gray-50 p-4">
+  app\admin\human-agents\[slug]\page.tsx:111:                <p 
+className="text-sm font-semibold">Joined</p>
+> app\admin\human-agents\[slug]\page.tsx:112:                <p 
+className="mt-1 text-sm text-gray-600">{agent.joined}</p>
+  app\admin\human-agents\[slug]\page.tsx:113:              </div>
+  app\admin\human-agents\[slug]\page.tsx:114:            </div>
+  app\admin\human-agents\[slug]\page.tsx:122:                <p 
+className="text-sm font-semibold">Conversion Rate</p>
+  app\admin\human-agents\[slug]\page.tsx:123:                <p 
+className="mt-2 text-2xl font-bold">
+> app\admin\human-agents\[slug]\page.tsx:124:                  
+{agent.conversionRate}
+  app\admin\human-agents\[slug]\page.tsx:125:                </p>
+  app\admin\human-agents\[slug]\page.tsx:126:              </div>
+  app\admin\human-agents\[slug]\page.tsx:128:              <div 
+className="rounded-xl bg-gray-50 p-4">
+  app\admin\human-agents\[slug]\page.tsx:129:                <p 
+className="text-sm font-semibold">Last Activity</p>
+> app\admin\human-agents\[slug]\page.tsx:130:                <p 
+className="mt-2 text-2xl font-bold">{agent.lastActivity}</p>
+  app\admin\human-agents\[slug]\page.tsx:131:              </div>
+  app\admin\human-agents\[slug]\page.tsx:132:
+  app\admin\human-agents\[slug]\page.tsx:133:              <div 
+className="rounded-xl bg-gray-50 p-4">
+> app\admin\human-agents\[slug]\page.tsx:134:                <p 
+className="text-sm font-semibold">Payout Status</p>
+  app\admin\human-agents\[slug]\page.tsx:135:                <p 
+className="mt-1 text-sm text-gray-600">
+> app\admin\human-agents\[slug]\page.tsx:136:                  
+{agent.payoutStatus}
+  app\admin\human-agents\[slug]\page.tsx:137:                </p>
+  app\admin\human-agents\[slug]\page.tsx:138:              </div>
+  app\admin\human-agents\[slug]\page.tsx:141:                <p 
+className="text-sm font-semibold">Bank Status</p>
+  app\admin\human-agents\[slug]\page.tsx:142:                <p 
+className="mt-1 text-sm text-gray-600">
+> app\admin\human-agents\[slug]\page.tsx:143:                  
+{agent.bankStatus}
+  app\admin\human-agents\[slug]\page.tsx:144:                </p>
+  app\admin\human-agents\[slug]\page.tsx:145:              </div>
+  app\admin\human-agents\[slug]\page.tsx:152:
+  app\admin\human-agents\[slug]\page.tsx:153:          <div 
+className="mt-5 grid gap-4 md:grid-cols-3">
+> app\admin\human-agents\[slug]\page.tsx:154:            
+{agent.assignedServices.map((service) => (
+  app\admin\human-agents\[slug]\page.tsx:155:              <article
+  app\admin\human-agents\[slug]\page.tsx:156:                
+key={service.name}
+  app\admin\human-agents\[slug]\page.tsx:178:
+  app\admin\human-agents\[slug]\page.tsx:179:            <ul 
+className="mt-4 space-y-2">
+> app\admin\human-agents\[slug]\page.tsx:180:              
+{agent.allowedControls.map((control) => (
+  app\admin\human-agents\[slug]\page.tsx:181:                <li
+  app\admin\human-agents\[slug]\page.tsx:182:                  
+key={control}
+  app\admin\human-agents\[slug]\page.tsx:193:
+  app\admin\human-agents\[slug]\page.tsx:194:            <ul 
+className="mt-4 space-y-2">
+> app\admin\human-agents\[slug]\page.tsx:195:              
+{agent.blockedControls.map((control) => (
+  app\admin\human-agents\[slug]\page.tsx:196:                <li
+  app\admin\human-agents\[slug]\page.tsx:197:                  
+key={control}
+  app\admin\human-agents\[slug]\page.tsx:206:
+  app\admin\human-agents\[slug]\page.tsx:207:        <section 
+className="rounded-2xl border bg-white p-5 shadow-sm">
+> app\admin\human-agents\[slug]\page.tsx:208:          <h2 
+className="text-xl font-bold">Agent Actions</h2>
+  app\admin\human-agents\[slug]\page.tsx:209:
+  app\admin\human-agents\[slug]\page.tsx:210:          <div 
+className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+  app\admin\human-agents\[slug]\page.tsx:211:            <button 
+className="rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold 
+text-white hover:bg-blue-700">
+> app\admin\human-agents\[slug]\page.tsx:212:              Save Agent 
+Notes
+  app\admin\human-agents\[slug]\page.tsx:213:            </button>
+  app\admin\human-agents\[slug]\page.tsx:214:
+  app\admin\human-agents\[slug]\page.tsx:218:
+  app\admin\human-agents\[slug]\page.tsx:219:            <button 
+className="rounded-xl border px-4 py-3 text-sm font-semibold 
+hover:bg-gray-100">
+> app\admin\human-agents\[slug]\page.tsx:220:              Update 
+Payout
+  app\admin\human-agents\[slug]\page.tsx:221:            </button>
+  app\admin\human-agents\[slug]\page.tsx:222:
+  app\admin\human-agents\[slug]\page.tsx:223:            <button 
+className="rounded-xl border border-red-200 px-4 py-3 text-sm 
+font-semibold text-red-700 hover:bg-red-50">
+> app\admin\human-agents\[slug]\page.tsx:224:              Suspend 
+Agent
+  app\admin\human-agents\[slug]\page.tsx:225:            </button>
+  app\admin\human-agents\[slug]\page.tsx:226:          </div>
+
+

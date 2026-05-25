@@ -1,0 +1,650 @@
+"use client";
+
+import { FormEvent, useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+
+type FieldType = "text" | "number" | "boolean" | "select" | "textarea";
+
+type FieldSetting = {
+  key: string;
+  label: string;
+  type?: FieldType | string;
+  visible?: boolean;
+  isCore?: boolean;
+  options?: string[];
+};
+
+type PropertyFormData = {
+  [key: string]: string | boolean;
+};
+
+type SavedProperty = {
+  id: string;
+  createdAt: string;
+  updatedAt: string;
+  [key: string]: unknown;
+};
+
+const SAVED_PROPERTIES_KEY = "stayfinder_saved_properties";
+const FIELD_SETTINGS_KEY = "stayfinder_property_fields";
+
+const defaultFields: FieldSetting[] = [
+  {
+    key: "title",
+    label: "Property Title",
+    type: "text",
+    visible: true,
+    isCore: true,
+  },
+  {
+    key: "location",
+    label: "Location / Area",
+    type: "text",
+    visible: true,
+    isCore: true,
+  },
+  {
+    key: "city",
+    label: "City",
+    type: "text",
+    visible: true,
+    isCore: true,
+  },
+  {
+    key: "price",
+    label: "Price",
+    type: "text",
+    visible: true,
+    isCore: true,
+  },
+  {
+    key: "type",
+    label: "Property Type",
+    type: "select",
+    visible: true,
+    isCore: true,
+    options: [
+      "Flat",
+      "House",
+      "Rental",
+      "Land",
+      "Office Space",
+      "PG",
+      "Hotel Stay",
+      "Co-working Space",
+      "Subletting",
+    ],
+  },
+  {
+    key: "status",
+    label: "Status",
+    type: "select",
+    visible: true,
+    isCore: true,
+    options: ["Available", "For Rent", "For Sale", "Booked", "Under Review"],
+  },
+  {
+    key: "bedrooms",
+    label: "Bedrooms",
+    type: "number",
+    visible: true,
+    isCore: true,
+  },
+  {
+    key: "bathrooms",
+    label: "Bathrooms",
+    type: "number",
+    visible: true,
+    isCore: true,
+  },
+  {
+    key: "area",
+    label: "Area",
+    type: "text",
+    visible: true,
+    isCore: true,
+  },
+  {
+    key: "landmark",
+    label: "Landmark",
+    type: "text",
+    visible: true,
+    isCore: false,
+  },
+  {
+    key: "waterSupply",
+    label: "Water Supply",
+    type: "select",
+    visible: true,
+    isCore: false,
+    options: ["24x7", "Municipal", "Borewell", "Tanker", "Limited"],
+  },
+  {
+    key: "propertyAge",
+    label: "Property Age",
+    type: "number",
+    visible: true,
+    isCore: false,
+  },
+  {
+    key: "lat",
+    label: "Latitude",
+    type: "text",
+    visible: true,
+    isCore: true,
+  },
+  {
+    key: "lng",
+    label: "Longitude",
+    type: "text",
+    visible: true,
+    isCore: true,
+  },
+  {
+    key: "image",
+    label: "Image Path",
+    type: "text",
+    visible: true,
+    isCore: true,
+  },
+  {
+    key: "description",
+    label: "Description",
+    type: "textarea",
+    visible: true,
+    isCore: true,
+  },
+  {
+    key: "ownerName",
+    label: "Owner Name",
+    type: "text",
+    visible: true,
+    isCore: true,
+  },
+  {
+    key: "ownerEmail",
+    label: "Owner Email",
+    type: "text",
+    visible: true,
+    isCore: true,
+  },
+  {
+    key: "ownerPhone",
+    label: "Owner Phone",
+    type: "text",
+    visible: true,
+    isCore: true,
+  },
+  {
+    key: "wifi",
+    label: "Wi-Fi",
+    type: "boolean",
+    visible: true,
+    isCore: false,
+  },
+  {
+    key: "parking",
+    label: "Parking",
+    type: "boolean",
+    visible: true,
+    isCore: false,
+  },
+  {
+    key: "furnished",
+    label: "Furnished",
+    type: "boolean",
+    visible: true,
+    isCore: false,
+  },
+  {
+    key: "petFriendly",
+    label: "Pet Friendly",
+    type: "boolean",
+    visible: true,
+    isCore: false,
+  },
+  {
+    key: "balcony",
+    label: "Balcony",
+    type: "boolean",
+    visible: true,
+    isCore: true,
+  },
+  {
+    key: "gardenArea",
+    label: "Garden",
+    type: "boolean",
+    visible: true,
+    isCore: true,
+  },
+  {
+    key: "terraceArea",
+    label: "Terrace",
+    type: "boolean",
+    visible: true,
+    isCore: true,
+  },
+  {
+    key: "lift",
+    label: "Lift",
+    type: "boolean",
+    visible: true,
+    isCore: false,
+  },
+  {
+    key: "powerBackup",
+    label: "Power Backup",
+    type: "boolean",
+    visible: true,
+    isCore: false,
+  },
+  {
+    key: "gatedSociety",
+    label: "Gated Society",
+    type: "boolean",
+    visible: true,
+    isCore: false,
+  },
+  {
+    key: "solarPowered",
+    label: "Solar Powered",
+    type: "boolean",
+    visible: true,
+    isCore: false,
+  },
+  {
+    key: "coWorkingSpace",
+    label: "Co-working Space",
+    type: "boolean",
+    visible: true,
+    isCore: false,
+  },
+  {
+    key: "hotelStay",
+    label: "Hotel Stay",
+    type: "boolean",
+    visible: true,
+    isCore: false,
+  },
+  {
+    key: "sublettingAllowed",
+    label: "Subletting Allowed",
+    type: "boolean",
+    visible: true,
+    isCore: false,
+  },
+  {
+    key: "roommateFriendly",
+    label: "Roommate Friendly",
+    type: "boolean",
+    visible: true,
+    isCore: false,
+  },
+];
+
+function safeText(value: unknown): string {
+  if (value === null || value === undefined) return "";
+  return String(value);
+}
+
+function normalizeLabel(label: string): string {
+  if (label.toLowerCase().includes("nearby school")) return "Landmark";
+  return label;
+}
+
+function readSavedProperties(): SavedProperty[] {
+  try {
+    const raw = localStorage.getItem(SAVED_PROPERTIES_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function readFieldSettings(): FieldSetting[] {
+  try {
+    const raw = localStorage.getItem(FIELD_SETTINGS_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function createInitialForm(fields: FieldSetting[]): PropertyFormData {
+  const initial: PropertyFormData = {};
+
+  fields.forEach((field) => {
+    if (field.type === "boolean") {
+      initial[field.key] = false;
+    } else if (field.key === "image") {
+      initial[field.key] = "/property1.jpg";
+    } else if (field.key === "status") {
+      initial[field.key] = "Available";
+    } else {
+      initial[field.key] = "";
+    }
+  });
+
+  return initial;
+}
+
+function FieldLabel({ children }: { children: string }) {
+  return (
+    <label className="text-sm font-bold text-slate-800">
+      {children}
+    </label>
+  );
+}
+
+function TextInput({
+  value,
+  onChange,
+  placeholder,
+  type = "text",
+}: {
+  value: string;
+  onChange: (value: string) => void;
+  placeholder: string;
+  type?: string;
+}) {
+  return (
+    <input
+      type={type}
+      value={value}
+      onChange={(event) => onChange(event.target.value)}
+      placeholder={placeholder}
+      className="h-11 rounded-xl border border-slate-200 px-4 text-sm outline-none focus:border-emerald-500"
+    />
+  );
+}
+
+function BooleanSwitch({
+  label,
+  checked,
+  onChange,
+}: {
+  label: string;
+  checked: boolean;
+  onChange: (value: boolean) => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={() => onChange(!checked)}
+      className={`flex h-11 items-center justify-between rounded-xl border px-3 text-sm font-bold transition ${
+        checked
+          ? "border-emerald-400 bg-emerald-100 text-emerald-900"
+          : "border-slate-200 bg-white text-slate-700"
+      }`}
+    >
+      <span className="truncate">{label}</span>
+
+      <span
+        className={`ml-3 h-5 w-9 rounded-full p-0.5 ${
+          checked ? "bg-emerald-600" : "bg-slate-300"
+        }`}
+      >
+        <span
+          className={`block h-4 w-4 rounded-full bg-white transition ${
+            checked ? "translate-x-4" : "translate-x-0"
+          }`}
+        />
+      </span>
+    </button>
+  );
+}
+
+export default function ListPropertyPage() {
+  const router = useRouter();
+
+  const [fieldSettings, setFieldSettings] = useState<FieldSetting[]>([]);
+  const [formData, setFormData] = useState<PropertyFormData>({});
+  const [mounted, setMounted] = useState(false);
+  const [message, setMessage] = useState("");
+
+  useEffect(() => {
+    const savedSettings = readFieldSettings();
+    setFieldSettings(savedSettings);
+    setMounted(true);
+  }, []);
+
+  const fields = useMemo(() => {
+    const map = new Map<string, FieldSetting>();
+
+    defaultFields.forEach((field) => {
+      map.set(field.key, field);
+    });
+
+    fieldSettings.forEach((field) => {
+      if (!field.key || !field.label) return;
+
+      const existing = map.get(field.key);
+
+      map.set(field.key, {
+        ...existing,
+        ...field,
+        label: normalizeLabel(field.label),
+        visible: field.visible !== false,
+      });
+    });
+
+    return Array.from(map.values()).filter((field) => field.visible !== false);
+  }, [fieldSettings]);
+
+  useEffect(() => {
+    if (!mounted) return;
+
+    setFormData((current) => {
+      const initial = createInitialForm(fields);
+
+      return {
+        ...initial,
+        ...current,
+      };
+    });
+  }, [fields, mounted]);
+
+  const textFields = fields.filter(
+    (field) =>
+      field.type !== "boolean" &&
+      field.type !== "textarea" &&
+      field.key !== "description"
+  );
+
+  const booleanFields = fields.filter((field) => field.type === "boolean");
+
+  const descriptionField = fields.find(
+    (field) => field.key === "description" || field.type === "textarea"
+  );
+
+  function updateField(key: string, value: string | boolean) {
+    setFormData((current) => ({
+      ...current,
+      [key]: value,
+    }));
+  }
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    const title = safeText(formData.title).trim();
+    const city = safeText(formData.city).trim();
+
+    if (!title) {
+      setMessage("Please add a property title.");
+      return;
+    }
+
+    if (!city) {
+      setMessage("Please add a city.");
+      return;
+    }
+
+    const now = new Date().toISOString();
+    const propertyId = `user-${Date.now()}`;
+
+    const nextProperty: SavedProperty = {
+      id: propertyId,
+      createdAt: now,
+      updatedAt: now,
+      ...formData,
+    };
+
+    if (!nextProperty.image) {
+      nextProperty.image = "/property1.jpg";
+    }
+
+    if (nextProperty.nearbySchool && !nextProperty.landmark) {
+      nextProperty.landmark = nextProperty.nearbySchool;
+    }
+
+    booleanFields.forEach((field) => {
+      nextProperty[field.key] = Boolean(formData[field.key]);
+    });
+
+    const existingProperties = readSavedProperties();
+    const nextProperties = [nextProperty, ...existingProperties];
+
+    localStorage.setItem(SAVED_PROPERTIES_KEY, JSON.stringify(nextProperties));
+
+    setMessage("Listing saved successfully. Opening property page...");
+    router.push(`/property/${propertyId}`);
+  }
+
+  if (!mounted) {
+    return (
+      <main className="min-h-screen bg-slate-50 px-6 pt-28">
+        <div className="mx-auto max-w-5xl text-slate-600">
+          Loading listing form...
+        </div>
+      </main>
+    );
+  }
+
+  return (
+    <main className="min-h-screen bg-slate-50 px-4 pb-20 pt-24 md:px-6 md:pt-28">
+      <div className="mx-auto max-w-5xl space-y-6">
+        <section className="rounded-3xl bg-slate-950 p-6 text-white shadow-xl md:p-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-emerald-300">
+            StayFinder
+          </p>
+
+          <h1 className="mt-2 text-3xl font-black tracking-tight md:text-5xl">
+            List a property
+          </h1>
+
+          <p className="mt-3 max-w-2xl text-sm text-slate-300 md:text-base">
+            Add property details. Admin-created dimensions automatically appear here.
+          </p>
+        </section>
+
+        <form onSubmit={handleSubmit} className="space-y-5">
+          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <h2 className="text-xl font-black text-slate-900">
+              Property Details
+            </h2>
+
+            <div className="mt-5 grid gap-4 md:grid-cols-2">
+              {textFields.map((field) => {
+                const value = safeText(formData[field.key]);
+                const fieldType = field.type || "text";
+
+                return (
+                  <div key={field.key} className="grid gap-2">
+                    <FieldLabel>{field.label}</FieldLabel>
+
+                    {fieldType === "select" && Array.isArray(field.options) && field.options.length > 0 ? (
+                      <select
+                        value={value}
+                        onChange={(event) => updateField(field.key, event.target.value)}
+                        className="h-11 rounded-xl border border-slate-200 px-4 text-sm outline-none focus:border-emerald-500"
+                      >
+                        <option value="">Select {field.label}</option>
+
+                        {field.options.map((option) => (
+                          <option key={option} value={option}>
+                            {option}
+                          </option>
+                        ))}
+                      </select>
+                    ) : (
+                      <TextInput
+                        type={fieldType === "number" ? "number" : "text"}
+                        value={value}
+                        onChange={(nextValue) => updateField(field.key, nextValue)}
+                        placeholder={field.label}
+                      />
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+
+          {booleanFields.length > 0 && (
+            <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <h2 className="text-xl font-black text-slate-900">
+                Features
+              </h2>
+
+              <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">
+                {booleanFields.map((field) => (
+                  <BooleanSwitch
+                    key={field.key}
+                    label={field.label}
+                    checked={Boolean(formData[field.key])}
+                    onChange={(value) => updateField(field.key, value)}
+                  />
+                ))}
+              </div>
+            </section>
+          )}
+
+          {descriptionField && (
+            <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <h2 className="text-xl font-black text-slate-900">
+                Description
+              </h2>
+
+              <textarea
+                value={safeText(formData[descriptionField.key])}
+                onChange={(event) => updateField(descriptionField.key, event.target.value)}
+                placeholder="Write useful details about the property..."
+                className="mt-5 min-h-36 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-emerald-500"
+              />
+            </section>
+          )}
+
+          {message && (
+            <p className="rounded-xl bg-amber-50 p-4 text-sm font-bold text-amber-800">
+              {message}
+            </p>
+          )}
+
+          <section className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:flex-row md:items-center md:justify-between">
+            <div>
+              <h2 className="font-black text-slate-900">
+                Save this listing
+              </h2>
+
+              <p className="mt-1 text-sm text-slate-600">
+                This prototype saves the listing in browser localStorage.
+              </p>
+            </div>
+
+            <button
+              type="submit"
+              className="rounded-xl bg-emerald-600 px-6 py-3 font-bold text-white transition hover:bg-emerald-700"
+            >
+              Save Listing
+            </button>
+          </section>
+        </form>
+      </div>
+    </main>
+  );
+}

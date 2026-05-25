@@ -1,0 +1,1614 @@
+﻿"use client";
+
+import { FormEvent, useEffect, useState } from "react";
+import { properties } from "@/data/properties";
+
+type ShellMode = "browse" | "listing" | "detail" | "regularDetail" | "chat" | "saved" | "contact" | "legal" | "inbox" | "notice" | "maintenance" | "notFound" | "signIn" | "workspace";
+
+type ShellProperty = {
+  id: string | number;
+  title?: string;
+  location?: string;
+  city?: string;
+  price?: string | number;
+  type?: string;
+  bedrooms?: string | number;
+  bathrooms?: string | number;
+  area?: string | number;
+  image?: string;
+  description?: string;
+  [key: string]: unknown;
+};
+
+type ChatMessage = {
+  id: string;
+  role: "user" | "assistant";
+  text: string;
+};
+
+const businessModes: Array<{ id: ShellMode; label: string; short: string }> = [
+  { id: "browse", label: "Browse", short: "B" },
+  { id: "listing", label: "Post", short: "P" },
+  { id: "detail", label: "Detail", short: "D" },
+  { id: "regularDetail", label: "Regular", short: "R" },
+  { id: "contact", label: "Contact", short: "C" },
+  { id: "legal", label: "Legal", short: "L" },
+  { id: "inbox", label: "Inbox", short: "I" },
+  { id: "notice", label: "Notice", short: "N" },
+  { id: "signIn", label: "Sign In", short: "S" },
+  { id: "workspace", label: "Work", short: "W" },
+];
+
+const listingSteps = [
+  "Human verification agreement",
+  "Category and listing type",
+  "Location and Google pin",
+  "Price and availability",
+  "Rooms and dimensions",
+  "Amenities and features",
+  "Media upload standards",
+  "Legal notes",
+  "Contact details",
+  "Review and submit",
+];
+
+type PageVersionMode = "both" | "aiOnly" | "pageOnly";
+
+const pageVersionConfig: Record<
+  ShellMode,
+  {
+    label: string;
+    pageTitle: string;
+    aiTitle: string;
+    versionMode: PageVersionMode;
+  }
+> = {
+  browse: {
+    label: "Browse",
+    pageTitle: "Regular property feed",
+    aiTitle: "AI Browse",
+    versionMode: "both",
+  },
+  listing: {
+    label: "Post Listing",
+    pageTitle: "Regular listing form",
+    aiTitle: "AI Listing",
+    versionMode: "both",
+  },
+  detail: {
+    label: "Property Detail",
+    pageTitle: "Regular property detail",
+    aiTitle: "AI Detail",
+    versionMode: "both",
+  },
+  regularDetail: {
+    label: "Regular Detail",
+    pageTitle: "Regular property detail",
+    aiTitle: "AI comparison view",
+    versionMode: "both",
+  },
+  chat: {
+    label: "Chat",
+    pageTitle: "Regular support/contact page",
+    aiTitle: "AI Chat",
+    versionMode: "both",
+  },
+  saved: {
+    label: "Saved",
+    pageTitle: "Regular saved properties page",
+    aiTitle: "AI Saved",
+    versionMode: "both",
+  },
+  contact: {
+    label: "Contact",
+    pageTitle: "Contact and consultation page",
+    aiTitle: "AI consultation assistant",
+    versionMode: "both",
+  },
+  legal: {
+    label: "Legal",
+    pageTitle: "Legal guide and platform policies",
+    aiTitle: "AI legal clarity guide",
+    versionMode: "both",
+  },
+  inbox: {
+    label: "Inbox",
+    pageTitle: "Messages and conversations",
+    aiTitle: "AI conversation memory",
+    versionMode: "both",
+  },
+  notice: {
+    label: "Notice",
+    pageTitle: "Important notices and updates",
+    aiTitle: "AI notice explainer",
+    versionMode: "both",
+  },
+  maintenance: {
+    label: "Maintenance",
+    pageTitle: "Service temporarily unavailable",
+    aiTitle: "AI status assistant",
+    versionMode: "both",
+  },
+  notFound: {
+    label: "404",
+    pageTitle: "Page not found",
+    aiTitle: "AI route helper",
+    versionMode: "both",
+  },
+  signIn: {
+    label: "Sign In",
+    pageTitle: "Role-based sign in",
+    aiTitle: "AI onboarding guide",
+    versionMode: "both",
+  },
+  workspace: {
+    label: "Workspace",
+    pageTitle: "Team workspace",
+    aiTitle: "AI work organizer",
+    versionMode: "both",
+  },
+};
+
+function makeId(prefix: string) {
+  return `${prefix}-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+}
+
+function safeText(value: unknown): string {
+  if (value === null || value === undefined) return "";
+  if (typeof value === "boolean") return value ? "Yes" : "No";
+  return String(value);
+}
+
+function normalizeImageSrc(image?: string): string {
+  if (!image) return "/property1.jpg";
+  if (image.startsWith("/")) return image;
+  return `/${image}`;
+}
+
+export default function ShellPage() {
+  const shellProperties = properties as ShellProperty[];
+
+  const [isOpen, setIsOpen] = useState(true);
+  const [activeMode, setActiveMode] = useState<ShellMode>("browse");
+  const [selectedPropertyId, setSelectedPropertyId] = useState<string>(
+    shellProperties[0]?.id ? String(shellProperties[0].id) : ""
+  );
+  const [query, setQuery] = useState("");
+  const [viewMode, setViewMode] = useState<"photo" | "basic">("photo");
+  const [messages, setMessages] = useState<ChatMessage[]>([
+    {
+      id: "welcome",
+      role: "assistant",
+      text:
+        "Shellpage law: promptbar and chatbot panel share one fixed shell layer. Only inner payloads scroll.",
+    },
+  ]);
+
+  const [demoListings, setDemoListings] = useState<ShellProperty[]>([]);
+  const [accountStep, setAccountStep] = useState<"signIn" | "intent" | "details" | "prepare" | "ready">("signIn");
+  const [selectedIntents, setSelectedIntents] = useState<string[]>(["sellList"]);
+  const [accountProfile, setAccountProfile] = useState({
+    name: "Demo User",
+    contact: "",
+    city: "Jamshedpur",
+  });
+
+  useEffect(() => {
+    const oldBodyOverflow = document.body.style.overflow;
+    const oldHtmlOverflow = document.documentElement.style.overflow;
+    const oldBodyOverscroll = document.body.style.overscrollBehavior;
+    const oldHtmlOverscroll = document.documentElement.style.overscrollBehavior;
+
+    if (isOpen) {
+      document.body.style.overflow = "hidden";
+      document.documentElement.style.overflow = "hidden";
+      document.body.style.overscrollBehavior = "none";
+      document.documentElement.style.overscrollBehavior = "none";
+    }
+
+    return () => {
+      document.body.style.overflow = oldBodyOverflow;
+      document.documentElement.style.overflow = oldHtmlOverflow;
+      document.body.style.overscrollBehavior = oldBodyOverscroll;
+      document.documentElement.style.overscrollBehavior = oldHtmlOverscroll;
+    };
+  }, [isOpen]);
+
+  const combinedProperties = [...demoListings, ...shellProperties];
+
+  const selectedProperty =
+    combinedProperties.find((property) => String(property.id) === selectedPropertyId) ||
+    combinedProperties[0];
+
+  function openMode(mode: ShellMode) {
+    setActiveMode(mode);
+    setIsOpen(true);
+  }
+
+  function openProperty(property: ShellProperty) {
+    setSelectedPropertyId(String(property.id));
+    setActiveMode("detail");
+    setIsOpen(true);
+  }
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    const cleanQuery = query.trim();
+    if (!cleanQuery) return;
+
+    const lower = cleanQuery.toLowerCase();
+
+    if (lower.includes("list")) {
+      setActiveMode("listing");
+    } else if (lower.includes("property") || lower.includes("home") || lower.includes("flat")) {
+      setActiveMode("browse");
+    } else {
+      setActiveMode("chat");
+    }
+
+    setMessages((current) => [
+      ...current,
+      { id: makeId("user"), role: "user", text: cleanQuery },
+      {
+        id: makeId("assistant"),
+        role: "assistant",
+        text:
+          lower.includes("list")
+            ? "Listing mode opened inside the attached shell layer."
+            : "Shell mode updated. The promptbar and panel should not jump.",
+      },
+    ]);
+
+    setIsOpen(true);
+    setQuery("");
+  }
+
+  function handleDemoListingSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    const formData = new FormData(event.currentTarget);
+
+    const title = String(formData.get("title") || "Demo property").trim();
+    const location = String(formData.get("location") || "Demo location").trim();
+    const price = String(formData.get("price") || "On request").trim();
+    const type = String(formData.get("type") || "Property").trim();
+    const description = String(formData.get("description") || "Demo listing created from Shellpage.").trim();
+
+    const newListing: ShellProperty = {
+      id: `demo-${Date.now()}`,
+      title,
+      location,
+      city: location,
+      price,
+      type,
+      bedrooms: String(formData.get("bedrooms") || "2"),
+      area: String(formData.get("area") || "1200 sq.ft"),
+      image: "/property1.jpg",
+      description,
+      status: "Demo visible",
+    };
+
+    setDemoListings((current) => [newListing, ...current]);
+    setSelectedPropertyId(String(newListing.id));
+    setActiveMode("detail");
+    setIsOpen(true);
+
+    event.currentTarget.reset();
+  }
+  function renderBrowseMode() {
+    return (
+      <div className="grid h-full min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-3">
+        <div className="shrink-0 rounded-[1.35rem] bg-white/8 p-3 ring-1 ring-white/10">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p className="text-[10px] font-black uppercase tracking-[0.22em] text-emerald-300">
+                Browse payload
+              </p>
+              <h2 className="mt-1 text-lg font-black text-white">
+                Property grid inside fixed attached shell
+              </h2>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setViewMode((current) => (current === "photo" ? "basic" : "photo"))}
+              className="rounded-full bg-white px-3 py-2 text-xs font-black text-slate-950 shadow-sm transition active:scale-95"
+            >
+              {viewMode === "photo" ? "Photo Grid" : "Basic List"}
+            </button>
+          </div>
+        </div>
+
+        <div className="min-h-0 overflow-y-auto overscroll-contain pr-1">
+          {viewMode === "photo" ? (
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+              {combinedProperties.slice(0, 12).map((property) => (
+                <button
+                  key={String(property.id)}
+                  type="button"
+                  onClick={() => openProperty(property)}
+                  className="group overflow-hidden rounded-[1.35rem] bg-white/8 text-left ring-1 ring-white/10 transition hover:bg-white/12"
+                >
+                  <div className="aspect-[4/5] overflow-hidden bg-slate-900">
+                    <img
+                      src={normalizeImageSrc(property.image)}
+                      alt={safeText(property.title) || "Property"}
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    />
+                  </div>
+
+                  <div className="p-3">
+                    <h3 className="truncate text-xs font-black text-white">
+                      {safeText(property.title) || "Property"}
+                    </h3>
+                    <p className="mt-1 truncate text-[11px] font-semibold text-white/50">
+                      {safeText(property.location) || safeText(property.city)}
+                    </p>
+                  </div>
+                </button>
+              ))}
+            </div>
+          ) : (
+            <div className="grid gap-2">
+              {combinedProperties.slice(0, 10).map((property) => (
+                <button
+                  key={String(property.id)}
+                  type="button"
+                  onClick={() => openProperty(property)}
+                  className="flex items-center gap-3 rounded-[1.25rem] bg-white/8 p-2 text-left ring-1 ring-white/10 transition hover:bg-white/12"
+                >
+                  <img
+                    src={normalizeImageSrc(property.image)}
+                    alt={safeText(property.title) || "Property"}
+                    className="h-16 w-16 shrink-0 rounded-2xl object-cover"
+                  />
+
+                  <div className="min-w-0 flex-1">
+                    <h3 className="truncate text-sm font-black text-white">
+                      {safeText(property.title) || "Property"}
+                    </h3>
+                    <p className="mt-1 truncate text-xs font-semibold text-white/50">
+                      {safeText(property.location) || safeText(property.city)}
+                    </p>
+                  </div>
+
+                  <div className="shrink-0 rounded-full bg-white px-3 py-1.5 text-[11px] font-black text-slate-950">
+                    Open
+                  </div>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  function renderListingMode() {
+    return (
+      <div className="grid h-full min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-3">
+        <div className="shrink-0 rounded-[1.35rem] bg-emerald-300 p-3 text-slate-950">
+          <p className="text-[10px] font-black uppercase tracking-[0.22em]">
+            Demo listing payload
+          </p>
+          <h2 className="mt-1 text-lg font-black">
+            Add a property and watch it enter the feed
+          </h2>
+          <p className="mt-1 text-xs font-bold text-slate-700">
+            Demo storage is local for now. The emotional flow is post â†’ feed â†’ detail â†’ share.
+          </p>
+        </div>
+
+        <div className="min-h-0 overflow-y-auto overscroll-contain pr-1">
+          <form onSubmit={handleDemoListingSubmit} className="grid gap-2 rounded-[1.35rem] bg-white/8 p-3 ring-1 ring-white/10">
+            <input name="title" required placeholder="Property title" className="rounded-2xl bg-white px-4 py-3 text-sm font-bold text-slate-950 outline-none" />
+            <input name="location" required placeholder="Location / city" className="rounded-2xl bg-white px-4 py-3 text-sm font-bold text-slate-950 outline-none" />
+            <div className="grid grid-cols-2 gap-2">
+              <input name="price" placeholder="Price" className="rounded-2xl bg-white px-4 py-3 text-sm font-bold text-slate-950 outline-none" />
+              <input name="type" placeholder="Type e.g. Flat" className="rounded-2xl bg-white px-4 py-3 text-sm font-bold text-slate-950 outline-none" />
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              <input name="bedrooms" placeholder="Bedrooms" className="rounded-2xl bg-white px-4 py-3 text-sm font-bold text-slate-950 outline-none" />
+              <input name="area" placeholder="Area" className="rounded-2xl bg-white px-4 py-3 text-sm font-bold text-slate-950 outline-none" />
+            </div>
+            <textarea name="description" placeholder="Short description" rows={3} className="resize-none rounded-2xl bg-white px-4 py-3 text-sm font-bold text-slate-950 outline-none" />
+            <button type="submit" className="rounded-full bg-emerald-400 px-5 py-3 text-sm font-black text-slate-950 shadow-lg transition active:scale-95">
+              Post demo listing
+            </button>
+          </form>
+
+          <div className="mt-3 grid gap-2">
+            {["Property", "Hotel", "B&B", "PG / Hostel", "Service", "Commercial"].map((item) => (
+              <div key={item} className="rounded-[1.25rem] bg-white/8 p-3 ring-1 ring-white/10">
+                <h3 className="text-sm font-black text-white">{item}</h3>
+                <p className="mt-1 text-xs font-semibold leading-5 text-white/55">
+                  Future intake: fields, media rules, AI checks, human verification, approval.
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  function renderDetailMode() {
+    if (!selectedProperty) {
+      return (
+        <div className="grid h-full place-items-center rounded-[1.35rem] bg-white/8 p-6 text-center ring-1 ring-white/10">
+          <div>
+            <h2 className="text-xl font-black text-white">No property selected</h2>
+            <p className="mt-2 text-sm font-semibold text-white/55">
+              Open Browse mode and click a property card.
+            </p>
+          </div>
+        </div>
+      );
+    }
+
+    return (
+      <div className="h-full min-h-0 overflow-y-auto overscroll-contain pr-1">
+        <div className="overflow-hidden rounded-[1.5rem] bg-white/8 ring-1 ring-white/10">
+          <img
+            src={normalizeImageSrc(selectedProperty.image)}
+            alt={safeText(selectedProperty.title) || "Property detail"}
+            className="h-64 w-full object-cover"
+          />
+
+          <div className="p-4">
+            <p className="text-[10px] font-black uppercase tracking-[0.22em] text-emerald-300">
+              Property detail payload
+            </p>
+            <h2 className="mt-2 text-2xl font-black text-white">
+              {safeText(selectedProperty.title) || "Selected property"}
+            </h2>
+            <p className="mt-2 text-sm font-semibold text-white/55">
+              {safeText(selectedProperty.location) || safeText(selectedProperty.city)}
+            </p>
+
+            <div className="mt-4 grid grid-cols-2 gap-2 md:grid-cols-4">
+              {[
+                ["Price", safeText(selectedProperty.price) || "On request"],
+                ["Type", safeText(selectedProperty.type) || "Property"],
+                ["Beds", safeText(selectedProperty.bedrooms) || "-"],
+                ["Area", safeText(selectedProperty.area) || "-"],
+              ].map(([label, value]) => (
+                <div key={label} className="rounded-2xl bg-slate-950 p-3 ring-1 ring-white/10">
+                  <p className="text-[10px] font-black uppercase tracking-[0.14em] text-white/35">
+                    {label}
+                  </p>
+                  <p className="mt-1 text-sm font-black text-white">{value}</p>
+                </div>
+              ))}
+            </div>
+
+            <p className="mt-4 text-sm font-semibold leading-6 text-white/60">
+              {safeText(selectedProperty.description) ||
+                "Property detail is payload only. It cannot resize the shell."}
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  function renderRegularDetailMode() {
+    if (!selectedProperty) {
+      return (
+        <div className="grid h-full place-items-center rounded-[1.35rem] bg-white p-6 text-center text-slate-950">
+          <div>
+            <h2 className="text-xl font-black">No property selected</h2>
+            <p className="mt-2 text-sm font-semibold text-slate-500">
+              Open AI Browse and select a property first.
+            </p>
+          </div>
+        </div>
+      );
+    }
+
+    return (
+      <div className="h-full min-h-0 overflow-y-auto overscroll-contain rounded-[1.35rem] bg-[#f8fafc] p-3 text-slate-950">
+        <div className="mx-auto grid max-w-5xl gap-4">
+          <div className="overflow-hidden rounded-[1.6rem] bg-white shadow-xl ring-1 ring-slate-200">
+            <img
+              src={normalizeImageSrc(selectedProperty.image)}
+              alt={safeText(selectedProperty.title) || "Property detail"}
+              className="h-56 w-full object-cover md:h-72"
+            />
+
+            <div className="grid gap-4 p-4 md:grid-cols-[1fr_18rem] md:p-6">
+              <div>
+                <p className="text-[11px] font-black uppercase tracking-[0.22em] text-emerald-600">
+                  Regular website detail
+                </p>
+
+                <h2 className="mt-2 text-2xl font-black tracking-tight md:text-3xl">
+                  {safeText(selectedProperty.title) || "Selected property"}
+                </h2>
+
+                <p className="mt-2 text-sm font-semibold text-slate-500">
+                  {safeText(selectedProperty.location) || safeText(selectedProperty.city)}
+                </p>
+
+                <div className="mt-4 grid grid-cols-2 gap-2 md:grid-cols-4">
+                  {[
+                    ["Price", safeText(selectedProperty.price) || "On request"],
+                    ["Type", safeText(selectedProperty.type) || "Property"],
+                    ["Beds", safeText(selectedProperty.bedrooms) || "-"],
+                    ["Area", safeText(selectedProperty.area) || "-"],
+                  ].map(([label, value]) => (
+                    <div key={label} className="rounded-2xl bg-slate-50 p-3 ring-1 ring-slate-200">
+                      <p className="text-[10px] font-black uppercase tracking-[0.14em] text-slate-400">
+                        {label}
+                      </p>
+                      <p className="mt-1 text-sm font-black text-slate-950">{value}</p>
+                    </div>
+                  ))}
+                </div>
+
+                <p className="mt-4 text-sm font-semibold leading-6 text-slate-600">
+                  {safeText(selectedProperty.description) ||
+                    "This is the regular non-chatbot property detail version. It can be used for normal websites while the AI shell remains optional."}
+                </p>
+              </div>
+
+              <aside className="rounded-[1.4rem] bg-slate-950 p-4 text-white shadow-xl">
+                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-300">
+                  Inquiry
+                </p>
+                <h3 className="mt-2 text-lg font-black">Interested?</h3>
+                <p className="mt-2 text-xs font-semibold leading-5 text-white/60">
+                  Contact the owner or request human verification support.
+                </p>
+
+                <div className="mt-4 grid gap-2">
+                  <button type="button" className="rounded-full bg-emerald-400 px-4 py-3 text-sm font-black text-slate-950">
+                    Contact Owner
+                  </button>
+                  <button type="button" className="rounded-full bg-white/10 px-4 py-3 text-sm font-black text-white">
+                    Ask AI
+                  </button>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+  function renderChatMode() {
+    return (
+      <div className="grid h-full min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-3">
+        <div className="shrink-0 rounded-[1.35rem] bg-white/8 p-3 ring-1 ring-white/10">
+          <p className="text-[10px] font-black uppercase tracking-[0.22em] text-emerald-300">
+            Chat payload
+          </p>
+          <h2 className="mt-1 text-lg font-black text-white">
+            Conversation grows inside the fixed shell
+          </h2>
+        </div>
+
+        <div className="min-h-0 overflow-y-auto overscroll-contain pr-1">
+          <div className="flex min-h-full flex-col justify-end gap-2">
+            {messages.map((message) => (
+              <div
+                key={message.id}
+                className={`flex ${message.role === "user" ? "justify-end" : "justify-start"}`}
+              >
+                <div
+                  className={`max-w-[84%] rounded-3xl px-4 py-3 text-sm font-semibold leading-6 ${
+                    message.role === "user"
+                      ? "bg-white text-slate-950"
+                      : "bg-white/10 text-white ring-1 ring-white/10"
+                  }`}
+                >
+                  {message.text}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  function renderSavedMode() {
+    return (
+      <div className="grid h-full min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-3">
+        <div className="shrink-0 rounded-[1.35rem] bg-white/8 p-3 ring-1 ring-white/10">
+          <p className="text-[10px] font-black uppercase tracking-[0.22em] text-emerald-300">
+            Saved payload
+          </p>
+          <h2 className="mt-1 text-lg font-black text-white">
+            Saved properties inside fixed shell
+          </h2>
+        </div>
+
+        <div className="min-h-0 overflow-y-auto overscroll-contain pr-1">
+          <div className="grid gap-2">
+            {combinedProperties.slice(0, 3).map((property) => (
+              <button
+                key={String(property.id)}
+                type="button"
+                onClick={() => openProperty(property)}
+                className="flex items-center gap-3 rounded-[1.25rem] bg-white/8 p-2 text-left ring-1 ring-white/10 transition hover:bg-white/12"
+              >
+                <img
+                  src={normalizeImageSrc(property.image)}
+                  alt={safeText(property.title) || "Saved property"}
+                  className="h-16 w-16 shrink-0 rounded-2xl object-cover"
+                />
+
+                <div className="min-w-0 flex-1">
+                  <h3 className="truncate text-sm font-black text-white">
+                    {safeText(property.title) || "Saved property"}
+                  </h3>
+                  <p className="mt-1 truncate text-xs font-semibold text-white/50">
+                    {safeText(property.location) || safeText(property.city)}
+                  </p>
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  function renderUtilityShellMode() {
+    const config = pageVersionConfig[activeMode];
+
+    const accountIntentCards = [
+      {
+        id: "buyFind",
+        title: "Find / Buy / Rent",
+        body: "Search properties, save options, inquire, and request visits.",
+        icon: "âŒ•",
+      },
+      {
+        id: "sellList",
+        title: "List / Sell / Offer Property",
+        body: "Post properties, rooms, hotels, PGs, commercial spaces, or land.",
+        icon: "âŒ‚",
+      },
+      {
+        id: "getDone",
+        title: "Get Work Done",
+        body: "Build, renovate, repair, verify, or request support.",
+        icon: "âš’",
+      },
+      {
+        id: "offerWork",
+        title: "Offer Work / Services",
+        body: "Add services, contractor capacity, vendor work, or local business support.",
+        icon: "âœ¦",
+      },
+      {
+        id: "consultant",
+        title: "Join as Consultant",
+        body: "Handle leads, verification, client follow-ups, and field coordination.",
+        icon: "â—†",
+      },
+      {
+        id: "operate",
+        title: "Manage Business / System",
+        body: "Operate listings, teams, verification, notices, and platform workflows.",
+        icon: "7D",
+      },
+    ];
+
+    function toggleIntent(intentId: string) {
+      setSelectedIntents((current) =>
+        current.includes(intentId)
+          ? current.filter((item) => item !== intentId)
+          : [...current, intentId]
+      );
+    }
+
+    const workspaceCards = [
+      ...(selectedIntents.includes("buyFind")
+        ? [
+            ["Search Workspace", "Saved properties, inquiries, visit requests, and recommendations."],
+            ["Buyer / Renter Tasks", "Track what you are looking for and what needs follow-up."],
+          ]
+        : []),
+      ...(selectedIntents.includes("sellList")
+        ? [
+            ["Listing Workspace", "Post listings, track listing status, inquiries, and verification."],
+            ["Seller / Owner Desk", "Manage property information and customer interest."],
+          ]
+        : []),
+      ...(selectedIntents.includes("getDone")
+        ? [
+            ["Project Requests", "Build, renovation, repair, verification, and support requests."],
+            ["Work Status", "See what Navaxi or the team is doing for you."],
+          ]
+        : []),
+      ...(selectedIntents.includes("offerWork")
+        ? [
+            ["Service Profile", "Show what work you offer, your area, capacity, and availability."],
+            ["Work Requests", "Receive project, service, repair, or contractor opportunities."],
+          ]
+        : []),
+      ...(selectedIntents.includes("consultant")
+        ? [
+            ["Consultant Workspace", "Assigned leads, verification tasks, client follow-ups, and performance."],
+            ["Senior Consultant Path", "Grow into higher-trust coordination, training, and leadership work."],
+          ]
+        : []),
+      ...(selectedIntents.includes("operate")
+        ? [
+            ["Business Operations", "Listings, leads, notices, team activity, and verification queue."],
+            ["System Overview", "Performance, platform health, and business control previews."],
+          ]
+        : []),
+      ["Inbox", "Human conversations, AI conversations, support threads, and business messages."],
+      ["Trust / Verification", "Phone, identity, business details, service proof, and credibility status."],
+      ["Growth Map", "Relevant next opportunities based on your current intent and activity."],
+    ];
+
+    return (
+      <div className="grid h-full min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-3">
+        <div className="shrink-0 rounded-[1.35rem] bg-white/8 p-3 ring-1 ring-white/10">
+          <p className="text-[10px] font-black uppercase tracking-[0.22em] text-emerald-300">
+            {config.aiTitle}
+          </p>
+          <h2 className="mt-1 text-lg font-black text-white">{config.label}</h2>
+          <p className="mt-1 text-xs font-semibold leading-5 text-white/55">
+            AI-shell version is represented here while the regular page version appears behind the shell.
+          </p>
+        </div>
+
+        <div className="min-h-0 overflow-y-auto overscroll-contain pr-1">
+          <div className="grid gap-2">
+            {["AI summary", "User task", "Support / next action"].map((item) => (
+              <div key={item} className="rounded-[1.25rem] bg-white/8 p-3 ring-1 ring-white/10">
+                <h3 className="text-sm font-black text-white">{item}</h3>
+                <p className="mt-1 text-xs font-semibold leading-5 text-white/55">
+                  Placeholder for chatbot-assisted workflow.
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  function renderPayload() {
+    if (activeMode === "browse") return renderBrowseMode();
+    if (activeMode === "listing") return renderListingMode();
+    if (activeMode === "detail") return renderDetailMode();
+    if (activeMode === "regularDetail") return renderRegularDetailMode();
+    if (activeMode === "chat") return renderChatMode();
+    if (activeMode === "saved") return renderSavedMode();
+    return renderUtilityShellMode();
+  }
+
+  function renderPageCanvas() {
+    const config = pageVersionConfig[activeMode];
+
+    const accountIntentCards = [
+      {
+        id: "buyFind",
+        title: "Find / Buy / Rent",
+        body: "Search properties, save options, inquire, and request visits.",
+        icon: "âŒ•",
+      },
+      {
+        id: "sellList",
+        title: "List / Sell / Offer Property",
+        body: "Post properties, rooms, hotels, PGs, commercial spaces, or land.",
+        icon: "âŒ‚",
+      },
+      {
+        id: "getDone",
+        title: "Get Work Done",
+        body: "Build, renovate, repair, verify, or request support.",
+        icon: "âš’",
+      },
+      {
+        id: "offerWork",
+        title: "Offer Work / Services",
+        body: "Add services, contractor capacity, vendor work, or local business support.",
+        icon: "âœ¦",
+      },
+      {
+        id: "consultant",
+        title: "Join as Consultant",
+        body: "Handle leads, verification, client follow-ups, and field coordination.",
+        icon: "â—†",
+      },
+      {
+        id: "operate",
+        title: "Manage Business / System",
+        body: "Operate listings, teams, verification, notices, and platform workflows.",
+        icon: "7D",
+      },
+    ];
+
+    function toggleIntent(intentId: string) {
+      setSelectedIntents((current) =>
+        current.includes(intentId)
+          ? current.filter((item) => item !== intentId)
+          : [...current, intentId]
+      );
+    }
+
+    const workspaceCards = [
+      ...(selectedIntents.includes("buyFind")
+        ? [
+            ["Search Workspace", "Saved properties, inquiries, visit requests, and recommendations."],
+            ["Buyer / Renter Tasks", "Track what you are looking for and what needs follow-up."],
+          ]
+        : []),
+      ...(selectedIntents.includes("sellList")
+        ? [
+            ["Listing Workspace", "Post listings, track listing status, inquiries, and verification."],
+            ["Seller / Owner Desk", "Manage property information and customer interest."],
+          ]
+        : []),
+      ...(selectedIntents.includes("getDone")
+        ? [
+            ["Project Requests", "Build, renovation, repair, verification, and support requests."],
+            ["Work Status", "See what Navaxi or the team is doing for you."],
+          ]
+        : []),
+      ...(selectedIntents.includes("offerWork")
+        ? [
+            ["Service Profile", "Show what work you offer, your area, capacity, and availability."],
+            ["Work Requests", "Receive project, service, repair, or contractor opportunities."],
+          ]
+        : []),
+      ...(selectedIntents.includes("consultant")
+        ? [
+            ["Consultant Workspace", "Assigned leads, verification tasks, client follow-ups, and performance."],
+            ["Senior Consultant Path", "Grow into higher-trust coordination, training, and leadership work."],
+          ]
+        : []),
+      ...(selectedIntents.includes("operate")
+        ? [
+            ["Business Operations", "Listings, leads, notices, team activity, and verification queue."],
+            ["System Overview", "Performance, platform health, and business control previews."],
+          ]
+        : []),
+      ["Inbox", "Human conversations, AI conversations, support threads, and business messages."],
+      ["Trust / Verification", "Phone, identity, business details, service proof, and credibility status."],
+      ["Growth Map", "Relevant next opportunities based on your current intent and activity."],
+    ];
+
+    if (activeMode === "browse") {
+      return (
+        <div className="grid gap-4">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="text-[11px] font-black uppercase tracking-[0.22em] text-emerald-600">
+                Regular browse page
+              </p>
+              <h2 className="mt-1 text-2xl font-black tracking-tight text-slate-950">
+                Property feed outside the AI shell
+              </h2>
+              <p className="mt-2 text-sm font-semibold text-slate-500">
+                Demo listings posted from AI List appear here first.
+              </p>
+            </div>
+            <span className="rounded-full bg-slate-950 px-4 py-2 text-xs font-black text-white">
+              {combinedProperties.length} listings
+            </span>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+            {combinedProperties.slice(0, 8).map((property) => (
+              <button
+                key={String(property.id)}
+                type="button"
+                onClick={() => openProperty(property)}
+                className="group overflow-hidden rounded-[1.4rem] bg-white text-left shadow-sm ring-1 ring-slate-200 transition hover:-translate-y-0.5 hover:shadow-xl"
+              >
+                <img
+                  src={normalizeImageSrc(property.image)}
+                  alt={safeText(property.title) || "Property"}
+                  className="h-40 w-full object-cover transition duration-500 group-hover:scale-105"
+                />
+                <div className="p-3">
+                  <h3 className="truncate text-sm font-black text-slate-950">
+                    {safeText(property.title) || "Property"}
+                  </h3>
+                  <p className="mt-1 truncate text-xs font-semibold text-slate-500">
+                    {safeText(property.location) || safeText(property.city)}
+                  </p>
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
+      );
+    }
+
+    if (activeMode === "listing") {
+      return (
+        <div className="grid gap-4">
+          <div>
+            <p className="text-[11px] font-black uppercase tracking-[0.22em] text-emerald-600">
+              Regular listing page
+            </p>
+            <h2 className="mt-1 text-2xl font-black tracking-tight text-slate-950">
+              Full-page listing form outline
+            </h2>
+            <p className="mt-2 max-w-2xl text-sm font-semibold leading-6 text-slate-500">
+              This is the normal website version. The same listing system can render as AI flow,
+              full form, or carousel journey.
+            </p>
+          </div>
+
+          <div className="grid gap-3 md:grid-cols-2">
+            {["Property", "Hotel", "B&B", "PG / Hostel", "Service", "Commercial"].map((item) => (
+              <div key={item} className="rounded-[1.4rem] bg-white p-4 shadow-sm ring-1 ring-slate-200">
+                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">
+                  Intake module
+                </p>
+                <h3 className="mt-2 text-lg font-black text-slate-950">{item}</h3>
+                <p className="mt-2 text-sm font-semibold leading-6 text-slate-500">
+                  Guided fields, media standards, verification, support, and approval.
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    }
+
+    if ((activeMode === "detail" || activeMode === "regularDetail") && selectedProperty) {
+      const sharePath = `/shellpage?demoProperty=${encodeURIComponent(String(selectedProperty.id))}`;
+
+      return (
+        <div className="overflow-hidden rounded-[1.7rem] bg-[#f8fafc] shadow-inner ring-1 ring-slate-200">
+          <img
+            src={normalizeImageSrc(selectedProperty.image)}
+            alt={safeText(selectedProperty.title) || "Property detail"}
+            className="h-64 w-full object-cover md:h-80"
+          />
+
+          <div className="grid gap-5 p-4 md:grid-cols-[1fr_20rem] md:p-6">
+            <div>
+              <p className="text-[11px] font-black uppercase tracking-[0.22em] text-emerald-600">
+                Regular property detail
+              </p>
+
+              <h2 className="mt-2 text-3xl font-black tracking-tight">
+                {safeText(selectedProperty.title) || "Selected property"}
+              </h2>
+
+              <p className="mt-2 text-sm font-semibold text-slate-500">
+                {safeText(selectedProperty.location) || safeText(selectedProperty.city)}
+              </p>
+
+              <div className="mt-4 grid grid-cols-2 gap-2 md:grid-cols-4">
+                {[
+                  ["Price", safeText(selectedProperty.price) || "On request"],
+                  ["Type", safeText(selectedProperty.type) || "Property"],
+                  ["Beds", safeText(selectedProperty.bedrooms) || "-"],
+                  ["Area", safeText(selectedProperty.area) || "-"],
+                ].map(([label, value]) => (
+                  <div key={label} className="rounded-2xl bg-white p-3 ring-1 ring-slate-200">
+                    <p className="text-[10px] font-black uppercase tracking-[0.14em] text-slate-400">
+                      {label}
+                    </p>
+                    <p className="mt-1 text-sm font-black text-slate-950">{value}</p>
+                  </div>
+                ))}
+              </div>
+
+              <p className="mt-4 text-sm font-semibold leading-6 text-slate-600">
+                {safeText(selectedProperty.description) ||
+                  "This is the regular property detail version. It can be shared and reviewed outside the chatbot shell."}
+              </p>
+            </div>
+
+            <aside className="rounded-[1.5rem] bg-slate-950 p-4 text-white shadow-xl">
+              <p className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-300">
+                Demo actions
+              </p>
+              <h3 className="mt-2 text-lg font-black">Listing is live</h3>
+              <p className="mt-2 text-xs font-semibold leading-5 text-white/60">
+                This is the feeling we want: post, see it in feed, open it, share it.
+              </p>
+
+              <div className="mt-4 grid gap-2">
+                <button type="button" className="rounded-full bg-emerald-400 px-4 py-3 text-sm font-black text-slate-950">
+                  Contact Owner
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigator.clipboard?.writeText(`${window.location.origin}${sharePath}`)}
+                  className="rounded-full bg-white/10 px-4 py-3 text-sm font-black text-white"
+                >
+                  Copy demo link
+                </button>
+              </div>
+            </aside>
+          </div>
+        </div>
+      );
+    }
+
+    if (activeMode === "signIn") {
+      return (
+        <div className="grid gap-4">
+          <div>
+            <p className="text-[11px] font-black uppercase tracking-[0.22em] text-emerald-600">
+              Navaxi AI Access
+            </p>
+            <h2 className="mt-1 text-3xl font-black tracking-tight text-slate-950">
+              One account for the real-estate ecosystem
+            </h2>
+            <p className="mt-2 max-w-2xl text-sm font-semibold leading-6 text-slate-500">
+              Sign in normally. Create Account helps Navaxi understand your intention and prepare only the workspaces relevant to you.
+            </p>
+          </div>
+
+          {accountStep === "signIn" && (
+            <div className="grid gap-4 lg:grid-cols-[1fr_24rem]">
+              <div className="rounded-[1.7rem] bg-white p-5 shadow-sm ring-1 ring-slate-200">
+                <h3 className="text-xl font-black text-slate-950">Sign in</h3>
+                <p className="mt-2 text-sm font-semibold leading-6 text-slate-500">
+                  Common entrance for owners, customers, consultants, contractors, vendors, teams, and admins.
+                </p>
+
+                <div className="mt-5 grid gap-3">
+                  <input
+                    placeholder="Email or phone number"
+                    className="rounded-2xl bg-slate-50 px-4 py-3 text-sm font-bold outline-none ring-1 ring-slate-200"
+                  />
+                  <input
+                    type="password"
+                    placeholder="Password"
+                    className="rounded-2xl bg-slate-50 px-4 py-3 text-sm font-bold outline-none ring-1 ring-slate-200"
+                  />
+
+                  <button
+                    type="button"
+                    onClick={() => setActiveMode("workspace")}
+                    className="rounded-full bg-slate-950 px-5 py-3 text-sm font-black text-white shadow-lg transition active:scale-95"
+                  >
+                    Sign In Demo
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setAccountStep("intent")}
+                    className="rounded-full bg-emerald-400 px-5 py-3 text-sm font-black text-slate-950 shadow-lg transition active:scale-95"
+                  >
+                    Create Account
+                  </button>
+                </div>
+              </div>
+
+              <div className="rounded-[1.7rem] bg-slate-950 p-5 text-white shadow-xl">
+                <p className="text-[11px] font-black uppercase tracking-[0.22em] text-emerald-300">
+                  Account law
+                </p>
+                <h3 className="mt-2 text-2xl font-black">One human. Many intentions.</h3>
+                <p className="mt-3 text-sm font-semibold leading-6 text-white/60">
+                  Navaxi does not lock users into one title. The account grows as the user buys, sells, gets work done, offers work, joins as a consultant, or manages operations.
+                </p>
+              </div>
+            </div>
+          )}
+
+          {accountStep === "intent" && (
+            <div className="grid gap-4">
+              <div className="flex flex-wrap items-end justify-between gap-3">
+                <div>
+                  <h3 className="text-2xl font-black text-slate-950">What brings you to Navaxi?</h3>
+                  <p className="mt-2 text-sm font-semibold text-slate-500">
+                    Choose one or more. You can add more intentions later from your account page.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setAccountStep("details")}
+                  className="rounded-full bg-slate-950 px-5 py-3 text-sm font-black text-white"
+                >
+                  Continue
+                </button>
+              </div>
+
+              <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+                {accountIntentCards.map((intent) => {
+                  const active = selectedIntents.includes(intent.id);
+
+                  return (
+                    <button
+                      key={intent.id}
+                      type="button"
+                      onClick={() => toggleIntent(intent.id)}
+                      className={`rounded-[1.5rem] p-4 text-left shadow-sm ring-1 transition ${
+                        active
+                          ? "bg-slate-950 text-white ring-slate-950"
+                          : "bg-white text-slate-950 ring-slate-200 hover:-translate-y-0.5 hover:shadow-xl"
+                      }`}
+                    >
+                      <div className={`grid h-12 w-12 place-items-center rounded-2xl text-sm font-black ${
+                        active ? "bg-emerald-300 text-slate-950" : "bg-emerald-50 text-emerald-700"
+                      }`}>
+                        {intent.icon}
+                      </div>
+                      <h4 className="mt-4 text-lg font-black">{intent.title}</h4>
+                      <p className={`mt-2 text-sm font-semibold leading-6 ${
+                        active ? "text-white/65" : "text-slate-500"
+                      }`}>
+                        {intent.body}
+                      </p>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {accountStep === "details" && (
+            <div className="grid gap-4 lg:grid-cols-[1fr_22rem]">
+              <div className="rounded-[1.7rem] bg-white p-5 shadow-sm ring-1 ring-slate-200">
+                <h3 className="text-2xl font-black text-slate-950">Tell us your basic details</h3>
+                <p className="mt-2 text-sm font-semibold leading-6 text-slate-500">
+                  Keep it simple. Navaxi can collect deeper information only when it becomes useful.
+                </p>
+
+                <div className="mt-5 grid gap-3">
+                  <input
+                    value={accountProfile.name}
+                    onChange={(event) =>
+                      setAccountProfile((current) => ({ ...current, name: event.target.value }))
+                    }
+                    placeholder="Your name"
+                    className="rounded-2xl bg-slate-50 px-4 py-3 text-sm font-bold outline-none ring-1 ring-slate-200"
+                  />
+                  <input
+                    value={accountProfile.contact}
+                    onChange={(event) =>
+                      setAccountProfile((current) => ({ ...current, contact: event.target.value }))
+                    }
+                    placeholder="Phone or email"
+                    className="rounded-2xl bg-slate-50 px-4 py-3 text-sm font-bold outline-none ring-1 ring-slate-200"
+                  />
+                  <input
+                    value={accountProfile.city}
+                    onChange={(event) =>
+                      setAccountProfile((current) => ({ ...current, city: event.target.value }))
+                    }
+                    placeholder="City / working area"
+                    className="rounded-2xl bg-slate-50 px-4 py-3 text-sm font-bold outline-none ring-1 ring-slate-200"
+                  />
+                </div>
+              </div>
+
+              <div className="rounded-[1.7rem] bg-emerald-50 p-5 ring-1 ring-emerald-200">
+                <h4 className="text-lg font-black text-slate-950">Alternate methods allowed</h4>
+                <p className="mt-2 text-sm font-semibold leading-6 text-slate-600">
+                  Users can complete details later, get consultant support, upload photos, or use phone/WhatsApp-assisted entry in future versions.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setAccountStep("prepare")}
+                  className="mt-5 rounded-full bg-slate-950 px-5 py-3 text-sm font-black text-white"
+                >
+                  Continue
+                </button>
+              </div>
+            </div>
+          )}
+
+          {accountStep === "prepare" && (
+            <div className="grid gap-4">
+              <div>
+                <h3 className="text-2xl font-black text-slate-950">
+                  What should Navaxi prepare for you?
+                </h3>
+                <p className="mt-2 text-sm font-semibold text-slate-500">
+                  Your account page will show only relevant workspace sections. You can activate more later.
+                </p>
+              </div>
+
+              <div className="grid gap-3 md:grid-cols-2">
+                {workspaceCards.slice(0, 8).map(([title, body]) => (
+                  <div key={title} className="rounded-[1.4rem] bg-white p-4 shadow-sm ring-1 ring-slate-200">
+                    <p className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">
+                      Prepared workspace
+                    </p>
+                    <h4 className="mt-2 text-lg font-black text-slate-950">{title}</h4>
+                    <p className="mt-2 text-sm font-semibold leading-6 text-slate-500">{body}</p>
+                  </div>
+                ))}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setAccountStep("ready");
+                  setActiveMode("workspace");
+                }}
+                className="w-fit rounded-full bg-emerald-400 px-5 py-3 text-sm font-black text-slate-950"
+              >
+                Prepare my workspace
+              </button>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    if (activeMode === "workspace") {
+      return (
+        <div className="grid gap-4">
+          <div className="rounded-[1.7rem] bg-slate-950 p-5 text-white">
+            <p className="text-[11px] font-black uppercase tracking-[0.22em] text-emerald-300">
+              My Navaxi Workspace
+            </p>
+            <h2 className="mt-2 text-3xl font-black">
+              {accountProfile.name || "Demo User"}
+            </h2>
+            <p className="mt-2 text-sm font-semibold leading-6 text-white/60">
+              One account, many intentions. This page shows only the workspaces relevant to the user right now.
+            </p>
+
+            <div className="mt-4 flex flex-wrap gap-2">
+              {selectedIntents.map((intentId) => {
+                const intent = accountIntentCards.find((item) => item.id === intentId);
+
+                return (
+                  <span key={intentId} className="rounded-full bg-white/10 px-3 py-2 text-xs font-black text-white">
+                    {intent?.title || intentId}
+                  </span>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="grid gap-3 md:grid-cols-2">
+            {workspaceCards.map(([title, body]) => (
+              <div key={title} className="rounded-[1.4rem] bg-white p-4 shadow-sm ring-1 ring-slate-200 transition hover:-translate-y-0.5 hover:shadow-xl">
+                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">
+                  Workspace section
+                </p>
+                <h3 className="mt-2 text-lg font-black text-slate-950">{title}</h3>
+                <p className="mt-2 text-sm font-semibold leading-6 text-slate-500">
+                  {body}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="rounded-[1.5rem] bg-emerald-50 p-5 ring-1 ring-emerald-200">
+            <p className="text-[11px] font-black uppercase tracking-[0.22em] text-emerald-700">
+              Growth Map / Next Axis
+            </p>
+            <h3 className="mt-2 text-2xl font-black text-slate-950">
+              Navaxi can grow with the user
+            </h3>
+            <p className="mt-2 text-sm font-semibold leading-6 text-slate-600">
+              A consultant can later add a service business. A seller can become a consultant.
+              A contractor can join Build Project teams. The account evolves without forcing the user into one fixed title.
+            </p>
+          </div>
+        </div>
+      );
+    }
+
+    if (activeMode === "inbox") {
+      return (
+        <div className="grid gap-3">
+          {[
+            ["Owner inquiry", "A customer asked about price negotiation and visit timing."],
+            ["AI conversation", "AI helped prepare a listing description and missing media checklist."],
+            ["Support thread", "Human verification requested extra location proof."],
+          ].map(([title, body]) => (
+            <div key={title} className="rounded-[1.4rem] bg-white p-4 shadow-sm ring-1 ring-slate-200">
+              <h3 className="text-lg font-black text-slate-950">{title}</h3>
+              <p className="mt-2 text-sm font-semibold leading-6 text-slate-500">{body}</p>
+            </div>
+          ))}
+        </div>
+      );
+    }
+
+    if (activeMode === "legal") {
+      return (
+        <div className="grid gap-3">
+          {[
+            ["RERA awareness", "Check whether a project or agent falls under local/state real-estate registration requirements."],
+            ["Listing responsibility", "Owners/agents should provide accurate price, location, ownership, availability, and media."],
+            ["Platform disclaimer", "This page provides general information, not legal advice."],
+            ["Privacy and data", "Chats, contacts, images, and documents need a clear privacy and retention policy."],
+          ].map(([title, body]) => (
+            <div key={title} className="rounded-[1.4rem] bg-white p-4 shadow-sm ring-1 ring-slate-200">
+              <h3 className="text-lg font-black text-slate-950">{title}</h3>
+              <p className="mt-2 text-sm font-semibold leading-6 text-slate-500">{body}</p>
+            </div>
+          ))}
+        </div>
+      );
+    }
+
+    if (activeMode === "contact") {
+      return (
+        <div className="grid gap-4 md:grid-cols-[1fr_22rem]">
+          <div>
+            <p className="text-[11px] font-black uppercase tracking-[0.22em] text-emerald-600">
+              Contact / consultation
+            </p>
+            <h2 className="mt-1 text-2xl font-black tracking-tight text-slate-950">
+              Talk to StayFinder
+            </h2>
+            <p className="mt-2 text-sm font-semibold leading-6 text-slate-500">
+              A normal contact page can coexist with AI-led support.
+            </p>
+          </div>
+          <div className="grid gap-2 rounded-[1.5rem] bg-white p-4 shadow-sm ring-1 ring-slate-200">
+            <input placeholder="Name" className="rounded-2xl bg-slate-50 px-4 py-3 text-sm font-bold outline-none ring-1 ring-slate-200" />
+            <input placeholder="Phone / email" className="rounded-2xl bg-slate-50 px-4 py-3 text-sm font-bold outline-none ring-1 ring-slate-200" />
+            <textarea placeholder="Message" rows={4} className="resize-none rounded-2xl bg-slate-50 px-4 py-3 text-sm font-bold outline-none ring-1 ring-slate-200" />
+            <button className="rounded-full bg-slate-950 px-4 py-3 text-sm font-black text-white">Create support request</button>
+          </div>
+        </div>
+      );
+    }
+
+    if (activeMode === "notice") {
+      return (
+        <div className="rounded-[1.5rem] bg-amber-50 p-5 ring-1 ring-amber-200">
+          <p className="text-[11px] font-black uppercase tracking-[0.22em] text-amber-700">
+            Important notice
+          </p>
+          <h2 className="mt-2 text-2xl font-black text-slate-950">Business update / government notice area</h2>
+          <p className="mt-2 text-sm font-semibold leading-6 text-slate-600">
+            Use this page for service updates, rule changes, city launch announcements, verification delays, or safety advisories.
+          </p>
+        </div>
+      );
+    }
+
+    if (activeMode === "maintenance") {
+      return (
+        <div className="grid min-h-[18rem] place-items-center rounded-[1.5rem] bg-slate-950 p-6 text-center text-white">
+          <div>
+            <p className="text-[11px] font-black uppercase tracking-[0.22em] text-emerald-300">
+              Maintenance
+            </p>
+            <h2 className="mt-2 text-3xl font-black">Service temporarily unavailable</h2>
+            <p className="mt-2 text-sm font-semibold text-white/60">
+              We are upgrading this section. Please check back soon.
+            </p>
+          </div>
+        </div>
+      );
+    }
+
+    if (activeMode === "notFound") {
+      return (
+        <div className="grid min-h-[18rem] place-items-center rounded-[1.5rem] bg-white p-6 text-center ring-1 ring-slate-200">
+          <div>
+            <p className="text-7xl font-black text-slate-950">404</p>
+            <h2 className="mt-2 text-2xl font-black text-slate-950">Page not found</h2>
+            <p className="mt-2 text-sm font-semibold text-slate-500">
+              The AI shell can help route the user back to Browse, Listing, or Support.
+            </p>
+          </div>
+        </div>
+      );
+    }
+
+    return (
+      <div className="grid gap-3 md:grid-cols-3">
+        {[
+          ["AI shell version", "Shown inside the floating chatbot screen."],
+          ["Regular page version", "Shown here in the normal website canvas."],
+          ["Backend selection", "This local config can later move to admin/database controls."],
+        ].map(([title, body]) => (
+          <div key={title} className="rounded-[1.5rem] bg-[#f8fafc] p-4 ring-1 ring-slate-200">
+            <h2 className="text-lg font-black text-slate-950">{title}</h2>
+            <p className="mt-2 text-sm font-semibold leading-6 text-slate-500">{body}</p>
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  const composer = (
+    <form onSubmit={handleSubmit} className="w-full">
+      <div className="flex min-h-[3.15rem] w-full items-center gap-1.5 rounded-[1.45rem] bg-slate-950 p-0 text-white shadow-2xl md:gap-2">
+        <button
+          type="button"
+          onClick={() => setIsOpen((current) => !current)}
+          className={`grid h-7 w-7 shrink-0 place-items-center rounded-full shadow-md transition active:scale-95 md:h-8 md:w-8 ${
+            isOpen
+              ? "bg-gradient-to-br from-emerald-200 via-emerald-400 to-teal-500 shadow-emerald-500/30"
+              : "bg-gradient-to-br from-amber-200 via-yellow-300 to-orange-300 shadow-yellow-400/30"
+          }`}
+          aria-label={isOpen ? "AI activated" : "AI on standby"}
+          title={isOpen ? "AI activated" : "AI on standby"}
+        >
+          <span
+            className={`h-2 w-2 rounded-full bg-slate-950/95 ${
+              isOpen ? "ring-[3px] ring-emerald-50/85" : "ring-[3px] ring-amber-50/85"
+            }`}
+          />
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setViewMode((current) => (current === "photo" ? "basic" : "photo"))}
+          className="grid h-8 shrink-0 place-items-center rounded-full bg-white/10 px-2 text-[10px] font-black text-white ring-1 ring-white/15 transition hover:bg-white/15 md:h-9 md:px-3 md:text-[11px]"
+          title="Photo grid / basic view"
+        >
+          View
+        </button>
+
+        <div className="flex min-h-10 min-w-0 flex-1 items-center gap-1 rounded-[1.05rem] bg-slate-950 px-1 py-0.5 md:gap-1.5 md:px-1.5">
+          <label
+            className="grid h-8 w-8 shrink-0 cursor-pointer place-items-center rounded-full bg-white/10 text-base font-black text-white transition hover:bg-white/15"
+            title="Attach file"
+          >
+            +
+            <input type="file" className="hidden" aria-label="Attach file" />
+          </label>
+
+          <textarea
+            value={query}
+            onFocus={() => {
+              setIsOpen(true);
+              if (activeMode !== "listing") setActiveMode("chat");
+            }}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Ask, browse, list, or open a property..."
+            rows={1}
+            className="max-h-20 min-h-8 min-w-0 flex-1 resize-none bg-transparent px-1 py-2 text-sm font-semibold leading-5 text-white outline-none placeholder:text-white/50"
+          />
+
+          <select
+            aria-label="AI model"
+            className="hidden h-8 shrink-0 rounded-full bg-white/10 px-2 text-[10px] font-black text-white outline-none transition hover:bg-white/15 md:block"
+            defaultValue="sf-ai"
+          >
+            <option value="sf-ai">SF AI</option>
+            <option value="fast">Fast</option>
+            <option value="deep">Deep</option>
+          </select>
+
+          <button
+            type="button"
+            className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/10 text-[10px] font-black text-white transition hover:bg-white/15 active:scale-95"
+            aria-label="Voice input"
+            title="Voice input"
+          >
+            mic
+          </button>
+
+          <button
+            type="submit"
+            className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white text-lg font-black leading-none text-slate-950 shadow-md transition hover:bg-slate-100 active:scale-95"
+            aria-label="Send"
+            title="Send"
+          >
+            â†‘
+          </button>
+        </div>
+      </div>
+    </form>
+  );
+
+  return (
+    <main className="min-h-screen bg-[#f8fafc] text-slate-950">
+      <section className="mx-auto min-h-screen max-w-7xl px-4 pb-28 pt-24">
+        <div className="rounded-[2rem] bg-white/85 p-4 shadow-xl ring-1 ring-slate-200/80 backdrop-blur md:p-6">
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <p className="text-[11px] font-black uppercase tracking-[0.25em] text-emerald-600">
+                Shellpage canvas
+              </p>
+              <h1 className="mt-2 text-3xl font-black tracking-tight text-slate-950">
+                Regular website preview area
+              </h1>
+              <p className="mt-2 max-w-2xl text-sm font-semibold leading-6 text-slate-500">
+                This is the normal page area. The floating AI shell can show AI Browse,
+                AI List, and AI Detail, while this canvas can show regular page versions.
+              </p>
+            </div>
+
+            <div className="rounded-full bg-slate-950 px-4 py-2 text-xs font-black text-white">
+              {activeMode === "regularDetail" ? "Regular Detail active" : "AI shell mode active"}
+            </div>
+          </div>
+
+          <div className="mt-6">
+            {renderPageCanvas()}
+          </div>
+        </div>
+      </section>
+      <section className="shellpage-chatbot-screen fixed inset-x-0 top-[104px] bottom-[calc(3.45rem-18px)] z-40 mx-auto mb-[22px] w-full px-3 md:top-[54px] md:bottom-[calc(3.65rem-18px)] md:mb-0 lg:top-[54px] lg:bottom-[calc(5.55rem-18px)] lg:mb-0 lg:px-6">
+        <div className="fixed inset-x-0 top-[54px] z-50 mx-auto w-full max-w-6xl px-3 md:top-[54px] lg:top-auto lg:bottom-4 lg:px-6">
+          {composer}
+        </div>
+
+        {isOpen && (
+          <div className="mx-auto h-full min-h-0 w-full max-w-6xl">
+            <div
+              className="h-full min-h-0 w-full overflow-hidden rounded-[2rem] p-[2px] shadow-2xl"
+              style={{
+                background:
+                  "linear-gradient(135deg,#38bdf8 0%,#60a5fa 18%,#3b82f6 36%,#6366f1 54%,#8b5cf6 72%,#a855f7 88%,#38bdf8 100%)",
+              }}
+            >
+              <div className="grid h-full min-h-0 grid-rows-[auto_minmax(0,1fr)] overflow-hidden rounded-[1.84rem] border-t-0 bg-slate-950 lg:border-b-0">
+                <div className="grid shrink-0 gap-2 border-b border-white/10 px-3 py-3">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="text-[10px] font-black uppercase tracking-[0.24em] text-emerald-300">
+                        Shellpage
+                      </p>
+                      <h1 className="truncate text-lg font-black text-white md:text-xl">
+                        Attached-layer shell sandbox
+                      </h1>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setIsOpen(false)}
+                      className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/10 text-xs font-black text-white transition hover:bg-white/15"
+                      aria-label="Minimize shell"
+                    >
+                      -
+                    </button>
+                  </div>
+
+                  <div className="flex gap-2 overflow-x-auto">
+                    {businessModes.map((mode) => (
+                      <button
+                        key={mode.id}
+                        type="button"
+                        onClick={() => openMode(mode.id)}
+                        className={`shrink-0 rounded-full px-3 py-2 text-xs font-black transition ${
+                          activeMode === mode.id
+                            ? "bg-white text-slate-950"
+                            : "bg-white/10 text-white/75 hover:bg-white/15 hover:text-white"
+                        }`}
+                      >
+                        <span className="md:hidden">{mode.short}</span>
+                        <span className="hidden md:inline">{mode.label}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="min-h-0 overflow-hidden p-2 md:p-3">
+                  <div className="h-full min-h-0 overflow-hidden rounded-[1.55rem] bg-white/5 p-2 ring-1 ring-white/10">
+                    {renderPayload()}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+      </section>
+    </main>
+  );
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

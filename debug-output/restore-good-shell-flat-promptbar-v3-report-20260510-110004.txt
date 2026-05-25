@@ -1,0 +1,18 @@
+Patch: restore last good shell, then flatten promptbar only
+Time: 05/10/2026 11:00:04
+Safety backup: C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\debug-output\backup-restore-good-shell-flat-promptbar-v3-20260510-110004
+
+Restored stable PublicAIShell from:
+C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\debug-output\backup-public-ai-promptbar-modern-v1-20260510-102626\PublicAIShell.tsx
+
+Using stable outer shell class:
+fixed inset-x-0 top-[3.55rem] z-40 mx-auto w-full px-3 lg:top-auto lg:bottom-4 lg:px-6
+
+Using stable chatbot frame class:
+relative flex w-full max-w-full max-h-[calc(100svh-11.25rem)] flex-col overflow-hidden rounded-[1.72rem] bg-slate-950 text-white md:min-h-[calc(100svh-17rem)] md:max-h-[calc(100svh-12rem)] lg:min-h-[calc(100svh-8.25rem)] lg:max-h-[calc(100svh-8.25rem)]
+
+
+Build output:
+C:\Users\Nikhil\desktop\WebsiteBuild01\real-estate-app\debug-output\restore-good-shell-flat-promptbar-v3-build-20260510-110004.txt
+Build green.
+Stable shell restored first. Promptbar flattened without touching shell geometry.

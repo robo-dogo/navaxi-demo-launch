@@ -1,0 +1,260 @@
+﻿
+> app\admin\master-control\lead-routing\page.tsx:1:import Link from 
+"next/link";
+> app\admin\master-control\lead-routing\page.tsx:2:import {
+> app\admin\master-control\lead-routing\page.tsx:3:  leadRoutingRules,
+> app\admin\master-control\lead-routing\page.tsx:4:  leadSources,
+> app\admin\master-control\lead-routing\page.tsx:5:  
+routingDestinations,
+> app\admin\master-control\lead-routing\page.tsx:6:} from 
+"@/data/leadRouting";
+  app\admin\master-control\lead-routing\page.tsx:7:
+  app\admin\master-control\lead-routing\page.tsx:8:const 
+priorityClasses = {
+  app\admin\master-control\lead-routing\page.tsx:11:};
+  app\admin\master-control\lead-routing\page.tsx:12:
+> app\admin\master-control\lead-routing\page.tsx:13:const 
+statusClasses = {
+  app\admin\master-control\lead-routing\page.tsx:14:  Active: 
+"bg-green-100 text-green-700 border-green-200",
+  app\admin\master-control\lead-routing\page.tsx:15:  Planned: 
+"bg-gray-100 text-gray-700 border-gray-200",
+  app\admin\master-control\lead-routing\page.tsx:20:};
+  app\admin\master-control\lead-routing\page.tsx:21:
+> app\admin\master-control\lead-routing\page.tsx:22:export default 
+function LeadRoutingPage() {
+> app\admin\master-control\lead-routing\page.tsx:23:  return (
+  app\admin\master-control\lead-routing\page.tsx:24:    <main 
+className="min-h-screen bg-gray-950 px-4 py-8 text-white">
+  app\admin\master-control\lead-routing\page.tsx:25:      <div 
+className="mx-auto max-w-6xl">
+  app\admin\master-control\lead-routing\page.tsx:29:              
+Master Control
+  app\admin\master-control\lead-routing\page.tsx:30:            </p>
+> app\admin\master-control\lead-routing\page.tsx:31:            <h1 
+className="text-3xl font-bold">Lead Routing Control</h1>
+  app\admin\master-control\lead-routing\page.tsx:32:            <p 
+className="mt-2 max-w-3xl text-sm text-gray-300">
+> app\admin\master-control\lead-routing\page.tsx:33:              
+Central mock control room for deciding where leads should go:
+  app\admin\master-control\lead-routing\page.tsx:34:              
+owner, admin inbox, HumanAgents, or approved service partners.
+  app\admin\master-control\lead-routing\page.tsx:35:            </p>
+  app\admin\master-control\lead-routing\page.tsx:37:
+  app\admin\master-control\lead-routing\page.tsx:38:          <div 
+className="flex flex-wrap gap-2">
+> app\admin\master-control\lead-routing\page.tsx:39:            <Link
+  app\admin\master-control\lead-routing\page.tsx:40:              
+href="/admin/master-control"
+  app\admin\master-control\lead-routing\page.tsx:41:              
+className="rounded-xl border border-white/20 bg-white/10 px-4 py-2 
+text-sm font-semibold hover:bg-white/20"
+  app\admin\master-control\lead-routing\page.tsx:42:            >
+  app\admin\master-control\lead-routing\page.tsx:43:              Back 
+to Master Control
+> app\admin\master-control\lead-routing\page.tsx:44:            </Link>
+> app\admin\master-control\lead-routing\page.tsx:45:<Link
+> app\admin\master-control\lead-routing\page.tsx:46:  
+href="/admin/master-control/lead-inbox"
+  app\admin\master-control\lead-routing\page.tsx:47:  
+className="rounded-xl border border-white/20 bg-white/10 px-4 py-2 
+text-sm font-semibold hover:bg-white/20"
+  app\admin\master-control\lead-routing\page.tsx:48:>
+> app\admin\master-control\lead-routing\page.tsx:49:  Lead Inbox
+> app\admin\master-control\lead-routing\page.tsx:50:</Link>
+  app\admin\master-control\lead-routing\page.tsx:51:
+> app\admin\master-control\lead-routing\page.tsx:52:            <Link
+> app\admin\master-control\lead-routing\page.tsx:53:  
+href="/admin/master-control/lead-routing"
+  app\admin\master-control\lead-routing\page.tsx:54:  className="mt-3 
+inline-flex rounded-xl border border-white/20 px-4 py-2 text-sm 
+font-semibold text-white hover:bg-white/10"
+  app\admin\master-control\lead-routing\page.tsx:55:>
+> app\admin\master-control\lead-routing\page.tsx:56:  Open Lead Routing
+> app\admin\master-control\lead-routing\page.tsx:57:</Link>
+  app\admin\master-control\lead-routing\page.tsx:58:
+> app\admin\master-control\lead-routing\page.tsx:59:            <Link
+  app\admin\master-control\lead-routing\page.tsx:60:              
+href="/admin/modules"
+  app\admin\master-control\lead-routing\page.tsx:61:              
+className="rounded-xl border border-white/20 bg-white/10 px-4 py-2 
+text-sm font-semibold hover:bg-white/20"
+  app\admin\master-control\lead-routing\page.tsx:62:            >
+  app\admin\master-control\lead-routing\page.tsx:63:              
+Modules
+> app\admin\master-control\lead-routing\page.tsx:64:            </Link>
+  app\admin\master-control\lead-routing\page.tsx:65:          </div>
+  app\admin\master-control\lead-routing\page.tsx:66:        </div>
+  app\admin\master-control\lead-routing\page.tsx:68:        <section 
+className="mb-6 grid gap-4 md:grid-cols-4">
+  app\admin\master-control\lead-routing\page.tsx:69:          <div 
+className="rounded-2xl border border-white/10 bg-white/10 p-5">
+> app\admin\master-control\lead-routing\page.tsx:70:            <p 
+className="text-sm text-gray-300">Routing Rules</p>
+> app\admin\master-control\lead-routing\page.tsx:71:            <p 
+className="mt-2 text-3xl font-bold">{leadRoutingRules.length}</p>
+  app\admin\master-control\lead-routing\page.tsx:72:          </div>
+  app\admin\master-control\lead-routing\page.tsx:73:
+  app\admin\master-control\lead-routing\page.tsx:74:          <div 
+className="rounded-2xl border border-white/10 bg-white/10 p-5">
+> app\admin\master-control\lead-routing\page.tsx:75:            <p 
+className="text-sm text-gray-300">Lead Sources</p>
+> app\admin\master-control\lead-routing\page.tsx:76:            <p 
+className="mt-2 text-3xl font-bold">{leadSources.length}</p>
+  app\admin\master-control\lead-routing\page.tsx:77:          </div>
+  app\admin\master-control\lead-routing\page.tsx:78:
+  app\admin\master-control\lead-routing\page.tsx:80:            <p 
+className="text-sm text-gray-300">Destinations</p>
+  app\admin\master-control\lead-routing\page.tsx:81:            <p 
+className="mt-2 text-3xl font-bold">
+> app\admin\master-control\lead-routing\page.tsx:82:              
+{routingDestinations.length}
+  app\admin\master-control\lead-routing\page.tsx:83:            </p>
+  app\admin\master-control\lead-routing\page.tsx:84:          </div>
+  app\admin\master-control\lead-routing\page.tsx:92:        <section 
+className="mb-6 rounded-2xl border border-blue-400/30 bg-blue-400/10 
+p-5">
+  app\admin\master-control\lead-routing\page.tsx:93:          <h2 
+className="text-lg font-bold text-blue-200">
+> app\admin\master-control\lead-routing\page.tsx:94:            
+Routing Safety Rule
+  app\admin\master-control\lead-routing\page.tsx:95:          </h2>
+  app\admin\master-control\lead-routing\page.tsx:96:          <p 
+className="mt-2 text-sm text-blue-100">
+> app\admin\master-control\lead-routing\page.tsx:97:            New 
+lead routes should be reviewed before connecting to real
+  app\admin\master-control\lead-routing\page.tsx:98:            
+customers, agents, or partners. Property inquiry flow stays owner/admin
+  app\admin\master-control\lead-routing\page.tsx:99:            first 
+until backend logic is stable.
+  app\admin\master-control\lead-routing\page.tsx:103:        <section 
+className="mb-6 rounded-2xl border border-white/10 bg-white/10 
+shadow-sm">
+  app\admin\master-control\lead-routing\page.tsx:104:          <div 
+className="border-b border-white/10 p-5">
+> app\admin\master-control\lead-routing\page.tsx:105:            <h2 
+className="text-xl font-bold">Lead Routing Rules</h2>
+  app\admin\master-control\lead-routing\page.tsx:106:            <p 
+className="mt-1 text-sm text-gray-300">
+  app\admin\master-control\lead-routing\page.tsx:107:              
+Business logic preview for where each type of inquiry should go.
+  app\admin\master-control\lead-routing\page.tsx:110:
+  app\admin\master-control\lead-routing\page.tsx:111:          <div 
+className="divide-y divide-white/10">
+> app\admin\master-control\lead-routing\page.tsx:112:            
+{leadRoutingRules.map((rule) => (
+  app\admin\master-control\lead-routing\page.tsx:113:              
+<article key={rule.id} className="p-5">
+  app\admin\master-control\lead-routing\page.tsx:114:                
+<div className="flex flex-col gap-4 lg:flex-row lg:items-start 
+lg:justify-between">
+  app\admin\master-control\lead-routing\page.tsx:129:                  
+    <span
+  app\admin\master-control\lead-routing\page.tsx:130:                  
+      className={`rounded-full border px-3 py-1 text-xs font-bold ${
+> app\admin\master-control\lead-routing\page.tsx:131:                  
+        statusClasses[rule.status]
+  app\admin\master-control\lead-routing\page.tsx:132:                  
+      }`}
+  app\admin\master-control\lead-routing\page.tsx:133:                  
+    >
+> app\admin\master-control\lead-routing\page.tsx:134:                  
+      {rule.status}
+  app\admin\master-control\lead-routing\page.tsx:135:                  
+    </span>
+  app\admin\master-control\lead-routing\page.tsx:136:                  
+  </div>
+  app\admin\master-control\lead-routing\page.tsx:155:        <section 
+className="mb-6 grid gap-4 lg:grid-cols-2">
+  app\admin\master-control\lead-routing\page.tsx:156:          
+<article className="rounded-2xl border border-white/10 bg-white/10 
+p-5">
+> app\admin\master-control\lead-routing\page.tsx:157:            <h2 
+className="text-xl font-bold">Lead Sources</h2>
+  app\admin\master-control\lead-routing\page.tsx:158:
+  app\admin\master-control\lead-routing\page.tsx:159:            <div 
+className="mt-5 space-y-3">
+> app\admin\master-control\lead-routing\page.tsx:160:              
+{leadSources.map((source) => (
+  app\admin\master-control\lead-routing\page.tsx:161:                
+<div
+  app\admin\master-control\lead-routing\page.tsx:162:                  
+key={source.name}
+  app\admin\master-control\lead-routing\page.tsx:168:                  
+  <span
+  app\admin\master-control\lead-routing\page.tsx:169:                  
+    className={`rounded-full border px-3 py-1 text-xs font-bold ${
+> app\admin\master-control\lead-routing\page.tsx:170:                  
+      statusClasses[source.status]
+  app\admin\master-control\lead-routing\page.tsx:171:                  
+    }`}
+  app\admin\master-control\lead-routing\page.tsx:172:                  
+  >
+> app\admin\master-control\lead-routing\page.tsx:173:                  
+    {source.status}
+  app\admin\master-control\lead-routing\page.tsx:174:                  
+  </span>
+  app\admin\master-control\lead-routing\page.tsx:175:                  
+</div>
+  app\admin\master-control\lead-routing\page.tsx:177:                  
+<div className="mt-3 grid grid-cols-2 gap-3 text-sm">
+  app\admin\master-control\lead-routing\page.tsx:178:                  
+  <div>
+> app\admin\master-control\lead-routing\page.tsx:179:                  
+    <p className="text-gray-400">Leads</p>
+> app\admin\master-control\lead-routing\page.tsx:180:                  
+    <p className="text-xl font-bold">{source.leads}</p>
+  app\admin\master-control\lead-routing\page.tsx:181:                  
+  </div>
+  app\admin\master-control\lead-routing\page.tsx:182:
+  app\admin\master-control\lead-routing\page.tsx:192:
+  app\admin\master-control\lead-routing\page.tsx:193:          
+<article className="rounded-2xl border border-white/10 bg-white/10 
+p-5">
+> app\admin\master-control\lead-routing\page.tsx:194:            <h2 
+className="text-xl font-bold">Routing Destinations</h2>
+  app\admin\master-control\lead-routing\page.tsx:195:
+  app\admin\master-control\lead-routing\page.tsx:196:            <div 
+className="mt-5 space-y-3">
+> app\admin\master-control\lead-routing\page.tsx:197:              
+{routingDestinations.map((destination) => (
+  app\admin\master-control\lead-routing\page.tsx:198:                
+<div
+  app\admin\master-control\lead-routing\page.tsx:199:                  
+key={destination.name}
+  app\admin\master-control\lead-routing\page.tsx:205:                  
+  <span
+  app\admin\master-control\lead-routing\page.tsx:206:                  
+    className={`rounded-full border px-3 py-1 text-xs font-bold ${
+> app\admin\master-control\lead-routing\page.tsx:207:                  
+      statusClasses[destination.status]
+  app\admin\master-control\lead-routing\page.tsx:208:                  
+    }`}
+  app\admin\master-control\lead-routing\page.tsx:209:                  
+  >
+> app\admin\master-control\lead-routing\page.tsx:210:                  
+    {destination.status}
+  app\admin\master-control\lead-routing\page.tsx:211:                  
+  </span>
+  app\admin\master-control\lead-routing\page.tsx:212:                  
+</div>
+  app\admin\master-control\lead-routing\page.tsx:230:          <div 
+className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+  app\admin\master-control\lead-routing\page.tsx:231:            
+<button className="rounded-xl bg-blue-500 px-4 py-3 text-sm 
+font-semibold text-white hover:bg-blue-600">
+> app\admin\master-control\lead-routing\page.tsx:232:              
+Save Routing Draft
+  app\admin\master-control\lead-routing\page.tsx:233:            
+</button>
+  app\admin\master-control\lead-routing\page.tsx:234:
+  app\admin\master-control\lead-routing\page.tsx:235:            
+<button className="rounded-xl border border-white/20 px-4 py-3 text-sm 
+font-semibold hover:bg-white/10">
+> app\admin\master-control\lead-routing\page.tsx:236:              
+Test Route
+  app\admin\master-control\lead-routing\page.tsx:237:            
+</button>
+  app\admin\master-control\lead-routing\page.tsx:238:
+
+

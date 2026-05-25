@@ -1,0 +1,1175 @@
+﻿
+  app\admin\page.tsx:343:    <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
+  app\admin\page.tsx:344:      <h3 className="mb-2 text-xs font-black uppercase tracking-wide text-slate-600">
+  app\admin\page.tsx:345:        {title}
+  app\admin\page.tsx:346:      </h3>
+> app\admin\page.tsx:347:      <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">{children}</div>
+  app\admin\page.tsx:348:    </div>
+  app\admin\page.tsx:349:  );
+  app\admin\page.tsx:350:}
+  app\admin\page.tsx:351:
+  app\admin\page.tsx:352:export default function AdminPage() {
+  app\admin\page.tsx:353:  const [mounted, setMounted] = useState(false);
+  app\admin\page.tsx:354:
+  app\admin\page.tsx:355:  const [savedProperties, setSavedProperties] = useState<Property[]>([]);
+  app\admin\page.tsx:421:      ...property,
+  app\admin\page.tsx:422:      __source: "starter" as const,
+  app\admin\page.tsx:423:    }));
+  app\admin\page.tsx:424:
+> app\admin\page.tsx:425:    const user = savedProperties.map((property) => ({
+  app\admin\page.tsx:426:      ...property,
+  app\admin\page.tsx:427:      __source: "user" as const,
+  app\admin\page.tsx:428:    }));
+  app\admin\page.tsx:429:
+> app\admin\page.tsx:430:    const stress = stressProperties.map((property) => ({
+  app\admin\page.tsx:431:      ...property,
+  app\admin\page.tsx:432:      __source: "stress" as const,
+  app\admin\page.tsx:433:    }));
+  app\admin\page.tsx:434:
+  app\admin\page.tsx:435:    return [...starter, ...user, ...stress];
+  app\admin\page.tsx:436:  }, [savedProperties, stressProperties]);
+  app\admin\page.tsx:437:
+  app\admin\page.tsx:438:  const areaBounds = useMemo(() => {
+  app\admin\page.tsx:509:      const fieldKey = getFieldKey(field);
+  app\admin\page.tsx:510:      if (blocked.has(fieldKey)) return false;
+  app\admin\page.tsx:511:      if (field.type === "boolean") return false;
+  app\admin\page.tsx:512:
+> app\admin\page.tsx:513:      const optionsFromData = buildCleanOptions(allProperties.map((property) => 
+property[fieldKey]));
+  app\admin\page.tsx:514:      const optionsFromField = Array.isArray(field.options) ? field.options : [];
+  app\admin\page.tsx:515:
+  app\admin\page.tsx:516:      return optionsFromData.length > 0 || optionsFromField.length > 0;
+  app\admin\page.tsx:517:    });
+  app\admin\page.tsx:518:  }, [mergedFields, allProperties]);
+  app\admin\page.tsx:519:
+  app\admin\page.tsx:520:  const blacklistedIds = useMemo(() => {
+  app\admin\page.tsx:521:    return new Set(blacklist.map((item) => String(item.propertyId)));
+  app\admin\page.tsx:525:    return new Set(favoriteIds.map((id) => String(id)));
+  app\admin\page.tsx:526:  }, [favoriteIds]);
+  app\admin\page.tsx:527:
+  app\admin\page.tsx:528:  const cityOptions = useMemo(() => {
+> app\admin\page.tsx:529:    return buildCleanOptions(allProperties.map((property) => property.city));
+  app\admin\page.tsx:530:  }, [allProperties]);
+  app\admin\page.tsx:531:
+  app\admin\page.tsx:532:  const typeOptions = useMemo(() => {
+> app\admin\page.tsx:533:    return buildCleanOptions(allProperties.map((property) => property.type));
+  app\admin\page.tsx:534:  }, [allProperties]);
+  app\admin\page.tsx:535:
+  app\admin\page.tsx:536:  const statusOptions = useMemo(() => {
+> app\admin\page.tsx:537:    return buildCleanOptions(allProperties.map((property) => property.status));
+  app\admin\page.tsx:538:  }, [allProperties]);
+  app\admin\page.tsx:539:
+  app\admin\page.tsx:540:  const landmarkOptions = useMemo(() => {
+  app\admin\page.tsx:541:    return buildCleanOptions(
+  app\admin\page.tsx:542:      allProperties.flatMap((property) => [property.landmark, property.nearbySchool])
+  app\admin\page.tsx:543:    );
+  app\admin\page.tsx:544:  }, [allProperties]);
+  app\admin\page.tsx:545:
+  app\admin\page.tsx:546:  const waterSupplyOptions = useMemo(() => {
+> app\admin\page.tsx:547:    const dataOptions = buildCleanOptions(allProperties.map((property) => 
+property.waterSupply));
+  app\admin\page.tsx:548:
+  app\admin\page.tsx:549:    if (dataOptions.length > 0) return dataOptions;
+  app\admin\page.tsx:550:
+  app\admin\page.tsx:551:    return buildCleanOptions(["24x7", "Municipal", "Borewell", "Tanker", "Limited"]);
+  app\admin\page.tsx:552:  }, [allProperties]);
+  app\admin\page.tsx:553:
+  app\admin\page.tsx:554:  const priceFilterActive = priceMin !== PRICE_MIN_LIMIT || priceMax !== PRICE_MAX_LIMIT;
+  app\admin\page.tsx:555:  const areaFilterActive = areaMin !== areaBounds.min || areaMax !== areaBounds.max;
+  app\admin\page.tsx:861:
+  app\admin\page.tsx:862:    delete (updatedProperty as Record<string, unknown>).__source;
+  app\admin\page.tsx:863:
+  app\admin\page.tsx:864:    if (editingProperty.__source === "user") {
+> app\admin\page.tsx:865:      const next = savedProperties.map((property) =>
+  app\admin\page.tsx:866:        String(property.id) === String(editingProperty.id) ? updatedProperty : property
+  app\admin\page.tsx:867:      );
+  app\admin\page.tsx:868:
+  app\admin\page.tsx:869:      writeArrayToStorage(STORAGE_KEYS.savedProperties, next);
+  app\admin\page.tsx:870:      setSavedProperties(next);
+  app\admin\page.tsx:871:    }
+  app\admin\page.tsx:872:
+  app\admin\page.tsx:873:    if (editingProperty.__source === "stress") {
+> app\admin\page.tsx:874:      const next = stressProperties.map((property) =>
+  app\admin\page.tsx:875:        String(property.id) === String(editingProperty.id) ? updatedProperty : property
+  app\admin\page.tsx:876:      );
+  app\admin\page.tsx:877:
+  app\admin\page.tsx:878:      writeArrayToStorage(STORAGE_KEYS.stressTestProperties, next);
+  app\admin\page.tsx:879:      setStressProperties(next);
+  app\admin\page.tsx:880:    }
+  app\admin\page.tsx:881:
+  app\admin\page.tsx:882:    saveAdminMessage({
+  app\admin\page.tsx:1239:              different marketplace.
+  app\admin\page.tsx:1240:            </p>
+  app\admin\page.tsx:1241:          </div>
+  app\admin\page.tsx:1242:
+> app\admin\page.tsx:1243:          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+  app\admin\page.tsx:1244:            <Link
+  app\admin\page.tsx:1245:              href="/admin/modules"
+  app\admin\page.tsx:1246:              className="rounded-xl border p-4 transition hover:border-blue-400 
+hover:bg-blue-50"
+  app\admin\page.tsx:1247:            >
+  app\admin\page.tsx:1248:              <h3 className="font-semibold text-gray-900">Admin Metro Station</h3>
+  app\admin\page.tsx:1249:              <p className="mt-1 text-sm text-gray-600">
+  app\admin\page.tsx:1250:                Safe routing hub for Master Control, modules, services, HumanAgents, 
+homepage sections, lead tools, and audit rooms.
+  app\admin\page.tsx:1251:              </p>
+  app\admin\page.tsx:1337:              </p>
+  app\admin\page.tsx:1338:            </Link>
+  app\admin\page.tsx:1339:          </div>
+  app\admin\page.tsx:1340:        </section>
+> app\admin\page.tsx:1341:<section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
+  app\admin\page.tsx:1342:          <StatCard title="All Listings" value={allProperties.length} note="Starter + user + 
+stress" />
+  app\admin\page.tsx:1343:          <StatCard title="User Listings" value={savedProperties.length} note="Local 
+listings" />
+  app\admin\page.tsx:1344:          <StatCard title="Enquiries" value={enquiries.length} note="Property enquiries" />
+  app\admin\page.tsx:1345:          <StatCard title="Favorites" value={favoriteIds.length} note="Saved IDs" />
+  app\admin\page.tsx:1346:          <StatCard title="Blacklist" value={blacklist.length} note="Problematic listings" />
+  app\admin\page.tsx:1347:          <StatCard title="Messages" value={adminMessages.length} note="Stored admin 
+messages" />
+  app\admin\page.tsx:1348:        </section>
+  app\admin\page.tsx:1349:
+  app\admin\page.tsx:1355:          <p className="mt-1 text-sm text-slate-600">
+  app\admin\page.tsx:1356:            Add modular property dimensions. Switch them on/off without deleting them.
+  app\admin\page.tsx:1357:          </p>
+  app\admin\page.tsx:1358:
+> app\admin\page.tsx:1359:          <div className="mt-4 grid gap-2 md:grid-cols-4">
+  app\admin\page.tsx:1360:            <input
+  app\admin\page.tsx:1361:              value={newDimensionLabel}
+  app\admin\page.tsx:1362:              onChange={(event) => setNewDimensionLabel(event.target.value)}
+  app\admin\page.tsx:1363:              placeholder="New dimension name"
+  app\admin\page.tsx:1364:              className={compactInputClass()}
+  app\admin\page.tsx:1365:            />
+  app\admin\page.tsx:1366:
+  app\admin\page.tsx:1367:            <select
+  app\admin\page.tsx:1401:              Custom Dimension Switchboard
+  app\admin\page.tsx:1402:            </h3>
+  app\admin\page.tsx:1403:
+  app\admin\page.tsx:1404:            {fieldSettings.filter((field) => field && !field.isCore && 
+getFieldKey(field)).length > 0 ? (
+> app\admin\page.tsx:1405:              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 
+lg:grid-cols-5 xl:grid-cols-6">
+  app\admin\page.tsx:1406:                {fieldSettings
+  app\admin\page.tsx:1407:                  .filter((field) => field && !field.isCore && getFieldKey(field))
+  app\admin\page.tsx:1408:                  .map((field) => {
+  app\admin\page.tsx:1409:                    const fieldKey = getFieldKey(field);
+  app\admin\page.tsx:1410:                    const fieldLabel = getFieldLabel(field);
+  app\admin\page.tsx:1411:                    const active = field.visible !== false;
+  app\admin\page.tsx:1412:
+  app\admin\page.tsx:1413:                    return (
+  app\admin\page.tsx:1476:            )}
+  app\admin\page.tsx:1477:          </div>
+  app\admin\page.tsx:1478:        </section>
+  app\admin\page.tsx:1479:
+> app\admin\page.tsx:1480:        <section className="grid gap-3 md:grid-cols-3">
+  app\admin\page.tsx:1481:          <Link href="/admin/fields" className="rounded-2xl border bg-white p-5 shadow-sm 
+hover:shadow-lg">
+  app\admin\page.tsx:1482:            <h2 className="text-lg font-black text-slate-900">Field Settings</h2>
+  app\admin\page.tsx:1483:            <p className="mt-1 text-sm text-slate-600">Advanced add, hide, show, and delete 
+listing fields.</p>
+  app\admin\page.tsx:1484:            <p className="mt-3 text-sm font-bold text-emerald-700">Open fields â†’</p>
+  app\admin\page.tsx:1485:          </Link>
+  app\admin\page.tsx:1486:
+  app\admin\page.tsx:1487:          <Link href="/admin/stress-test" className="rounded-2xl border bg-white p-5 
+shadow-sm hover:shadow-lg">
+  app\admin\page.tsx:1488:            <h2 className="text-lg font-black text-slate-900">Stress Test</h2>
+  app\admin\page.tsx:1536:          <span>Min {formatMoney(priceMin)}</span>
+  app\admin\page.tsx:1537:          <span>Max {formatMoney(priceMax)}</span>
+  app\admin\page.tsx:1538:        </div>
+  app\admin\page.tsx:1539:
+> app\admin\page.tsx:1540:        <div className="grid gap-3 md:grid-cols-2">
+  app\admin\page.tsx:1541:          <input
+  app\admin\page.tsx:1542:            type="range"
+  app\admin\page.tsx:1543:            min={PRICE_MIN_LIMIT}
+  app\admin\page.tsx:1544:            max={PRICE_MAX_LIMIT}
+  app\admin\page.tsx:1545:            step={1000}
+  app\admin\page.tsx:1546:            value={priceMin}
+  app\admin\page.tsx:1547:            onChange={(event) =>
+  app\admin\page.tsx:1548:              setPriceMin(Math.min(Number(event.target.value), priceMax))
+  app\admin\page.tsx:1567:      <h3 className="mb-2 text-xs font-black uppercase tracking-wide text-slate-600">
+  app\admin\page.tsx:1568:        Core + Admin Filters
+  app\admin\page.tsx:1569:      </h3>
+  app\admin\page.tsx:1570:
+> app\admin\page.tsx:1571:      <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+  app\admin\page.tsx:1572:        <select
+  app\admin\page.tsx:1573:          value={listingCity}
+  app\admin\page.tsx:1574:          onChange={(event) => setListingCity(event.target.value)}
+  app\admin\page.tsx:1575:          className={compactInputClass()}
+  app\admin\page.tsx:1576:        >
+  app\admin\page.tsx:1577:          <option value="all">All cities</option>
+  app\admin\page.tsx:1578:          {cityOptions.map((option) => (
+  app\admin\page.tsx:1579:            <option key={option.value} value={option.value}>
+  app\admin\page.tsx:1689:      <h3 className="mb-2 text-xs font-black uppercase tracking-wide text-slate-600">
+  app\admin\page.tsx:1690:        Size + Unit Sliders
+  app\admin\page.tsx:1691:      </h3>
+  app\admin\page.tsx:1692:
+> app\admin\page.tsx:1693:      <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+  app\admin\page.tsx:1694:        <div className="rounded-lg border bg-white p-3">
+  app\admin\page.tsx:1695:          <div className="mb-1 text-xs font-bold text-slate-700">
+  app\admin\page.tsx:1696:            Area {areaMin.toLocaleString("en-IN")} - {areaMax.toLocaleString("en-IN")} sq.ft
+  app\admin\page.tsx:1697:          </div>
+  app\admin\page.tsx:1698:
+  app\admin\page.tsx:1699:          <input
+  app\admin\page.tsx:1700:            type="range"
+  app\admin\page.tsx:1701:            min={areaBounds.min}
+  app\admin\page.tsx:1773:        <h3 className="mb-2 text-xs font-black uppercase tracking-wide text-slate-600">
+  app\admin\page.tsx:1774:          Extra Detail Filters
+  app\admin\page.tsx:1775:        </h3>
+  app\admin\page.tsx:1776:
+> app\admin\page.tsx:1777:        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+  app\admin\page.tsx:1778:          {selectFields.map((field) => {
+  app\admin\page.tsx:1779:            const dataOptions = buildCleanOptions(
+> app\admin\page.tsx:1780:              allProperties.map((property) => property[field.key])
+  app\admin\page.tsx:1781:            );
+  app\admin\page.tsx:1782:
+  app\admin\page.tsx:1783:            const fieldOptions =
+  app\admin\page.tsx:1784:              Array.isArray(field.options) && field.options.length > 0
+  app\admin\page.tsx:1785:                ? buildCleanOptions(field.options)
+  app\admin\page.tsx:1786:                : dataOptions;
+  app\admin\page.tsx:1787:
+  app\admin\page.tsx:1788:            return (
+  app\admin\page.tsx:1814:      <h3 className="mb-2 text-xs font-black uppercase tracking-wide text-slate-600">
+  app\admin\page.tsx:1815:        Feature Switchboard
+  app\admin\page.tsx:1816:      </h3>
+  app\admin\page.tsx:1817:
+> app\admin\page.tsx:1818:      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+  app\admin\page.tsx:1819:        {switchFields.map((field) => {
+  app\admin\page.tsx:1820:          const active = Boolean(activeSwitchFilters[field.key]);
+  app\admin\page.tsx:1821:
+  app\admin\page.tsx:1822:          return (
+  app\admin\page.tsx:1823:            <button
+  app\admin\page.tsx:1824:              key={field.key}
+  app\admin\page.tsx:1825:              type="button"
+  app\admin\page.tsx:1826:              onClick={() =>
+  app\admin\page.tsx:1874:        </tr>
+  app\admin\page.tsx:1875:      </thead>
+  app\admin\page.tsx:1876:
+  app\admin\page.tsx:1877:      <tbody>
+> app\admin\page.tsx:1878:        {filteredProperties.map((property) => (
+  app\admin\page.tsx:1879:          <tr key={`${property.__source}-${property.id}`} className="border-b">
+  app\admin\page.tsx:1880:            <td className="py-4 pr-4">
+  app\admin\page.tsx:1881:              <p className="font-black text-slate-900">
+  app\admin\page.tsx:1882:                {safeText(property.title) || "Untitled"}
+  app\admin\page.tsx:1883:              </p>
+  app\admin\page.tsx:1884:
+  app\admin\page.tsx:1885:              <p className="text-xs text-slate-500">
+  app\admin\page.tsx:1886:                ID: {safeText(property.id)}
+  app\admin\page.tsx:1983:            <h2 className="text-xl font-black text-slate-900">
+  app\admin\page.tsx:1984:              Modify Listing: {safeText(editingProperty.title)}
+  app\admin\page.tsx:1985:            </h2>
+  app\admin\page.tsx:1986:
+> app\admin\page.tsx:1987:            <div className="mt-4 grid gap-2 md:grid-cols-3">
+  app\admin\page.tsx:1988:              {Object.keys(emptyEditForm).map((key) => (
+  app\admin\page.tsx:1989:                <input
+  app\admin\page.tsx:1990:                  key={key}
+  app\admin\page.tsx:1991:                  value={safeText(editForm[key])}
+  app\admin\page.tsx:1992:                  onChange={(event) =>
+  app\admin\page.tsx:1993:                    setEditForm({ ...editForm, [key]: event.target.value })
+  app\admin\page.tsx:1994:                  }
+  app\admin\page.tsx:1995:                  placeholder={key}
+  app\admin\page.tsx:2023:            <h2 className="text-xl font-black text-slate-900">
+  app\admin\page.tsx:2024:              Send / Store Admin Message
+  app\admin\page.tsx:2025:            </h2>
+  app\admin\page.tsx:2026:
+> app\admin\page.tsx:2027:            <div className="mt-4 grid gap-2 md:grid-cols-2">
+  app\admin\page.tsx:2028:              <input
+  app\admin\page.tsx:2029:                value={safeText(messageDraft.recipientName)}
+  app\admin\page.tsx:2030:                onChange={(event) =>
+  app\admin\page.tsx:2031:                  setMessageDraft({
+  app\admin\page.tsx:2032:                    ...messageDraft,
+  app\admin\page.tsx:2033:                    recipientName: event.target.value,
+  app\admin\page.tsx:2034:                  })
+  app\admin\page.tsx:2035:                }
+  app\admin\page.tsx:2111:            <h2 className="text-xl font-black text-slate-900">
+  app\admin\page.tsx:2112:              Blacklist Property: {safeText(blacklistDraft.propertyTitle)}
+  app\admin\page.tsx:2113:            </h2>
+  app\admin\page.tsx:2114:
+> app\admin\page.tsx:2115:            <div className="mt-4 grid gap-2 md:grid-cols-2">
+  app\admin\page.tsx:2116:              <input
+  app\admin\page.tsx:2117:                value={safeText(blacklistDraft.reason)}
+  app\admin\page.tsx:2118:                onChange={(event) =>
+  app\admin\page.tsx:2119:                  setBlacklistDraft({
+  app\admin\page.tsx:2120:                    ...blacklistDraft,
+  app\admin\page.tsx:2121:                    reason: event.target.value,
+  app\admin\page.tsx:2122:                  })
+  app\admin\page.tsx:2123:                }
+  app\admin\page.tsx:2302:            placeholder="Search favorite property by ID, city, title, type..."
+  app\admin\page.tsx:2303:            className="mt-4 h-10 w-full rounded-lg border px-3 text-sm"
+  app\admin\page.tsx:2304:          />
+  app\admin\page.tsx:2305:
+> app\admin\page.tsx:2306:          <div className="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+  app\admin\page.tsx:2307:            {filteredFavoriteIds.map((id) => {
+  app\admin\page.tsx:2308:              const property = allProperties.find(
+  app\admin\page.tsx:2309:                (item) => String(item.id) === String(id)
+  app\admin\page.tsx:2310:              );
+  app\admin\page.tsx:2311:
+  app\admin\page.tsx:2312:              return (
+  app\admin\page.tsx:2313:                <div key={String(id)} className="rounded-xl border p-4">
+  app\admin\page.tsx:2314:                  <p className="font-black text-slate-900">
+  app\admin\page.tsx:2442:          <h2 className="text-xl font-black text-slate-900">
+  app\admin\page.tsx:2443:            Message Any User
+  app\admin\page.tsx:2444:          </h2>
+  app\admin\page.tsx:2445:
+> app\admin\page.tsx:2446:          <div className="mt-4 grid gap-2 md:grid-cols-2">
+  app\admin\page.tsx:2447:            <input
+  app\admin\page.tsx:2448:              value={generalMessage.recipientName}
+  app\admin\page.tsx:2449:              onChange={(event) =>
+  app\admin\page.tsx:2450:                setGeneralMessage({
+  app\admin\page.tsx:2451:                  ...generalMessage,
+  app\admin\page.tsx:2452:                  recipientName: event.target.value,
+  app\admin\page.tsx:2453:                })
+  app\admin\page.tsx:2454:              }
+  app\contact\page.tsx:143:
+  app\contact\page.tsx:144:      <main className="min-h-screen bg-[#f8fafc] px-4 pb-44 pt-44 text-slate-950 
+dark:bg-slate-950 dark:text-white md:px-6 md:pt-48 lg:pb-44 lg:pt-28">
+  app\contact\page.tsx:145:        <section className="mx-auto max-w-7xl space-y-6">
+  app\contact\page.tsx:146:          <section className={glassCardClass("overflow-hidden")}>
+> app\contact\page.tsx:147:            <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+  app\contact\page.tsx:148:              <div>
+  app\contact\page.tsx:149:                <p className="text-xs font-black uppercase tracking-[0.22em] 
+text-emerald-700 dark:text-emerald-300">
+  app\contact\page.tsx:150:                  StayFinder Support
+  app\contact\page.tsx:151:                </p>
+  app\contact\page.tsx:152:
+  app\contact\page.tsx:153:                <h1 className="mt-2 text-3xl font-black tracking-tight md:text-5xl">
+  app\contact\page.tsx:154:                  Contact, consultation, and listing help
+  app\contact\page.tsx:155:                </h1>
+  app\contact\page.tsx:185:                What do you need help with?
+  app\contact\page.tsx:186:              </h2>
+  app\contact\page.tsx:187:            </div>
+  app\contact\page.tsx:188:
+> app\contact\page.tsx:189:            <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-5">
+  app\contact\page.tsx:190:              {purposeCards.map((card) => (
+  app\contact\page.tsx:191:                <button
+  app\contact\page.tsx:192:                  key={card.title}
+  app\contact\page.tsx:193:                  type="button"
+  app\contact\page.tsx:194:                  onClick={() => setPurpose(card.title)}
+  app\contact\page.tsx:195:                  className={`rounded-3xl border p-4 text-left transition ${
+  app\contact\page.tsx:196:                    purpose === card.title
+  app\contact\page.tsx:197:                      ? "border-slate-950 bg-slate-950 text-white shadow-xl 
+dark:border-white dark:bg-white dark:text-slate-950"
+  app\contact\page.tsx:226:            </div>
+  app\contact\page.tsx:227:          </section>
+  app\contact\page.tsx:228:
+  app\contact\page.tsx:229:          <section className={glassCardClass()}>
+> app\contact\page.tsx:230:            <div className="grid gap-6 lg:grid-cols-[0.85fr_1.15fr]">
+  app\contact\page.tsx:231:              <div>
+  app\contact\page.tsx:232:                <p className="text-xs font-black uppercase tracking-[0.2em] 
+text-emerald-700 dark:text-emerald-300">
+  app\contact\page.tsx:233:                  Request Form
+  app\contact\page.tsx:234:                </p>
+  app\contact\page.tsx:235:
+  app\contact\page.tsx:236:                <h2 className="mt-2 text-2xl font-black">{purpose}</h2>
+  app\contact\page.tsx:237:
+  app\contact\page.tsx:238:                <p className="mt-3 text-sm font-semibold leading-6 text-slate-600 
+dark:text-slate-300">
+  app\contact\page.tsx:254:                </div>
+  app\contact\page.tsx:255:              </div>
+  app\contact\page.tsx:256:
+  app\contact\page.tsx:257:              <form onSubmit={handleSubmit} className="space-y-4">
+> app\contact\page.tsx:258:                <div className="grid gap-4 md:grid-cols-2">
+  app\contact\page.tsx:259:                  <div>
+  app\contact\page.tsx:260:                    <label className={labelClass()}>Name</label>
+  app\contact\page.tsx:261:                    <input
+  app\contact\page.tsx:262:                      required
+  app\contact\page.tsx:263:                      value={name}
+  app\contact\page.tsx:264:                      onChange={(event) => setName(event.target.value)}
+  app\contact\page.tsx:265:                      placeholder="Your name"
+  app\contact\page.tsx:266:                      className={inputClass()}
+  app\list-property\page.tsx:165:  Hotel: [
+  app\list-property\page.tsx:166:    { label: "Budget Hotel", description: "Affordable hotel inventory.", icon: 
+"building" },
+  app\list-property\page.tsx:167:    { label: "Boutique Hotel", description: "Curated stay experience.", icon: 
+"building" },
+  app\list-property\page.tsx:168:    { label: "Resort", description: "Resort or vacation property.", icon: "bed" },
+> app\list-property\page.tsx:169:    { label: "Lodge", description: "Basic stay or travel lodge.", icon: "home" },
+  app\list-property\page.tsx:170:  ],
+  app\list-property\page.tsx:171:  "B&B": [
+  app\list-property\page.tsx:172:    { label: "Homestay", description: "Owner/host-connected stay.", icon: "home" },
+  app\list-property\page.tsx:173:    { label: "Guest House", description: "Guest rooms and shared spaces.", icon: 
+"bed" },
+  app\list-property\page.tsx:174:    { label: "Holiday Home", description: "Private holiday stay.", icon: "building" },
+  app\list-property\page.tsx:175:  ],
+  app\list-property\page.tsx:176:  "PG / Hostel": [
+  app\list-property\page.tsx:177:    { label: "Girls PG", description: "Women-only PG or hostel.", icon: "bed" },
+  app\list-property\page.tsx:1142:                    </div>
+  app\list-property\page.tsx:1143:                  </div>
+  app\list-property\page.tsx:1144:                </div>
+  app\list-property\page.tsx:1145:                {index === 0 && (
+> app\list-property\page.tsx:1146:                  <div className="grid gap-5 lg:grid-cols-[1fr_auto] 
+lg:items-center">
+  app\list-property\page.tsx:1147:                    <div>
+  app\list-property\page.tsx:1148:                      <h3 className="text-2xl font-black">
+  app\list-property\page.tsx:1149:                        All listings will be approved only after Human Verification.
+  app\list-property\page.tsx:1150:                      </h3>
+  app\list-property\page.tsx:1151:                      <p className="mt-3 max-w-3xl text-sm font-semibold leading-6 
+text-slate-600 dark:text-slate-300">
+  app\list-property\page.tsx:1152:                        This protects users, owners, agents, service providers, and 
+the platform.
+  app\list-property\page.tsx:1153:                        A future platform agreement / small contract provision will 
+live here.
+  app\list-property\page.tsx:1154:                      </p>
+  app\list-property\page.tsx:1193:                  </div>
+  app\list-property\page.tsx:1194:                )}
+  app\list-property\page.tsx:1195:
+  app\list-property\page.tsx:1196:                {index === 1 && (
+> app\list-property\page.tsx:1197:                  <div className="grid gap-4 lg:grid-cols-[0.62fr_1.38fr]">
+  app\list-property\page.tsx:1198:                    <div>
+  app\list-property\page.tsx:1199:                      <label className={labelClass()}>City</label>
+  app\list-property\page.tsx:1200:                      <input
+  app\list-property\page.tsx:1201:                        
+  app\list-property\page.tsx:1202:                        value={city}
+  app\list-property\page.tsx:1203:                        onChange={(event) => setCity(event.target.value)}
+  app\list-property\page.tsx:1204:                        placeholder="Example: Goa, Mapusa, Panaji"
+  app\list-property\page.tsx:1205:                        className={inputClass()}
+  app\list-property\page.tsx:1220:                        </Link>
+  app\list-property\page.tsx:1221:                      </div>
+  app\list-property\page.tsx:1222:                    </div>
+  app\list-property\page.tsx:1223:
+> app\list-property\page.tsx:1224:                    <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+  app\list-property\page.tsx:1225:                      {dimensions.map((option) => (
+  app\list-property\page.tsx:1226:                        <OptionButton
+  app\list-property\page.tsx:1227:                          key={option.label}
+  app\list-property\page.tsx:1228:                          option={option}
+  app\list-property\page.tsx:1229:                          selected={dimension === option.label}
+  app\list-property\page.tsx:1230:                          
+  app\list-property\page.tsx:1231:                          onClick={() => handleDimensionChange(option.label as 
+ListingDimension)}
+  app\list-property\page.tsx:1232:                        />
+  app\list-property\page.tsx:1235:                  </div>
+  app\list-property\page.tsx:1236:                )}
+  app\list-property\page.tsx:1237:
+  app\list-property\page.tsx:1238:                {index === 2 && (
+> app\list-property\page.tsx:1239:                  <div className="grid gap-6 lg:grid-cols-2">
+  app\list-property\page.tsx:1240:                    <div>
+  app\list-property\page.tsx:1241:                      <h3 className="mb-3 text-sm font-black uppercase 
+tracking-[0.16em] text-slate-500">
+  app\list-property\page.tsx:1242:                        Purpose
+  app\list-property\page.tsx:1243:                      </h3>
+> app\list-property\page.tsx:1244:                      <div className="grid gap-3 sm:grid-cols-2">
+  app\list-property\page.tsx:1245:                        {currentPurposeOptions.map((option) => (
+  app\list-property\page.tsx:1246:                          <OptionButton
+  app\list-property\page.tsx:1247:                            key={option.label}
+  app\list-property\page.tsx:1248:                            option={option}
+  app\list-property\page.tsx:1249:                            selected={purpose === option.label}
+  app\list-property\page.tsx:1250:                            
+  app\list-property\page.tsx:1251:                            onClick={() => setPurpose(option.label)}
+  app\list-property\page.tsx:1252:                          />
+  app\list-property\page.tsx:1257:                    <div>
+  app\list-property\page.tsx:1258:                      <h3 className="mb-3 text-sm font-black uppercase 
+tracking-[0.16em] text-slate-500">
+  app\list-property\page.tsx:1259:                        Subcategory
+  app\list-property\page.tsx:1260:                      </h3>
+> app\list-property\page.tsx:1261:                      <div className="grid gap-3 sm:grid-cols-2">
+  app\list-property\page.tsx:1262:                        {currentSubcategoryOptions.map((option) => (
+  app\list-property\page.tsx:1263:                          <OptionButton
+  app\list-property\page.tsx:1264:                            key={option.label}
+  app\list-property\page.tsx:1265:                            option={option}
+  app\list-property\page.tsx:1266:                            selected={subcategory === option.label}
+  app\list-property\page.tsx:1267:                            
+  app\list-property\page.tsx:1268:                            onClick={() => setSubcategory(option.label)}
+  app\list-property\page.tsx:1269:                          />
+  app\list-property\page.tsx:1286:                  </div>
+  app\list-property\page.tsx:1287:                )}
+  app\list-property\page.tsx:1288:
+  app\list-property\page.tsx:1289:                {index === 3 && (
+> app\list-property\page.tsx:1290:                  <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+  app\list-property\page.tsx:1291:                    <div>
+  app\list-property\page.tsx:1292:                      <label className={labelClass()}>Listing title</label>
+  app\list-property\page.tsx:1293:                      <input value={title} onChange={(event) => 
+setTitle(event.target.value)} placeholder="Example: 2BHK near school with parking" className={inputClass()} />
+  app\list-property\page.tsx:1294:                    </div>
+  app\list-property\page.tsx:1295:                    <div>
+  app\list-property\page.tsx:1296:                      <label className={labelClass()}>Location / locality</label>
+  app\list-property\page.tsx:1297:                      <input value={location} onChange={(event) => 
+setLocation(event.target.value)} placeholder="Area, locality, landmark" className={inputClass()} />
+  app\list-property\page.tsx:1298:                    </div>
+  app\list-property\page.tsx:1344:                  </div>
+  app\list-property\page.tsx:1345:                )}
+  app\list-property\page.tsx:1346:
+  app\list-property\page.tsx:1347:                {index === 4 && (
+> app\list-property\page.tsx:1348:                  <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+  app\list-property\page.tsx:1349:                    {dimension === "Build Project" ? (
+  app\list-property\page.tsx:1350:                      <>
+  app\list-property\page.tsx:1351:                        <div>
+  app\list-property\page.tsx:1352:                          <label className={labelClass()}>Construction type</label>
+  app\list-property\page.tsx:1353:                          <input value={constructionType} onChange={(event) => 
+setConstructionType(event.target.value)} placeholder="Turnkey, renovation, villa, commercial..." 
+className={inputClass()} />
+  app\list-property\page.tsx:1354:                        </div>
+  app\list-property\page.tsx:1355:                        <div>
+  app\list-property\page.tsx:1356:                          <label className={labelClass()}>Budget</label>
+  app\list-property\page.tsx:1380:                  </div>
+  app\list-property\page.tsx:1381:                )}
+  app\list-property\page.tsx:1382:
+  app\list-property\page.tsx:1383:                {index === 5 && (
+> app\list-property\page.tsx:1384:                  <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+  app\list-property\page.tsx:1385:                    {currentSpatialFields.map((field) => (
+  app\list-property\page.tsx:1386:                      <CounterButton key={field} label={field} value={counts[field] 
+|| 0} onChange={(nextValue) => updateCount(field, nextValue)} />
+  app\list-property\page.tsx:1387:                    ))}
+  app\list-property\page.tsx:1388:                  </div>
+  app\list-property\page.tsx:1389:                )}
+  app\list-property\page.tsx:1390:
+  app\list-property\page.tsx:1391:                {index === 6 && (
+> app\list-property\page.tsx:1392:                  <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+  app\list-property\page.tsx:1393:                    {currentFeatureFields.map((field) => (
+  app\list-property\page.tsx:1394:                      <SwitchPill key={field} label={field} 
+checked={Boolean(features[field])} onChange={(nextValue) => updateFeature(field, nextValue)} />
+  app\list-property\page.tsx:1395:                    ))}
+  app\list-property\page.tsx:1396:                  </div>
+  app\list-property\page.tsx:1397:                )}
+  app\list-property\page.tsx:1398:
+  app\list-property\page.tsx:1399:                {index === 7 && (
+> app\list-property\page.tsx:1400:                  <div className="grid gap-4 md:grid-cols-2">
+  app\list-property\page.tsx:1401:                    <div>
+  app\list-property\page.tsx:1402:                      <label className={labelClass()}>Cover image path / URL</label>
+  app\list-property\page.tsx:1403:                      <input value={coverImage} onChange={(event) => 
+setCoverImage(event.target.value)} placeholder="/property1.jpg or uploaded URL" className={inputClass()} />
+  app\list-property\page.tsx:1404:                    </div>
+  app\list-property\page.tsx:1405:                    <div>
+  app\list-property\page.tsx:1406:                      <label className={labelClass()}>Second image path / URL</label>
+  app\list-property\page.tsx:1407:                      <input value={secondImage} onChange={(event) => 
+setSecondImage(event.target.value)} placeholder="/property2.jpg or uploaded URL" className={inputClass()} />
+  app\list-property\page.tsx:1408:                    </div>
+  app\list-property\page.tsx:1415:                  </div>
+  app\list-property\page.tsx:1416:                )}
+  app\list-property\page.tsx:1417:
+  app\list-property\page.tsx:1418:                {index === 8 && (
+> app\list-property\page.tsx:1419:                  <div className="grid gap-4 lg:grid-cols-2">
+  app\list-property\page.tsx:1420:                    <div>
+  app\list-property\page.tsx:1421:                      <label className={labelClass()}>Description</label>
+  app\list-property\page.tsx:1422:                      <textarea value={description} onChange={(event) => 
+setDescription(event.target.value)} rows={6} placeholder="Describe the listing in normal language." 
+className={inputClass()} />
+  app\list-property\page.tsx:1423:                    </div>
+  app\list-property\page.tsx:1424:                    <div>
+  app\list-property\page.tsx:1425:                      <label className={labelClass()}>Local context / exception 
+notes</label>
+  app\list-property\page.tsx:1426:                      <textarea value={localContext} onChange={(event) => 
+setLocalContext(event.target.value)} rows={6} placeholder="Road access, local situation, owner availability, special 
+conditions..." className={inputClass()} />
+  app\list-property\page.tsx:1427:                    </div>
+  app\list-property\page.tsx:1438:                )}
+  app\list-property\page.tsx:1439:
+  app\list-property\page.tsx:1440:                {index === 10 && (
+  app\list-property\page.tsx:1441:                  <div className="space-y-4">
+> app\list-property\page.tsx:1442:                    <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+  app\list-property\page.tsx:1443:                      <div>
+  app\list-property\page.tsx:1444:                        <label className={labelClass()}>Contact name</label>
+  app\list-property\page.tsx:1445:                        <input value={contactName} onChange={(event) => 
+setContactName(event.target.value)} placeholder="Owner / manager / provider" className={inputClass()} />
+  app\list-property\page.tsx:1446:                      </div>
+  app\list-property\page.tsx:1447:                      <div>
+  app\list-property\page.tsx:1448:                        <label className={labelClass()}>Phone / WhatsApp</label>
+  app\list-property\page.tsx:1449:                        <input value={contactPhone} onChange={(event) => 
+setContactPhone(event.target.value)} placeholder="Phone or WhatsApp" className={inputClass()} />
+  app\list-property\page.tsx:1450:                      </div>
+  app\list-property\page.tsx:1481:                  </div>
+  app\list-property\page.tsx:1482:                )}
+  app\list-property\page.tsx:1483:
+  app\list-property\page.tsx:1484:                {index === 11 && (
+> app\list-property\page.tsx:1485:                  <div className="grid gap-4 lg:grid-cols-[1fr_0.8fr]">
+  app\list-property\page.tsx:1486:                    <div className="rounded-[2.35rem] border border-white/70 
+bg-white/[0.55] p-4 dark:border-white/10 dark:bg-white/5">
+  app\list-property\page.tsx:1487:                      <h3 className="text-lg font-black">Verification checklist</h3>
+> app\list-property\page.tsx:1488:                      <div className="mt-4 grid gap-2 sm:grid-cols-2">
+  app\list-property\page.tsx:1489:                        {mandatoryLabels.map((label) => {
+  app\list-property\page.tsx:1490:                          const isMissing =
+  app\list-property\page.tsx:1491:                            missingRequiredFields.includes(label) ||
+  app\list-property\page.tsx:1492:                            (label === "Required count" && 
+missingRequiredFields.includes(requiredCountLabel));
+  app\list-property\page.tsx:1493:
+  app\list-property\page.tsx:1494:                          return (
+  app\list-property\page.tsx:1495:                            <div key={label} className={`rounded-[1.35rem] px-3 py-2 
+text-xs font-black ${isMissing ? "bg-amber-50 text-amber-800 dark:bg-amber-400/10 dark:text-amber-200" : 
+"bg-emerald-50 text-emerald-800 dark:bg-emerald-400/10 dark:text-emerald-200"}`}>
+  app\list-property\page.tsx:1496:                              {isMissing ? "Needs info: " : "Ready: "}{label}
+  app\saved\page.tsx:78:function SavedPropertyTile({ property }: { property: Property }) {
+  app\saved\page.tsx:79:  return (
+  app\saved\page.tsx:80:    <Link
+  app\saved\page.tsx:81:      href={`/property/${property.id}`}
+> app\saved\page.tsx:82:      className="group relative aspect-square overflow-hidden bg-slate-200 focus:outline-none"
+  app\saved\page.tsx:83:      title={displayText(property.title) || "Property"}
+  app\saved\page.tsx:84:    >
+  app\saved\page.tsx:85:      <img
+  app\saved\page.tsx:86:        src={normalizeImageSrc(safeText(property.image))}
+  app\saved\page.tsx:87:        alt={displayText(property.title) || "Property image"}
+  app\saved\page.tsx:88:        className="h-full w-full object-cover transition duration-300 group-hover:scale-105 
+group-focus:scale-105 group-active:scale-105"
+  app\saved\page.tsx:89:      />
+  app\saved\page.tsx:90:
+  app\saved\page.tsx:204:                Browse properties
+  app\saved\page.tsx:205:              </Link>
+  app\saved\page.tsx:206:            </div>
+  app\saved\page.tsx:207:          ) : (
+> app\saved\page.tsx:208:            <div className="grid grid-cols-3 gap-[2px] sm:gap-[6px] lg:grid-cols-5 lg:gap-2">
+> app\saved\page.tsx:209:              {savedProperties.map((property) => (
+  app\saved\page.tsx:210:                <SavedPropertyTile key={getPropertyId(property)} property={property} />
+  app\saved\page.tsx:211:              ))}
+  app\saved\page.tsx:212:            </div>
+  app\saved\page.tsx:213:          )}
+  app\saved\page.tsx:214:        </section>
+  app\saved\page.tsx:215:      </main>
+  app\saved\page.tsx:216:    </>
+  app\saved\page.tsx:217:  );
+  app\shellpage\page.tsx:187:  const [selectedPropertyId, setSelectedPropertyId] = useState<string>(
+  app\shellpage\page.tsx:188:    shellProperties[0]?.id ? String(shellProperties[0].id) : ""
+  app\shellpage\page.tsx:189:  );
+  app\shellpage\page.tsx:190:  const [query, setQuery] = useState("");
+> app\shellpage\page.tsx:191:  const [viewMode, setViewMode] = useState<"photo" | "basic">("photo");
+  app\shellpage\page.tsx:192:  const [messages, setMessages] = useState<ChatMessage[]>([
+  app\shellpage\page.tsx:193:    {
+  app\shellpage\page.tsx:194:      id: "welcome",
+  app\shellpage\page.tsx:195:      role: "assistant",
+  app\shellpage\page.tsx:196:      text:
+  app\shellpage\page.tsx:197:        "Shellpage law: promptbar and chatbot panel share one fixed shell layer. Only 
+inner payloads scroll.",
+  app\shellpage\page.tsx:198:    },
+  app\shellpage\page.tsx:199:  ]);
+  app\shellpage\page.tsx:474:              </p>
+  app\shellpage\page.tsx:475:            </div>
+  app\shellpage\page.tsx:476:          )}
+  app\shellpage\page.tsx:477:
+> app\shellpage\page.tsx:478:          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+> app\shellpage\page.tsx:479:            {combinedProperties.slice(0, 12).map((property) => {
+  app\shellpage\page.tsx:480:              const isDemoListing = String(property.id).startsWith("demo-");
+  app\shellpage\page.tsx:481:
+  app\shellpage\page.tsx:482:              return (
+  app\shellpage\page.tsx:483:                <button
+  app\shellpage\page.tsx:484:                  key={String(property.id)}
+  app\shellpage\page.tsx:485:                  type="button"
+  app\shellpage\page.tsx:486:                  onClick={() => openProperty(property)}
+  app\shellpage\page.tsx:487:                  className="group overflow-hidden rounded-[1.35rem] bg-white/8 text-left 
+ring-1 ring-white/10 transition hover:-translate-y-0.5 hover:bg-white/12 hover:ring-emerald-300/35 active:scale-[0.99]"
+  app\shellpage\page.tsx:517:                        {safeText(property.location) || safeText(property.city) || 
+"Location pending"}
+  app\shellpage\page.tsx:518:                      </p>
+  app\shellpage\page.tsx:519:                    </div>
+  app\shellpage\page.tsx:520:
+> app\shellpage\page.tsx:521:                    <div className="grid grid-cols-2 gap-2">
+  app\shellpage\page.tsx:522:                      <div className="rounded-2xl bg-white/8 px-3 py-2 ring-1 
+ring-white/10">
+  app\shellpage\page.tsx:523:                        <p className="text-[9px] font-black uppercase tracking-[0.14em] 
+text-white/30">
+  app\shellpage\page.tsx:524:                          Price
+  app\shellpage\page.tsx:525:                        </p>
+  app\shellpage\page.tsx:526:                        <p className="mt-0.5 line-clamp-1 text-xs font-black text-white">
+  app\shellpage\page.tsx:527:                          {safeText(property.price) || "On request"}
+  app\shellpage\page.tsx:528:                        </p>
+  app\shellpage\page.tsx:529:                      </div>
+  app\shellpage\page.tsx:565:      ["/property5.jpg", "Commercial"],
+  app\shellpage\page.tsx:566:    ];
+  app\shellpage\page.tsx:567:
+  app\shellpage\page.tsx:568:    const listingJourney = [
+> app\shellpage\page.tsx:569:      ["1", "Basic identity", "Title, city, location, and listing type."],
+  app\shellpage\page.tsx:570:      ["2", "Price and essentials", "Price, bedrooms, area, and current status."],
+  app\shellpage\page.tsx:571:      ["3", "Media", "Choose a demo image now. Real upload/storage comes later."],
+  app\shellpage\page.tsx:572:      ["4", "Verification", "Demo listing can be visible, but real listings need human 
+verification."],
+  app\shellpage\page.tsx:573:      ["5", "Publish", "Listing enters feed, opens detail, and can be shared."],
+  app\shellpage\page.tsx:574:    ];
+  app\shellpage\page.tsx:575:
+  app\shellpage\page.tsx:576:    return (
+  app\shellpage\page.tsx:577:      <div className="grid h-full min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-3">
+  app\shellpage\page.tsx:601:          )}
+  app\shellpage\page.tsx:602:
+  app\shellpage\page.tsx:603:          <div className="mb-3 grid gap-2">
+  app\shellpage\page.tsx:604:            {listingJourney.map(([num, title, body]) => (
+> app\shellpage\page.tsx:605:              <div key={title} className="grid grid-cols-[2.25rem_1fr] gap-2 
+rounded-[1.2rem] bg-white/8 p-3 ring-1 ring-white/10">
+  app\shellpage\page.tsx:606:                <div className="grid h-8 w-8 place-items-center rounded-xl bg-white 
+text-xs font-black text-slate-950">
+  app\shellpage\page.tsx:607:                  {num}
+  app\shellpage\page.tsx:608:                </div>
+  app\shellpage\page.tsx:609:                <div>
+  app\shellpage\page.tsx:610:                  <h3 className="text-sm font-black text-white">{title}</h3>
+  app\shellpage\page.tsx:611:                  <p className="mt-1 text-xs font-semibold leading-5 
+text-white/55">{body}</p>
+  app\shellpage\page.tsx:612:                </div>
+  app\shellpage\page.tsx:613:              </div>
+  app\shellpage\page.tsx:629:                className="rounded-2xl bg-white px-4 py-3 text-sm font-bold 
+text-slate-950 outline-none"
+  app\shellpage\page.tsx:630:              />
+  app\shellpage\page.tsx:631:            </div>
+  app\shellpage\page.tsx:632:
+> app\shellpage\page.tsx:633:            <div className="grid grid-cols-2 gap-2">
+  app\shellpage\page.tsx:634:              <input
+  app\shellpage\page.tsx:635:                name="price"
+  app\shellpage\page.tsx:636:                placeholder="Price e.g. â‚¹28,000/month"
+  app\shellpage\page.tsx:637:                className="rounded-2xl bg-white px-4 py-3 text-sm font-bold 
+text-slate-950 outline-none"
+  app\shellpage\page.tsx:638:              />
+  app\shellpage\page.tsx:639:              <select
+  app\shellpage\page.tsx:640:                name="type"
+  app\shellpage\page.tsx:641:                className="rounded-2xl bg-white px-4 py-3 text-sm font-bold 
+text-slate-950 outline-none"
+  app\shellpage\page.tsx:649:                <option>Hotel / B&B</option>
+  app\shellpage\page.tsx:650:              </select>
+  app\shellpage\page.tsx:651:            </div>
+  app\shellpage\page.tsx:652:
+> app\shellpage\page.tsx:653:            <div className="grid grid-cols-2 gap-2">
+  app\shellpage\page.tsx:654:              <input
+  app\shellpage\page.tsx:655:                name="bedrooms"
+  app\shellpage\page.tsx:656:                placeholder="Bedrooms"
+  app\shellpage\page.tsx:657:                className="rounded-2xl bg-white px-4 py-3 text-sm font-bold 
+text-slate-950 outline-none"
+  app\shellpage\page.tsx:658:              />
+  app\shellpage\page.tsx:659:              <input
+  app\shellpage\page.tsx:660:                name="area"
+  app\shellpage\page.tsx:661:                placeholder="Area e.g. 1200 sq.ft"
+  app\shellpage\page.tsx:677:            <div className="rounded-[1.25rem] bg-white/8 p-3 ring-1 ring-white/10">
+  app\shellpage\page.tsx:678:              <p className="text-[10px] font-black uppercase tracking-[0.2em] 
+text-white/35">
+  app\shellpage\page.tsx:679:                Cover image
+  app\shellpage\page.tsx:680:              </p>
+> app\shellpage\page.tsx:681:              <div className="mt-2 grid grid-cols-5 gap-2">
+  app\shellpage\page.tsx:682:                {demoImageOptions.map(([src, label]) => (
+  app\shellpage\page.tsx:683:                  <label key={src} className="cursor-pointer overflow-hidden rounded-2xl 
+bg-white/8 ring-1 ring-white/10">
+  app\shellpage\page.tsx:684:                    <input
+  app\shellpage\page.tsx:685:                      type="radio"
+  app\shellpage\page.tsx:686:                      name="image"
+  app\shellpage\page.tsx:687:                      value={src}
+  app\shellpage\page.tsx:688:                      defaultChecked={src === "/property1.jpg"}
+  app\shellpage\page.tsx:689:                      className="sr-only peer"
+  app\shellpage\page.tsx:766:            <p className="mt-2 text-sm font-semibold text-white/55">
+  app\shellpage\page.tsx:767:              {safeText(selectedProperty.location) || safeText(selectedProperty.city)}
+  app\shellpage\page.tsx:768:            </p>
+  app\shellpage\page.tsx:769:
+> app\shellpage\page.tsx:770:            <div className="mt-4 grid grid-cols-2 gap-2 md:grid-cols-4">
+  app\shellpage\page.tsx:771:              {[
+  app\shellpage\page.tsx:772:                ["Price", safeText(selectedProperty.price) || "On request"],
+  app\shellpage\page.tsx:773:                ["Type", safeText(selectedProperty.type) || "Property"],
+  app\shellpage\page.tsx:774:                ["Beds", safeText(selectedProperty.bedrooms) || "-"],
+  app\shellpage\page.tsx:775:                ["Area", safeText(selectedProperty.area) || "-"],
+  app\shellpage\page.tsx:776:              ].map(([label, value]) => (
+  app\shellpage\page.tsx:777:                <div key={label} className="rounded-2xl bg-slate-950 p-3 ring-1 
+ring-white/10">
+  app\shellpage\page.tsx:778:                  <p className="text-[10px] font-black uppercase tracking-[0.14em] 
+text-white/35">
+  app\shellpage\page.tsx:816:              alt={safeText(selectedProperty.title) || "Property detail"}
+  app\shellpage\page.tsx:817:              className="h-56 w-full object-cover md:h-72"
+  app\shellpage\page.tsx:818:            />
+  app\shellpage\page.tsx:819:
+> app\shellpage\page.tsx:820:            <div className="grid gap-4 p-4 md:grid-cols-[1fr_18rem] md:p-6">
+  app\shellpage\page.tsx:821:              <div>
+  app\shellpage\page.tsx:822:                <p className="text-[11px] font-black uppercase tracking-[0.22em] 
+text-emerald-600">
+  app\shellpage\page.tsx:823:                  Regular website detail
+  app\shellpage\page.tsx:824:                </p>
+  app\shellpage\page.tsx:825:
+  app\shellpage\page.tsx:826:                <h2 className="mt-2 text-2xl font-black tracking-tight md:text-3xl">
+  app\shellpage\page.tsx:827:                  {safeText(selectedProperty.title) || "Selected property"}
+  app\shellpage\page.tsx:828:                </h2>
+  app\shellpage\page.tsx:830:                <p className="mt-2 text-sm font-semibold text-slate-500">
+  app\shellpage\page.tsx:831:                  {safeText(selectedProperty.location) || safeText(selectedProperty.city)}
+  app\shellpage\page.tsx:832:                </p>
+  app\shellpage\page.tsx:833:
+> app\shellpage\page.tsx:834:                <div className="mt-4 grid grid-cols-2 gap-2 md:grid-cols-4">
+  app\shellpage\page.tsx:835:                  {[
+  app\shellpage\page.tsx:836:                    ["Price", safeText(selectedProperty.price) || "On request"],
+  app\shellpage\page.tsx:837:                    ["Type", safeText(selectedProperty.type) || "Property"],
+  app\shellpage\page.tsx:838:                    ["Beds", safeText(selectedProperty.bedrooms) || "-"],
+  app\shellpage\page.tsx:839:                    ["Area", safeText(selectedProperty.area) || "-"],
+  app\shellpage\page.tsx:840:                  ].map(([label, value]) => (
+  app\shellpage\page.tsx:841:                    <div key={label} className="rounded-2xl bg-slate-50 p-3 ring-1 
+ring-slate-200">
+  app\shellpage\page.tsx:842:                      <p className="text-[10px] font-black uppercase tracking-[0.14em] 
+text-slate-400">
+  app\shellpage\page.tsx:933:        </div>
+  app\shellpage\page.tsx:934:
+  app\shellpage\page.tsx:935:        <div className="min-h-0 overflow-y-auto overscroll-contain pr-1">
+  app\shellpage\page.tsx:936:          <div className="grid gap-2">
+> app\shellpage\page.tsx:937:            {combinedProperties.slice(0, 3).map((property) => (
+  app\shellpage\page.tsx:938:              <button
+  app\shellpage\page.tsx:939:                key={String(property.id)}
+  app\shellpage\page.tsx:940:                type="button"
+  app\shellpage\page.tsx:941:                onClick={() => openProperty(property)}
+  app\shellpage\page.tsx:942:                className="flex items-center gap-3 rounded-[1.25rem] bg-white/8 p-2 
+text-left ring-1 ring-white/10 transition hover:bg-white/12"
+  app\shellpage\page.tsx:943:              >
+  app\shellpage\page.tsx:944:                <img
+  app\shellpage\page.tsx:945:                  src={normalizeImageSrc(property.image)}
+  app\shellpage\page.tsx:1019:              </div>
+  app\shellpage\page.tsx:1020:            </div>
+  app\shellpage\page.tsx:1021:          </div>
+  app\shellpage\page.tsx:1022:
+> app\shellpage\page.tsx:1023:          <div className="grid gap-4 lg:grid-cols-[1fr_22rem]">
+  app\shellpage\page.tsx:1024:            <form onSubmit={handleMaindeskTicketSubmit} className="grid gap-3 
+rounded-[1.7rem] bg-white p-5 shadow-sm ring-1 ring-slate-200">
+  app\shellpage\page.tsx:1025:              <div>
+  app\shellpage\page.tsx:1026:                <p className="text-[11px] font-black uppercase tracking-[0.22em] 
+text-emerald-600">
+  app\shellpage\page.tsx:1027:                  Create ticket
+  app\shellpage\page.tsx:1028:                </p>
+  app\shellpage\page.tsx:1029:                <h3 className="mt-1 text-2xl font-black text-slate-950">Ask Maindesk for 
+assistance</h3>
+  app\shellpage\page.tsx:1030:              </div>
+  app\shellpage\page.tsx:1031:
+  app\shellpage\page.tsx:1035:                placeholder="Ticket title"
+  app\shellpage\page.tsx:1036:                className="rounded-2xl bg-slate-50 px-4 py-3 text-sm font-bold 
+outline-none ring-1 ring-slate-200"
+  app\shellpage\page.tsx:1037:              />
+  app\shellpage\page.tsx:1038:
+> app\shellpage\page.tsx:1039:              <div className="grid gap-2 md:grid-cols-2">
+  app\shellpage\page.tsx:1040:                <select name="category" className="rounded-2xl bg-slate-50 px-4 py-3 
+text-sm font-bold outline-none ring-1 ring-slate-200">
+  app\shellpage\page.tsx:1041:                  <option>Listing issue</option>
+  app\shellpage\page.tsx:1042:                  <option>Verification help</option>
+  app\shellpage\page.tsx:1043:                  <option>Client/customer issue</option>
+  app\shellpage\page.tsx:1044:                  <option>Payment or commission question</option>
+  app\shellpage\page.tsx:1045:                  <option>Legal / policy clarification</option>
+  app\shellpage\page.tsx:1046:                  <option>Technical problem</option>
+  app\shellpage\page.tsx:1047:                  <option>Contractor / project support</option>
+  app\shellpage\page.tsx:1092:              </div>
+  app\shellpage\page.tsx:1093:            </div>
+  app\shellpage\page.tsx:1094:          </div>
+  app\shellpage\page.tsx:1095:
+> app\shellpage\page.tsx:1096:          <div className="grid gap-4 lg:grid-cols-2">
+  app\shellpage\page.tsx:1097:            <section className="rounded-[1.7rem] bg-white p-5 shadow-sm ring-1 
+ring-slate-200">
+  app\shellpage\page.tsx:1098:              <p className="text-[11px] font-black uppercase tracking-[0.22em] 
+text-emerald-600">
+  app\shellpage\page.tsx:1099:                Consultant tickets
+  app\shellpage\page.tsx:1100:              </p>
+  app\shellpage\page.tsx:1101:              <div className="mt-4 grid gap-3">
+  app\shellpage\page.tsx:1102:                {maindeskTickets.map((ticket) => (
+  app\shellpage\page.tsx:1103:                  <div key={ticket.id} className="rounded-[1.25rem] bg-slate-50 p-4 
+ring-1 ring-slate-200">
+  app\shellpage\page.tsx:1104:                    <div className="flex flex-wrap items-center justify-between gap-2">
+  app\shellpage\page.tsx:1473:              {combinedProperties.length} listings
+  app\shellpage\page.tsx:1474:            </span>
+  app\shellpage\page.tsx:1475:          </div>
+  app\shellpage\page.tsx:1476:
+> app\shellpage\page.tsx:1477:          <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+> app\shellpage\page.tsx:1478:            {combinedProperties.slice(0, 8).map((property) => (
+  app\shellpage\page.tsx:1479:              <button
+  app\shellpage\page.tsx:1480:                key={String(property.id)}
+  app\shellpage\page.tsx:1481:                type="button"
+  app\shellpage\page.tsx:1482:                onClick={() => openProperty(property)}
+  app\shellpage\page.tsx:1483:                className="group overflow-hidden rounded-[1.4rem] bg-white text-left 
+shadow-sm ring-1 ring-slate-200 transition hover:-translate-y-0.5 hover:shadow-xl"
+  app\shellpage\page.tsx:1484:              >
+  app\shellpage\page.tsx:1485:                <img
+  app\shellpage\page.tsx:1486:                  src={normalizeImageSrc(property.image)}
+  app\shellpage\page.tsx:1517:              full form, or carousel journey.
+  app\shellpage\page.tsx:1518:            </p>
+  app\shellpage\page.tsx:1519:          </div>
+  app\shellpage\page.tsx:1520:
+> app\shellpage\page.tsx:1521:          <div className="grid gap-3 md:grid-cols-2">
+  app\shellpage\page.tsx:1522:            {["Property", "Hotel", "B&B", "PG / Hostel", "Service", 
+"Commercial"].map((item) => (
+  app\shellpage\page.tsx:1523:              <div key={item} className="rounded-[1.4rem] bg-white p-4 shadow-sm ring-1 
+ring-slate-200">
+  app\shellpage\page.tsx:1524:                <p className="text-[10px] font-black uppercase tracking-[0.2em] 
+text-slate-400">
+  app\shellpage\page.tsx:1525:                  Intake module
+  app\shellpage\page.tsx:1526:                </p>
+  app\shellpage\page.tsx:1527:                <h3 className="mt-2 text-lg font-black text-slate-950">{item}</h3>
+  app\shellpage\page.tsx:1528:                <p className="mt-2 text-sm font-semibold leading-6 text-slate-500">
+  app\shellpage\page.tsx:1529:                  Guided fields, media standards, verification, support, and approval.
+  app\shellpage\page.tsx:1575:              list capacity, skills, availability, and service areas. Navaxi helps 
+organize the right execution team.
+  app\shellpage\page.tsx:1576:            </p>
+  app\shellpage\page.tsx:1577:          </div>
+  app\shellpage\page.tsx:1578:
+> app\shellpage\page.tsx:1579:          <section className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+  app\shellpage\page.tsx:1580:            {projectTypes.map((type) => (
+  app\shellpage\page.tsx:1581:              <div key={type} className="rounded-[1.4rem] bg-white p-4 shadow-sm ring-1 
+ring-slate-200">
+  app\shellpage\page.tsx:1582:                <p className="text-[10px] font-black uppercase tracking-[0.2em] 
+text-slate-400">
+  app\shellpage\page.tsx:1583:                  Project type
+  app\shellpage\page.tsx:1584:                </p>
+  app\shellpage\page.tsx:1585:                <h3 className="mt-2 text-lg font-black text-slate-950">{type}</h3>
+  app\shellpage\page.tsx:1586:                <p className="mt-2 text-sm font-semibold leading-6 text-slate-500">
+  app\shellpage\page.tsx:1587:                  Can start as a rough request and become a structured project plan.
+  app\shellpage\page.tsx:1595:              Journey walkthrough
+  app\shellpage\page.tsx:1596:            </p>
+  app\shellpage\page.tsx:1597:            <div className="mt-4 grid gap-3">
+  app\shellpage\page.tsx:1598:              {journeySteps.map(([num, title, body]) => (
+> app\shellpage\page.tsx:1599:                <div key={title} className="grid gap-3 rounded-[1.3rem] bg-slate-50 p-4 
+ring-1 ring-slate-200 md:grid-cols-[3rem_1fr]">
+  app\shellpage\page.tsx:1600:                  <div className="grid h-11 w-11 place-items-center rounded-2xl 
+bg-slate-950 text-sm font-black text-white">
+  app\shellpage\page.tsx:1601:                    {num}
+  app\shellpage\page.tsx:1602:                  </div>
+  app\shellpage\page.tsx:1603:                  <div>
+  app\shellpage\page.tsx:1604:                    <h3 className="text-base font-black text-slate-950">{title}</h3>
+  app\shellpage\page.tsx:1605:                    <p className="mt-1 text-sm font-semibold leading-6 
+text-slate-500">{body}</p>
+  app\shellpage\page.tsx:1606:                  </div>
+  app\shellpage\page.tsx:1607:                </div>
+  app\shellpage\page.tsx:1608:              ))}
+  app\shellpage\page.tsx:1609:            </div>
+  app\shellpage\page.tsx:1610:          </section>
+  app\shellpage\page.tsx:1611:
+> app\shellpage\page.tsx:1612:          <section className="grid gap-4 lg:grid-cols-[1fr_22rem]">
+  app\shellpage\page.tsx:1613:            <div className="rounded-[1.7rem] bg-white p-5 shadow-sm ring-1 
+ring-slate-200">
+  app\shellpage\page.tsx:1614:              <p className="text-[11px] font-black uppercase tracking-[0.22em] 
+text-emerald-600">
+  app\shellpage\page.tsx:1615:                Contractor network
+  app\shellpage\page.tsx:1616:              </p>
+> app\shellpage\page.tsx:1617:              <div className="mt-4 grid gap-3 md:grid-cols-2">
+  app\shellpage\page.tsx:1618:                {contractorCategories.map(([title, body]) => (
+  app\shellpage\page.tsx:1619:                  <div key={title} className="rounded-[1.3rem] bg-slate-50 p-4 ring-1 
+ring-slate-200">
+  app\shellpage\page.tsx:1620:                    <h3 className="text-base font-black text-slate-950">{title}</h3>
+  app\shellpage\page.tsx:1621:                    <p className="mt-2 text-sm font-semibold leading-6 
+text-slate-500">{body}</p>
+  app\shellpage\page.tsx:1622:                  </div>
+  app\shellpage\page.tsx:1623:                ))}
+  app\shellpage\page.tsx:1624:              </div>
+  app\shellpage\page.tsx:1625:            </div>
+  app\shellpage\page.tsx:1660:            alt={safeText(selectedProperty.title) || "Property detail"}
+  app\shellpage\page.tsx:1661:            className="h-64 w-full object-cover md:h-80"
+  app\shellpage\page.tsx:1662:          />
+  app\shellpage\page.tsx:1663:
+> app\shellpage\page.tsx:1664:          <div className="grid gap-5 p-4 md:grid-cols-[1fr_20rem] md:p-6">
+  app\shellpage\page.tsx:1665:            <div>
+  app\shellpage\page.tsx:1666:              <p className="text-[11px] font-black uppercase tracking-[0.22em] 
+text-emerald-600">
+  app\shellpage\page.tsx:1667:                Regular property detail
+  app\shellpage\page.tsx:1668:              </p>
+  app\shellpage\page.tsx:1669:
+  app\shellpage\page.tsx:1670:              <h2 className="mt-2 text-3xl font-black tracking-tight">
+  app\shellpage\page.tsx:1671:                {safeText(selectedProperty.title) || "Selected property"}
+  app\shellpage\page.tsx:1672:              </h2>
+  app\shellpage\page.tsx:1674:              <p className="mt-2 text-sm font-semibold text-slate-500">
+  app\shellpage\page.tsx:1675:                {safeText(selectedProperty.location) || safeText(selectedProperty.city)}
+  app\shellpage\page.tsx:1676:              </p>
+  app\shellpage\page.tsx:1677:
+> app\shellpage\page.tsx:1678:              <div className="mt-4 grid grid-cols-2 gap-2 md:grid-cols-4">
+  app\shellpage\page.tsx:1679:                {[
+  app\shellpage\page.tsx:1680:                  ["Price", safeText(selectedProperty.price) || "On request"],
+  app\shellpage\page.tsx:1681:                  ["Type", safeText(selectedProperty.type) || "Property"],
+  app\shellpage\page.tsx:1682:                  ["Beds", safeText(selectedProperty.bedrooms) || "-"],
+  app\shellpage\page.tsx:1683:                  ["Area", safeText(selectedProperty.area) || "-"],
+  app\shellpage\page.tsx:1684:                ].map(([label, value]) => (
+  app\shellpage\page.tsx:1685:                  <div key={label} className="rounded-2xl bg-white p-3 ring-1 
+ring-slate-200">
+  app\shellpage\page.tsx:1686:                    <p className="text-[10px] font-black uppercase tracking-[0.14em] 
+text-slate-400">
+  app\shellpage\page.tsx:1769:              </div>
+  app\shellpage\page.tsx:1770:            </div>
+  app\shellpage\page.tsx:1771:          </div>
+  app\shellpage\page.tsx:1772:
+> app\shellpage\page.tsx:1773:          <div className="grid gap-4 lg:grid-cols-[1fr_22rem]">
+  app\shellpage\page.tsx:1774:            <form onSubmit={handleMaindeskTicketSubmit} className="grid gap-3 
+rounded-[1.7rem] bg-white p-5 shadow-sm ring-1 ring-slate-200">
+  app\shellpage\page.tsx:1775:              <div>
+  app\shellpage\page.tsx:1776:                <p className="text-[11px] font-black uppercase tracking-[0.22em] 
+text-emerald-600">
+  app\shellpage\page.tsx:1777:                  Create ticket
+  app\shellpage\page.tsx:1778:                </p>
+  app\shellpage\page.tsx:1779:                <h3 className="mt-1 text-2xl font-black text-slate-950">Ask Maindesk for 
+assistance</h3>
+  app\shellpage\page.tsx:1780:              </div>
+  app\shellpage\page.tsx:1781:
+  app\shellpage\page.tsx:1785:                placeholder="Ticket title"
+  app\shellpage\page.tsx:1786:                className="rounded-2xl bg-slate-50 px-4 py-3 text-sm font-bold 
+outline-none ring-1 ring-slate-200"
+  app\shellpage\page.tsx:1787:              />
+  app\shellpage\page.tsx:1788:
+> app\shellpage\page.tsx:1789:              <div className="grid gap-2 md:grid-cols-2">
+  app\shellpage\page.tsx:1790:                <select name="category" className="rounded-2xl bg-slate-50 px-4 py-3 
+text-sm font-bold outline-none ring-1 ring-slate-200">
+  app\shellpage\page.tsx:1791:                  <option>Listing issue</option>
+  app\shellpage\page.tsx:1792:                  <option>Verification help</option>
+  app\shellpage\page.tsx:1793:                  <option>Client/customer issue</option>
+  app\shellpage\page.tsx:1794:                  <option>Payment or commission question</option>
+  app\shellpage\page.tsx:1795:                  <option>Legal / policy clarification</option>
+  app\shellpage\page.tsx:1796:                  <option>Technical problem</option>
+  app\shellpage\page.tsx:1797:                  <option>Contractor / project support</option>
+  app\shellpage\page.tsx:1842:              </div>
+  app\shellpage\page.tsx:1843:            </div>
+  app\shellpage\page.tsx:1844:          </div>
+  app\shellpage\page.tsx:1845:
+> app\shellpage\page.tsx:1846:          <div className="grid gap-4 lg:grid-cols-2">
+  app\shellpage\page.tsx:1847:            <section className="rounded-[1.7rem] bg-white p-5 shadow-sm ring-1 
+ring-slate-200">
+  app\shellpage\page.tsx:1848:              <p className="text-[11px] font-black uppercase tracking-[0.22em] 
+text-emerald-600">
+  app\shellpage\page.tsx:1849:                Consultant tickets
+  app\shellpage\page.tsx:1850:              </p>
+  app\shellpage\page.tsx:1851:              <div className="mt-4 grid gap-3">
+  app\shellpage\page.tsx:1852:                {maindeskTickets.map((ticket) => (
+  app\shellpage\page.tsx:1853:                  <div key={ticket.id} className="rounded-[1.25rem] bg-slate-50 p-4 
+ring-1 ring-slate-200">
+  app\shellpage\page.tsx:1854:                    <div className="flex flex-wrap items-center justify-between gap-2">
+  app\shellpage\page.tsx:1925:            </p>
+  app\shellpage\page.tsx:1926:          </div>
+  app\shellpage\page.tsx:1927:
+  app\shellpage\page.tsx:1928:          {accountStep === "signIn" && (
+> app\shellpage\page.tsx:1929:            <div className="grid gap-4 lg:grid-cols-[1fr_24rem]">
+  app\shellpage\page.tsx:1930:              <div className="rounded-[1.7rem] bg-white p-5 shadow-sm ring-1 
+ring-slate-200">
+  app\shellpage\page.tsx:1931:                <h3 className="text-xl font-black text-slate-950">Sign in</h3>
+  app\shellpage\page.tsx:1932:                <p className="mt-2 text-sm font-semibold leading-6 text-slate-500">
+  app\shellpage\page.tsx:1933:                  Common entrance for owners, customers, consultants, contractors, 
+vendors, teams, and admins.
+  app\shellpage\page.tsx:1934:                </p>
+  app\shellpage\page.tsx:1935:
+  app\shellpage\page.tsx:1936:                <div className="mt-5 grid gap-3">
+  app\shellpage\page.tsx:1937:                  <input
+  app\shellpage\page.tsx:1994:                  Continue
+  app\shellpage\page.tsx:1995:                </button>
+  app\shellpage\page.tsx:1996:              </div>
+  app\shellpage\page.tsx:1997:
+> app\shellpage\page.tsx:1998:              <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+  app\shellpage\page.tsx:1999:                {accountIntentCards.map((intent) => {
+  app\shellpage\page.tsx:2000:                  const active = selectedIntents.includes(intent.id);
+  app\shellpage\page.tsx:2001:
+  app\shellpage\page.tsx:2002:                  return (
+  app\shellpage\page.tsx:2003:                    <button
+  app\shellpage\page.tsx:2004:                      key={intent.id}
+  app\shellpage\page.tsx:2005:                      type="button"
+  app\shellpage\page.tsx:2006:                      onClick={() => toggleIntent(intent.id)}
+  app\shellpage\page.tsx:2028:            </div>
+  app\shellpage\page.tsx:2029:          )}
+  app\shellpage\page.tsx:2030:
+  app\shellpage\page.tsx:2031:          {accountStep === "details" && (
+> app\shellpage\page.tsx:2032:            <div className="grid gap-4 lg:grid-cols-[1fr_22rem]">
+  app\shellpage\page.tsx:2033:              <div className="rounded-[1.7rem] bg-white p-5 shadow-sm ring-1 
+ring-slate-200">
+> app\shellpage\page.tsx:2034:                <h3 className="text-2xl font-black text-slate-950">Tell us your basic 
+details</h3>
+  app\shellpage\page.tsx:2035:                <p className="mt-2 text-sm font-semibold leading-6 text-slate-500">
+  app\shellpage\page.tsx:2036:                  Keep it simple. Navaxi can collect deeper information only when it 
+becomes useful.
+  app\shellpage\page.tsx:2037:                </p>
+  app\shellpage\page.tsx:2038:
+  app\shellpage\page.tsx:2039:                <div className="mt-5 grid gap-3">
+  app\shellpage\page.tsx:2040:                  <input
+  app\shellpage\page.tsx:2041:                    value={accountProfile.name}
+  app\shellpage\page.tsx:2042:                    onChange={(event) =>
+  app\shellpage\page.tsx:2090:                  Your account page will show only relevant workspace sections. You can 
+activate more later.
+  app\shellpage\page.tsx:2091:                </p>
+  app\shellpage\page.tsx:2092:              </div>
+  app\shellpage\page.tsx:2093:
+> app\shellpage\page.tsx:2094:              <div className="grid gap-3 md:grid-cols-2">
+  app\shellpage\page.tsx:2095:                {workspaceCards.slice(0, 8).map(([title, body]) => (
+  app\shellpage\page.tsx:2096:                  <div key={title} className="rounded-[1.4rem] bg-white p-4 shadow-sm 
+ring-1 ring-slate-200">
+  app\shellpage\page.tsx:2097:                    <p className="text-[10px] font-black uppercase tracking-[0.2em] 
+text-slate-400">
+  app\shellpage\page.tsx:2098:                      Prepared workspace
+  app\shellpage\page.tsx:2099:                    </p>
+  app\shellpage\page.tsx:2100:                    <h4 className="mt-2 text-lg font-black text-slate-950">{title}</h4>
+  app\shellpage\page.tsx:2101:                    <p className="mt-2 text-sm font-semibold leading-6 
+text-slate-500">{body}</p>
+  app\shellpage\page.tsx:2102:                  </div>
+  app\shellpage\page.tsx:2145:              })}
+  app\shellpage\page.tsx:2146:            </div>
+  app\shellpage\page.tsx:2147:          </div>
+  app\shellpage\page.tsx:2148:
+> app\shellpage\page.tsx:2149:          <div className="grid gap-3 md:grid-cols-2">
+  app\shellpage\page.tsx:2150:            {workspaceCards.map(([title, body]) => (
+  app\shellpage\page.tsx:2151:              <div key={title} className="rounded-[1.4rem] bg-white p-4 shadow-sm ring-1 
+ring-slate-200 transition hover:-translate-y-0.5 hover:shadow-xl">
+  app\shellpage\page.tsx:2152:                <p className="text-[10px] font-black uppercase tracking-[0.2em] 
+text-slate-400">
+  app\shellpage\page.tsx:2153:                  Workspace section
+  app\shellpage\page.tsx:2154:                </p>
+  app\shellpage\page.tsx:2155:                <h3 className="mt-2 text-lg font-black text-slate-950">{title}</h3>
+  app\shellpage\page.tsx:2156:                <p className="mt-2 text-sm font-semibold leading-6 text-slate-500">
+  app\shellpage\page.tsx:2157:                  {body}
+  app\shellpage\page.tsx:2212:    }
+  app\shellpage\page.tsx:2213:
+  app\shellpage\page.tsx:2214:    if (activeMode === "contact") {
+  app\shellpage\page.tsx:2215:      return (
+> app\shellpage\page.tsx:2216:        <div className="grid gap-4 md:grid-cols-[1fr_22rem]">
+  app\shellpage\page.tsx:2217:          <div>
+  app\shellpage\page.tsx:2218:            <p className="text-[11px] font-black uppercase tracking-[0.22em] 
+text-emerald-600">
+  app\shellpage\page.tsx:2219:              Contact / consultation
+  app\shellpage\page.tsx:2220:            </p>
+  app\shellpage\page.tsx:2221:            <h2 className="mt-1 text-2xl font-black tracking-tight text-slate-950">
+  app\shellpage\page.tsx:2222:              Talk to Navaxi AI
+  app\shellpage\page.tsx:2223:            </h2>
+  app\shellpage\page.tsx:2224:            <p className="mt-2 text-sm font-semibold leading-6 text-slate-500">
+  app\shellpage\page.tsx:2279:      );
+  app\shellpage\page.tsx:2280:    }
+  app\shellpage\page.tsx:2281:
+  app\shellpage\page.tsx:2282:    return (
+> app\shellpage\page.tsx:2283:      <div className="grid gap-3 md:grid-cols-3">
+  app\shellpage\page.tsx:2284:        {[
+  app\shellpage\page.tsx:2285:          ["AI shell version", "Shown inside the floating chatbot screen."],
+  app\shellpage\page.tsx:2286:          ["Regular page version", "Shown here in the normal website canvas."],
+  app\shellpage\page.tsx:2287:          ["Backend selection", "This local config can later move to admin/database 
+controls."],
+  app\shellpage\page.tsx:2288:        ].map(([title, body]) => (
+  app\shellpage\page.tsx:2289:          <div key={title} className="rounded-[1.5rem] bg-[#f8fafc] p-4 ring-1 
+ring-slate-200">
+  app\shellpage\page.tsx:2290:            <h2 className="text-lg font-black text-slate-950">{title}</h2>
+  app\shellpage\page.tsx:2291:            <p className="mt-2 text-sm font-semibold leading-6 text-slate-500">{body}</p>
+  app\shellpage\page.tsx:2317:        </button>
+  app\shellpage\page.tsx:2318:
+  app\shellpage\page.tsx:2319:        <button
+  app\shellpage\page.tsx:2320:          type="button"
+> app\shellpage\page.tsx:2321:          onClick={() => setViewMode((current) => (current === "photo" ? "basic" : 
+"photo"))}
+  app\shellpage\page.tsx:2322:          className="grid h-8 shrink-0 place-items-center rounded-full bg-white/10 px-2 
+text-[10px] font-black text-white ring-1 ring-white/15 transition hover:bg-white/15 md:h-9 md:px-3 md:text-[11px]"
+> app\shellpage\page.tsx:2323:          title="Photo grid / basic view"
+  app\shellpage\page.tsx:2324:        >
+  app\shellpage\page.tsx:2325:          View
+  app\shellpage\page.tsx:2326:        </button>
+  app\shellpage\page.tsx:2327:
+  app\shellpage\page.tsx:2328:        <div className="flex min-h-10 min-w-0 flex-1 items-center gap-1 
+rounded-[1.05rem] bg-slate-950 px-1 py-0.5 md:gap-1.5 md:px-1.5">
+  app\shellpage\page.tsx:2329:          <label
+  app\shellpage\page.tsx:2330:            className="grid h-8 w-8 shrink-0 cursor-pointer place-items-center 
+rounded-full bg-white/10 text-base font-black text-white transition hover:bg-white/15"
+  app\shellpage\page.tsx:2331:            title="Attach file"
+  components\journey\MobileListingJourneyTab.tsx:91:      );
+  components\journey\MobileListingJourneyTab.tsx:92:    }
+  components\journey\MobileListingJourneyTab.tsx:93:
+  components\journey\MobileListingJourneyTab.tsx:94:    return (
+> components\journey\MobileListingJourneyTab.tsx:95:      <div className="grid gap-1.5 sm:grid-cols-2">
+  components\journey\MobileListingJourneyTab.tsx:96:        {options.map((option, index) => (
+  components\journey\MobileListingJourneyTab.tsx:97:          <button
+  components\journey\MobileListingJourneyTab.tsx:98:            key={option}
+  components\journey\MobileListingJourneyTab.tsx:99:            type="button"
+  components\journey\MobileListingJourneyTab.tsx:100:            onClick={() => onChange(field.id, option)}
+  components\journey\MobileListingJourneyTab.tsx:101:            className={`rounded-[0.95rem] border px-2.5 py-2 
+text-left text-[11px] font-black transition ${
+  components\journey\MobileListingJourneyTab.tsx:102:              value === option
+  components\journey\MobileListingJourneyTab.tsx:103:                ? "border-emerald-300 bg-emerald-400 
+text-slate-950"
+  components\journey\MobileListingJourneyTab.tsx:112:  }
+  components\journey\MobileListingJourneyTab.tsx:113:
+  components\journey\MobileListingJourneyTab.tsx:114:  if (field.type === "counterGroup") {
+  components\journey\MobileListingJourneyTab.tsx:115:    return (
+> components\journey\MobileListingJourneyTab.tsx:116:      <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+  components\journey\MobileListingJourneyTab.tsx:117:        {["Bedrooms", "Bathrooms", "Rooms", "Beds"].map((item) => 
+(
+  components\journey\MobileListingJourneyTab.tsx:118:          <div
+  components\journey\MobileListingJourneyTab.tsx:119:            key={item}
+  components\journey\MobileListingJourneyTab.tsx:120:            className="rounded-[0.95rem] border border-white/10 
+bg-white/10 p-2 text-white"
+  components\journey\MobileListingJourneyTab.tsx:121:          >
+  components\journey\MobileListingJourneyTab.tsx:122:            <p className="text-[11px] font-black">{item}</p>
+  components\journey\MobileListingJourneyTab.tsx:123:            <p className="mt-0.5 text-[10px] font-semibold 
+text-white/50">
+  components\journey\MobileListingJourneyTab.tsx:124:              Compact counter pending
+  components\journey\MobileListingJourneyTab.tsx:130:  }
+  components\journey\MobileListingJourneyTab.tsx:131:
+  components\journey\MobileListingJourneyTab.tsx:132:  if (field.type === "switchGroup") {
+  components\journey\MobileListingJourneyTab.tsx:133:    return (
+> components\journey\MobileListingJourneyTab.tsx:134:      <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+  components\journey\MobileListingJourneyTab.tsx:135:        {["Parking", "Balcony", "Furnished", "Pet 
+friendly"].map((item) => (
+  components\journey\MobileListingJourneyTab.tsx:136:          <button
+  components\journey\MobileListingJourneyTab.tsx:137:            key={item}
+  components\journey\MobileListingJourneyTab.tsx:138:            type="button"
+  components\journey\MobileListingJourneyTab.tsx:139:            className="rounded-[0.95rem] border border-white/10 
+bg-white/10 px-2.5 py-2 text-left text-[11px] font-black text-white hover:bg-white/15"
+  components\journey\MobileListingJourneyTab.tsx:140:          >
+  components\journey\MobileListingJourneyTab.tsx:141:            {item}
+  components\journey\MobileListingJourneyTab.tsx:142:          </button>
+
+

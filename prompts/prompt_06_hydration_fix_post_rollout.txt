@@ -1,0 +1,51 @@
+MISSION:
+Fix the Navbar hydration mismatch only.
+
+PROJECT:
+G:\AI-WORKBENCH\03_REPOS\navaxi-demo-launch
+
+ERROR:
+Hydration failed because server rendered:
+href="/create-account"
+text="Sign In"
+
+but client rendered:
+href="/demo-accounts"
+text="Account"
+
+The error points to:
+components/Navbar.tsx around line 398
+
+CAUSE:
+Navbar is likely reading account/login state from localStorage/sessionStorage or browser-only data during render, causing server/client mismatch.
+
+REQUIRED FIX:
+Make the first server render and first client render identical.
+
+In components/Navbar.tsx:
+- Do not read localStorage/sessionStorage/window during initial render.
+- Use a mounted/client-ready state.
+- Default initial render should be stable:
+  accountHref = "/create-account"
+  accountLabel = "Sign In"
+- After useEffect runs on client, read storage/account state and then update to:
+  accountHref = "/demo-accounts" or correct account route
+  accountLabel = "Account"
+
+Do not use suppressHydrationWarning as the main fix.
+Do not redesign navbar.
+Do not move navbar items.
+Do not change city selector behavior.
+Do not change view switch behavior.
+Do not change business dimension icons.
+Do not touch property cards/images.
+Do not touch admin/lead logic unless required by import error.
+
+After patch:
+Run npm run build.
+
+SUCCESS:
+- No hydration mismatch on /demo-listing
+- Navbar still looks the same
+- Account button can still change to Account after client loads
+- npm run build passes

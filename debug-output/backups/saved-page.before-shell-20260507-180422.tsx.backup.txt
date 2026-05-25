@@ -1,0 +1,39 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { properties } from "@/data/properties";
+import PropertyCard from "@/components/PropertyCard";
+
+export default function SavedPage() {
+  const [savedIds, setSavedIds] = useState<number[]>([]);
+
+  useEffect(() => {
+    const saved = JSON.parse(localStorage.getItem("favorites") || "[]");
+    setSavedIds(saved);
+  }, []);
+
+  const savedProperties = properties.filter((p) =>
+    savedIds.includes(p.id)
+  );
+
+  return (
+    <main className="mx-auto max-w-6xl p-6">
+      <h1 className="mb-6 text-3xl font-bold">Saved Properties</h1>
+
+      {savedProperties.length === 0 ? (
+        <div className="flex flex-col items-center justify-center rounded-xl border py-16 text-center">
+          <h3 className="text-xl font-semibold">No saved properties</h3>
+          <p className="mt-2 text-gray-600">
+            Save properties to see them here
+          </p>
+        </div>
+      ) : (
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {savedProperties.map((property) => (
+            <PropertyCard key={property.id} property={property} />
+          ))}
+        </div>
+      )}
+    </main>
+  );
+}

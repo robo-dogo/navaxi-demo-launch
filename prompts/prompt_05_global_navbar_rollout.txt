@@ -1,0 +1,153 @@
+MISSION:
+Prompt 05 — Apply approved /demo-view navbar globally.
+
+PROJECT:
+G:\AI-WORKBENCH\03_REPOS\navaxi-demo-launch
+
+CONTEXT:
+The /demo-view navbar is now approved.
+It looks good.
+Its responsive behavior is good.
+City selector works.
+Mobile overflow is fixed.
+Button placement is approved.
+
+Business dimension icons are already back and visible.
+Do NOT restore, move, redesign, or reposition business dimension icons.
+Preserve their current placement and appearance.
+
+THIS IS A SURGICAL GLOBAL NAVBAR PATCH ONLY.
+
+PRIMARY TASK:
+Use the current approved /demo-view navbar as the global navbar template across the website.
+
+Apply the approved navbar behavior/style across:
+- frontend pages
+- demo pages
+- admin pages for now
+
+Admin-specific navbar refinements will happen later.
+For now, the same navbar can appear in admin as well.
+
+DO NOT:
+- redesign the navbar
+- move existing page content
+- move business dimension icons
+- change property card layout
+- change image sizes
+- change mobile browsing layout
+- change lead inbox logic
+- change listing data logic
+- change backend schema
+- rebuild unrelated pages
+
+VIEW SWITCH RULE:
+The Basic/Grid view switch should remain in the navbar component as reusable capability.
+Do not delete it from the architecture.
+
+However, for now, the view switch should be visible only on:
+
+/demo-view
+
+Hide or disable the view switch on all non-browse/non-listing pages.
+
+Hide view switch on these routes for now:
+/
+/platform
+/property/[id]
+/demo-listing
+/list-property
+/create-account
+/demo-accounts
+/consultant-workspace
+/contact
+/support
+/build-project
+/saved
+/demo-admin
+/demo-admin-hub
+/demo-admin-listings
+/demo-admin-data-tools
+/demo-data-tools
+/demo-analytics
+/demo-business-briefing
+/demo-central-test
+/demo-fullscreen
+/demo-readiness
+/demo-vault
+/admin
+/admin/fields
+/admin/homepage-sections
+/admin/human-agents
+/admin/master-control
+/admin/master-control/audit-log
+/admin/master-control/lead-inbox
+/admin/master-control/lead-routing
+/admin/master-control/listing-intelligence
+/admin/modules
+/admin/services
+/admin/stress-test
+
+SHOW VIEW SWITCH ONLY ON:
+/demo-view
+
+If a reusable route-based allowlist is cleaner, create one.
+Example logic:
+- showViewSwitch = pathname === "/demo-view"
+
+NAVBAR GLOBAL BEHAVIOR:
+Navbar should preserve the approved /demo-view behavior:
+- transparent background
+- dark blue readable text
+- responsive mobile layout
+- Navaxi label
+- city selector
+- hamburger menu on mobile
+- Account/List links moved into hamburger on mobile where needed
+- menu links working
+- city selector not badly truncating normal city names
+
+NAVAXI LABEL:
+Clicking Navaxi label should route to the main platform/home page.
+
+If /platform exists, use /platform.
+If root / is the platform page, use /.
+
+Do not create a new platform redesign in this patch.
+
+MENU LINKS:
+Keep menu practical and working.
+Include links where routes exist:
+- Platform/Home
+- Browse / demo-view
+- Create Listing
+- Account / Create Account
+- Consultant Workspace
+- Admin
+- Contact
+
+Admin link is allowed for now because this is an internal/demo deployment.
+
+BUSINESS DIMENSION ICONS:
+Business dimension icons are already visible again.
+Do not touch their styling or position.
+If applying navbar globally risks moving them, avoid that.
+Navbar patch must not disturb them.
+
+BUILD:
+After patching, run:
+
+npm run build
+
+Fix only build errors caused by this patch.
+
+SUCCESS CHECKLIST:
+- /demo-view navbar remains approved
+- /demo-view still shows view switch
+- non-browse pages hide view switch
+- navbar appears consistently across frontend/demo/admin pages
+- mobile navbar stays responsive
+- city selector still works
+- business dimension icons remain visible and unmoved
+- property cards/images unchanged
+- npm run build passes

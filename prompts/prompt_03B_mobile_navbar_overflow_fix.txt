@@ -1,0 +1,99 @@
+MISSION:
+Prompt 03B — Fix mobile navbar overflow on /demo-view only.
+
+PROJECT:
+G:\AI-WORKBENCH\03_REPOS\navaxi-demo-launch
+
+CONTEXT:
+After Prompt 03A, the /demo-view navbar looks good.
+City selector logic is fixed.
+Button placement is acceptable.
+Now only fix mobile overflow/truncation.
+
+TARGET:
+Primary target page:
+/demo-view
+
+Do not apply globally yet.
+Do not redesign navbar.
+Do not change approved mobile property cards/images/layout.
+
+CURRENT PROBLEM:
+On mobile, if the selected city name is long, the city text truncates.
+Example:
+- Jamshedpur becomes Jamshed
+- Bangalore/Bengaluru becomes cut/unclear
+
+Also Account and List buttons cause text overflow / crowding in the mobile navbar.
+
+REQUIRED MOBILE NAVBAR BEHAVIOR:
+On mobile, navbar should show only:
+
+1. Navaxi label
+2. Basic/Grid view switch
+3. City selector
+4. Hamburger menu icon on the right
+
+Move these into the hamburger dropdown on mobile:
+- Account / Sign In
+- List
+- Admin
+- Consultant Workspace
+- Browse
+- Contact
+- any other extra nav links
+
+CITY SELECTOR REQUIREMENT:
+The selected city must be clearly readable.
+Do not truncate city names unnecessarily.
+
+City selector may take more space on mobile.
+Use responsive sizing so full city names like these remain clear:
+- Jamshedpur
+- Bangalore
+- Bengaluru
+
+If the city is extremely long, allow the city button to grow or use a clean responsive layout.
+Avoid ugly overflow.
+Avoid cutting normal city names.
+
+HAMBURGER MENU:
+Replace crowded mobile menu text/button with a small bold hamburger icon on the right.
+Use a clear three-line icon or simple text icon:
+☰
+
+The dropdown should contain the moved links.
+Dropdown should be usable on mobile.
+
+DESKTOP/TABLET:
+Do not make unnecessary changes.
+If desktop already looks acceptable, keep it.
+This patch is mainly for mobile navbar overflow.
+
+DO NOT TOUCH:
+- property card image layout
+- mobile browsing cards
+- listing image size
+- city selector data logic from Prompt 03A
+- lead inbox
+- admin pages
+- backend schema
+- global navbar rollout
+- platform page
+- listing form layout except if directly required by navbar import
+
+BUILD:
+After patching, run:
+
+npm run build
+
+Fix only build errors caused by this patch.
+
+SUCCESS CHECKLIST:
+- /demo-view mobile navbar does not overflow
+- city name is readable and not badly truncated
+- Account/List are inside hamburger menu on mobile
+- mobile navbar shows Navaxi, view switch, city, hamburger
+- existing desktop/tablet behavior is not unnecessarily changed
+- property cards/images remain unchanged
+- npm run build passes

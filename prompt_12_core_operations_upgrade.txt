@@ -1,0 +1,386 @@
+SAFE MOVE V02 — ABACUS PROMPT 12
+TASK: Core Operations Upgrade — scope/blocker model, Accounts Room, HNF profiles, IDs, people, and event controls.
+
+You are inside:
+
+G:\AI-WORKBENCH\03_REPOS\safe-move-v02\safemove-app
+
+This is a functional core-operations upgrade.
+
+Allowed files:
+- app/page.tsx
+- app/globals.css only if small styling is required
+
+Do not edit:
+- package.json
+- tsconfig.json
+- unrelated files
+- files outside SafeMove v02
+
+Do not rebuild from scratch.
+Do not redesign the whole app.
+Do not remove existing SafeMove features.
+Do not touch C:\.
+Do not touch Mycelium.
+Do not touch Navaxi.
+Do not touch unrelated folders.
+
+CURRENT STATUS:
+SafeMove v02 is running and has been judged RELEASE PILOT READY WITH WARNINGS.
+The next goal is to make real moving operations more usable before pilot use.
+
+IMPORTANT PRODUCT DOCTRINE:
+SafeMove is an event-first moving operations app.
+
+Events can contain:
+- planned scope tasks / sub-events
+- blockers
+- what-if branches
+- boosts
+- reassignments
+- redo/repeat requests
+- payments/budget scope
+- crew/HNF involvement
+
+Scope, blockers, and sub-events are related structures:
+- Scope = planned sub-event/task required to complete parent event.
+- Blocker = urgent/high-priority scope/sub-event that appears during work.
+- What-if = alternate branch/reroute if planned path fails.
+- Non-admin scope/blocker requests must become linked event/task records, not loose text.
+- Admin can add/delete/reassign scope tasks.
+
+==================================================
+PART A — PERMANENT PEOPLE UPDATE
+==================================================
+
+Update seeded permanent members:
+
+- Default admin remains: Nikhil
+- Brother A becomes: Kunal
+- Brother B becomes: Rohan
+- Brother C becomes: Mother
+
+The seeded permanent people should be:
+- Nikhil
+- Kunal
+- Rohan
+- Mother
+- Crew Lead or HNF Lead if already present
+
+Other people added later can be simple name-based participants/profiles.
+
+Preserve any existing user-added people if localStorage already has them.
+
+==================================================
+PART B — RENAME NOTES LABELS
+==================================================
+
+Replace user-facing labels like:
+- “Collapsible notes”
+
+with:
+- “Add / Read Notes”
+
+Do not remove the notes fields.
+Just make the label clearer.
+
+==================================================
+PART C — EVENT/SCOPE/BLOCKER MODEL CLARITY
+==================================================
+
+1. Event card Scope button
+The Scope button on an event card must clearly:
+- select that event
+- open/focus the Admin/Scope panel or scope management area
+- make it obvious which event scope is being edited
+
+If it currently only selects silently, improve it.
+
+2. Add scope tasks during event creation
+In the Events/Create Event area, add an optional initial scope task input.
+
+When creating an event:
+- create event
+- if initial scope task text exists, create linked scope task
+- log who created it
+- assign it to selected person if available
+
+3. Scope task metadata
+Scope tasks should include or support:
+- id
+- eventId
+- title
+- assignedTo
+- status
+- priority if simple
+- createdBy if simple
+- createdAt if simple
+- notes if simple
+
+Do not overbuild if current type is simple, but add enough context for logging.
+
+4. Admin add/delete scope
+Admin/current admin should be able to:
+- add scope task
+- delete/remove scope task
+- mark scope complete
+- optionally reassign scope task
+
+Deletion can be soft/remove from active UI if easiest, but log it.
+Do not delete activity history.
+
+5. Non-admin scope/blocker request
+Add a simple flow for crew/person to create:
+- Scope Request
+- Blocker Request
+
+These requests must:
+- link to selected/current event
+- create a linked task/event-like record
+- appear in live/activity feed
+- be assigned or marked “needs admin assignment”
+- be logged with actor/current admin/session context
+
+If role enforcement is not built yet, simulate the flow using selected person/assigned person.
+
+==================================================
+PART D — EVENT CARD CONTROLS
+==================================================
+
+Each active event card should include useful controls where practical:
+
+Existing:
+- Scope
+- Complete
+- Soft Delete
+
+Add:
+- Reassign
+- Redo / Repeat Task
+- Boost
+- Blocker
+
+Rules:
+- Reassign should allow changing assigned person.
+- Redo/Repeat should create a new linked scope task/sub-event or set status back to active/pending with log.
+- Boost creates/uses existing Boost flow.
+- Blocker creates/uses existing Blocker flow.
+- All actions must log activity.
+
+Do not clutter too much; compact buttons are okay.
+
+==================================================
+PART E — TASK FOR GRABS / ADMIN AVAILABILITY REQUEST
+==================================================
+
+Add admin function:
+
+Task for Grabs / Availability Request
+
+Use case:
+Admin does not know who to assign a task to, or admin needs someone else to take admin duty.
+
+Flow:
+- Admin creates “Task for Grabs” with title/notes/linked event
+- It appears in live feed / account/crew area
+- A person can accept it
+- Once accepted:
+  - task becomes assigned to that person
+  - log who accepted and when
+
+For admin duty handoff:
+- allow a simple “Admin Availability Request” if practical
+- person accepts
+- admin duty transfers or logs pending handoff
+- keep it simple and safe
+
+Do not overbuild real notifications.
+
+==================================================
+PART F — CREW CONTACT LINKS
+==================================================
+
+Do not add full in-app calling.
+
+Add simple contact link support on people/crew/HNF profiles where phone exists:
+- Call link using tel:
+- WhatsApp link using https://wa.me/ if phone is usable
+- optional SMS link if simple
+
+If phone is blank, show “No phone saved.”
+
+==================================================
+PART G — ACCOUNTS ROOM
+==================================================
+
+Replace dashboard card:
+- Other
+
+with:
+- Accounts Room
+
+Accounts Room should be accessible from dashboard/platform lift if practical.
+
+Accounts Room should include first usable versions of:
+
+1. Payment Tracker
+- create payment record
+- amount
+- paid to
+- linked event
+- status
+- notes
+- log payment
+
+2. Budget Creator / Budget Allocator / Budget Scope Tool
+Keep simple:
+- event budget estimate
+- budget allocated to event/task
+- amount spent if simple
+- note/context
+- show budget records
+
+3. HNF Crew Profiles
+HNF = Hands and Feet Crew.
+These are persistent profiles, not temporary.
+
+HNF profile fields:
+- id
+- name
+- role: laborer / driver / supervisor / helper / other
+- phone/contact
+- photo if simple/optional
+- broughtBy / admin who added
+- review/notes
+- wouldHireAgain if simple
+- work history
+- payment history
+
+HNF profiles should be reusable for future work.
+They should not vanish after one session.
+
+4. HNF work log
+Allow adding a work log:
+- HNF person
+- linked event
+- date/time or current timestamp
+- work done
+- amount paid
+- review/notes
+
+Keep this localStorage-based.
+
+==================================================
+PART H — AUTO ID SYSTEM
+==================================================
+
+Add readable auto IDs.
+
+1. Item IDs
+Captured items should get a readable item ID.
+
+Format:
+CATEGORY-SUBCATEGORY-SERIAL
+
+Examples:
+- FU-BE-01 = Furniture / Bed / 01
+- EL-TV-02 = Electronics / TV / 02
+- DO-ID-03 = Documents / ID / 03
+- PL-PO-04 = Plants / Potted / 04
+
+Rules:
+- category prefix: first 2 letters of category, uppercase, letters only where possible
+- subcategory prefix: first 2 letters or initials of subcategory, uppercase
+- if no subcategory: CATEGORY-SERIAL, e.g. FU-01
+- serial: use 2 digits by default (01, 02, 03)
+- use 3 digits only if needed later; do not default to 0001
+- generated automatically; user does not type it
+- show item ID on item card
+- item ID should be included in logs
+
+2. Event IDs
+Events should have readable progressive event IDs if practical:
+- EV-MOVE-01
+- EV-BLOCK-02
+- EV-BOOST-03
+- EV-PRIOR-04
+- EV-CONT-05
+
+Do not break existing event id logic. You may add displayId/readableId separately.
+
+3. Other IDs if simple:
+- SP-01 for spaces
+- HNF-01 for HNF profiles
+- PAY-01 for payments
+
+If adding displayId is safer than replacing id, use displayId.
+Keep internal id stable for React keys and existing relationships.
+
+==================================================
+PART I — CROP UX CLARITY
+==================================================
+
+Do not replace the cropper fully.
+
+Improve clarity around existing X/Y/W/H sliders:
+- explain that X/Y/W/H control crop area
+- add label like “Crop controls”
+- add helper text:
+  “Adjust X/Y position and W/H size, then tap Crop + Save Preview.”
+- ensure cropped image can still be saved with item
+
+Do not overbuild drag-cropper now.
+
+==================================================
+PART J — PRESERVE EXISTING FEATURES
+==================================================
+
+After patch, these must still work:
+- Dashboard loads
+- Top command blocks work
+- Platform Lift nav works
+- Admin status bar visible
+- Emergency works
+- Instant Capture works
+- Photo upload/crop/save works
+- Category switchboard works
+- Category Manager works
+- Modular Spaces works
+- New spaces appear in capture/event selectors
+- Event creation works
+- Admin transfer works
+- Scope progress works
+- Boost and blocker work
+- Soft delete works
+- Special Care visible
+- Export/import backup works
+- PWA manifest remains if present
+
+==================================================
+VALIDATION
+==================================================
+
+Run if practical:
+npm run build
+
+If build fails, patch only build errors within allowed files and rerun once if practical.
+
+==================================================
+FINAL REPORT
+==================================================
+
+After patching, report:
+
+1. Files edited
+2. Permanent people update completed
+3. Notes label rename completed
+4. Scope/blocker/sub-event changes made
+5. Event card controls added
+6. Task-for-grabs / admin availability behavior added
+7. Accounts Room/HNF/payment/budget features added
+8. Auto ID system details
+9. Crop UX clarification
+10. Whether npm run build passed
+11. How to test the upgrade
+12. Credits used if visible
+13. Confirm only SafeMove v02 workspace was touched

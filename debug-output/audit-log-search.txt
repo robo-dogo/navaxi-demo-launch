@@ -1,0 +1,109 @@
+﻿
+> app\admin\master-control\audit-log\page.tsx:1:import Link from 
+"next/link";
+> app\admin\master-control\audit-log\page.tsx:2:import { auditLogs } 
+from "@/data/adminExpansion";
+  app\admin\master-control\audit-log\page.tsx:3:
+  app\admin\master-control\audit-log\page.tsx:4:type AuditLog = {
+  app\admin\master-control\audit-log\page.tsx:11:  severity: "Info" | 
+"Tracked";
+  app\admin\master-control\audit-log\page.tsx:12:  status: string;
+> app\admin\master-control\audit-log\page.tsx:13:  immutable: boolean;
+  app\admin\master-control\audit-log\page.tsx:14:  details: string;
+  app\admin\master-control\audit-log\page.tsx:15:};
+  app\admin\master-control\audit-log\page.tsx:16:
+> app\admin\master-control\audit-log\page.tsx:17:const typedAuditLogs 
+= auditLogs as readonly AuditLog[];
+  app\admin\master-control\audit-log\page.tsx:18:
+  app\admin\master-control\audit-log\page.tsx:19:const 
+severityClasses: Record<AuditLog["severity"], string> = {
+  app\admin\master-control\audit-log\page.tsx:23:
+  app\admin\master-control\audit-log\page.tsx:24:export default 
+function AuditLogPage() {
+> app\admin\master-control\audit-log\page.tsx:25:  return (
+  app\admin\master-control\audit-log\page.tsx:26:    <main 
+className="min-h-screen bg-gray-950 px-4 py-8 text-white">
+  app\admin\master-control\audit-log\page.tsx:27:      <div 
+className="mx-auto max-w-6xl">
+  app\admin\master-control\audit-log\page.tsx:31:              Master 
+Control
+  app\admin\master-control\audit-log\page.tsx:32:            </p>
+> app\admin\master-control\audit-log\page.tsx:33:            <h1 
+className="text-3xl font-bold">Immutable Admin Activity Log</h1>
+  app\admin\master-control\audit-log\page.tsx:34:            <p 
+className="mt-2 max-w-3xl text-sm text-gray-300">
+> app\admin\master-control\audit-log\page.tsx:35:              Records 
+important admin behavior: sessions, edits, module changes,
+  app\admin\master-control\audit-log\page.tsx:36:              service 
+changes, homepage section changes, property/listing
+  app\admin\master-control\audit-log\page.tsx:37:              
+updates, HumanAgent actions, and Master Control access.
+  app\admin\master-control\audit-log\page.tsx:40:
+  app\admin\master-control\audit-log\page.tsx:41:          <div 
+className="flex flex-wrap gap-2">
+> app\admin\master-control\audit-log\page.tsx:42:            <Link
+  app\admin\master-control\audit-log\page.tsx:43:              
+href="/admin/master-control"
+  app\admin\master-control\audit-log\page.tsx:44:              
+className="rounded-xl border border-white/20 bg-white/10 px-4 py-2 
+text-sm font-semibold hover:bg-white/20"
+  app\admin\master-control\audit-log\page.tsx:45:            >
+  app\admin\master-control\audit-log\page.tsx:46:              Back to 
+Master Control
+> app\admin\master-control\audit-log\page.tsx:47:            </Link>
+  app\admin\master-control\audit-log\page.tsx:48:
+> app\admin\master-control\audit-log\page.tsx:49:            <Link
+  app\admin\master-control\audit-log\page.tsx:50:              
+href="/admin/modules"
+  app\admin\master-control\audit-log\page.tsx:51:              
+className="rounded-xl border border-white/20 bg-white/10 px-4 py-2 
+text-sm font-semibold hover:bg-white/20"
+  app\admin\master-control\audit-log\page.tsx:52:            >
+  app\admin\master-control\audit-log\page.tsx:53:              Modules
+> app\admin\master-control\audit-log\page.tsx:54:            </Link>
+  app\admin\master-control\audit-log\page.tsx:55:          </div>
+  app\admin\master-control\audit-log\page.tsx:56:        </div>
+  app\admin\master-control\audit-log\page.tsx:59:          <div 
+className="rounded-2xl border border-white/10 bg-white/10 p-5">
+  app\admin\master-control\audit-log\page.tsx:60:            <p 
+className="text-sm text-gray-300">Total Records</p>
+> app\admin\master-control\audit-log\page.tsx:61:            <p 
+className="mt-2 text-3xl font-bold">{typedAuditLogs.length}</p>
+  app\admin\master-control\audit-log\page.tsx:62:          </div>
+  app\admin\master-control\audit-log\page.tsx:63:
+  app\admin\master-control\audit-log\page.tsx:75:        <section 
+className="mb-6 rounded-2xl border border-yellow-400/30 
+bg-yellow-400/10 p-5">
+  app\admin\master-control\audit-log\page.tsx:76:          <h2 
+className="text-lg font-bold text-yellow-200">
+> app\admin\master-control\audit-log\page.tsx:77:            Immutable 
+Log Rule
+  app\admin\master-control\audit-log\page.tsx:78:          </h2>
+  app\admin\master-control\audit-log\page.tsx:79:          <p 
+className="mt-2 text-sm text-yellow-100">
+  app\admin\master-control\audit-log\page.tsx:90:
+  app\admin\master-control\audit-log\page.tsx:91:          <div 
+className="divide-y divide-white/10">
+> app\admin\master-control\audit-log\page.tsx:92:            
+{typedAuditLogs.map((log) => (
+  app\admin\master-control\audit-log\page.tsx:93:              
+<article key={log.id} className="p-5">
+  app\admin\master-control\audit-log\page.tsx:94:                <div 
+className="flex flex-col gap-3 lg:flex-row lg:items-start 
+lg:justify-between">
+  app\admin\master-control\audit-log\page.tsx:107:                     
+ </span>
+  app\admin\master-control\audit-log\page.tsx:108:
+> app\admin\master-control\audit-log\page.tsx:109:                     
+ {log.immutable && (
+  app\admin\master-control\audit-log\page.tsx:110:                     
+   <span className="rounded-full border border-red-300 bg-red-100 px-3 
+py-1 text-xs font-bold text-red-700">
+> app\admin\master-control\audit-log\page.tsx:111:                     
+     Immutable
+  app\admin\master-control\audit-log\page.tsx:112:                     
+   </span>
+  app\admin\master-control\audit-log\page.tsx:113:                     
+ )}
+
+
