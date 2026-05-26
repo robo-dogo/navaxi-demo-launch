@@ -231,9 +231,10 @@ export default function DemoAccountsPage() {
             activeIntent: existingProfile.active_intent,
           },
         });
-      } catch {
+      } catch (error) {
+        console.error("Account bootstrap/session restore failed:", error);
         if (active) {
-          setMessage("Supabase auth/session check failed. Verify environment and profile schema.");
+          setMessage("Sign in or create an account.");
         }
       }
     }
